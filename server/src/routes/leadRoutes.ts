@@ -12,9 +12,11 @@ router.use(authMiddleware);
 
 router.get('/recent', leadController.getRecentLeads);
 router.get('/stats', leadController.getReceptionistStats);
+router.get('/lookup', leadController.lookupLead);
 
 router.get('/search/:query', leadController.searchLeads);
 router.get('/:friendlyId', leadController.getLeadByFriendlyId);
+router.patch('/:friendlyId', leadController.updateLead);
 router.patch('/:friendlyId/revisit', leadController.updateToRevisit);
 router.post('/:friendlyId/feedback', leadController.saveFeedback);
 

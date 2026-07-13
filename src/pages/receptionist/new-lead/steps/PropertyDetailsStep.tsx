@@ -9,9 +9,10 @@ interface PropertyDetailsStepProps {
     onBack: () => void;
     language: Language;
     initialData: any;
+    isReadOnly?: boolean;
 }
 
-const PropertyDetailsStep: React.FC<PropertyDetailsStepProps> = ({ onNext, onBack, language, initialData }) => {
+const PropertyDetailsStep: React.FC<PropertyDetailsStepProps> = ({ onNext, onBack, language, initialData, isReadOnly = false }) => {
     const [purpose, setPurpose] = useState(initialData.purpose || '');
     const [config, setConfig] = useState(initialData.config || '');
     const [budget, setBudget] = useState(initialData.budget || '');
@@ -65,12 +66,14 @@ const PropertyDetailsStep: React.FC<PropertyDetailsStepProps> = ({ onNext, onBac
         fullWidth?: boolean
     }) => (
         <button
-            onClick={onClick}
+            onClick={() => !isReadOnly && onClick()}
+            disabled={isReadOnly}
             className={cn(
                 "rounded-xl border-2 px-4 py-3.5 flex items-center gap-3 transition-all text-sm font-bold shadow-sm",
                 selected
                     ? "border-[#4A1D59] bg-[#F5ECF9] text-[#4A1D59]"
-                    : "border-gray-100 bg-white text-gray-400 hover:border-gray-200",
+                    : "border-gray-100 bg-white text-gray-400",
+                !isReadOnly && "hover:border-gray-200 cursor-pointer",
                 fullWidth ? "w-full" : "flex-1"
             )}
         >
@@ -199,10 +202,10 @@ const PropertyDetailsStep: React.FC<PropertyDetailsStepProps> = ({ onNext, onBac
                     )}
                     <Button
                         onClick={() => onNext({ purpose, config, budget, possession, floor, view })}
-                        disabled={!isStepValid()}
+                        disabled={!isReadOnly && !isStepValid()}
                         className={cn(
                             "bg-[#4A1D59] hover:bg-[#3d184a] text-white rounded-xl px-12 py-6 text-sm font-bold transition-all shadow-lg active:scale-95",
-                            !isStepValid() && "opacity-50 cursor-not-allowed bg-gray-400 grayscale shadow-none"
+                            (!isReadOnly && !isStepValid()) && "opacity-50 cursor-not-allowed bg-gray-400 grayscale shadow-none"
                         )}
                     >
                         {tc.continue}

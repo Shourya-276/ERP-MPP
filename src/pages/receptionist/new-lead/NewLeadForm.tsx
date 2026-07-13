@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { X } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/contexts/AuthContext';
@@ -26,35 +26,78 @@ const getTodayDateString = () => {
 
 const NewLeadForm: React.FC = () => {
     const navigate = useNavigate();
+    const location = useLocation();
     const { user } = useAuth();
     const { refreshPendingCount } = useNetworkStatus();
 
     const [currentStep, setCurrentStep] = useState(1);
     const [language, setLanguage] = useState<Language>('en');
 
-    // Centralized form data
+    const preFilledData = location.state?.preFilledData;
+    const isReadOnly = location.state?.isReadOnly || false;
+
+    // Centralized form data — maps all DB fields so every step pre-fills correctly
     const [formData, setFormData] = useState<any>({
-        // Step 1
-        firstName: '',
-        lastName: '',
-        middleName: '',
-        email: '',
-        phone: '',
-        gender: '',
-        age: '',
-        nationality: '',
-        aadhar: '',
-        maritalStatus: '',
-        dob: getTodayDateString(),
+        // ── Step 1: Personal Info ──────────────────────────────────────────────
+        title:          preFilledData?.title        || '',
+        firstName:      preFilledData?.firstName    || '',
+        middleName:     preFilledData?.middleName   || '',
+        lastName:       preFilledData?.lastName     || '',
+        email:          preFilledData?.email        || '',
+        phone:          preFilledData?.phone        || '',
+        gender:         preFilledData?.gender       || '',
+        age:            preFilledData?.age          || '',
+        nationality:    preFilledData?.nationality  || '',
+        aadhar:         preFilledData?.aadhar       || '',
+        maritalStatus:  preFilledData?.maritalStatus || '',
+        dob:            preFilledData?.dob          || getTodayDateString(),
+        spouseName:     preFilledData?.spouseName   || '',
+        spousePhone:    preFilledData?.spousePhone  || '',
 
-        // Step 2 & 3 (to be filled by steps)
-        occupation: '',
-        city: '',
-        source: 'WALK_IN',
-        purpose: 'Site Visit',
+        // ── Step 2: Contact & Work Info ────────────────────────────────────────
+        residenceType:       preFilledData?.residenceType       || 'Owned',
+        address:             preFilledData?.address             || '',
+        location:            preFilledData?.location            || '',
+        city:                preFilledData?.city                || '',
+        subLocation:         preFilledData?.subLocation         || '',
+        pinCode:             preFilledData?.pinCode             || '',
+        workType:            preFilledData?.workType            || 'Salaried',
+        jobTitle:            preFilledData?.jobTitle            || '',
+        orgName:             preFilledData?.orgName             || '',
+        companyType:         preFilledData?.companyType         || '',
+        businessType:        preFilledData?.businessType        || '',
+        yearsInBusiness:     preFilledData?.yearsInBusiness     || '',
+        fieldOfWork:         preFilledData?.fieldOfWork         || '',
+        yearsOfExperience:   preFilledData?.yearsOfExperience   || '',
+        prevOccupation:      preFilledData?.prevOccupation      || '',
+        yearsSinceRetirement: preFilledData?.yearsSinceRetirement || '',
+        department:          preFilledData?.department          || '',
+        designation:         preFilledData?.designation         || '',
+        yearsOfService:      preFilledData?.yearsOfService      || '',
 
-        // Results
-        friendlyId: ''
+        // ── Step 3: Property Details ───────────────────────────────────────────
+        purpose:    preFilledData?.purpose    || '',
+        config:     preFilledData?.config     || '',
+        budget:     preFilledData?.budget     || '',
+        possession: preFilledData?.possession || '',
+        floor:      preFilledData?.floor      || '',
+        view:       preFilledData?.view       || '',
+
+        // ── Step 4: Feedback & Sources ─────────────────────────────────────────
+        source:             preFilledData?.source             || 'WALK_IN',
+        // selectedSources is reconstructed by IpadSearch from sourcesList before navigation
+        selectedSources:    preFilledData?.selectedSources   || [],
+        showChannelPartner: preFilledData?.showChannelPartner || false,
+        refName:            preFilledData?.refName            || '',
+        refContact:         preFilledData?.refContact         || '',
+        cpFirm:             preFilledData?.cpFirm             || '',
+        cpExec:             preFilledData?.cpExec             || '',
+        cpPhone:            preFilledData?.cpPhone            || '',
+        signature:          preFilledData?.signature          || null,
+        consent:            preFilledData?.consent            ?? true,
+
+        // ── Internal ───────────────────────────────────────────────────────────
+        friendlyId: preFilledData?.friendlyId || ''
     });
 
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -79,7 +122,15 @@ const NewLeadForm: React.FC = () => {
         }
 
         if (currentStep === 4) {
-            submitForm(stepData);
+            if (isReadOnly) {
+                if (user?.role === 'RECEPTIONIST_2') {
+                    navigate('/receptionist/ipad-view');
+                } else {
+                    navigate('/receptionist');
+                }
+            } else {
+                submitForm(stepData);
+            }
         } else {
             setCurrentStep((prev) => Math.min(prev + 1, 5));
         }
@@ -119,11 +170,20 @@ const NewLeadForm: React.FC = () => {
         try {
             // Use finalData to avoid stale state issues in the final step
             const dataToSubmit = finalData ? { ...formData, ...finalData } : formData;
-            const response = await api.post('/leads', dataToSubmit);
+            const isUpdate = !!dataToSubmit.friendlyId;
+
+            let response;
+            if (isUpdate) {
+                response = await api.patch(`/leads/${dataToSubmit.friendlyId}`, dataToSubmit);
+                toast.success('Lead updated successfully!');
+            } else {
+                response = await api.post('/leads', dataToSubmit);
+                toast.success('Lead created successfully!');
+            }
+
             updateData({ friendlyId: response.data.lead.friendlyId });
             setIsOfflineSave(false);
             setCurrentStep(5); // Show Thank You
-            toast.success('Lead created successfully!');
         } catch (error: any) {
             console.error('Submission error:', error);
 
@@ -258,6 +318,7 @@ const NewLeadForm: React.FC = () => {
                             onNext={handleNext}
                             language={language}
                             initialData={formData}
+                            isReadOnly={isReadOnly}
                         />
                     )}
                     {currentStep === 2 && (
@@ -266,6 +327,7 @@ const NewLeadForm: React.FC = () => {
                             onBack={handleBack}
                             language={language}
                             initialData={formData}
+                            isReadOnly={isReadOnly}
                         />
                     )}
                     {currentStep === 3 && (
@@ -274,6 +336,7 @@ const NewLeadForm: React.FC = () => {
                             onBack={handleBack}
                             language={language}
                             initialData={formData}
+                            isReadOnly={isReadOnly}
                         />
                     )}
                     {currentStep === 4 && (
@@ -283,9 +346,27 @@ const NewLeadForm: React.FC = () => {
                             language={language}
                             initialData={formData}
                             isSubmitting={isSubmitting}
+                            isReadOnly={isReadOnly}
                         />
                     )}
-                    {currentStep === 5 && <ThankYouStep language={language} leadId={formData.friendlyId} isOffline={isOfflineSave} onNewForm={resetForm} />}
+                    {currentStep === 5 && (
+                        <ThankYouStep
+                            language={language}
+                            leadId={formData.friendlyId}
+                            isOffline={isOfflineSave}
+                            onNewForm={resetForm}
+                            firstName={formData.firstName}
+                            lastName={formData.lastName}
+                            title={formData.title}
+                            onBackToDashboard={() => {
+                                if (user?.role === 'RECEPTIONIST_2') {
+                                    navigate('/receptionist/ipad-view');
+                                } else {
+                                    navigate('/receptionist');
+                                }
+                            }}
+                        />
+                    )}
                 </div>
             </main>
         </div>

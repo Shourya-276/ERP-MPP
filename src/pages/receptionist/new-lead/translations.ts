@@ -150,7 +150,8 @@ export const translations = {
         thankYou: {
             title: "Thank You",
             subtitle: "You're one step closer to your new home!",
-            message: "We've received your inquiry and our team is reviewing the details you shared about your housing needs. One of our property specialists will be in touch shortly to help you explore the best options for your ideal home."
+            message: "We've received your inquiry and our team is reviewing the details you shared about your housing needs. One of our property specialists will be in touch shortly to help you explore the best options for your ideal home.",
+            backToDashboard: "Back to Dashboard"
         }
     },
     mr: {
@@ -292,7 +293,8 @@ export const translations = {
         thankYou: {
             title: "धन्यवाद",
             subtitle: "तुम्ही तुमच्या नवीन घराच्या अगदी जवळ आहात!",
-            message: "आम्हाला तुमची चौकशी प्राप्त झाली आहे आणि आमची टीम तुम्ही दिलेल्या तुमच्या घराच्या गरजांच्या तपशीलांचे पुनरावलोकन करत आहे. तुमच्या आदर्श घरासाठी सर्वोत्तम पर्याय शोधण्यात मदत करण्यासाठी आमचा एक प्रॉपर्टी स्पेशलिस्ट लवकरच तुमच्याशी संपर्क साधेल."
+            message: "आम्हाला तुमची चौकशी प्राप्त झाली आहे आणि आमची टीम तुम्ही दिलेल्या तुमच्या घराच्या गरजांच्या तपशीलांचे पुनरावलोकन करत आहे. तुमच्या आदर्श घरासाठी सर्वोत्तम पर्याय शोधण्यात मदत करण्यासाठी आमचा एक प्रॉपर्टी स्पेशलिस्ट लवकरच तुमच्याशी संपर्क साधेल.",
+            backToDashboard: "डॅशबोर्डवर परत जा"
         }
     }
 };

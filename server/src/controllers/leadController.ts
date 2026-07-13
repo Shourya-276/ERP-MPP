@@ -68,6 +68,25 @@ export const getRecentLeads = async (req: Request, res: Response) => {
     }
 };
 
+export const lookupLead = async (req: Request, res: Response) => {
+    const { name, phone4 } = req.query;
+    if (!name || !phone4) {
+        res.status(400).json({ error: 'name and phone4 query params are required' });
+        return;
+    }
+    try {
+        const result = await LeadService.lookupByNameAndPhone4(
+            name as string,
+            phone4 as string
+        );
+        res.json({ found: !!result, lead: result || null });
+    } catch (error: any) {
+        console.error('Lookup lead error:', error);
+        res.status(500).json({ error: 'Failed to lookup lead' });
+    }
+};
+
+
 export const getReceptionistStats = async (req: Request, res: Response) => {
     try {
         const stats = await LeadService.getReceptionistStats();
@@ -103,3 +122,18 @@ export const saveFeedback = async (req: Request, res: Response) => {
         res.status(status).json({ error: error.message || 'Failed to save feedback' });
     }
 };
+
+export const updateLead = async (req: Request, res: Response) => {
+    const { friendlyId } = req.params;
+    try {
+        const lead = await LeadService.updateLead(friendlyId as string, req.body);
+        res.json({
+            message: 'Lead updated successfully',
+            lead
+        });
+    } catch (error: any) {
+        console.error('Update lead error:', error);
+        res.status(400).json({ error: error.message || 'Failed to update lead' });
+    }
+};
+

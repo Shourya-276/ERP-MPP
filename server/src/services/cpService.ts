@@ -1,7 +1,7 @@
 import prisma from '../config/prisma';
 
 export class ChannelPartnerService {
-    static async createCP(data: { cpName: string; firmName: string; phone: string; email?: string; location?: string }) {
+    static async createCP(data: { cpName: string; firmName: string; reraNumber?: string; phone: string; email?: string; visitingCard?: string; location?: string }) {
         // Check if phone already exists
         const existingCP = await prisma.channelPartner.findUnique({
             where: { phone: data.phone }
@@ -15,8 +15,10 @@ export class ChannelPartnerService {
             data: {
                 cpName: data.cpName,
                 firmName: data.firmName,
+                reraNumber: data.reraNumber,
                 phone: data.phone,
                 email: data.email,
+                visitingCard: data.visitingCard,
                 location: data.location
             }
         });

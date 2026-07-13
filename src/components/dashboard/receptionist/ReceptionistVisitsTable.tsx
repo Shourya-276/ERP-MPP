@@ -25,7 +25,20 @@ interface Lead {
     status: string;
 }
 
-export const ReceptionistVisitsTable: React.FC = () => {
+const maskPhoneNumber = (phone: string) => {
+    if (!phone) return '';
+    const digitsOnly = phone.replace(/\D/g, '');
+    if (digitsOnly.length >= 4) {
+        return `****${digitsOnly.slice(-4)}`;
+    }
+    return `****${phone.slice(-4)}`;
+};
+
+interface ReceptionistVisitsTableProps {
+    externalStatusFilter?: string;
+}
+
+export const ReceptionistVisitsTable: React.FC<ReceptionistVisitsTableProps> = ({ externalStatusFilter }) => {
     const [leads, setLeads] = useState<Lead[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [searchTerm, setSearchTerm] = useState('');
@@ -92,14 +105,17 @@ export const ReceptionistVisitsTable: React.FC = () => {
         return status === 'Pending' ? 'bg-amber-100 text-amber-700' : 'bg-green-100 text-green-700';
     };
 
+    // Resolve which filter to apply: external (from stat card click) takes priority
+    const activeFilter = externalStatusFilter ?? statusFilter;
+
     const filteredLeads = Array.isArray(leads) ? leads.filter(lead => {
         const matchesSearch =
             lead.friendlyId.toLowerCase().includes(searchTerm.toLowerCase()) ||
             lead.customerName.toLowerCase().includes(searchTerm.toLowerCase());
 
-        const matchesStatus = statusFilter === 'All' ||
-            (statusFilter === 'Visit' && lead.status === 'VISIT') ||
-            (statusFilter === 'Revisit' && lead.status === 'REVISIT');
+        const matchesStatus = activeFilter === 'All' ||
+            (activeFilter === 'Visit' && lead.status === 'VISIT') ||
+            (activeFilter === 'Revisit' && lead.status === 'REVISIT');
 
         return matchesSearch && matchesStatus;
     }) : [];
@@ -312,28 +328,28 @@ export const ReceptionistVisitsTable: React.FC = () => {
                     <tbody className="divide-y divide-gray-100">
                         {filteredLeads.map((lead) => (
                             <tr key={lead.friendlyId} className="hover:bg-gray-50/50">
-                                <td className="p-3 font-bold text-blue-600">{lead.friendlyId}</td>
-                                <td className="p-3 font-medium">{lead.customerName}</td>
-                                <td className="p-3 text-gray-500">{lead.phone}</td>
+                                <td className="p-3 font-bold text-blue-600 ">{lead.friendlyId}</td>
+                                <td className="p-3 font-medium ">{lead.customerName}</td>
+                                <td className="p-3 text-gray-500 ">{maskPhoneNumber(lead.phone)}</td>
                                 <td className="p-3">
                                     <Badge variant="secondary" className={getSourceColor(lead.source)}>
                                         {formatSource(lead.source, lead.sourcesList)}
                                     </Badge>
                                 </td>
-                                <td className="p-3">
+                                <td className="p-3 whitespace-nowrap">
                                     <Badge variant="secondary" className={getPurposeColor(lead.status)}>{lead.status}</Badge>
                                 </td>
-                                <td className="p-3 text-gray-600 font-medium">
+                                <td className="p-3 text-gray-600 font-medium whitespace-nowrap">
                                     {format(new Date(lead.createdAt), 'dd MMM yyyy')}
                                 </td>
 
                                 {/* Static Status Data (Requested) */}
-                                <td className="p-3">
+                                <td className="p-3 whitespace-nowrap">
                                     <Badge variant="secondary" className={getStatusColor('Pending')}>Pending</Badge>
                                 </td>
 
                                 {/* Printing Functionality (Requested) */}
-                                <td className="p-3">
+                                <td className="p-3 whitespace-nowrap">
                                     <Button
                                         variant="ghost"
                                         size="icon"
@@ -345,7 +361,7 @@ export const ReceptionistVisitsTable: React.FC = () => {
                                 </td>
 
                                 {/* Static Action Data (Requested) */}
-                                <td className="p-3">
+                                <td className="p-3 whitespace-nowrap">
                                     <Button
                                         size="sm"
                                         className="bg-[#4A1D59] hover:bg-[#3d184a] text-xs h-8 px-4"

@@ -11,9 +11,10 @@ interface ContactWorkInfoStepProps {
     onBack: () => void;
     language: Language;
     initialData: any;
+    isReadOnly?: boolean;
 }
 
-const ContactWorkInfoStep: React.FC<ContactWorkInfoStepProps> = ({ onNext, onBack, language, initialData }) => {
+const ContactWorkInfoStep: React.FC<ContactWorkInfoStepProps> = ({ onNext, onBack, language, initialData, isReadOnly = false }) => {
     const [residenceType, setResidenceType] = useState(initialData.residenceType || 'Owned');
     const [workType, setWorkType] = useState(initialData.workType || 'Salaried');
 
@@ -110,12 +111,14 @@ const ContactWorkInfoStep: React.FC<ContactWorkInfoStepProps> = ({ onNext, onBac
                 <label className="text-xs font-bold text-[#4A1D59] uppercase tracking-wider">{t.currentResidenceType}<span className="text-red-500">*</span></label>
                 <div className="flex gap-4">
                     <button
-                        onClick={() => setResidenceType('Owned')}
+                        onClick={() => !isReadOnly && setResidenceType('Owned')}
+                        disabled={isReadOnly}
                         className={cn(
                             "flex-1 py-4 px-6 rounded-2xl border-2 transition-all font-bold flex items-center gap-3 justify-center shadow-sm",
                             residenceType === 'Owned'
                                 ? "border-[#4A1D59] bg-[#F5ECF9] text-[#4A1D59]"
-                                : "border-gray-100 bg-white text-gray-400 hover:border-gray-200"
+                                : "border-gray-100 bg-white text-gray-400",
+                            !isReadOnly && "hover:border-gray-200 cursor-pointer"
                         )}
                     >
                         <div className={cn(
@@ -127,12 +130,14 @@ const ContactWorkInfoStep: React.FC<ContactWorkInfoStepProps> = ({ onNext, onBac
                         {t.ownedHouse}
                     </button>
                     <button
-                        onClick={() => setResidenceType('Rented')}
+                        onClick={() => !isReadOnly && setResidenceType('Rented')}
+                        disabled={isReadOnly}
                         className={cn(
                             "flex-1 py-4 px-6 rounded-2xl border-2 transition-all font-bold flex items-center gap-3 justify-center shadow-sm",
                             residenceType === 'Rented'
                                 ? "border-[#4A1D59] bg-[#F5ECF9] text-[#4A1D59]"
-                                : "border-gray-100 bg-white text-gray-400 hover:border-gray-200"
+                                : "border-gray-100 bg-white text-gray-400",
+                            !isReadOnly && "hover:border-gray-200 cursor-pointer"
                         )}
                     >
                         <div className={cn(
@@ -154,6 +159,7 @@ const ContactWorkInfoStep: React.FC<ContactWorkInfoStepProps> = ({ onNext, onBac
                     className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20"
                     value={formData.address}
                     onChange={(e) => setFormData(prev => ({ ...prev, address: e.target.value }))}
+                    disabled={isReadOnly}
                 />
             </div>
 
@@ -166,6 +172,7 @@ const ContactWorkInfoStep: React.FC<ContactWorkInfoStepProps> = ({ onNext, onBac
                         className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20"
                         value={formData.location}
                         onChange={(e) => setFormData(prev => ({ ...prev, location: e.target.value }))}
+                        disabled={isReadOnly}
                     />
                 </div>
                 <div className="space-y-2">
@@ -175,6 +182,7 @@ const ContactWorkInfoStep: React.FC<ContactWorkInfoStepProps> = ({ onNext, onBac
                         className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20"
                         value={formData.city}
                         onChange={(e) => setFormData(prev => ({ ...prev, city: e.target.value }))}
+                        disabled={isReadOnly}
                     />
                 </div>
                 <div className="space-y-2">
@@ -184,6 +192,7 @@ const ContactWorkInfoStep: React.FC<ContactWorkInfoStepProps> = ({ onNext, onBac
                         className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20"
                         value={formData.subLocation}
                         onChange={(e) => setFormData(prev => ({ ...prev, subLocation: e.target.value }))}
+                        disabled={isReadOnly}
                     />
                 </div>
             </div>
@@ -196,6 +205,7 @@ const ContactWorkInfoStep: React.FC<ContactWorkInfoStepProps> = ({ onNext, onBac
                     className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20"
                     value={formData.pinCode}
                     onChange={(e) => handlePinCodeChange(e.target.value)}
+                    disabled={isReadOnly}
                 />
             </div>
 
@@ -206,12 +216,14 @@ const ContactWorkInfoStep: React.FC<ContactWorkInfoStepProps> = ({ onNext, onBac
                     {['Salaried', 'Government', 'Self-employed', 'Freelancer', 'Retired'].map((type) => (
                         <button
                             key={type}
-                            onClick={() => setWorkType(type)}
+                            onClick={() => !isReadOnly && setWorkType(type)}
+                            disabled={isReadOnly}
                             className={cn(
                                 "px-8 py-2.5 rounded-full text-xs font-bold transition-all shadow-sm active:scale-95",
                                 workType === type
                                     ? "bg-[#4A1D59] text-white shadow-[#4A1D59]/20"
-                                    : "bg-gray-100 text-gray-500 hover:bg-gray-200"
+                                    : "bg-gray-100 text-gray-500",
+                                !isReadOnly && "hover:bg-gray-200 cursor-pointer"
                             )}
                         >
                             {workTypeMap[type]}
@@ -232,12 +244,13 @@ const ContactWorkInfoStep: React.FC<ContactWorkInfoStepProps> = ({ onNext, onBac
                 {workType === 'Salaried' && (
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <div className="space-y-2">
-                            <label className="text-xs font-bold text-[#4A1D59] uppercase racking-tight">{t.fields.jobTitle}<span className="text-red-500">*</span></label>
+                            <label className="text-xs font-bold text-[#4A1D59] uppercase tracking-tight">{t.fields.jobTitle}<span className="text-red-500">*</span></label>
                             <Input
                                 placeholder="e.g. Software Engineer"
                                 className="bg-white border-gray-200 h-11 rounded-xl focus:ring-[#4A1D59]/20"
                                 value={formData.jobTitle}
                                 onChange={(e) => setFormData(prev => ({ ...prev, jobTitle: e.target.value }))}
+                                disabled={isReadOnly}
                             />
                         </div>
                         <div className="space-y-2">
@@ -247,6 +260,7 @@ const ContactWorkInfoStep: React.FC<ContactWorkInfoStepProps> = ({ onNext, onBac
                                 className="bg-white border-gray-200 h-11 rounded-xl focus:ring-[#4A1D59]/20"
                                 value={formData.orgName}
                                 onChange={(e) => setFormData(prev => ({ ...prev, orgName: e.target.value }))}
+                                disabled={isReadOnly}
                             />
                         </div>
                         <div className="space-y-2">
@@ -254,6 +268,7 @@ const ContactWorkInfoStep: React.FC<ContactWorkInfoStepProps> = ({ onNext, onBac
                             <Select
                                 value={formData.companyType}
                                 onValueChange={(val) => setFormData(prev => ({ ...prev, companyType: val }))}
+                                disabled={isReadOnly}
                             >
                                 <SelectTrigger className="bg-white border-gray-200 h-11 rounded-xl focus:ring-[#4A1D59]/20">
                                     <SelectValue placeholder={translations[language].personalInfo.select} />
@@ -267,8 +282,6 @@ const ContactWorkInfoStep: React.FC<ContactWorkInfoStepProps> = ({ onNext, onBac
                         </div>
                     </div>
                 )}
-                {/* ... other work types would be updated similarly if we had them in a single block, but they are split by if-statements ... */}
-                {/* I will update others as well to ensure total consistency */}
                 {workType === 'Self-employed' && (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="space-y-2">
@@ -276,6 +289,7 @@ const ContactWorkInfoStep: React.FC<ContactWorkInfoStepProps> = ({ onNext, onBac
                             <Select
                                 value={formData.businessType}
                                 onValueChange={(val) => setFormData(prev => ({ ...prev, businessType: val }))}
+                                disabled={isReadOnly}
                             >
                                 <SelectTrigger className="bg-white border-gray-200 h-11 rounded-xl focus:ring-[#4A1D59]/20">
                                     <SelectValue placeholder={translations[language].personalInfo.select} />
@@ -295,6 +309,7 @@ const ContactWorkInfoStep: React.FC<ContactWorkInfoStepProps> = ({ onNext, onBac
                                 className="bg-white border-gray-200 h-11 rounded-xl focus:ring-[#4A1D59]/20"
                                 value={formData.yearsInBusiness}
                                 onChange={(e) => handleNumericChange('yearsInBusiness', e.target.value)}
+                                disabled={isReadOnly}
                             />
                         </div>
                     </div>
@@ -308,6 +323,7 @@ const ContactWorkInfoStep: React.FC<ContactWorkInfoStepProps> = ({ onNext, onBac
                                 className="bg-white border-gray-200 h-11 rounded-xl focus:ring-[#4A1D59]/20"
                                 value={formData.fieldOfWork}
                                 onChange={(e) => setFormData(prev => ({ ...prev, fieldOfWork: e.target.value }))}
+                                disabled={isReadOnly}
                             />
                         </div>
                         <div className="space-y-2">
@@ -317,6 +333,7 @@ const ContactWorkInfoStep: React.FC<ContactWorkInfoStepProps> = ({ onNext, onBac
                                 className="bg-white border-gray-200 h-11 rounded-xl focus:ring-[#4A1D59]/20"
                                 value={formData.yearsOfExperience}
                                 onChange={(e) => handleNumericChange('yearsOfExperience', e.target.value)}
+                                disabled={isReadOnly}
                             />
                         </div>
                     </div>
@@ -330,6 +347,7 @@ const ContactWorkInfoStep: React.FC<ContactWorkInfoStepProps> = ({ onNext, onBac
                                 className="bg-white border-gray-200 h-11 rounded-xl focus:ring-[#4A1D59]/20"
                                 value={formData.prevOccupation}
                                 onChange={(e) => setFormData(prev => ({ ...prev, prevOccupation: e.target.value }))}
+                                disabled={isReadOnly}
                             />
                         </div>
                         <div className="space-y-2">
@@ -339,6 +357,7 @@ const ContactWorkInfoStep: React.FC<ContactWorkInfoStepProps> = ({ onNext, onBac
                                 className="bg-white border-gray-200 h-11 rounded-xl focus:ring-[#4A1D59]/20"
                                 value={formData.yearsSinceRetirement}
                                 onChange={(e) => handleNumericChange('yearsSinceRetirement', e.target.value)}
+                                disabled={isReadOnly}
                             />
                         </div>
                     </div>
@@ -353,6 +372,7 @@ const ContactWorkInfoStep: React.FC<ContactWorkInfoStepProps> = ({ onNext, onBac
                                     className="bg-white border-gray-200 h-11 rounded-xl focus:ring-[#4A1D59]/20"
                                     value={formData.department}
                                     onChange={(e) => setFormData(prev => ({ ...prev, department: e.target.value }))}
+                                    disabled={isReadOnly}
                                 />
                             </div>
                             <div className="space-y-2">
@@ -362,6 +382,7 @@ const ContactWorkInfoStep: React.FC<ContactWorkInfoStepProps> = ({ onNext, onBac
                                     className="bg-white border-gray-200 h-11 rounded-xl focus:ring-[#4A1D59]/20"
                                     value={formData.designation}
                                     onChange={(e) => setFormData(prev => ({ ...prev, designation: e.target.value }))}
+                                    disabled={isReadOnly}
                                 />
                             </div>
                         </div>
@@ -372,6 +393,7 @@ const ContactWorkInfoStep: React.FC<ContactWorkInfoStepProps> = ({ onNext, onBac
                                 className="bg-white border-gray-200 h-11 rounded-xl focus:ring-[#4A1D59]/20"
                                 value={formData.yearsOfService}
                                 onChange={(e) => handleNumericChange('yearsOfService', e.target.value)}
+                                disabled={isReadOnly}
                             />
                         </div>
                     </div>
@@ -387,10 +409,10 @@ const ContactWorkInfoStep: React.FC<ContactWorkInfoStepProps> = ({ onNext, onBac
                     )}
                     <Button
                         onClick={() => onNext({ ...formData, residenceType, workType })}
-                        disabled={!isStepValid()}
+                        disabled={!isReadOnly && !isStepValid()}
                         className={cn(
                             "bg-[#4A1D59] hover:bg-[#3d184a] text-white rounded-xl px-12 py-6 text-sm font-bold transition-all shadow-lg active:scale-95",
-                            !isStepValid() && "opacity-50 cursor-not-allowed bg-gray-400 grayscale shadow-none"
+                            (!isReadOnly && !isStepValid()) && "opacity-50 cursor-not-allowed bg-gray-400 grayscale shadow-none"
                         )}
                     >
                         {tc.continue}

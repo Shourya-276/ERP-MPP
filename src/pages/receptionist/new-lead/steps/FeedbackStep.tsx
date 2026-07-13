@@ -13,9 +13,10 @@ interface FeedbackStepProps {
     language: Language;
     initialData: any;
     isSubmitting?: boolean;
+    isReadOnly?: boolean;
 }
 
-const FeedbackStep: React.FC<FeedbackStepProps> = ({ onNext, onBack, language, initialData, isSubmitting }) => {
+const FeedbackStep: React.FC<FeedbackStepProps> = ({ onNext, onBack, language, initialData, isSubmitting, isReadOnly = false }) => {
     const [selectedSources, setSelectedSources] = useState<string[]>(initialData.selectedSources || []);
     const [showChannelPartner, setShowChannelPartner] = useState(initialData.showChannelPartner || false);
     const [consent, setConsent] = useState(initialData.consent ?? true);
@@ -96,14 +97,18 @@ const FeedbackStep: React.FC<FeedbackStepProps> = ({ onNext, onBack, language, i
         return (
             <button
                 type="button"
-                onClick={() => toggleSource(label)}
-                className="flex items-center gap-3 text-sm text-gray-500 hover:text-[#4A1D59] group transition-all"
+                onClick={() => !isReadOnly && toggleSource(label)}
+                disabled={isReadOnly}
+                className={cn(
+                    "flex items-center gap-3 text-sm text-gray-500 transition-all",
+                    !isReadOnly && "hover:text-[#4A1D59] group"
+                )}
             >
                 <div className={cn(
                     "w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all duration-300",
                     isSelected 
                         ? "bg-[#4A1D59] border-[#4A1D59] scale-110 shadow-md shadow-purple-200" 
-                        : "bg-white border-gray-200 group-hover:border-[#4A1D59]"
+                        : cn("bg-white border-gray-200", !isReadOnly && "group-hover:border-[#4A1D59]")
                 )}>
                     {isSelected && <div className="w-2 h-2 rounded-full bg-white animate-in zoom-in-50 duration-300" />}
                 </div>
@@ -144,14 +149,18 @@ const FeedbackStep: React.FC<FeedbackStepProps> = ({ onNext, onBack, language, i
                         <CheckboxOption label="Pole Branding" />
                         <button
                             type="button"
-                            onClick={() => toggleSource('Reference')}
-                            className="flex items-center gap-3 text-sm text-gray-500 hover:text-[#4A1D59] group"
+                            onClick={() => !isReadOnly && toggleSource('Reference')}
+                            disabled={isReadOnly}
+                            className={cn(
+                                "flex items-center gap-3 text-sm text-gray-500 transition-all",
+                                !isReadOnly && "hover:text-[#4A1D59] group"
+                            )}
                         >
                             <div className={cn(
                                 "w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all duration-300",
                                 selectedSources.includes('Reference') 
                                     ? "bg-[#4A1D59] border-[#4A1D59] scale-110 shadow-md shadow-purple-200" 
-                                    : "bg-white border-gray-200 group-hover:border-[#4A1D59]"
+                                    : cn("bg-white border-gray-200", !isReadOnly && "group-hover:border-[#4A1D59]")
                             )}>
                                 {selectedSources.includes('Reference') && <div className="w-2 h-2 rounded-full bg-white animate-in zoom-in-50" />}
                             </div>
@@ -169,6 +178,7 @@ const FeedbackStep: React.FC<FeedbackStepProps> = ({ onNext, onBack, language, i
                                 placeholder={t.nameOfReference}
                                 value={formData.refName}
                                 onChange={(e) => setFormData(prev => ({ ...prev, refName: e.target.value.replace(/[^a-zA-Z\s]/g, '') }))}
+                                disabled={isReadOnly}
                             />
                         </div>
                         <div className="space-y-2">
@@ -178,6 +188,7 @@ const FeedbackStep: React.FC<FeedbackStepProps> = ({ onNext, onBack, language, i
                                 placeholder={t.contact}
                                 value={formData.refContact}
                                 onChange={(e) => handleNumericChange('refContact', e.target.value)}
+                                disabled={isReadOnly}
                             />
                         </div>
                     </div>
@@ -189,15 +200,17 @@ const FeedbackStep: React.FC<FeedbackStepProps> = ({ onNext, onBack, language, i
                 <button
                     type="button"
                     onClick={() => {
+                        if (isReadOnly) return;
                         setShowChannelPartner(!showChannelPartner);
                         // If CP is selected, clear other sources to maintain "mostly single source" logic
                         if (!showChannelPartner) setSelectedSources([]);
                     }}
+                    disabled={isReadOnly}
                     className="flex items-center gap-3 text-sm font-bold text-[#4A1D59] uppercase tracking-wider"
                 >
                     <div className={cn(
                         "w-5 h-5 rounded-md border-2 flex items-center justify-center transition-all duration-300",
-                        showChannelPartner ? "bg-[#4A1D59] border-[#4A1D59] scale-105 shadow-md shadow-purple-200" : "bg-white border-gray-200 hover:border-[#4A1D59]"
+                        showChannelPartner ? "bg-[#4A1D59] border-[#4A1D59] scale-105 shadow-md shadow-purple-200" : cn("bg-white border-gray-200", !isReadOnly && "hover:border-[#4A1D59]")
                     )}>
                         {showChannelPartner && <Check className="text-white w-3 h-3 animate-in fade-in" />}
                     </div>
@@ -213,6 +226,7 @@ const FeedbackStep: React.FC<FeedbackStepProps> = ({ onNext, onBack, language, i
                                 className="bg-white border-gray-200 h-11 rounded-xl focus:ring-[#4A1D59]/20"
                                 value={formData.cpFirm}
                                 onChange={(e) => setFormData(prev => ({ ...prev, cpFirm: e.target.value }))}
+                                disabled={isReadOnly}
                              />
                         </div>
                         <div className="space-y-2">
@@ -222,6 +236,7 @@ const FeedbackStep: React.FC<FeedbackStepProps> = ({ onNext, onBack, language, i
                                 className="bg-white border-gray-200 h-11 rounded-xl focus:ring-[#4A1D59]/20"
                                 value={formData.cpExec}
                                 onChange={(e) => setFormData(prev => ({ ...prev, cpExec: e.target.value.replace(/[^a-zA-Z\s]/g, '') }))}
+                                disabled={isReadOnly}
                              />
                         </div>
 
@@ -236,6 +251,7 @@ const FeedbackStep: React.FC<FeedbackStepProps> = ({ onNext, onBack, language, i
                                     className="flex-1 bg-white border-gray-200 h-11 rounded-xl focus:ring-[#4A1D59]/20"
                                     value={formData.cpPhone}
                                     onChange={(e) => handleNumericChange('cpPhone', e.target.value)}
+                                    disabled={isReadOnly}
                                 />
                             </div>
                         </div>
@@ -247,17 +263,18 @@ const FeedbackStep: React.FC<FeedbackStepProps> = ({ onNext, onBack, language, i
             <div className="flex items-start gap-4 select-none bg-purple-50/20 p-4 rounded-2xl border border-purple-100/30">
                 <button
                     type="button"
-                    onClick={() => setConsent(!consent)}
+                    onClick={() => !isReadOnly && setConsent(!consent)}
+                    disabled={isReadOnly}
                     className={cn(
                         "w-5 h-5 mt-0.5 rounded border-2 flex items-center justify-center flex-shrink-0 transition-all duration-300",
-                        consent ? "bg-[#4A1D59] border-[#4A1D59] scale-110 shadow-sm" : "bg-white border-gray-300 hover:border-[#4A1D59]"
+                        consent ? "bg-[#4A1D59] border-[#4A1D59] scale-110 shadow-sm" : cn("bg-white border-gray-300", !isReadOnly && "hover:border-[#4A1D59]")
                     )}
                 >
                     {consent && <Check className="text-white w-3 h-3 animate-in zoom-in-50" />}
                 </button>
                 <p
-                    className="text-xs text-gray-500 font-medium leading-relaxed cursor-pointer"
-                    onClick={() => setConsent(!consent)}
+                    className={cn("text-xs text-gray-500 font-medium leading-relaxed", !isReadOnly && "cursor-pointer")}
+                    onClick={() => !isReadOnly && setConsent(!consent)}
                 >
                     {t.consent}<span className="text-red-500 ml-1">*</span>
                 </p>
@@ -270,10 +287,13 @@ const FeedbackStep: React.FC<FeedbackStepProps> = ({ onNext, onBack, language, i
 
                     {!signature ? (
                         <div
-                            onClick={() => setIsSignatureOpen(true)}
-                            className="h-24 bg-[#FAFAFA] border border-dashed border-gray-300 rounded-lg flex items-center justify-center text-gray-400 text-xs cursor-pointer hover:bg-gray-100 hover:border-[#4A1D59] transition-all"
+                            onClick={() => !isReadOnly && setIsSignatureOpen(true)}
+                            className={cn(
+                                "h-24 bg-[#FAFAFA] border border-dashed border-gray-300 rounded-lg flex items-center justify-center text-gray-400 text-xs transition-all",
+                                isReadOnly ? "cursor-default opacity-60" : "cursor-pointer hover:bg-gray-100 hover:border-[#4A1D59]"
+                            )}
                         >
-                            {t.tapToSign}
+                            {isReadOnly ? 'No signature captured' : t.tapToSign}
                         </div>
                     ) : (
                         <div className="relative h-24 bg-white border border-gray-200 rounded-lg overflow-hidden group shadow-sm">
@@ -282,13 +302,15 @@ const FeedbackStep: React.FC<FeedbackStepProps> = ({ onNext, onBack, language, i
                                 alt="Signature"
                                 className="w-full h-full object-contain cursor-default"
                             />
-                            <button
-                                onClick={() => setSignature(null)}
-                                className="absolute top-2 right-2 bg-red-500 text-white p-1.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-600 shadow-lg"
-                                title="Remove Signature"
-                            >
-                                <X className="w-3 h-3" />
-                            </button>
+                            {!isReadOnly && (
+                                <button
+                                    onClick={() => setSignature(null)}
+                                    className="absolute top-2 right-2 bg-red-500 text-white p-1.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-600 shadow-lg"
+                                    title="Remove Signature"
+                                >
+                                    <X className="w-3 h-3" />
+                                </button>
+                            )}
                         </div>
                     )}
                 </div>
@@ -330,18 +352,18 @@ const FeedbackStep: React.FC<FeedbackStepProps> = ({ onNext, onBack, language, i
             <div className="flex justify-between items-center mt-12 pt-6 border-t border-gray-100">
                 <Button onClick={onBack} variant="ghost" className="text-muted-foreground hover:text-[#4A1D59]">{tc.back}</Button>
                 <div className="flex flex-col items-end gap-2">
-                    {!isStepValid() && (
+                    {!isReadOnly && !isStepValid() && (
                         <p className="text-[10px] text-red-500 font-bold animate-pulse">Required: Select Source, Consent & Sign</p>
                     )}
                     <Button
                         onClick={() => onNext({ ...formData, selectedSources, showChannelPartner, signature, consent })}
-                        disabled={!isStepValid() || isSubmitting}
+                        disabled={isReadOnly ? false : (!isStepValid() || !!isSubmitting)}
                         className={cn(
                             "bg-[#4A1D59] hover:bg-[#3d184a] text-white rounded-xl px-10 py-6 text-sm font-bold transition-all shadow-lg active:scale-95",
-                            (!isStepValid() || isSubmitting) && "opacity-50 cursor-not-allowed bg-gray-400 grayscale shadow-none"
+                            (!isReadOnly && (!isStepValid() || isSubmitting)) && "opacity-50 cursor-not-allowed bg-gray-400 grayscale shadow-none"
                         )}
                     >
-                        {isSubmitting ? 'Submitting...' : tc.continue}
+                        {isReadOnly ? 'Close' : (isSubmitting ? 'Submitting...' : tc.continue)}
                     </Button>
                 </div>
             </div>

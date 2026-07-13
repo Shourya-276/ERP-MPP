@@ -28,9 +28,10 @@ interface PersonalInfoStepProps {
     onNext: (data: any) => void;
     language: Language;
     initialData: any;
+    isReadOnly?: boolean;
 }
 
-const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, initialData }) => {
+const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, initialData, isReadOnly = false }) => {
     const [isCameraOpen, setIsCameraOpen] = useState(false);
     const [cameraError, setCameraError] = useState<string | null>(null);
     const [photo, setPhoto] = useState<string | null>(null);
@@ -136,6 +137,23 @@ const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, i
     };
 
     const handlePhoneChange = (field: string, value: string) => {
+        const prevValue = formData[field as 'phone' | 'spousePhone'] || '';
+        const isPrevPretagged = prevValue.startsWith('000000') && prevValue.length === 10;
+
+        if (isPrevPretagged) {
+            const mask = `******${prevValue.slice(6)}`;
+            if (value === mask) {
+                return;
+            }
+
+            if (value.startsWith('******')) {
+                const newDigit = value.replace(mask, '');
+                const digitsOnly = newDigit.replace(/\D/g, '').slice(0, 10);
+                setFormData(prev => ({ ...prev, [field]: digitsOnly }));
+                return;
+            }
+        }
+
         const digitsOnly = value.replace(/\D/g, '').slice(0, 10);
         setFormData(prev => ({ ...prev, [field]: digitsOnly }));
     };
@@ -180,6 +198,7 @@ const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, i
                             value={formData.dob}
                             onChange={(e) => setFormData(prev => ({ ...prev, dob: e.target.value }))}
                             className="bg-[#FDFCFD] border-gray-200 h-12 w-full pr-10 appearance-none relative z-10 focus:ring-[#4A1D59]/20 focus:border-[#4A1D59] rounded-xl"
+                            disabled={isReadOnly}
                         />
                         <Calendar className="absolute right-3 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-gray-400 pointer-events-none z-0 group-hover:text-[#4A1D59] transition-colors" />
                     </div>
@@ -190,8 +209,11 @@ const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, i
 
                     {!photo ? (
                         <div
-                            onClick={() => setIsCameraOpen(true)}
-                            className="border-2 border-dashed border-gray-200 hover:border-[#4A1D59] hover:bg-purple-50/30 transition-all cursor-pointer rounded-xl h-12 flex items-center justify-center gap-2 text-sm text-gray-500 font-medium"
+                            onClick={() => !isReadOnly && setIsCameraOpen(true)}
+                            className={cn(
+                                "border-2 border-dashed border-gray-200 rounded-xl h-12 flex items-center justify-center gap-2 text-sm text-gray-500 font-medium",
+                                !isReadOnly && "hover:border-[#4A1D59] hover:bg-purple-50/30 cursor-pointer transition-all"
+                            )}
                         >
                             <Camera className="w-5 h-5 text-[#4A1D59]/60" />
                             {t.takePhoto}
@@ -201,12 +223,14 @@ const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, i
                             <div className="flex items-center px-4 h-full gap-3">
                                 <img src={photo} alt="Captured" className="w-8 h-8 rounded-full object-cover border border-purple-200" />
                                 <span className="text-xs text-gray-500 font-medium truncate flex-1">Photo captured successfully</span>
-                                <button
-                                    onClick={removePhoto}
-                                    className="text-red-500 hover:bg-red-50 p-1.5 rounded-full transition-colors"
-                                >
-                                    <X className="w-4 h-4" />
-                                </button>
+                                {!isReadOnly && (
+                                    <button
+                                        onClick={removePhoto}
+                                        className="text-red-500 hover:bg-red-50 p-1.5 rounded-full transition-colors"
+                                    >
+                                        <X className="w-4 h-4" />
+                                    </button>
+                                )}
                             </div>
                         </div>
                     )}
@@ -221,6 +245,7 @@ const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, i
                         <Select
                             value={formData.title}
                             onValueChange={(val) => setFormData(prev => ({ ...prev, title: val }))}
+                            disabled={isReadOnly}
                         >
                             <SelectTrigger className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20">
                                 <SelectValue placeholder="Mr" />
@@ -240,6 +265,7 @@ const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, i
                             className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20"
                             value={formData.firstName}
                             onChange={(e) => handleNameChange('firstName', e.target.value)}
+                            disabled={isReadOnly}
                         />
                     </div>
                     <div className="md:col-span-2 space-y-2">
@@ -249,6 +275,7 @@ const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, i
                             className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20"
                             value={formData.middleName}
                             onChange={(e) => handleNameChange('middleName', e.target.value)}
+                            disabled={isReadOnly}
                         />
                     </div>
                     <div className="md:col-span-4 space-y-2">
@@ -258,6 +285,7 @@ const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, i
                             className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20"
                             value={formData.lastName}
                             onChange={(e) => handleNameChange('lastName', e.target.value)}
+                            disabled={isReadOnly}
                         />
                     </div>
                 </div>
@@ -269,6 +297,7 @@ const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, i
                         <Select
                             value={formData.gender}
                             onValueChange={(val) => setFormData(prev => ({ ...prev, gender: val }))}
+                            disabled={isReadOnly}
                         >
                             <SelectTrigger className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20">
                                 <SelectValue placeholder={t.select} />
@@ -287,6 +316,7 @@ const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, i
                             className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20"
                             value={formData.age}
                             onChange={(e) => handleAgeChange(e.target.value)}
+                            disabled={isReadOnly}
                         />
                     </div>
                     <div className="space-y-2">
@@ -294,6 +324,7 @@ const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, i
                         <Select
                             value={formData.nationality}
                             onValueChange={(val) => setFormData(prev => ({ ...prev, nationality: val }))}
+                            disabled={isReadOnly}
                         >
                             <SelectTrigger className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20">
                                 <SelectValue placeholder={t.select} />
@@ -317,6 +348,7 @@ const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, i
                         className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20"
                         value={formData.aadhar}
                         onChange={(e) => handleAadharChange(e.target.value)}
+                        disabled={isReadOnly}
                     />
                     {formData.aadhar.length > 0 && formData.aadhar.length < 12 && (
                         <p className="text-[10px] text-red-500 font-medium">Aadhar card must be exactly 12 digits</p>
@@ -331,6 +363,7 @@ const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, i
                         className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20"
                         value={formData.email}
                         onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
+                        disabled={isReadOnly}
                     />
                 </div>
 
@@ -344,10 +377,11 @@ const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, i
                         <Input
                             placeholder="Enter 10 digit number"
                             className="flex-1 bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20"
-                            value={formData.phone}
+                            value={formData.phone.startsWith('000000') && formData.phone.length === 10 ? `******${formData.phone.slice(6)}` : formData.phone}
                             onChange={(e) => handlePhoneChange('phone', e.target.value)}
+                            disabled={isReadOnly}
                         />
-                        <Button className="bg-[#8E7BB0] hover:bg-[#7b6a9a] text-white h-12 px-6 rounded-xl shadow-sm transition-all active:scale-95">{tc.verify}</Button>
+                        <Button className="bg-[#8E7BB0] hover:bg-[#7b6a9a] text-white h-12 px-6 rounded-xl shadow-sm transition-all active:scale-95" disabled={isReadOnly}>{tc.verify}</Button>
                     </div>
                 </div>
 
@@ -358,6 +392,7 @@ const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, i
                         <Select
                             value={formData.maritalStatus}
                             onValueChange={(val) => setFormData(prev => ({ ...prev, maritalStatus: val }))}
+                            disabled={isReadOnly}
                         >
                             <SelectTrigger className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20">
                                 <SelectValue placeholder={t.selectStatus} />
@@ -377,7 +412,7 @@ const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, i
                             className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20"
                             value={formData.spouseName}
                             onChange={(e) => handleNameChange('spouseName', e.target.value)}
-                            disabled={formData.maritalStatus !== 'married'}
+                            disabled={isReadOnly || formData.maritalStatus !== 'married'}
                         />
                     </div>
                     <div className="space-y-2">
@@ -391,7 +426,7 @@ const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, i
                                 className="flex-1 bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20"
                                 value={formData.spousePhone}
                                 onChange={(e) => handlePhoneChange('spousePhone', e.target.value)}
-                                disabled={formData.maritalStatus !== 'married'}
+                                disabled={isReadOnly || formData.maritalStatus !== 'married'}
                             />
                         </div>
                     </div>
@@ -408,10 +443,10 @@ const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, i
                     )}
                     <Button
                         onClick={() => onNext(formData)}
-                        disabled={!isStepValid()}
+                        disabled={!isReadOnly && !isStepValid()}
                         className={cn(
                             "bg-[#4A1D59] hover:bg-[#3d184a] text-white rounded-xl px-12 py-6 text-sm font-bold transition-all shadow-lg active:scale-95",
-                            !isStepValid() && "opacity-50 cursor-not-allowed bg-gray-400 grayscale shadow-none"
+                            (!isReadOnly && !isStepValid()) && "opacity-50 cursor-not-allowed bg-gray-400 grayscale shadow-none"
                         )}
                     >
                         {tc.continue}

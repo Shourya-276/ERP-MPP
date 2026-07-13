@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Search, X, Loader2 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import api from '@/lib/api';
@@ -28,6 +29,7 @@ interface IpadSearchProps {
  * - Search Results Dropdown with "already feedback" state
  */
 export const IpadSearch: React.FC<IpadSearchProps> = ({ onGiveFeedback }) => {
+    const navigate = useNavigate();
     const [searchQuery, setSearchQuery] = useState('');
     const [results, setResults] = useState<SearchResult[]>([]);
     const [isLoading, setIsLoading] = useState(false);
@@ -76,6 +78,49 @@ export const IpadSearch: React.FC<IpadSearchProps> = ({ onGiveFeedback }) => {
         return `******${phone.slice(-4)}`;
     };
 
+    const handleViewDetails = async (friendlyId: string) => {
+        setIsLoading(true);
+        try {
+            const response = await api.get(`/leads/${friendlyId}`);
+            const lead = response.data;
+
+            /**
+             * Determine read-only mode from actual database values.
+             * A lead is considered "fully submitted" when it has a signature saved
+             * (the final mandatory field of Step 4). This is more reliable than
+             * the frontend `hasFeedback` flag which checks a separate Feedback table
+             * for post-visit ratings rather than the enquiry form itself.
+             */
+            const enquiryFormSubmitted = !!lead.signature;
+
+            /**
+             * Reconstruct UI-facing fields from stored DB values so every step
+             * pre-fills correctly when the form opens.
+             */
+            const preFilledData = {
+                ...lead,
+                // Restore selectedSources array from the comma-separated DB column
+                selectedSources: lead.sourcesList
+                    ? lead.sourcesList.split(', ').map((s: string) => s.trim()).filter(Boolean)
+                    : [],
+                // Restore showChannelPartner flag from whether CP exec name is stored
+                showChannelPartner: !!lead.cpExec,
+            };
+
+            navigate('/receptionist/new-lead', {
+                state: {
+                    preFilledData,
+                    isReadOnly: enquiryFormSubmitted
+                }
+            });
+            setShowDropdown(false);
+        } catch (error) {
+            console.error('Error fetching lead details:', error);
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
     return (
         <div className="relative mb-8" ref={searchContainerRef}>
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground w-5 h-5 pointer-events-none" />
@@ -119,8 +164,11 @@ export const IpadSearch: React.FC<IpadSearchProps> = ({ onGiveFeedback }) => {
                                 <div className="flex-1 text-gray-900 font-semibold">{result.customerName}</div>
                                 <div className="w-32 text-gray-500 font-medium tracking-wider">{maskPhone(result.phone)}</div>
                                 <div className="flex gap-6 items-center">
-                                    <button className="text-[#4A1D59] hover:text-[#2E1A47] font-semibold underline underline-offset-4 text-sm">
-                                        View Details
+                                    <button 
+                                        className="text-[#4A1D59] hover:text-[#2E1A47] font-semibold underline underline-offset-4 text-sm"
+                                        onClick={() => handleViewDetails(result.friendlyId)}
+                                    >
+                                         View Details
                                     </button>
                                     {result.hasFeedback ? (
                                         <button

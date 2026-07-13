@@ -10,9 +10,22 @@ interface ThankYouStepProps {
     leadId?: string;
     isOffline?: boolean;
     onNewForm?: () => void;
+    firstName?: string;
+    lastName?: string;
+    title?: string;
+    onBackToDashboard?: () => void;
 }
 
-const ThankYouStep: React.FC<ThankYouStepProps> = ({ language, leadId, isOffline, onNewForm }) => {
+const ThankYouStep: React.FC<ThankYouStepProps> = ({
+    language,
+    leadId,
+    isOffline,
+    onNewForm,
+    firstName,
+    lastName,
+    title,
+    onBackToDashboard
+}) => {
     const t = translations[language].thankYou;
 
     useEffect(() => {
@@ -25,7 +38,7 @@ const ThankYouStep: React.FC<ThankYouStepProps> = ({ language, leadId, isOffline
 
         const randomInRange = (min: number, max: number) => {
             return Math.random() * (max - min) + min;
-        }
+        };
 
         const interval = setInterval(() => {
             const timeLeft = animationEnd - Date.now();
@@ -51,6 +64,29 @@ const ThankYouStep: React.FC<ThankYouStepProps> = ({ language, leadId, isOffline
         return () => clearInterval(interval);
     }, [isOffline]);
 
+    const getFormattedName = () => {
+        const tPersonal = translations[language]?.personalInfo;
+        const titleTrans = title && tPersonal?.options?.title?.[title as keyof typeof tPersonal.options.title];
+        
+        let prefix = '';
+        if (titleTrans) {
+            prefix = titleTrans;
+            if (language === 'en' && !prefix.endsWith('.')) {
+                prefix += '.';
+            }
+        } else if (title) {
+            prefix = title.charAt(0).toUpperCase() + title.slice(1);
+            if (language === 'en' && !prefix.endsWith('.')) {
+                prefix += '.';
+            }
+        }
+        
+        const parts = [prefix, firstName, lastName].filter(Boolean);
+        return parts.join(' ');
+    };
+
+    const fullName = getFormattedName();
+
     return (
         <div className="flex flex-col items-center justify-center h-full pt-10 animate-in zoom-in duration-500">
             <div className="mb-8">
@@ -75,7 +111,13 @@ const ThankYouStep: React.FC<ThankYouStepProps> = ({ language, leadId, isOffline
                     )}
 
                     <h2 className="text-3xl font-bold text-foreground mb-4 text-center">
-                        {t.title}
+                        {fullName ? (
+                            <>
+                                {t.title} <span className="text-[#4A1D59]">{fullName}!</span>
+                            </>
+                        ) : (
+                            `${t.title}!`
+                        )}
                     </h2>
 
                     <p className="text-xl font-medium text-foreground/80 mb-6 text-center">
@@ -99,7 +141,13 @@ const ThankYouStep: React.FC<ThankYouStepProps> = ({ language, leadId, isOffline
                     </div>
 
                     <h2 className="text-3xl font-bold text-foreground mb-4 text-center">
-                        {t.title}
+                        {fullName ? (
+                            <>
+                                {t.title} <span className="text-[#4A1D59]">{fullName}!</span>
+                            </>
+                        ) : (
+                            `${t.title}!`
+                        )}
                     </h2>
 
                     <p className="text-xl font-medium text-foreground/80 mb-6 text-center">
@@ -112,15 +160,27 @@ const ThankYouStep: React.FC<ThankYouStepProps> = ({ language, leadId, isOffline
                 </>
             )}
 
-            {onNewForm && (
-                <Button
-                    onClick={onNewForm}
-                    className="bg-[#4A1D59] hover:bg-[#3d184a] text-white rounded-xl px-10 py-6 text-sm font-bold transition-all shadow-lg active:scale-95 flex items-center gap-2"
-                >
-                    <PlusCircle className="w-5 h-5" />
-                    {language === 'mr' ? 'नवीन चौकशी' : 'New Enquiry'}
-                </Button>
-            )}
+            <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
+                {onNewForm && (
+                    <Button
+                        onClick={onNewForm}
+                        className="bg-[#4A1D59] hover:bg-[#3d184a] text-white rounded-xl px-10 py-6 text-sm font-bold transition-all shadow-lg active:scale-95 flex items-center gap-2"
+                    >
+                        <PlusCircle className="w-5 h-5" />
+                        {language === 'mr' ? 'नवीन चौकशी' : 'New Enquiry'}
+                    </Button>
+                )}
+
+                {onBackToDashboard && (
+                    <Button
+                        onClick={onBackToDashboard}
+                        variant="outline"
+                        className="border-[#4A1D59] text-[#4A1D59] hover:bg-[#4A1D59]/5 rounded-xl px-10 py-6 text-sm font-bold transition-all active:scale-95"
+                    >
+                        {t.backToDashboard || 'Back to Dashboard'}
+                    </Button>
+                )}
+            </div>
         </div>
     );
 };

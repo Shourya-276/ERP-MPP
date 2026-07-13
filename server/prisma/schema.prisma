@@ -165,8 +165,10 @@ model ChannelPartner {
   id          Int      @id @default(autoincrement())
   cpName      String
   firmName    String
+  reraNumber  String?
   phone       String   @unique
   email       String?
+  visitingCard String?
   location    String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt

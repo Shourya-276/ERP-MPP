@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Calendar as CalendarIcon } from 'lucide-react';
+import { Calendar as CalendarIcon, Eye, EyeOff } from 'lucide-react';
 
 // Components
 import DashboardHeader from '@/components/dashboard/DashboardHeader';
@@ -24,6 +24,10 @@ import { ReceptionistVisitsTable } from '@/components/dashboard/receptionist/Rec
 const ReceptionistDashboard: React.FC = () => {
     // State to manage the active time filter for statistics
     const [activeFilter, setActiveFilter] = useState('Today');
+    // State for filtering the leads table from stat card clicks
+    const [statFilter, setStatFilter] = useState('All');
+    // State to toggle visibility of stats cards
+    const [showStats, setShowStats] = useState(true);
 
     return (
         <div className="flex flex-col h-screen bg-gray-50">
@@ -50,9 +54,27 @@ const ReceptionistDashboard: React.FC = () => {
                         {/* Negative margin used to visually pull this section closer to the cards above */}
                         <div className="relative z-10 px-1">
                             <div className="flex flex-col gap-4 mb-6 md:-mt-10">
-                                <div>
-                                    <h2 className="text-xl md:text-2xl font-bold text-[#1a1a1a]">Your Lead Overview</h2>
-                                    <p className="text-xs md:text-sm text-gray-500 mt-1">Showing data for the last 30 days</p>
+                                <div className="flex flex-col gap-1">
+                                    <div className="flex items-center gap-3">
+                                        <h2 className="text-xl md:text-2xl font-bold text-[#1a1a1a]">Your Lead Overview</h2>
+                                        <button
+                                            onClick={() => setShowStats(!showStats)}
+                                            className="bg-[#4A1D59] text-white px-3 py-1.5 rounded-full font-bold shadow-lg flex items-center gap-1.5 hover:bg-[#5c246f] active:scale-95 transition-all text-xs shrink-0"
+                                        >
+                                            {showStats ? (
+                                                <>
+                                                    <EyeOff className="w-3.5 h-3.5" />
+                                                    Hide Stats
+                                                </>
+                                            ) : (
+                                                <>
+                                                    <Eye className="w-3.5 h-3.5" />
+                                                    Show Stats
+                                                </>
+                                            )}
+                                        </button>
+                                    </div>
+                                    <p className="text-xs md:text-sm text-gray-500">Showing data for the last 30 days</p>
                                 </div>
  
                                  {/* Time Period Filters */}
@@ -79,11 +101,18 @@ const ReceptionistDashboard: React.FC = () => {
                             </div>
  
                             {/* Statistics Cards */}
-                            <ReceptionistStats />
+                            {showStats && (
+                                <div className="pt-3">
+                                    <ReceptionistStats
+                                        activeFilter={statFilter}
+                                        onFilterChange={setStatFilter}
+                                    />
+                                </div>
+                            )}
                         </div>
 
                         {/* Bottom Section: Visits Table */}
-                        <ReceptionistVisitsTable />
+                        <ReceptionistVisitsTable externalStatusFilter={statFilter} />
                     </div>
                 </div>
             </div>
