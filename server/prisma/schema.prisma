@@ -111,6 +111,7 @@ model Lead {
   
   // Metadata
   status          LeadStatus @default(VISIT)
+  isWaitlisted    Boolean    @default(false)
   projectId       Int?
   project         Project?   @relation(fields: [projectId], references: [id])
   assignedToId    Int?

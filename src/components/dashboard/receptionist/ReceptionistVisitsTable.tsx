@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Filter, Download, Search, X, Minus, Loader2, Printer } from 'lucide-react';
+import { Filter, Download, Search, X, Minus, Plus, Loader2, Printer } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -23,6 +23,9 @@ interface Lead {
     purpose: string;
     createdAt: string;
     status: string;
+    isWaitlisted?: boolean;
+    assignedToId?: number | null;
+    assignedTo?: { id: number; name: string } | null;
 }
 
 const maskPhoneNumber = (phone: string) => {
@@ -43,11 +46,16 @@ export const ReceptionistVisitsTable: React.FC<ReceptionistVisitsTableProps> = (
     const [isLoading, setIsLoading] = useState(true);
     const [searchTerm, setSearchTerm] = useState('');
     const [statusFilter, setStatusFilter] = useState('All');
+    const [assignmentFilter, setAssignmentFilter] = useState('All');
     const [isFilterOpen, setIsFilterOpen] = useState(false);
 
-    // Modal state for Assign Executive (Static logic for now)
+    // Modal state for Assign Executive
     const [assignModalOpen, setAssignModalOpen] = useState(false);
-    const [selectedLeadForAssign, setSelectedLeadForAssign] = useState<{ id: string, name: string } | null>(null);
+    const [selectedLeadForAssign, setSelectedLeadForAssign] = useState<{ friendlyId: string; name: string } | null>(null);
+
+    // Filter section collapse state
+    const [purposeOpen, setPurposeOpen] = useState(true);
+    const [assignmentOpen, setAssignmentOpen] = useState(true);
 
     useEffect(() => {
         fetchLeads();
@@ -105,19 +113,28 @@ export const ReceptionistVisitsTable: React.FC<ReceptionistVisitsTableProps> = (
         return status === 'Pending' ? 'bg-amber-100 text-amber-700' : 'bg-green-100 text-green-700';
     };
 
-    // Resolve which filter to apply: external (from stat card click) takes priority
-    const activeFilter = externalStatusFilter ?? statusFilter;
+    // externalStatusFilter comes from stat card clicks on the parent dashboard.
+    // Only let it override the local filter when it's an actual selection (not 'All' / undefined).
+    const activeFilter = (externalStatusFilter && externalStatusFilter !== 'All')
+        ? externalStatusFilter
+        : statusFilter;
 
     const filteredLeads = Array.isArray(leads) ? leads.filter(lead => {
         const matchesSearch =
             lead.friendlyId.toLowerCase().includes(searchTerm.toLowerCase()) ||
             lead.customerName.toLowerCase().includes(searchTerm.toLowerCase());
 
-        const matchesStatus = activeFilter === 'All' ||
+        const matchesPurpose = activeFilter === 'All' ||
             (activeFilter === 'Visit' && lead.status === 'VISIT') ||
             (activeFilter === 'Revisit' && lead.status === 'REVISIT');
 
-        return matchesSearch && matchesStatus;
+        const matchesAssignment =
+            assignmentFilter === 'All' ||
+            (assignmentFilter === 'Assigned' && !!lead.assignedToId) ||
+            (assignmentFilter === 'Pending' && !lead.assignedToId && !lead.isWaitlisted) ||
+            (assignmentFilter === 'Waitlist' && !!lead.isWaitlisted);
+
+        return matchesSearch && matchesPurpose && matchesAssignment;
     }) : [];
 
     const handleDownloadExcel = () => {
@@ -224,13 +241,15 @@ export const ReceptionistVisitsTable: React.FC<ReceptionistVisitsTableProps> = (
     };
 
     const handleAssignClick = (lead: Lead) => {
-        setSelectedLeadForAssign({ id: lead.friendlyId, name: lead.customerName });
+        setSelectedLeadForAssign({ friendlyId: lead.friendlyId, name: lead.customerName });
         setAssignModalOpen(true);
     };
 
-    const handleAssignConfirm = (executiveName: string) => {
-        toast.success(`Succesfully assigned ${selectedLeadForAssign?.name} to ${executiveName} (Demo)`);
+    const handleAssignSuccess = () => {
+        toast.success(`Lead assigned successfully!`);
         setAssignModalOpen(false);
+        // Refresh leads table so the status column updates
+        fetchLeads();
     };
 
     return (
@@ -257,27 +276,82 @@ export const ReceptionistVisitsTable: React.FC<ReceptionistVisitsTableProps> = (
                                 />
                             </div>
 
-                            <div className="p-4 space-y-6">
+                            <div className="p-4 space-y-5">
+                                {/* ── Purpose ── */}
                                 <div className="space-y-3">
-                                    <div className="flex items-center justify-between bg-gray-100/50 p-2 rounded-lg">
+                                    <div
+                                        className="flex items-center justify-between bg-gray-100/50 p-2 rounded-lg cursor-pointer select-none"
+                                        onClick={() => setPurposeOpen(o => !o)}
+                                    >
                                         <span className="font-bold text-sm text-gray-900">Purpose</span>
-                                        <Minus className="w-4 h-4 text-gray-500" />
+                                        {purposeOpen
+                                            ? <Minus className="w-4 h-4 text-gray-500" />
+                                            : <Plus  className="w-4 h-4 text-gray-500" />}
                                     </div>
-                                    <div className="space-y-2 px-2">
-                                        {['All', 'Visit', 'Revisit'].map(option => (
-                                            <div
-                                                key={option}
-                                                className="flex items-center gap-2 cursor-pointer py-1"
-                                                onClick={() => setStatusFilter(option)}
-                                            >
-                                                <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${statusFilter === option ? 'border-[#4A1D59]' : 'border-gray-400'}`}>
-                                                    {statusFilter === option && <div className="w-2.5 h-2.5 rounded-full bg-[#4A1D59]" />}
+                                    {purposeOpen && (
+                                        <div className="space-y-2 px-2">
+                                            {['All', 'Visit', 'Revisit'].map(option => (
+                                                <div
+                                                    key={option}
+                                                    className="flex items-center gap-2 cursor-pointer py-1"
+                                                    onClick={() => setStatusFilter(option)}
+                                                >
+                                                    <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${statusFilter === option ? 'border-[#4A1D59]' : 'border-gray-400'}`}>
+                                                        {statusFilter === option && <div className="w-2.5 h-2.5 rounded-full bg-[#4A1D59]" />}
+                                                    </div>
+                                                    <span className={`text-sm ${statusFilter === option ? 'text-[#4A1D59] font-medium' : 'text-gray-600'}`}>{option}</span>
                                                 </div>
-                                                <span className={`text-sm ${statusFilter === option ? 'text-[#4A1D59] font-medium' : 'text-gray-600'}`}>{option}</span>
-                                            </div>
-                                        ))}
-                                    </div>
+                                            ))}
+                                        </div>
+                                    )}
                                 </div>
+
+                                {/* ── Divider ── */}
+                                <div className="border-t border-gray-100" />
+
+                                {/* ── Assignment Status ── */}
+                                <div className="space-y-3">
+                                    <div
+                                        className="flex items-center justify-between bg-gray-100/50 p-2 rounded-lg cursor-pointer select-none"
+                                        onClick={() => setAssignmentOpen(o => !o)}
+                                    >
+                                        <span className="font-bold text-sm text-gray-900">Assignment Status</span>
+                                        {assignmentOpen
+                                            ? <Minus className="w-4 h-4 text-gray-500" />
+                                            : <Plus  className="w-4 h-4 text-gray-500" />}
+                                    </div>
+                                    {assignmentOpen && (
+                                        <div className="space-y-2 px-2">
+                                            {['All', 'Assigned', 'Pending', 'Waitlist'].map(option => (
+                                                <div
+                                                    key={option}
+                                                    className="flex items-center gap-2 cursor-pointer py-1"
+                                                    onClick={() => setAssignmentFilter(option)}
+                                                >
+                                                    <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${assignmentFilter === option ? 'border-[#4A1D59]' : 'border-gray-400'}`}>
+                                                        {assignmentFilter === option && <div className="w-2.5 h-2.5 rounded-full bg-[#4A1D59]" />}
+                                                    </div>
+                                                    <div className="flex items-center gap-2">
+                                                        {option === 'Assigned' && <span className="h-2 w-2 rounded-full bg-green-500 inline-block" />}
+                                                        {option === 'Pending'  && <span className="h-2 w-2 rounded-full bg-amber-400 inline-block" />}
+                                                        {option === 'Waitlist' && <span className="h-2 w-2 rounded-full bg-red-500 inline-block" />}
+                                                        <span className={`text-sm ${assignmentFilter === option ? 'text-[#4A1D59] font-medium' : 'text-gray-600'}`}>{option}</span>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+
+                                {/* ── Reset ── */}
+                                {(statusFilter !== 'All' || assignmentFilter !== 'All') && (
+                                    <button
+                                        onClick={() => { setStatusFilter('All'); setAssignmentFilter('All'); }}
+                                        className="w-full text-xs text-gray-400 hover:text-[#4A1D59] py-1 transition-colors"
+                                    >
+                                        Reset all filters
+                                    </button>
+                                )}
                             </div>
                         </PopoverContent>
                     </Popover>
@@ -343,9 +417,15 @@ export const ReceptionistVisitsTable: React.FC<ReceptionistVisitsTableProps> = (
                                     {format(new Date(lead.createdAt), 'dd MMM yyyy')}
                                 </td>
 
-                                {/* Static Status Data (Requested) */}
+                                {/* Assignment Status */}
                                 <td className="p-3 whitespace-nowrap">
-                                    <Badge variant="secondary" className={getStatusColor('Pending')}>Pending</Badge>
+                                    {lead.assignedToId ? (
+                                        <Badge variant="secondary" className="bg-green-100 text-green-700 hover:bg-green-100">Assigned</Badge>
+                                    ) : lead.isWaitlisted ? (
+                                        <Badge variant="secondary" className="bg-red-100 text-red-700 border border-red-200 hover:bg-red-100 font-semibold">Waitlist</Badge>
+                                    ) : (
+                                        <Badge variant="secondary" className={getStatusColor('Pending')}>Pending</Badge>
+                                    )}
                                 </td>
 
                                 {/* Printing Functionality (Requested) */}
@@ -360,15 +440,21 @@ export const ReceptionistVisitsTable: React.FC<ReceptionistVisitsTableProps> = (
                                     </Button>
                                 </td>
 
-                                {/* Static Action Data (Requested) */}
+                                {/* Action: disabled when already assigned */}
                                 <td className="p-3 whitespace-nowrap">
-                                    <Button
-                                        size="sm"
-                                        className="bg-[#4A1D59] hover:bg-[#3d184a] text-xs h-8 px-4"
-                                        onClick={() => handleAssignClick(lead)}
-                                    >
-                                        Assign
-                                    </Button>
+                                    {lead.assignedToId ? (
+                                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-400 bg-gray-100 rounded-lg px-3 h-8">
+                                            Assigned to {lead.assignedTo?.name || 'Executive'}
+                                        </span>
+                                    ) : (
+                                        <Button
+                                            size="sm"
+                                            className="bg-[#4A1D59] hover:bg-[#3d184a] text-xs h-8 px-4"
+                                            onClick={() => handleAssignClick(lead)}
+                                        >
+                                            Assign
+                                        </Button>
+                                    )}
                                 </td>
                             </tr>
                         ))}
@@ -383,13 +469,13 @@ export const ReceptionistVisitsTable: React.FC<ReceptionistVisitsTableProps> = (
                 </table>
             </div>
 
-            {/* Static Modal Integration */}
+            {/* Assign Executive Modal — fetches real data from DB */}
             <AssignExecutiveModal
                 open={assignModalOpen}
                 onOpenChange={setAssignModalOpen}
-                onAssign={handleAssignConfirm}
+                onAssignSuccess={handleAssignSuccess}
                 customerName={selectedLeadForAssign?.name || ''}
-                customerId={selectedLeadForAssign?.id || ''}
+                leadFriendlyId={selectedLeadForAssign?.friendlyId || ''}
             />
         </div>
     );

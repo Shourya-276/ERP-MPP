@@ -133,7 +133,55 @@ export const updateLead = async (req: Request, res: Response) => {
         });
     } catch (error: any) {
         console.error('Update lead error:', error);
+        if (error.message === 'Lead ID not found' || error.message === 'Lead not found') {
+            return res.status(404).json({ error: 'Lead ID not found' });
+        }
+        if (error.code === 'P2002' || error.message?.includes('Unique constraint')) {
+            return res.status(400).json({ error: 'A lead with this phone number already exists' });
+        }
         res.status(400).json({ error: error.message || 'Failed to update lead' });
     }
 };
+
+export const getSalesExecutives = async (req: Request, res: Response) => {
+    try {
+        const executives = await LeadService.getSalesExecutives();
+        res.json(executives);
+    } catch (error: any) {
+        console.error('Fetch sales executives error:', error);
+        res.status(500).json({ error: 'Failed to fetch sales executives' });
+    }
+};
+
+export const assignLead = async (req: Request, res: Response) => {
+    const { friendlyId } = req.params;
+    const { salesExecutiveId } = req.body;
+
+    if (!salesExecutiveId || isNaN(Number(salesExecutiveId))) {
+        res.status(400).json({ error: 'salesExecutiveId is required and must be a number' });
+        return;
+    }
+
+    try {
+        const lead = await LeadService.assignLead(friendlyId as string, Number(salesExecutiveId));
+        res.json({ message: 'Lead assigned successfully', lead });
+    } catch (error: any) {
+        console.error('Assign lead error:', error);
+        const status = error.message === 'Lead not found' || error.message === 'Sales executive not found' ? 404 : 400;
+        res.status(status).json({ error: error.message || 'Failed to assign lead' });
+    }
+};
+
+export const moveToWaitlist = async (req: Request, res: Response) => {
+    const { friendlyId } = req.params;
+    try {
+        const lead = await LeadService.moveToWaitlist(friendlyId as string);
+        res.json({ message: 'Lead moved to waitlist successfully', lead });
+    } catch (error: any) {
+        console.error('Move to waitlist error:', error);
+        const status = error.message === 'Lead ID not found' || error.message === 'Lead not found' ? 404 : 400;
+        res.status(status).json({ error: error.message || 'Failed to move lead to waitlist' });
+    }
+};
+
 

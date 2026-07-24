@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { UserPlus, Building2, Handshake, RefreshCw, Tag } from 'lucide-react';
+import { UserPlus, Building2, Handshake, RefreshCw, Tag, ArrowLeft, LogOut } from 'lucide-react';
 import megaplexLogo from '@/assets/megaplex-logo.png';
 import { ReceptionistActionCard } from '@/components/dashboard/receptionist/ReceptionistActionCard';
 import { PreTagCustomerModal } from '@/components/dashboard/receptionist/PreTagCustomerModal';
@@ -9,6 +9,7 @@ import { AddRevisitModal } from '@/components/dashboard/receptionist/AddRevisitM
 import { FeedbackFormModal } from '@/components/dashboard/receptionist/FeedbackFormModal';
 import { IpadSearch } from '@/components/dashboard/receptionist/IpadSearch';
 import OfflineStatusBanner from '@/components/OfflineStatusBanner';
+import { useAuth } from '@/contexts/AuthContext';
 
 /**
  * IpadView Component
@@ -21,6 +22,7 @@ import OfflineStatusBanner from '@/components/OfflineStatusBanner';
  */
 const IpadView: React.FC = () => {
     const navigate = useNavigate();
+    const { user, logout } = useAuth();
 
     // Modal Control States
     const [isPreTagModalOpen, setIsPreTagModalOpen] = useState(false);
@@ -44,13 +46,46 @@ const IpadView: React.FC = () => {
         setIsFeedbackModalOpen(true);
     };
 
+    const handleLogout = async () => {
+        await logout();
+        navigate('/login');
+    };
+
     return (
         <div className="min-h-screen bg-white flex flex-col">
             <OfflineStatusBanner />
             {/* Header */}
-            <header className="bg-[#4A1D59] p-4 shadow-md shrink-0">
-                <div className="w-full px-2 md:px-6">
-                    {/* <img src={megaplexLogo} alt="Megaplex Prime" className="h-8 md:h-10 object-contain" /> */}
+            <header className="bg-[#4A1D59] py-4 px-4 sm:px-8 text-white relative shadow-md shrink-0">
+                <div className="w-full flex justify-between items-center relative z-10">
+                    <div className="flex items-center gap-3">
+                        <div className="w-9 h-9 bg-white/10 rounded-xl flex items-center justify-center backdrop-blur-md border border-white/20">
+                            <div className="w-4 h-4 border-2 border-white rounded-sm rotate-45"></div>
+                        </div>
+                        <div className="flex flex-col">
+                            <h1 className="text-lg font-bold tracking-tight">iPad View</h1>
+                            <p className="text-[10px] text-purple-200 uppercase tracking-widest font-bold">Megaplex Prime ERP</p>
+                        </div>
+                    </div>
+
+                    <div className="flex items-center gap-3">
+                        {user?.role === 'RECEPTIONIST_2' ? (
+                            <button
+                                onClick={handleLogout}
+                                className="bg-white/10 hover:bg-white/20 text-white px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all backdrop-blur-md border border-white/20 active:scale-95 flex items-center gap-2"
+                            >
+                                <LogOut className="w-4 h-4" />
+                                <span>Logout</span>
+                            </button>
+                        ) : (
+                            <button
+                                onClick={() => navigate('/receptionist')}
+                                className="bg-white/10 hover:bg-white/20 text-white px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all backdrop-blur-md border border-white/20 active:scale-95 flex items-center gap-2"
+                            >
+                                <ArrowLeft className="w-4 h-4" />
+                                <span>Back to Dashboard</span>
+                            </button>
+                        )}
+                    </div>
                 </div>
             </header>
 

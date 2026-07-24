@@ -1,11 +1,14 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Trash2, X, Check } from 'lucide-react';
 import { translations, Language } from '../translations';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import SignatureCanvas from 'react-signature-canvas';
 import { cn } from '@/lib/utils';
+import api from '@/lib/api';
+import { AddChannelPartnerModal } from '@/components/dashboard/receptionist/AddChannelPartnerModal';
 
 interface FeedbackStepProps {
     onNext: (data: any) => void;
@@ -28,6 +31,31 @@ const FeedbackStep: React.FC<FeedbackStepProps> = ({ onNext, onBack, language, i
         cpExec: initialData.cpExec || '',
         cpPhone: initialData.cpPhone || ''
     });
+
+    const [isAddCPModalOpen, setIsAddCPModalOpen] = useState(false);
+    const [cpsList, setCpsList] = useState<Array<{ id?: number; cpName: string; firmName: string; phone: string }>>([]);
+
+    useEffect(() => {
+        if (showChannelPartner) {
+            api.get('/cps')
+                .then(res => {
+                    if (Array.isArray(res.data)) {
+                        setCpsList(res.data);
+                    }
+                })
+                .catch(err => console.error("Failed to fetch Channel Partners:", err));
+        }
+    }, [showChannelPartner]);
+
+    const handleCPSuccess = (newCp: { cpName: string; firmName: string; phone: string }) => {
+        setFormData(prev => ({
+            ...prev,
+            cpFirm: newCp.firmName,
+            cpExec: newCp.cpName,
+            cpPhone: newCp.phone
+        }));
+        setCpsList(prev => [newCp, ...prev]);
+    };
 
     const [isSignatureOpen, setIsSignatureOpen] = useState(false);
     const [signature, setSignature] = useState<string | null>(initialData.signature || null);
@@ -106,8 +134,8 @@ const FeedbackStep: React.FC<FeedbackStepProps> = ({ onNext, onBack, language, i
             >
                 <div className={cn(
                     "w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all duration-300",
-                    isSelected 
-                        ? "bg-[#4A1D59] border-[#4A1D59] scale-110 shadow-md shadow-purple-200" 
+                    isSelected
+                        ? "bg-[#4A1D59] border-[#4A1D59] scale-110 shadow-md shadow-purple-200"
                         : cn("bg-white border-gray-200", !isReadOnly && "group-hover:border-[#4A1D59]")
                 )}>
                     {isSelected && <div className="w-2 h-2 rounded-full bg-white animate-in zoom-in-50 duration-300" />}
@@ -158,8 +186,8 @@ const FeedbackStep: React.FC<FeedbackStepProps> = ({ onNext, onBack, language, i
                         >
                             <div className={cn(
                                 "w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all duration-300",
-                                selectedSources.includes('Reference') 
-                                    ? "bg-[#4A1D59] border-[#4A1D59] scale-110 shadow-md shadow-purple-200" 
+                                selectedSources.includes('Reference')
+                                    ? "bg-[#4A1D59] border-[#4A1D59] scale-110 shadow-md shadow-purple-200"
                                     : cn("bg-white border-gray-200", !isReadOnly && "group-hover:border-[#4A1D59]")
                             )}>
                                 {selectedSources.includes('Reference') && <div className="w-2 h-2 rounded-full bg-white animate-in zoom-in-50" />}
@@ -219,29 +247,72 @@ const FeedbackStep: React.FC<FeedbackStepProps> = ({ onNext, onBack, language, i
 
                 {showChannelPartner && (
                     <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 bg-[#FAF8FD] p-6 rounded-2xl border border-purple-100/50 animate-in fade-in slide-in-from-top-2 duration-300">
-                        <div className="space-y-2">
-                             <label className="text-[10px] font-bold text-[#4A1D59] uppercase racking-tight">CP Firm Name</label>
-                             <Input
-                                placeholder={t.cpFirm}
-                                className="bg-white border-gray-200 h-11 rounded-xl focus:ring-[#4A1D59]/20"
-                                value={formData.cpFirm}
-                                onChange={(e) => setFormData(prev => ({ ...prev, cpFirm: e.target.value }))}
-                                disabled={isReadOnly}
-                             />
+                        <div className="space-y-1.5">
+                            <label className="text-[10px] font-bold text-[#4A1D59] uppercase tracking-tight">CP Firm Name</label>
+                            {cpsList.length > 0 ? (
+                                <Select
+                                    value={formData.cpFirm}
+                                    onValueChange={(val) => {
+                                        const selectedCP = cpsList.find(cp => cp.firmName === val);
+                                        if (selectedCP) {
+                                            setFormData(prev => ({
+                                                ...prev,
+                                                cpFirm: selectedCP.firmName,
+                                                cpExec: selectedCP.cpName,
+                                                cpPhone: selectedCP.phone
+                                            }));
+                                        } else {
+                                            setFormData(prev => ({ ...prev, cpFirm: val }));
+                                        }
+                                    }}
+                                    disabled={isReadOnly}
+                                >
+                                    <SelectTrigger className="bg-white border-gray-200 h-11 rounded-xl focus:ring-[#4A1D59]/20 text-gray-800 font-medium">
+                                        <SelectValue placeholder={t.cpFirm || "CP Firm"} />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        {formData.cpFirm && !cpsList.some(cp => cp.firmName === formData.cpFirm) && (
+                                            <SelectItem value={formData.cpFirm}>{formData.cpFirm}</SelectItem>
+                                        )}
+                                        {cpsList.map((cp, idx) => (
+                                            <SelectItem key={cp.id || idx} value={cp.firmName}>
+                                                {cp.firmName} ({cp.cpName})
+                                            </SelectItem>
+                                        ))}
+                                    </SelectContent>
+                                </Select>
+                            ) : (
+                                <Input
+                                    placeholder={t.cpFirm}
+                                    className="bg-white border-gray-200 h-11 rounded-xl focus:ring-[#4A1D59]/20"
+                                    value={formData.cpFirm}
+                                    onChange={(e) => setFormData(prev => ({ ...prev, cpFirm: e.target.value }))}
+                                    disabled={isReadOnly}
+                                />
+                            )}
+                            {!isReadOnly && (
+                                <button
+                                    type="button"
+                                    onClick={() => setIsAddCPModalOpen(true)}
+                                    className="text-[#4A1D59] text-xs font-semibold hover:underline flex items-center gap-1 cursor-pointer pt-0.5"
+                                >
+                                    + Add CP Firm
+                                </button>
+                            )}
                         </div>
-                        <div className="space-y-2">
-                             <label className="text-[10px] font-bold text-[#4A1D59] uppercase racking-tight">Executive Name</label>
-                             <Input
+                        <div className="space-y-1.5">
+                            <label className="text-[10px] font-bold text-[#4A1D59] uppercase tracking-tight">Executive Name</label>
+                            <Input
                                 placeholder={t.execName}
                                 className="bg-white border-gray-200 h-11 rounded-xl focus:ring-[#4A1D59]/20"
                                 value={formData.cpExec}
                                 onChange={(e) => setFormData(prev => ({ ...prev, cpExec: e.target.value.replace(/[^a-zA-Z\s]/g, '') }))}
                                 disabled={isReadOnly}
-                             />
+                            />
                         </div>
 
-                        <div className="md:col-span-2 space-y-2">
-                            <label className="text-[10px] font-bold text-[#4A1D59] uppercase racking-tight">CP Phone Number</label>
+                        <div className="md:col-span-2 space-y-1.5">
+                            <label className="text-[10px] font-bold text-[#4A1D59] uppercase tracking-tight">CP Phone Number</label>
                             <div className="flex gap-4">
                                 <div className="w-24 bg-white border border-gray-200 rounded-xl flex items-center justify-center gap-2 text-xs font-bold">
                                     <span>🇮🇳</span> +91
@@ -367,6 +438,12 @@ const FeedbackStep: React.FC<FeedbackStepProps> = ({ onNext, onBack, language, i
                     </Button>
                 </div>
             </div>
+            {/* Add Channel Partner Modal */}
+            <AddChannelPartnerModal
+                open={isAddCPModalOpen}
+                onOpenChange={setIsAddCPModalOpen}
+                onSuccess={handleCPSuccess}
+            />
         </div>
     );
 };

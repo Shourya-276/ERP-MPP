@@ -9,7 +9,7 @@ import adminRoutes from './routes/adminRoutes';
 // Force Vercel to bundle the prisma CLI for the automatic migrations
 try {
     require('prisma');
-} catch (e) {}
+} catch (e) { }
 
 const app = express();
 
@@ -84,14 +84,14 @@ app.get('/api/seed', async (req, res) => {
         res.json({ status: 'success', message: '✅ Database schema created and seeded successfully with default users and projects!' });
     } catch (error: any) {
         console.error('Seeding error:', error);
-        
+
         // If the shell command failed, capture the exact output to show on screen
         let details = '';
         if (error.stdout) details += `\nSTDOUT:\n${error.stdout.toString()}`;
         if (error.stderr) details += `\nSTDERR:\n${error.stderr.toString()}`;
-        
-        res.status(500).json({ 
-            status: 'error', 
+
+        res.status(500).json({
+            status: 'error',
             error: error.message || error,
             details: details || undefined
         });

@@ -174,8 +174,18 @@ const NewLeadForm: React.FC = () => {
 
             let response;
             if (isUpdate) {
-                response = await api.patch(`/leads/${dataToSubmit.friendlyId}`, dataToSubmit);
-                toast.success('Lead updated successfully!');
+                try {
+                    response = await api.patch(`/leads/${dataToSubmit.friendlyId}`, dataToSubmit);
+                    toast.success('Lead updated successfully!');
+                } catch (patchError: any) {
+                    if (patchError.response?.status === 404) {
+                        // If friendlyId was not found in DB, fallback to creating a new lead
+                        response = await api.post('/leads', dataToSubmit);
+                        toast.success('Lead created successfully!');
+                    } else {
+                        throw patchError;
+                    }
+                }
             } else {
                 response = await api.post('/leads', dataToSubmit);
                 toast.success('Lead created successfully!');
@@ -250,6 +260,47 @@ const NewLeadForm: React.FC = () => {
             <main className="flex-1 w-full px-6 py-6 flex flex-col mx-auto xl:container">
                 {!isThankYouStep && (
                     <>
+                        {/* Top Bar with Back Button and Language Toggle */}
+                        <div className="flex justify-between items-center mb-6 w-full max-w-4xl mx-auto px-4">
+                            <button
+                                onClick={handleBack}
+                                disabled={currentStep === 1}
+                                className={cn(
+                                    "flex items-center gap-1.5 text-sm font-semibold transition-all px-3 py-1.5 rounded-xl border border-transparent",
+                                    currentStep > 1
+                                        ? "text-[#4A1D59] hover:bg-purple-50 hover:border-purple-200 active:scale-95 cursor-pointer"
+                                        : "text-gray-300 cursor-not-allowed opacity-40"
+                                )}
+                            >
+                                {t.common.back}
+                            </button>
+
+                            <div className="bg-gray-100/50 p-1 rounded-2xl flex relative z-30 border border-gray-100">
+                                <button
+                                    onClick={() => setLanguage('en')}
+                                    className={cn(
+                                        "px-6 py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all relative z-40",
+                                        language === 'en'
+                                            ? "bg-white text-[#4A1D59] shadow-sm"
+                                            : "text-gray-400 hover:text-gray-600"
+                                    )}
+                                >
+                                    English
+                                </button>
+                                <button
+                                    onClick={() => setLanguage('mr')}
+                                    className={cn(
+                                        "px-6 py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all relative z-40",
+                                        language === 'mr'
+                                            ? "bg-white text-[#4A1D59] shadow-sm"
+                                            : "text-gray-400 hover:text-gray-600"
+                                    )}
+                                >
+                                    मराठी
+                                </button>
+                            </div>
+                        </div>
+
                         <div className="mb-12 relative select-none w-full max-w-4xl mx-auto px-4">
                             <div className="absolute top-[20px] left-0 right-0 h-[3px] mx-8 z-0">
                                 <div className="w-full h-full bg-gray-100 rounded-full"></div>
@@ -280,33 +331,6 @@ const NewLeadForm: React.FC = () => {
                                         </span>
                                     </div>
                                 ))}
-                            </div>
-                        </div>
-
-                        <div className="flex justify-end items-start mb-8">
-                            <div className="bg-gray-100/50 p-1 rounded-2xl flex relative z-30 border border-gray-100">
-                                <button
-                                    onClick={() => setLanguage('en')}
-                                    className={cn(
-                                        "px-6 py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all relative z-40",
-                                        language === 'en'
-                                            ? "bg-white text-[#4A1D59] shadow-sm"
-                                            : "text-gray-400 hover:text-gray-600"
-                                    )}
-                                >
-                                    English
-                                </button>
-                                <button
-                                    onClick={() => setLanguage('mr')}
-                                    className={cn(
-                                        "px-6 py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all relative z-40",
-                                        language === 'mr'
-                                            ? "bg-white text-[#4A1D59] shadow-sm"
-                                            : "text-gray-400 hover:text-gray-600"
-                                    )}
-                                >
-                                    मराठी
-                                </button>
                             </div>
                         </div>
                     </>

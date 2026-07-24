@@ -15,20 +15,26 @@ export interface SearchResult {
 }
 
 interface IpadSearchProps {
-    onGiveFeedback: (lead: SearchResult) => void;
+    onGiveFeedback?: (lead: SearchResult) => void;
+    containerClassName?: string;
+    inputClassName?: string;
 }
 
 /**
  * IpadSearch Component
  * 
- * Handles the search functionality for the iPad View.
+ * Handles the search functionality for the iPad View and Dashboard Header.
  * Includes:
  * - Search Input with Clear button
  * - Real API integration for searching leads
  * - Click-outside handling
  * - Search Results Dropdown with "already feedback" state
  */
-export const IpadSearch: React.FC<IpadSearchProps> = ({ onGiveFeedback }) => {
+export const IpadSearch: React.FC<IpadSearchProps> = ({
+    onGiveFeedback,
+    containerClassName,
+    inputClassName
+}) => {
     const navigate = useNavigate();
     const [searchQuery, setSearchQuery] = useState('');
     const [results, setResults] = useState<SearchResult[]>([]);
@@ -122,10 +128,10 @@ export const IpadSearch: React.FC<IpadSearchProps> = ({ onGiveFeedback }) => {
     };
 
     return (
-        <div className="relative mb-8" ref={searchContainerRef}>
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground w-5 h-5 pointer-events-none" />
+        <div className={`relative ${containerClassName ?? 'mb-8'}`} ref={searchContainerRef}>
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[#4A1D59] w-5 h-5 pointer-events-none" />
             <Input
-                className="w-full h-14 px-12 bg-[#F3E8FF] border-none text-lg placeholder:text-muted-foreground/70 rounded-xl focus-visible:ring-0 focus-visible:ring-offset-0"
+                className={inputClassName ?? "w-full h-14 px-12 bg-[#F3E8FF] border-none text-lg placeholder:text-muted-foreground/70 rounded-xl focus-visible:ring-0 focus-visible:ring-offset-0"}
                 placeholder="Search by Unique ID, Name or Phone"
                 value={searchQuery}
                 onChange={(e) => {
@@ -164,11 +170,11 @@ export const IpadSearch: React.FC<IpadSearchProps> = ({ onGiveFeedback }) => {
                                 <div className="flex-1 text-gray-900 font-semibold">{result.customerName}</div>
                                 <div className="w-32 text-gray-500 font-medium tracking-wider">{maskPhone(result.phone)}</div>
                                 <div className="flex gap-6 items-center">
-                                    <button 
+                                    <button
                                         className="text-[#4A1D59] hover:text-[#2E1A47] font-semibold underline underline-offset-4 text-sm"
                                         onClick={() => handleViewDetails(result.friendlyId)}
                                     >
-                                         View Details
+                                        View Details
                                     </button>
                                     {result.hasFeedback ? (
                                         <button
@@ -181,7 +187,9 @@ export const IpadSearch: React.FC<IpadSearchProps> = ({ onGiveFeedback }) => {
                                         <button
                                             className="px-4 py-2 bg-[#4A1D59] text-white rounded-lg hover:bg-[#32103E] transition-colors text-sm font-semibold"
                                             onClick={() => {
-                                                onGiveFeedback(result);
+                                                if (onGiveFeedback) {
+                                                    onGiveFeedback(result);
+                                                }
                                                 setShowDropdown(false);
                                             }}
                                         >

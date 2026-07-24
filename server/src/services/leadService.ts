@@ -17,13 +17,25 @@ export class LeadService {
     }
 
     static async createLead(data: any) {
-        // Check if phone already exists
-        const existingLead = await (prisma.lead as any).findUnique({
-            where: { phone: data.phone }
-        });
+        // Check if lead already exists by friendlyId
+        if (data.friendlyId) {
+            const existingById = await (prisma.lead as any).findUnique({
+                where: { friendlyId: data.friendlyId }
+            });
+            if (existingById) {
+                return await this.updateLead(data.friendlyId, data);
+            }
+        }
 
-        if (existingLead) {
-            throw new Error(`A lead with phone number ${data.phone} already exists (ID: ${existingLead.friendlyId}).`);
+        // Check if phone already exists
+        if (data.phone) {
+            const existingLead = await (prisma.lead as any).findUnique({
+                where: { phone: data.phone }
+            });
+
+            if (existingLead) {
+                return await this.updateLead(existingLead.friendlyId, data);
+            }
         }
 
         const friendlyId = await this.generateFriendlyId();
@@ -162,10 +174,16 @@ export class LeadService {
                 sourcesList: true,
                 purpose: true,
                 createdAt: true,
-                status: true
+                status: true,
+                isWaitlisted: true,
+                assignedToId: true,
+                assignedTo: {
+                    select: { id: true, name: true }
+                }
             }
         });
     }
+
 
     static async getReceptionistStats() {
         const counts = await (prisma.lead as any).groupBy({
@@ -182,11 +200,17 @@ export class LeadService {
             where: { assignedToId: { not: null } }
         });
 
-        const totalCount = await (prisma.lead as any).count();
-        const pendingCount = totalCount - assignedCount;
+        const waitlistCount = await (prisma.lead as any).count({
+            where: { isWaitlisted: true }
+        });
 
-        const todayStart = new Date();
-        todayStart.setHours(0, 0, 0, 0);
+        const totalCount = await (prisma.lead as any).count();
+        const pendingCount = await (prisma.lead as any).count({
+            where: {
+                assignedToId: null,
+                isWaitlisted: false
+            }
+        });
 
         return {
             recentLeadsCount: totalCount,
@@ -194,7 +218,8 @@ export class LeadService {
             revisitCount,
             totalVisitsRevisits: visitCount + revisitCount,
             assignedCount,
-            pendingCount
+            pendingCount,
+            waitlistCount
         };
     }
 
@@ -311,103 +336,189 @@ export class LeadService {
         });
     }
 
+    /**
+     * Returns all users with role SALES_EXECUTIVE along with how many leads
+     * are currently assigned to each of them.
+     */
+    static async getSalesExecutives() {
+        const executives = await (prisma.user as any).findMany({
+            where: { role: 'SALES_EXECUTIVE' },
+            select: {
+                id: true,
+                name: true,
+                email: true,
+                phone: true,
+                _count: {
+                    select: { leads: true }
+                }
+            },
+            orderBy: { name: 'asc' }
+        });
+
+        return (executives as any[]).map((exec) => ({
+            id: exec.id,
+            name: exec.name,
+            email: exec.email,
+            phone: exec.phone,
+            assignedLeadCount: exec._count.leads
+        }));
+    }
+
+    /**
+     * Assigns a lead to a sales executive by setting assignedToId.
+     * Does NOT create any new records.
+     */
+    static async assignLead(friendlyId: string, salesExecutiveId: number) {
+        const lead = await (prisma.lead as any).findUnique({
+            where: { friendlyId },
+            select: { id: true }
+        });
+
+        if (!lead) {
+            throw new Error('Lead not found');
+        }
+
+        const executive = await (prisma.user as any).findFirst({
+            where: { id: salesExecutiveId, role: 'SALES_EXECUTIVE' },
+            select: { id: true, name: true }
+        });
+
+        if (!executive) {
+            throw new Error('Sales executive not found');
+        }
+
+        return await (prisma.lead as any).update({
+            where: { friendlyId },
+            data: {
+                assignedToId: salesExecutiveId,
+                isWaitlisted: false
+            },
+            select: {
+                friendlyId: true,
+                customerName: true,
+                isWaitlisted: true,
+                assignedTo: { select: { id: true, name: true } }
+            }
+        });
+    }
+
+    static async moveToWaitlist(friendlyId: string) {
+        await this.getLeadByFriendlyId(friendlyId);
+
+        return await (prisma.lead as any).update({
+            where: { friendlyId },
+            data: {
+                isWaitlisted: true,
+                assignedToId: null
+            },
+            select: {
+                friendlyId: true,
+                customerName: true,
+                status: true,
+                isWaitlisted: true,
+                assignedTo: { select: { id: true, name: true } }
+            }
+        });
+    }
+
     static async updateLead(friendlyId: string, data: any) {
         const lead = await this.getLeadByFriendlyId(friendlyId);
 
-        // Check for phone number conflicts
-        if (data.phone) {
-            const existingLead = await (prisma.lead as any).findUnique({
-                where: { phone: data.phone }
-            });
-
-            if (existingLead && existingLead.friendlyId !== friendlyId) {
-                throw new Error(`A lead with phone number ${data.phone} already exists (ID: ${existingLead.friendlyId}).`);
+        const getValue = (incomingVal: any, existingVal: any) => {
+            if (incomingVal !== undefined && incomingVal !== null && incomingVal !== '') {
+                return incomingVal;
             }
-        }
+            return existingVal;
+        };
 
-        const customerName = `${data.firstName || lead.firstName} ${data.lastName || lead.lastName}`.trim();
+        const firstName = getValue(data.firstName, lead.firstName) || '';
+        const lastName = getValue(data.lastName, lead.lastName) || '';
+        const customerName = `${firstName} ${lastName}`.trim() || lead.customerName;
 
         let sourceEnum: LeadSource = lead.source;
-        if (data.source || data.selectedSources || data.showChannelPartner) {
-            const selected = Array.isArray(data.selectedSources) ? data.selectedSources[0] : null;
+        if (data.showChannelPartner) {
+            sourceEnum = LeadSource.CHANNEL_PARTNER;
+        } else if (Array.isArray(data.selectedSources) && data.selectedSources.length > 0) {
+            const selected = data.selectedSources[0];
+            const socialMedia = ['Facebook', 'Instagram', 'Youtube', 'Reels'];
+            const ads = ['Newspaper Ads', 'Billboards', 'Station Hoarding', 'Site Branding', 'Pole Branding'];
 
-            if (data.showChannelPartner) {
-                sourceEnum = LeadSource.CHANNEL_PARTNER;
-            } else if (selected) {
-                const socialMedia = ['Facebook', 'Instagram', 'Youtube', 'Reels'];
-                const ads = ['Newspaper Ads', 'Billboards', 'Station Hoarding', 'Site Branding', 'Pole Branding'];
-
-                if (socialMedia.includes(selected)) {
-                    sourceEnum = LeadSource.SOCIAL_MEDIA;
-                } else if (selected === 'Google/Website') {
-                    sourceEnum = LeadSource.GOOGLE;
-                } else if (selected === 'Property portal') {
-                    sourceEnum = LeadSource.PROPERTY_PORTAL;
-                } else if (ads.includes(selected)) {
-                    sourceEnum = LeadSource.ADVERTISEMENT;
-                } else if (selected === 'Reference') {
-                    sourceEnum = LeadSource.REFERRAL;
-                } else {
-                    sourceEnum = LeadSource.OTHER;
-                }
+            if (socialMedia.includes(selected)) {
+                sourceEnum = LeadSource.SOCIAL_MEDIA;
+            } else if (selected === 'Google/Website') {
+                sourceEnum = LeadSource.GOOGLE;
+            } else if (selected === 'Property portal') {
+                sourceEnum = LeadSource.PROPERTY_PORTAL;
+            } else if (ads.includes(selected)) {
+                sourceEnum = LeadSource.ADVERTISEMENT;
+            } else if (selected === 'Reference') {
+                sourceEnum = LeadSource.REFERRAL;
+            } else if (selected === 'Walk-in' || selected === 'Walk-in / Direct' || selected === 'WALK_IN') {
+                sourceEnum = LeadSource.WALK_IN;
+            } else {
+                sourceEnum = LeadSource.OTHER;
             }
+        } else if (data.source && Object.values(LeadSource).includes(data.source as LeadSource)) {
+            sourceEnum = data.source as LeadSource;
         }
 
         return await (prisma.lead as any).update({
             where: { friendlyId: friendlyId },
             data: {
-                title: data.title,
-                firstName: data.firstName,
-                middleName: data.middleName,
-                lastName: data.lastName,
+                title: getValue(data.title, lead.title),
+                firstName: getValue(data.firstName, lead.firstName),
+                middleName: getValue(data.middleName, lead.middleName),
+                lastName: getValue(data.lastName, lead.lastName),
                 customerName,
-                gender: data.gender,
-                age: data.age?.toString(),
-                nationality: data.nationality,
-                aadhar: data.aadhar,
-                email: data.email,
-                phone: data.phone,
-                maritalStatus: data.maritalStatus,
-                dob: data.dob,
-                spouseName: data.spouseName,
-                spousePhone: data.spousePhone,
+                gender: getValue(data.gender, lead.gender),
+                age: data.age !== undefined && data.age !== null && data.age !== '' ? data.age.toString() : lead.age,
+                nationality: getValue(data.nationality, lead.nationality),
+                aadhar: getValue(data.aadhar, lead.aadhar),
+                email: getValue(data.email, lead.email),
+                phone: getValue(data.phone, lead.phone),
+                maritalStatus: getValue(data.maritalStatus, lead.maritalStatus),
+                dob: getValue(data.dob, lead.dob),
+                spouseName: getValue(data.spouseName, lead.spouseName),
+                spousePhone: getValue(data.spousePhone, lead.spousePhone),
 
-                residenceType: data.residenceType,
-                address: data.address,
-                location: data.location,
-                city: data.city,
-                subLocation: data.subLocation,
-                pinCode: data.pinCode,
-                workType: data.workType,
-                jobTitle: data.jobTitle,
-                orgName: data.orgName,
-                companyType: data.companyType,
-                businessType: data.businessType,
-                yearsInBusiness: data.yearsInBusiness?.toString(),
-                fieldOfWork: data.fieldOfWork,
-                yearsOfExperience: data.yearsOfExperience?.toString(),
-                prevOccupation: data.prevOccupation,
-                yearsSinceRetirement: data.yearsSinceRetirement?.toString(),
-                department: data.department,
-                designation: data.designation,
-                yearsOfService: data.yearsOfService?.toString(),
+                residenceType: getValue(data.residenceType, lead.residenceType),
+                address: getValue(data.address, lead.address),
+                location: getValue(data.location, lead.location),
+                city: getValue(data.city, lead.city),
+                subLocation: getValue(data.subLocation, lead.subLocation),
+                pinCode: getValue(data.pinCode, lead.pinCode),
+                workType: getValue(data.workType, lead.workType),
+                jobTitle: getValue(data.jobTitle, lead.jobTitle),
+                orgName: getValue(data.orgName, lead.orgName),
+                companyType: getValue(data.companyType, lead.companyType),
+                businessType: getValue(data.businessType, lead.businessType),
+                yearsInBusiness: data.yearsInBusiness !== undefined && data.yearsInBusiness !== null && data.yearsInBusiness !== '' ? data.yearsInBusiness.toString() : lead.yearsInBusiness,
+                fieldOfWork: getValue(data.fieldOfWork, lead.fieldOfWork),
+                yearsOfExperience: data.yearsOfExperience !== undefined && data.yearsOfExperience !== null && data.yearsOfExperience !== '' ? data.yearsOfExperience.toString() : lead.yearsOfExperience,
+                prevOccupation: getValue(data.prevOccupation, lead.prevOccupation),
+                yearsSinceRetirement: data.yearsSinceRetirement !== undefined && data.yearsSinceRetirement !== null && data.yearsSinceRetirement !== '' ? data.yearsSinceRetirement.toString() : lead.yearsSinceRetirement,
+                department: getValue(data.department, lead.department),
+                designation: getValue(data.designation, lead.designation),
+                yearsOfService: data.yearsOfService !== undefined && data.yearsOfService !== null && data.yearsOfService !== '' ? data.yearsOfService.toString() : lead.yearsOfService,
 
-                purpose: data.purpose,
-                config: data.config,
-                budget: data.budget,
-                possession: data.possession,
-                floor: data.floor,
-                view: data.view,
+                purpose: getValue(data.purpose, lead.purpose),
+                config: getValue(data.config, lead.config),
+                budget: getValue(data.budget, lead.budget),
+                possession: getValue(data.possession, lead.possession),
+                floor: getValue(data.floor, lead.floor),
+                view: getValue(data.view, lead.view),
 
                 source: sourceEnum,
-                sourcesList: Array.isArray(data.selectedSources) ? data.selectedSources.join(', ') : data.sourcesList || null,
-                refName: data.refName,
-                refContact: data.refContact,
-                cpFirm: data.cpFirm,
-                cpExec: data.cpExec,
-                cpPhone: data.cpPhone,
-                signature: data.signature,
-                consent: data.consent ?? true
+                sourcesList: Array.isArray(data.selectedSources) && data.selectedSources.length > 0
+                    ? data.selectedSources.join(', ')
+                    : (data.sourcesList || lead.sourcesList),
+                refName: getValue(data.refName, lead.refName),
+                refContact: getValue(data.refContact, lead.refContact),
+                cpFirm: getValue(data.cpFirm, lead.cpFirm),
+                cpExec: getValue(data.cpExec, lead.cpExec),
+                cpPhone: getValue(data.cpPhone, lead.cpPhone),
+                signature: getValue(data.signature, lead.signature),
+                consent: data.consent ?? lead.consent
             }
         });
     }

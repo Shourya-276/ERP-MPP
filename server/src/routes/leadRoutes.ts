@@ -13,11 +13,14 @@ router.use(authMiddleware);
 router.get('/recent', leadController.getRecentLeads);
 router.get('/stats', leadController.getReceptionistStats);
 router.get('/lookup', leadController.lookupLead);
+router.get('/sales-executives', leadController.getSalesExecutives);
 
 router.get('/search/:query', leadController.searchLeads);
 router.get('/:friendlyId', leadController.getLeadByFriendlyId);
 router.patch('/:friendlyId', leadController.updateLead);
 router.patch('/:friendlyId/revisit', leadController.updateToRevisit);
+router.patch('/:friendlyId/waitlist', leadController.moveToWaitlist);
+router.post('/:friendlyId/assign', leadController.assignLead);
 router.post('/:friendlyId/feedback', leadController.saveFeedback);
 
 export default router;

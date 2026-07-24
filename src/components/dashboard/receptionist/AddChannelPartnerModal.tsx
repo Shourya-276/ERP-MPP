@@ -10,9 +10,10 @@ import { toast } from 'sonner';
 interface AddChannelPartnerModalProps {
     open: boolean;
     onOpenChange: (open: boolean) => void;
+    onSuccess?: (cpData: { cpName: string; firmName: string; phone: string; reraNumber?: string }) => void;
 }
 
-export const AddChannelPartnerModal: React.FC<AddChannelPartnerModalProps> = ({ open, onOpenChange }) => {
+export const AddChannelPartnerModal: React.FC<AddChannelPartnerModalProps> = ({ open, onOpenChange, onSuccess }) => {
     const [cpName, setCpName] = useState('');
     const [firmName, setFirmName] = useState('');
     const [reraNumber, setReraNumber] = useState('');
@@ -63,7 +64,7 @@ export const AddChannelPartnerModal: React.FC<AddChannelPartnerModalProps> = ({ 
 
         setIsSubmitting(true);
         try {
-            await api.post('/cps', {
+            const response = await api.post('/cps', {
                 cpName,
                 firmName,
                 reraNumber,
@@ -74,6 +75,10 @@ export const AddChannelPartnerModal: React.FC<AddChannelPartnerModalProps> = ({ 
             });
 
             toast.success('Channel Partner registered successfully!');
+            const createdCp = response.data?.cp || { cpName, firmName, phone, reraNumber };
+            if (onSuccess) {
+                onSuccess(createdCp);
+            }
             resetForm();
             onOpenChange(false);
         } catch (error: any) {
