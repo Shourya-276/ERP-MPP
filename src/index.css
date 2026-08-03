@@ -50,25 +50,6 @@
     --sidebar-accent-foreground: 280 42% 19%;
     --sidebar-border: 280 20% 90%;
     --sidebar-ring: 280 42% 19%;
-
-    /* Stat card gradients */
-    --stat-visit-from: 217 100% 58%;
-    --stat-visit-to: 222 98% 54%;
-    --stat-revisit-from: 273 100% 64%;
-    --stat-revisit-to: 278 94% 52%;
-    --stat-assigned-from: 332 92% 58%;
-    --stat-assigned-to: 332 100% 45%;
-    --stat-total-from: 25 100% 50%;
-    --stat-total-to: 18 100% 48%;
-
-    /* Status colors */
-    --status-pending: 25 95% 53%;
-    --status-assigned: 142 76% 36%;
-    --status-cp: 280 42% 35%;
-    --status-walkin: 280 42% 35%;
-    --status-phone: 0 84% 60%;
-    --status-visit: 217 91% 60%;
-    --status-revisit: 280 42% 35%;
   }
 
   .dark {
@@ -99,15 +80,6 @@
     --border: 280 30% 25%;
     --input: 280 30% 25%;
     --ring: 43 100% 50%;
-
-    --sidebar-background: 280 42% 10%;
-    --sidebar-foreground: 0 0% 95%;
-    --sidebar-primary: 43 100% 50%;
-    --sidebar-primary-foreground: 280 42% 8%;
-    --sidebar-accent: 280 30% 18%;
-    --sidebar-accent-foreground: 0 0% 95%;
-    --sidebar-border: 280 30% 20%;
-    --sidebar-ring: 43 100% 50%;
   }
 }
 
@@ -117,87 +89,14 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Reddit Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 }
 
 /* Auth page gradient */
 .auth-gradient {
   background: linear-gradient(135deg, #351C43 0%, #462956 50%, #351C43 100%);
-}
-
-/* Greeting box gradient */
-.greeting-gradient {
-  background: linear-gradient(95.19deg, #FFFAE5 0%, #FFF5D6 49.86%, #FFE780 99.71%);
-}
-
-/* Stat card gradients */
-.stat-visit {
-  background: linear-gradient(135deg, rgba(43, 127, 255, 0.1) 0%, rgba(21, 93, 252, 0.1) 100%);
-  border-top: 1px solid rgba(190, 219, 255, 0.5);
-}
-
-.stat-revisit {
-  background: linear-gradient(135deg, rgba(173, 70, 255, 0.1) 0%, rgba(152, 16, 250, 0.1) 100%);
-  border-top: 1px solid rgba(233, 212, 255, 0.5);
-}
-
-.stat-assigned {
-  background: linear-gradient(135deg, rgba(246, 51, 154, 0.1) 0%, rgba(230, 0, 118, 0.1) 100%);
-  border-top: 1px solid rgba(252, 206, 232, 0.5);
-}
-
-.stat-total {
-  background: linear-gradient(135deg, rgba(255, 105, 0, 0.2) 0%, rgba(245, 73, 0, 0.1) 100%);
-}
-
-/* Golden text gradient for logo */
-.gold-text {
-  background: linear-gradient(135deg, #D4A846 0%, #C9A227 50%, #D4A846 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Feature cards on auth */
-.feature-card {
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-/* Toggle button styles */
-.auth-toggle {
-  background: hsl(var(--muted));
-  border-radius: 9999px;
-  padding: 4px;
-}
-
-.auth-toggle-active {
-  background: white;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-}
-
-/* Table styles */
-.data-table {
-  border-collapse: separate;
-  border-spacing: 0;
-}
-
-.data-table th {
-  @apply text-left text-xs font-medium text-muted-foreground uppercase tracking-wider py-3 px-4;
-}
-
-.data-table td {
-  @apply py-3 px-4 text-sm;
-}
-
-.data-table tbody tr {
-  @apply border-b border-border;
-}
-
-.data-table tbody tr:hover {
-  @apply bg-muted/50;
 }
 
 /* Mobile Scrolling & Utilities */
@@ -209,59 +108,18 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
-
-  .mobile-scroll-row {
-    @apply flex overflow-x-auto snap-x snap-mandatory no-scrollbar;
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  /* Force elements to not wrap on mobile */
-  .mobile-no-wrap {
-    @apply whitespace-nowrap flex-nowrap;
-  }
-
-  /* Megaplex Custom Scrollbar */
-  .megaplex-scrollbar::-webkit-scrollbar {
-    height: 6px;
+  .custom-filter-scrollbar::-webkit-scrollbar {
     width: 6px;
   }
-
-  .megaplex-scrollbar::-webkit-scrollbar-track {
-    background: #f1f5f9;
-    border-radius: 10px;
+  .custom-filter-scrollbar::-webkit-scrollbar-track {
+    background: #F1F5F9;
+    border-radius: 8px;
   }
-
-  .megaplex-scrollbar::-webkit-scrollbar-thumb {
+  .custom-filter-scrollbar::-webkit-scrollbar-thumb {
+    background: #C4B5FD;
+    border-radius: 8px;
+  }
+  .custom-filter-scrollbar::-webkit-scrollbar-thumb:hover {
     background: #4A1D59;
-    border-radius: 10px;
   }
-
-  .megaplex-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: #371D45;
-  }
-}
-
-/* Mobile Fixes (<= 480px) */
-@media (max-width: 480px) {
-  .mobile-padding {
-    @apply p-4 !important;
-  }
-  
-  .mobile-gap {
-    @apply gap-4 !important;
-  }
-
-  /* Ensure touch targets for buttons */
-  button, 
-  [role="button"] {
-    @apply transition-transform active:scale-95;
-    min-height: 44px;
-  }
-
-  /* Responsive Typography */
-  h1 { @apply text-2xl !important; }
-  h2 { @apply text-xl !important; }
-  h3 { @apply text-lg !important; }
-  p, span, div { @apply text-sm; }
 }

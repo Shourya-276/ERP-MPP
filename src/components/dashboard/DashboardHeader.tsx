@@ -12,19 +12,31 @@ import {
 import { ReceptionistSidebarContent } from './receptionist/ReceptionistSidebar';
 import { IpadSearch, SearchResult } from './receptionist/IpadSearch';
 import { FeedbackFormModal } from './receptionist/FeedbackFormModal';
-import megaplexLogo from '@/assets/megaplex-logo.png';
+import NotificationDrawer from './NotificationDrawer';
 
-const DashboardHeader: React.FC = () => {
+interface DashboardHeaderProps {
+  onNotificationClick?: () => void;
+}
+
+const DashboardHeader: React.FC<DashboardHeaderProps> = ({ onNotificationClick }) => {
   const [isFeedbackModalOpen, setIsFeedbackModalOpen] = useState(false);
   const [selectedLead, setSelectedLead] = useState<{ friendlyId: string; customerName: string } | null>(null);
+  const [isNotificationOpen, setIsNotificationOpen] = useState(false);
 
   const handleGiveFeedback = (lead: SearchResult) => {
     setSelectedLead(lead);
     setIsFeedbackModalOpen(true);
   };
 
+  const handleBellClick = () => {
+    if (onNotificationClick) {
+      onNotificationClick();
+    }
+    setIsNotificationOpen(true);
+  };
+
   return (
-    <header className="h-16 bg-[#351C43] flex items-center justify-between px-4 sm:px-6 shrink-0 border-b border-white/10 relative z-50">
+    <header className="h-16 bg-[#351C43] flex items-center justify-between px-4 sm:px-6 shrink-0 border-b border-white/10 relative z-40">
       {/* Mobile Menu & Logo */}
       <div className="flex items-center gap-3">
         <div className="min-[481px]:hidden">
@@ -44,7 +56,6 @@ const DashboardHeader: React.FC = () => {
             </SheetContent>
           </Sheet>
         </div>
-        {/* <img src={megaplexLogo} alt="Megaplex Prime" className="h-8 md:h-10 object-contain" /> */}
       </div>
       
       {/* Search - Hidden on mobile */}
@@ -58,9 +69,15 @@ const DashboardHeader: React.FC = () => {
 
       {/* Right side */}
       <div className="flex items-center gap-2 md:gap-3">
-        <Button variant="ghost" size="icon" className="bg-[#F3E8FF] hover:bg-white text-[#4A1D59] rounded-lg w-9 h-9 md:w-10 md:h-10 relative">
+        <Button 
+          variant="ghost" 
+          size="icon" 
+          onClick={handleBellClick}
+          className="bg-[#F3E8FF] hover:bg-white text-[#4A1D59] rounded-lg w-9 h-9 md:w-10 md:h-10 relative cursor-pointer"
+          title="Notifications"
+        >
           <Bell className="w-5 h-5" />
-          <span className="absolute top-2 right-2.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+          <span className="absolute top-2 right-2.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white animate-pulse"></span>
         </Button>
         <Avatar className="h-9 w-9 md:h-10 md:w-10 border-2 border-white/20">
           <AvatarImage src="https://github.com/shadcn.png" />
@@ -76,6 +93,12 @@ const DashboardHeader: React.FC = () => {
         onOpenChange={setIsFeedbackModalOpen}
         customerName={selectedLead?.customerName}
         friendlyId={selectedLead?.friendlyId}
+      />
+
+      {/* Notification Drawer */}
+      <NotificationDrawer 
+        isOpen={isNotificationOpen}
+        onClose={() => setIsNotificationOpen(false)}
       />
     </header>
   );

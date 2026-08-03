@@ -5,6 +5,7 @@ import DashboardHeader from '@/components/dashboard/DashboardHeader';
 import SalesSidebar from '@/components/dashboard/sales/SalesSidebar';
 import SalesGreetingCard from '@/components/dashboard/sales/SalesGreetingCard';
 import SalesStatCards from '@/components/dashboard/sales/SalesStatCards';
+import AchievedTargetCard from '@/components/dashboard/sales/AchievedTargetCard';
 import AlertsCard from '@/components/dashboard/sales/AlertsCard';
 import FollowUpsCard from '@/components/dashboard/sales/FollowUpsCard';
 import SiteVisitsCard from '@/components/dashboard/sales/SiteVisitsCard';
@@ -31,33 +32,37 @@ const SalesDashboard: React.FC = () => {
       <div className="flex h-[calc(100vh-64px)] overflow-hidden">
         <SalesSidebar />
 
-        <main className="flex-1 p-5 overflow-auto">
-          {/* Top section: Greeting + Calendar */}
-          <div className="flex gap-4 mb-5">
-            <div className="flex-1">
+        <main className="flex-1 p-4 overflow-auto space-y-4">
+          {/* Top section: Welcome Section (Greeting + Sales Hero + Immediate Updates) + Calendar */}
+          <div className="flex gap-3.5">
+            <div className="flex-1 min-w-0">
               <SalesGreetingCard />
             </div>
-            {/* Calendar Widget wrapper with fixed width wider than Alerts */}
-            <div className="w-[350px] h-[280px] shrink-0">
+            {/* Calendar Widget wrapper */}
+            <div className="w-[310px] shrink-0">
               <CalendarWidget />
             </div>
           </div>
 
-          {/* Stats + Alerts row - side by side */}
-          <div className="flex gap-4 mb-5">
-            <div className="flex-1">
+          {/* Stats + Target & Alerts column - side by side */}
+          <div className="flex gap-3.5">
+            <div className="flex-1 min-w-0">
               <SalesStatCards />
             </div>
-            {/* Alerts wrapper narrower than Calendar to make Stats wider than Greeting */}
-            <div className="w-[260px] shrink-0">
-              <AlertsCard />
+            {/* Achieved Target & Alerts column equal width matching Calendar (310px) */}
+            <div className="w-[310px] shrink-0 flex flex-col gap-3">
+              <div className="flex-1">
+                <AchievedTargetCard />
+              </div>
+              <div className="flex-1">
+                <AlertsCard />
+              </div>
             </div>
           </div>
 
-          {/* Follow Ups, Site Visits, Lead Engagement */}
           {/* Follow Ups, Site Visits, Lead Engagement Container */}
-          <div className="bg-[#C8E1FF80] p-4 rounded-[20px] mb-5">
-            <div className="grid grid-cols-3 gap-4">
+          <div className="bg-[#C8E1FF80] p-3.5 rounded-[20px]">
+            <div className="grid grid-cols-3 gap-3.5">
               <FollowUpsCard />
               <SiteVisitsCard />
               <LeadEngagementCard />
@@ -65,7 +70,7 @@ const SalesDashboard: React.FC = () => {
           </div>
 
           {/* Outcome Tracking Chart */}
-          <div className="bg-[#CDFDD280] p-4 rounded-[20px]">
+          <div className="bg-[#CDFDD280] p-3.5 rounded-[20px]">
             <OutcomeTrackingChart />
           </div>
         </main>

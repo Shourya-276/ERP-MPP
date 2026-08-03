@@ -103,7 +103,7 @@ export default {
         "fade-in": "fade-in 0.3s ease-out",
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
+        sans: ["'Reddit Sans'", "Inter", "system-ui", "sans-serif"],
       },
     },
   },

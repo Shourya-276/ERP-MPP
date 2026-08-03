@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import DashboardHeader from '@/components/dashboard/DashboardHeader';
 import SalesSidebar from '@/components/dashboard/sales/SalesSidebar';
@@ -16,16 +16,16 @@ import {
   Eye, 
   History, 
   Phone, 
-  Trash2,
   TrendingUp,
   TrendingDown,
-  MessageCircle,
   MoreVertical,
   XCircle,
   UserCheck,
   PhoneOff,
-  UserX
+  UserX,
+  FileText
 } from 'lucide-react';
+import { FaWhatsapp } from "react-icons/fa";
 import catImage from '@/assets/cat.png';
 import LeadPreviewPanel from '@/components/dashboard/sales/LeadPreviewPanel';
 import LeadsFilterDropdown from '@/components/dashboard/sales/LeadsFilterPanel';
@@ -64,11 +64,36 @@ const SalesLeadsPage: React.FC = () => {
   const [activeFilterTab, setActiveFilterTab] = useState('All');
   const [selectedLead, setSelectedLead] = useState<any>(null);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
+  const [previewTab, setPreviewTab] = useState<string>('Overview');
+  const [openChatView, setOpenChatView] = useState<boolean>(false);
+
+  const location = useLocation();
 
   const handleLeadClick = (lead: any) => {
     setSelectedLead(lead);
     setIsPreviewOpen(true);
+    setPreviewTab('Overview');
+    setOpenChatView(false);
   };
+
+  // Auto-open panel when returning from LeadExpandedPage via Minimize button
+  useEffect(() => {
+    const state = location.state as { openPreviewId?: string } | null;
+    if (state?.openPreviewId) {
+      // Find the lead from the list or create a minimal lead object from the ID
+      const matchedLead = leads.find(
+        (l) => l.id.replace('#', '') === state.openPreviewId
+      ) || { id: `#${state.openPreviewId}`, name: 'Sunny Jaiswal' };
+      setSelectedLead(matchedLead);
+      setIsPreviewOpen(true);
+      setPreviewTab('Overview');
+      setOpenChatView(false);
+      // Clear the state so it doesn't re-trigger on re-renders
+      window.history.replaceState({}, '');
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.state]);
+
 
   if (!isAuthenticated) return <Navigate to="/" replace />;
   if (user?.role === 'Receptionist') return <Navigate to="/receptionist" replace />;
@@ -167,7 +192,9 @@ const SalesLeadsPage: React.FC = () => {
 
           {/* Add Lead Action */}
           <div className="flex justify-end mb-4">
-            <Button className="bg-[#4A1D59] hover:bg-[#351C43] rounded-2xl h-12 px-8 font-black shadow-xl shadow-purple-100 transition-all active:scale-95 group">
+            <Button 
+              onClick={() => navigate("/sales/leads/edit")}
+              className="bg-[#4A1D59] hover:bg-[#351C43] rounded-2xl h-12 px-8 font-black shadow-xl shadow-purple-100 transition-all active:scale-95 group">
               <Plus className="w-5 h-5 mr-2 group-hover:rotate-90 transition-transform" /> Add Lead
             </Button>
           </div>
@@ -252,12 +279,15 @@ const SalesLeadsPage: React.FC = () => {
                   {[...Array(10)].map((_, i) => {
                     const lead = leads[i % leads.length];
                     return (
-                      <tr key={i} className="group hover:bg-slate-50/50 transition-all">
+                      <tr 
+                        key={i}
+                        onClick={() => handleLeadClick(lead)}
+                        className="group hover:bg-slate-200 transition-all cursor-pointer"
+                      >
                         <td className="py-3 px-6 text-[11px] font-bold text-gray-400">{activeTab === 'Deleted Leads' ? '#13123' : lead.id}</td>
                         <td className="py-3 px-6 text-[13px] font-bold text-gray-600">{activeTab === 'Deleted Leads' ? '13/01/2026' : lead.date}</td>
                         <td className="py-3 px-6">
                           <button 
-                            onClick={() => handleLeadClick(lead)}
                             className="text-sm font-black text-gray-900 hover:text-purple-600 transition-colors text-left"
                           >
                             {activeTab === 'Deleted Leads' ? 'Rahul Sharma' : lead.name}
@@ -286,20 +316,63 @@ const SalesLeadsPage: React.FC = () => {
                             </td>
                             <td className="py-3 px-6 text-center">
                               <div className="flex items-center justify-center gap-1.5 transition-all">
-                                <button 
-                                  onClick={() => navigate(`/sales/leads/edit/${lead.id.replace('#', '')}`)}
-                                  className="p-1.5 hover:bg-blue-50 rounded-xl text-blue-400 hover:text-blue-600 transition-all shadow-sm bg-white border border-gray-50" 
-                                  title="Edit"
-                                >
-                                  <Edit2 className="w-4 h-4" />
-                                </button>
-                                <button className="p-1.5 hover:bg-green-50 rounded-xl text-green-400 hover:text-green-600 transition-all shadow-sm bg-white border border-gray-50" title="View"><Eye className="w-4 h-4" /></button>
-                                <button className="p-1.5 hover:bg-amber-50 rounded-xl text-amber-400 hover:text-amber-600 transition-all shadow-sm bg-white border border-gray-50" title="History"><History className="w-4 h-4" /></button>
-                                <button className="p-1.5 hover:bg-green-50 rounded-xl text-green-500 hover:text-green-700 transition-all shadow-sm bg-white border border-gray-50" title="WhatsApp">
-                                  <MessageCircle className="w-4 h-4" />
-                                </button>
-                                <button className="p-1.5 hover:bg-blue-50 rounded-xl text-blue-500 hover:text-blue-700 transition-all shadow-sm bg-white border border-gray-50" title="Call"><Phone className="w-4 h-4" /></button>
-                                <button className="p-1.5 hover:bg-red-50 rounded-xl text-red-400 hover:text-red-600 transition-all shadow-sm bg-white border border-gray-50" title="Delete"><Trash2 className="w-4 h-4" /></button>
+                                 <button 
+                                   onClick={() => navigate(`/sales/leads/edit/${lead.id.replace('#', '')}`)}
+                                   className="p-1.5 hover:bg-blue-50 rounded-xl text-blue-400 hover:text-blue-600 transition-all shadow-sm bg-white border border-gray-50" 
+                                   title="Edit"
+                                 >
+                                   <Edit2 className="w-4 h-4" />
+                                 </button>
+                                 <button
+                                   onClick={(e) => {
+                                    e.stopPropagation();
+                                    setSelectedLead(lead);
+                                    setPreviewTab("Notes");
+                                    setOpenChatView(false);
+                                    setIsPreviewOpen(true);
+                                  }}
+                                   className="p-1.5 hover:bg-green-50 rounded-xl text-green-400 hover:text-green-600 transition-all shadow-sm bg-white border border-gray-50"
+                                   title="Notes"
+                                 >
+                                   <FileText className="w-4 h-4" />
+                                 </button>
+                                 <button
+                                   onClick={(e) => { 
+                                    e.stopPropagation();
+                                    setSelectedLead(lead); 
+                                    setPreviewTab('History'); 
+                                    setOpenChatView(false);
+                                    setIsPreviewOpen(true); 
+                                  }}
+                                   className="p-1.5 hover:bg-amber-50 rounded-xl text-amber-400 hover:text-amber-600 transition-all shadow-sm bg-white border border-gray-50"
+                                   title="History"
+                                 >
+                                   <History className="w-4 h-4" />
+                                 </button>
+                                 <button
+                                   onClick={(e) => { 
+                                    e.stopPropagation();
+                                    setSelectedLead(lead); 
+                                    setPreviewTab('Overview'); 
+                                    setOpenChatView(true);
+                                    setIsPreviewOpen(true); 
+                                  }}
+                                   className="p-1.5 hover:bg-green-50 rounded-xl text-green-500 hover:text-green-700 transition-all shadow-sm bg-white border border-gray-50"
+                                   title="WhatsApp"
+                                 >
+                                   <FaWhatsapp className="w-4 h-4" />
+                                 </button>
+                                 <button
+                                   onClick={(e) => { 
+                                    e.stopPropagation();
+                                    setSelectedLead(lead);
+                                    // setIsPreviewOpen(true); 
+                                  }}
+                                   className="p-1.5 hover:bg-blue-50 rounded-xl text-blue-500 hover:text-blue-700 transition-all shadow-sm bg-white border border-gray-50"
+                                   title="Call"
+                                 >
+                                   <Phone className="w-4 h-4" />
+                                 </button>
                               </div>
                             </td>
                           </>
@@ -327,8 +400,14 @@ const SalesLeadsPage: React.FC = () => {
 
       <LeadPreviewPanel 
         isOpen={isPreviewOpen} 
-        onClose={() => setIsPreviewOpen(false)} 
+        onClose={() => { 
+          setIsPreviewOpen(false); 
+          setPreviewTab('Overview'); 
+          setOpenChatView(false);
+        }} 
         lead={selectedLead} 
+        defaultTab={previewTab}
+        openChatView={openChatView}
       />
     </div>
   );

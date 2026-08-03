@@ -26,10 +26,7 @@ import {
 import { Checkbox } from "@/components/ui/checkbox";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
-import { 
-  DialogTitle, 
-  DialogDescription 
-} from "@/components/ui/dialog";
+
 
 interface BookingFormProps {
   onClose: () => void;
@@ -59,15 +56,14 @@ const BookingForm: React.FC<BookingFormProps> = ({ onClose, leadName }) => {
         {/* Header */}
         <div className="bg-[#371D45] p-6 px-10 flex items-center justify-between shrink-0">
           <div className="sr-only">
-            <DialogTitle>Booking Form</DialogTitle>
-            <DialogDescription>
-              Form to process apartment bookings for {leadName || 'lead'}.
-            </DialogDescription>
+            <span>Booking Form</span>
+            <span>Form to process apartment bookings for {leadName || 'lead'}.</span>
           </div>
           <div className="space-y-1">
             <h2 className="text-2xl font-black text-white tracking-tight">Booking Form</h2>
             <p className="text-purple-200/60 text-xs font-bold uppercase tracking-widest">Complete all required fields to process the booking</p>
           </div>
+
           <button 
             onClick={onClose}
             className="w-12 h-12 rounded-2xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-all active:scale-95"

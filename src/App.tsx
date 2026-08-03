@@ -17,6 +17,7 @@ import RegistrationPage from "./pages/sales/Registration";
 import IncentivePage from "./pages/sales/Incentive";
 import ProjectDashboard from "./pages/sales/ProjectDashboard";
 import EditLeadPage from "./pages/sales/EditLead";
+import LeadExpandedPage from "./pages/sales/LeadExpandedPage";
 import NotFound from "./pages/NotFound";
 
 import ReceptionistDashboard from "./pages/receptionist/Dashboard";
@@ -43,7 +44,15 @@ const App = () => (
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/dashboard" element={<SalesDashboard />} />
             <Route path="/sales" element={<SalesDashboard />} />
-            <Route path="/sales/leads/edit/:id" element={<EditLeadPage />} />
+            <Route path="/sales/leads/edit/:id?" element={<EditLeadPage />} />
+            <Route path="/sales/leads/:id/overview" element={<LeadExpandedPage section="overview" />} />
+            <Route path="/sales/leads/:id/enquiry" element={<LeadExpandedPage section="enquiry" />} />
+            <Route path="/sales/leads/:id/visit" element={<LeadExpandedPage section="visit" />} />
+            <Route path="/sales/leads/:id/revisit" element={<LeadExpandedPage section="revisit" />} />
+            <Route path="/sales/leads/:id/booking" element={<LeadExpandedPage section="booking" />} />
+            <Route path="/sales/leads/:id/payment" element={<LeadExpandedPage section="payment" />} />
+            <Route path="/sales/leads/:id/registration" element={<LeadExpandedPage section="registration" />} />
+            <Route path="/sales/leads/:id/cancellation" element={<LeadExpandedPage section="cancellation" />} />
             <Route path="/sales/leads" element={<SalesLeadsPage />} />
             <Route path="/sales/site-visit" element={<SiteVisitPage />} />
             <Route path="/sales/revisit" element={<RevisitPage />} />
