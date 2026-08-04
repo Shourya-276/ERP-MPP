@@ -77,7 +77,10 @@ const SalesSidebar: React.FC = () => {
             label="Dashboard"
             isActive={expandedSection === 'dashboard'}
             hasSubmenu
-            onClick={() => toggleSection('dashboard')}
+            onClick={() => {
+              toggleSection('dashboard');
+              navigate('/sales')
+            }}
           />
 
           {expandedSection === 'dashboard' && (
@@ -86,7 +89,7 @@ const SalesSidebar: React.FC = () => {
                 onClick={() => navigate('/sales')}
                 className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales' ? 'text-[#4A1D59] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
               >
-                — Sales Dashboard
+                Sales Dashboard
               </button>
               <button 
                 onClick={() => navigate('/sales/leads')}
@@ -119,16 +122,16 @@ const SalesSidebar: React.FC = () => {
                 Payment
               </button>
               <button 
-                onClick={() => navigate('/sales/cancellation')}
-                className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales/cancellation' ? 'text-[#4A1D59] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
-              >
-                Cancellation
-              </button>
-              <button 
                 onClick={() => navigate('/sales/registration')}
                 className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales/registration' ? 'text-[#4A1D59] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
               >
                 Registration
+              </button>
+              <button 
+                onClick={() => navigate('/sales/cancellation')}
+                className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales/cancellation' ? 'text-[#4A1D59] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
+              >
+                Cancellation
               </button>
               <button 
                 onClick={() => navigate('/sales/incentive')}

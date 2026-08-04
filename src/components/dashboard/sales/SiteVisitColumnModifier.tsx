@@ -20,6 +20,7 @@ const allColumns = [
   "Contact Number",
   "Location",
   "Configuration",
+  "Requirement",
   "Budget",
   "Source",
   "Sub Source",

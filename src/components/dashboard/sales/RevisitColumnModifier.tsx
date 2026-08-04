@@ -16,15 +16,17 @@ const revisitColumns = [
   "Sr no",
   "Form No",
   "Month",
+  "Client name",
+  "Contact Number",
+  "Requirement",
+  "Budget",
   "Last Visit Date",
   "Revisit Date",
-  "Name",
-  "Contact",
+  "Revisit Count",
   "Remarks",
   "Sales Manager",
   "Source",
   "Sub Source",
-  "No. of Visit"
 ];
 
 const RevisitColumnModifier = () => {

@@ -4,31 +4,23 @@ import { useAuth } from '@/contexts/AuthContext';
 import DashboardHeader from '@/components/dashboard/DashboardHeader';
 import SalesSidebar from '@/components/dashboard/sales/SalesSidebar';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Badge } from '@/components/ui/badge';
 import { 
-  Search, 
   Download, 
   TrendingUp, 
   TrendingDown, 
   Briefcase, 
-  Wallet, 
   Coins, 
   ShieldCheck, 
-  X, 
-  MessageSquare, 
-  History, 
-  Trash2, 
-  Phone, 
   ChevronUp,
   FileText
 } from 'lucide-react';
-import catImage from '@/assets/cat.png';
-import SiteVisitFilterDropdown from '@/components/dashboard/sales/SiteVisitFilterDropdown';
+import LeadsFilterDropdown from '@/components/dashboard/sales/LeadsFilterPanel';
 import PaymentColumnModifier from '@/components/dashboard/sales/PaymentColumnModifier';
 import PaymentCommentsModal from '@/components/dashboard/sales/PaymentCommentsModal';
 import PaymentHistoryModal from '@/components/dashboard/sales/PaymentHistoryModal';
-import { cn } from '@/lib/utils';
+import SalesTable from '@/components/dashboard/sales/table/SalesTable';
+import paymentColumns from '@/components/dashboard/sales/columns/paymentColumns.tsx';
+import createPaymentActions from '@/components/dashboard/sales/actions/paymentActions';
 
 const PaymentStatCard = ({ label, value, trend, icon, bgGradient, borderTopColor, iconBg }: any) => (
   <div 
@@ -58,6 +50,8 @@ const PaymentStatCard = ({ label, value, trend, icon, bgGradient, borderTopColor
 
 const PaymentPage: React.FC = () => {
   const { isAuthenticated } = useAuth();
+  const [isCommentsOpen, setIsCommentsOpen] = React.useState(false);
+  const [isHistoryOpen, setIsHistoryOpen] = React.useState(false);
   
   if (!isAuthenticated) return <Navigate to="/" replace />;
   
@@ -83,8 +77,24 @@ const PaymentPage: React.FC = () => {
     },
   ];
 
-  const [isCommentsOpen, setIsCommentsOpen] = React.useState(false);
-  const [isHistoryOpen, setIsHistoryOpen] = React.useState(false);
+  const tableData = [...Array(12)].map(() => payments[0]);
+
+  const paymentActions = createPaymentActions({
+    onComments: () => setIsCommentsOpen(true),
+    onHistory: () => setIsHistoryOpen(true),
+    onCall: () => {},
+    onDelete: () => {},
+  });
+
+  const headerActions = (
+    <>
+      <PaymentColumnModifier />
+      <LeadsFilterDropdown />
+      <Button className="h-11 rounded-[16px] text-xs font-black text-[#4A1D59] border border-purple-100 bg-[#FBF2FF] px-6 hover:bg-purple-100 transition-colors">
+        <Download className="w-4 h-4 mr-2" /> Download Excel
+      </Button>
+    </>
+  );
 
   return (
     <div className="min-h-screen bg-slate-50/50">
@@ -159,120 +169,14 @@ const PaymentPage: React.FC = () => {
              </div>
           </div>
 
-          {/* Payment Report Card */}
-          <div className="bg-white rounded-[32px] shadow-sm border border-gray-100 p-6 relative">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-              <div className="flex items-center gap-4">
-                <h2 className="text-3xl font-black text-[#1a1a1a] tracking-tight whitespace-nowrap">Payment Report</h2>
-              </div>
-              
-              <div className="flex flex-1 max-w-2xl relative group">
-                <img 
-                  src={catImage} 
-                  alt="Cat" 
-                  className="absolute -left-28 -top-14 w-32 h-32 object-contain drop-shadow-xl select-none pointer-events-none z-10" 
-                />
-                <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-[#4A1D59] transition-colors" />
-                <Input 
-                  placeholder="Search by Lead Name, Lead ID..." 
-                  className="pl-14 h-14 bg-slate-50/80 border-none rounded-[20px] text-base font-medium placeholder:text-gray-400 focus-visible:ring-2 focus-visible:ring-purple-100 transition-all"
-                />
-              </div>
-            </div>
-
-            {/* Advanced Actions Bar */}
-            <div className="flex items-center justify-end gap-3 mb-6">
-              <PaymentColumnModifier />
-              <SiteVisitFilterDropdown />
-              <Button className="h-11 rounded-[16px] text-xs font-black text-[#4A1D59] border border-purple-100 bg-[#FBF2FF] px-6 hover:bg-purple-100 transition-colors">
-                <Download className="w-4 h-4 mr-2" /> Download Excel
-              </Button>
-            </div>
-
-            {/* Table */}
-            <div className="overflow-x-auto rounded-[24px]">
-              <table className="w-full border-separate border-spacing-0">
-                <thead>
-                  <tr className="bg-[#FBF2FF]/80 text-[#4A1D59] text-[10px] font-black uppercase tracking-widest whitespace-nowrap">
-                    <th className="py-3 px-4 text-left border-b border-purple-50">Sr. no</th>
-                    <th className="py-3 px-4 text-left border-b border-purple-50">Customer Name</th>
-                    <th className="py-3 px-4 text-center border-b border-purple-50">Unit No</th>
-                    <th className="py-3 px-4 text-center border-b border-purple-50">Loan Flag</th>
-                    <th className="py-3 px-4 text-center border-b border-purple-50">Mobile No</th>
-                    <th className="py-3 px-4 text-center border-b border-purple-50">PSF</th>
-                    <th className="py-3 px-4 text-center border-b border-purple-50">Avg Value</th>
-                    <th className="py-3 px-4 text-center border-b border-purple-50">Total Receipts</th>
-                    <th className="py-3 px-4 text-center border-b border-purple-50">Rcvd(%)</th>
-                    <th className="py-3 px-4 text-center border-b border-purple-50">Rcvd(₹)</th>
-                    <th className="py-3 px-4 text-center border-b border-purple-50">Rcvbl(%)</th>
-                    <th className="py-3 px-4 text-center border-b border-purple-50">Rcvbl(₹)</th>
-                    <th className="py-3 px-4 text-center border-b border-purple-50">Car Parking</th>
-                    <th className="py-3 px-4 text-center border-b border-purple-50">Booking Date</th>
-                    <th className="py-3 px-4 text-center border-b border-purple-50">Bank</th>
-                    <th className="py-3 px-4 text-center border-b border-purple-50">Status</th>
-                    <th className="py-3 px-4 text-center border-b border-purple-50">Ledger</th>
-                    <th className="py-3 px-4 text-center border-b border-purple-50">Action</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-50">
-                  {[...Array(12)].map((_, i) => {
-                    const item = payments[0];
-                    return (
-                      <tr key={i} className="group hover:bg-slate-50/50 transition-all whitespace-nowrap">
-                        <td className="py-4 px-4 text-[11px] font-bold text-gray-400">{item.sr}</td>
-                        <td className="py-4 px-4 text-xs font-black text-[#1a1a1a]">{item.customer}</td>
-                        <td className="py-4 px-4 text-center text-xs font-black text-[#4A1D59]">{item.unit}</td>
-                        <td className="py-4 px-4 text-center text-xs font-bold text-gray-700">{item.loan}</td>
-                        <td className="py-4 px-4 text-center text-xs font-bold text-gray-500">{item.mobile}</td>
-                        <td className="py-4 px-4 text-center text-xs font-bold text-gray-700">{item.psf}</td>
-                        <td className="py-4 px-4 text-center text-xs font-bold text-gray-700">{item.avgValue}</td>
-                        <td className="py-4 px-4 text-center text-xs font-black text-[#1a1a1a]">{item.totalReceipts}</td>
-                        <td className="py-4 px-4 text-center">
-                           <Badge className="bg-[#412B63] text-white border-none px-4 py-1.5 rounded-xl text-[10px] font-black shadow-lg shadow-purple-50">
-                              {item.rcvdPercent}
-                           </Badge>
-                        </td>
-                        <td className="py-4 px-4 text-center text-xs font-black text-[#1a1a1a]">{item.rcvdValue}</td>
-                        <td className="py-4 px-4 text-center">
-                           <Badge className="bg-[#F15025] text-white border-none px-4 py-1.5 rounded-xl text-[10px] font-black shadow-lg shadow-orange-50">
-                              {item.rcvblPercent}
-                           </Badge>
-                        </td>
-                        <td className="py-4 px-4 text-center text-xs font-black text-[#1a1a1a]">{item.rcvblValue}</td>
-                        <td className="py-4 px-4 text-center text-[10px] font-bold text-gray-400">{item.carParking}</td>
-                        <td className="py-4 px-4 text-center text-xs font-bold text-gray-500">{item.bookingDate}</td>
-                        <td className="py-4 px-4 text-center text-[10px] font-bold text-gray-400">{item.bank}</td>
-                        <td className="py-4 px-4 text-center">
-                           <Badge className="bg-green-100 text-green-600 border-green-200 px-4 py-1 rounded-full text-[9px] font-black uppercase tracking-wider">
-                              {item.status}
-                           </Badge>
-                        </td>
-                        <td className="py-4 px-4 text-center text-[10px] font-bold text-gray-400">{item.ledger}</td>
-                        <td className="py-4 px-4 text-center">
-                           <div className="flex items-center justify-center gap-3">
-                              <button 
-                                onClick={() => setIsCommentsOpen(true)}
-                                className="text-blue-400 hover:text-blue-600 transition-colors"
-                              >
-                                <MessageSquare className="w-4 h-4" />
-                              </button>
-                              <button 
-                                onClick={() => setIsHistoryOpen(true)}
-                                className="text-purple-400 hover:text-purple-600 transition-colors"
-                              >
-                                <History className="w-4 h-4" />
-                              </button>
-                              <button className="text-green-500 hover:text-green-700 transition-colors"><Phone className="w-4 h-4" /></button>
-                              <button className="text-red-400 hover:text-red-600 transition-colors"><Trash2 className="w-4 h-4" /></button>
-                           </div>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </div>
+          {/* Table using SalesTable */}
+          <SalesTable
+            title="Payment Report"
+            columns={paymentColumns}
+            actions={paymentActions}
+            data={tableData}
+            headerActions={headerActions}
+          />
         </main>
       </div>
 

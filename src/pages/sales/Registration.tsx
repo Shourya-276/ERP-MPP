@@ -4,10 +4,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import DashboardHeader from '@/components/dashboard/DashboardHeader';
 import SalesSidebar from '@/components/dashboard/sales/SalesSidebar';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Badge } from '@/components/ui/badge';
 import { 
-  Search, 
   Download, 
   TrendingUp, 
   TrendingDown, 
@@ -17,9 +14,11 @@ import {
   XCircle,
   ChevronUp
 } from 'lucide-react';
-import catImage from '@/assets/cat.png';
 import RegistrationColumnModifier from '@/components/dashboard/sales/RegistrationColumnModifier';
 import RegistrationFilterPanel from '@/components/dashboard/sales/RegistrationFilterPanel';
+import SalesTable from '@/components/dashboard/sales/table/SalesTable';
+import { getRegistrationColumns, RegisteredLeadItem } from '@/components/dashboard/sales/columns/registrationColumns.tsx';
+import createPaymentActions from '@/components/dashboard/sales/actions/paymentActions';
 import { cn } from '@/lib/utils';
 
 interface StatCardProps {
@@ -61,39 +60,13 @@ const StatCard = ({ label, value, trend, icon, bgGradient, borderTopColor, iconB
   </div>
 );
 
-interface RegisteredLead {
-  sr: string;
-  client: string;
-  contact: string;
-  bookingDate: string;
-  regDate: string;
-  timeline: string;
-  revisitDate: string;
-  revisitCount: string;
-  lastVisit: string;
-  status: string;
-}
-
-interface PendingLead {
-  sr: string;
-  client: string;
-  contact: string;
-  requirement: string;
-  budget: string;
-  remarks: string;
-  revisitDate: string;
-  revisitCount: string;
-  lastVisit: string;
-  status: string;
-}
-
 const RegistrationPage: React.FC = () => {
   const { isAuthenticated } = useAuth();
   const [isReviewMode, setIsReviewMode] = React.useState(false);
   
   if (!isAuthenticated) return <Navigate to="/" replace />;
   
-  const registeredLeads: RegisteredLead[] = [
+  const registeredLeads: RegisteredLeadItem[] = [
     { 
       sr: '#13123', 
       client: 'Rahul Sharma', 
@@ -108,7 +81,7 @@ const RegistrationPage: React.FC = () => {
     },
   ];
 
-  const pendingLeads: PendingLead[] = [
+  const pendingLeads: RegisteredLeadItem[] = [
     {
       sr: '#13123',
       client: 'Rahul Sharma',
@@ -124,6 +97,25 @@ const RegistrationPage: React.FC = () => {
   ];
 
   const currentLeads = isReviewMode ? pendingLeads : registeredLeads;
+  const tableData = [...Array(10)].map(() => currentLeads[0]);
+  const columns = getRegistrationColumns(isReviewMode);
+
+  const registrationActions = createPaymentActions({
+    onComments: () => {},
+    onHistory: () => {},
+    onCall: () => {},
+    onDelete: () => {},
+  });
+
+  const headerActions = (
+    <>
+      <RegistrationColumnModifier />
+      <RegistrationFilterPanel />
+      <Button className="h-11 rounded-[16px] text-xs font-black text-[#4A1D59] border border-purple-100 bg-[#FBF2FF] px-6 hover:bg-purple-100 transition-colors shadow-sm">
+        <Download className="w-4 h-4 mr-2" /> Download Excel
+      </Button>
+    </>
+  );
 
   return (
     <div className="min-h-screen bg-slate-50/50">
@@ -204,117 +196,14 @@ const RegistrationPage: React.FC = () => {
              </div>
           </div>
 
-          {/* Leads Card */}
-          <div className={cn(
-            "bg-white rounded-[32px] shadow-sm border transition-all duration-500 p-6 relative",
-            isReviewMode ? "border-orange-200 ring-4 ring-orange-50" : "border-gray-100"
-          )}>
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-              <div className="flex items-center gap-4">
-                <h2 className={cn(
-                  "text-3xl font-black tracking-tight whitespace-nowrap transition-colors",
-                  isReviewMode ? "text-orange-600" : "text-[#1a1a1a]"
-                )}>
-                  {isReviewMode ? 'Pending Registrations' : 'Registered Leads'}
-                </h2>
-              </div>
-              
-              <div className="flex flex-1 max-w-2xl relative group">
-                <img 
-                  src={catImage} 
-                  alt="Cat" 
-                  className="absolute -left-28 -top-14 w-32 h-32 object-contain drop-shadow-xl select-none pointer-events-none z-10" 
-                />
-                <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-[#4A1D59] transition-colors" />
-                <Input 
-                  placeholder="Search by Lead Name, Lead ID..." 
-                  className="pl-14 h-14 bg-slate-50/80 border-none rounded-[20px] text-base font-medium placeholder:text-gray-400 focus-visible:ring-2 focus-visible:ring-purple-100 transition-all"
-                />
-              </div>
-            </div>
-
-            {/* Advanced Actions Bar */}
-            <div className="flex items-center justify-end gap-3 mb-6">
-              <RegistrationColumnModifier />
-              <RegistrationFilterPanel />
-              <Button className="h-11 rounded-[16px] text-xs font-black text-[#4A1D59] border border-purple-100 bg-[#FBF2FF] px-6 hover:bg-purple-100 transition-colors shadow-sm">
-                <Download className="w-4 h-4 mr-2" /> Download Excel
-              </Button>
-            </div>
-
-            {/* Table */}
-            <div className="overflow-x-auto rounded-[24px] megaplex-scrollbar pb-2">
-              <table className="w-full border-separate border-spacing-0">
-                <thead>
-                  <tr className={cn(
-                    "text-[10px] font-black uppercase tracking-widest whitespace-nowrap transition-colors",
-                    isReviewMode ? "bg-orange-50/80 text-orange-700" : "bg-[#FBF2FF]/80 text-[#4A1D59]"
-                  )}>
-                    <th className="py-3 px-4 text-left border-b border-orange-100">Sr. no</th>
-                    <th className="py-3 px-4 text-left border-b border-orange-100">Client Name</th>
-                    <th className="py-3 px-4 text-left border-b border-orange-100">Contact Number</th>
-                    
-                    {isReviewMode ? (
-                      <>
-                        <th className="py-3 px-4 text-left border-b border-orange-100">Requirement</th>
-                        <th className="py-3 px-4 text-left border-b border-orange-100">Budget</th>
-                        <th className="py-3 px-4 text-left border-b border-orange-100">Remarks</th>
-                      </>
-                    ) : (
-                      <>
-                        <th className="py-3 px-4 text-left border-b border-purple-50">Booking Date</th>
-                        <th className="py-3 px-4 text-left border-b border-purple-50">Reg Date</th>
-                        <th className="py-3 px-4 text-left border-b border-purple-50">Reg. Timeline</th>
-                      </>
-                    )}
-                    
-                    <th className="py-3 px-4 text-left border-b border-orange-100">Revisit Date</th>
-                    <th className="py-3 px-4 text-left border-b border-orange-100">Revisit Count</th>
-                    <th className="py-3 px-4 text-left border-b border-orange-100">Last Visit Date</th>
-                    <th className="py-3 px-4 text-left border-b border-orange-100">Registration Status</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-50">
-                  {[...Array(10)].map((_, i) => {
-                    const item = isReviewMode ? (pendingLeads[0] as any) : (registeredLeads[0] as any);
-                    return (
-                      <tr key={i} className="group hover:bg-slate-50/50 transition-all whitespace-nowrap">
-                        <td className="py-4 px-4 text-[11px] font-bold text-gray-400">{isReviewMode ? item.sr : item.sr}</td>
-                        <td className="py-4 px-4 text-xs font-black text-[#1a1a1a]">{item.client}</td>
-                        <td className="py-4 px-4 text-xs font-bold text-gray-500">{item.contact}</td>
-                        
-                        {isReviewMode ? (
-                          <>
-                            <td className="py-4 px-4 text-xs font-bold text-[#4A1D59]">{item.requirement}</td>
-                            <td className="py-4 px-4 text-xs font-black text-orange-600">{item.budget}</td>
-                            <td className="py-4 px-4 text-xs font-bold text-gray-500">{item.remarks}</td>
-                          </>
-                        ) : (
-                          <>
-                            <td className="py-4 px-4 text-xs font-bold text-gray-700">{item.bookingDate}</td>
-                            <td className="py-4 px-4 text-xs font-bold text-gray-700">{item.regDate}</td>
-                            <td className="py-4 px-4 text-xs font-bold text-[#4A1D59]">{item.timeline}</td>
-                          </>
-                        )}
-                        
-                        <td className="py-4 px-4 text-xs font-bold text-gray-700">{item.revisitDate}</td>
-                        <td className="py-4 px-4 text-xs font-bold text-gray-700 text-center">{item.revisitCount}</td>
-                        <td className="py-4 px-4 text-xs font-bold text-gray-700">{item.lastVisit}</td>
-                        <td className="py-4 px-4">
-                           <Badge className={cn(
-                             "px-4 py-1 rounded-full text-[9px] font-black uppercase tracking-wider",
-                             item.status === 'Registered' ? "bg-green-100 text-green-600 border-green-200" : "bg-orange-100 text-orange-600 border-orange-200"
-                           )}>
-                              {item.status}
-                           </Badge>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </div>
+          {/* Table using SalesTable */}
+          <SalesTable
+            title={isReviewMode ? 'Pending Registrations' : 'Registered Leads'}
+            columns={columns}
+            data={tableData}
+            headerActions={headerActions}
+            tableHeaderClassName={isReviewMode ? "bg-orange-50/80 text-orange-700" : "bg-[#FBF2FF]/80 text-[#4A1D59]"}
+          />
         </main>
       </div>
     </div>

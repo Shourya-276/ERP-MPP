@@ -4,30 +4,22 @@ import { useAuth } from '@/contexts/AuthContext';
 import DashboardHeader from '@/components/dashboard/DashboardHeader';
 import SalesSidebar from '@/components/dashboard/sales/SalesSidebar';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Badge } from '@/components/ui/badge';
 import { 
-  Search, 
   Download, 
-  Edit2, 
-  Eye, 
-  History, 
-  Phone, 
-  Trash2,
   TrendingUp,
   TrendingDown,
-  MessageCircle,
   Calendar,
   CheckCircle2,
   XCircle,
-  RotateCcw,
-  FileText
+  RotateCcw
 } from 'lucide-react';
-import catImage from '@/assets/cat.png';
 import LeadPreviewPanel from '@/components/dashboard/sales/LeadPreviewPanel';
 import CostSheetForm from '@/components/dashboard/sales/CostSheetForm';
-import SiteVisitFilterDropdown from '@/components/dashboard/sales/SiteVisitFilterDropdown';
+import LeadsFilterDropdown from '@/components/dashboard/sales/LeadsFilterPanel';
 import RevisitColumnModifier from '@/components/dashboard/sales/RevisitColumnModifier';
+import SalesTable from '@/components/dashboard/sales/table/SalesTable';
+import getRevisitColumns from '@/components/dashboard/sales/columns/revisitColumns.tsx';
+import createLeadActions from '@/components/dashboard/sales/actions/leadActions';
 
 const RevisitStatCard = ({ label, value, trend, icon, bgGradient, borderTopColor, iconBg }: any) => (
   <div 
@@ -57,10 +49,13 @@ const RevisitStatCard = ({ label, value, trend, icon, bgGradient, borderTopColor
 
 const RevisitPage: React.FC = () => {
   const { isAuthenticated } = useAuth();
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('All Revisit');
   const [activeFilterTab, setActiveFilterTab] = useState('All');
   const [selectedLead, setSelectedLead] = useState<any>(null);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
+  const [previewTab, setPreviewTab] = useState<string>('Overview');
+  const [openChatView, setOpenChatView] = useState<boolean>(false);
   const [isCostSheetOpen, setIsCostSheetOpen] = useState(false);
 
   if (!isAuthenticated) return <Navigate to="/" replace />;
@@ -73,16 +68,79 @@ const RevisitPage: React.FC = () => {
     { id: '#13123', name: 'Rahul Sharma', contact: '******2413', requirement: '1 BHK, 2 BHK', budget: '₹90L - ₹1.5 Cr', revisitDate: '13/12/25', count: '1', lastVisit: '1/12/25', status: 'Ready To Revisit' },
   ];
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'Hot': return 'bg-[#FF6B6B]';
-      case 'Warm': return 'bg-[#FFB347]';
-      case 'Cold': return 'bg-[#89CFF0]';
-      case 'Lost': return 'bg-[#C0C0C0]';
-      case 'Ready To Revisit': return 'bg-[#4CAF50]';
-      default: return 'bg-gray-100';
-    }
+  const handleRowClick = (rev: any) => {
+    setSelectedLead(rev);
+    setIsPreviewOpen(true);
   };
+
+  const handleOpenCostSheet = (rev: any) => {
+    setSelectedLead(rev);
+    setIsCostSheetOpen(true);
+  };
+
+  const revisitColumns = getRevisitColumns(handleOpenCostSheet);
+
+  const revisitActions = createLeadActions({
+    onEdit: (lead) => navigate(`/sales/leads/edit/${lead.id.replace('#', '')}`),
+    onNotes: (lead) => {
+      setSelectedLead(lead);
+      setPreviewTab('Notes');
+      setOpenChatView(false);
+      setIsPreviewOpen(true);
+    },
+    onHistory: (lead) => {
+      setSelectedLead(lead);
+      setPreviewTab('History');
+      setOpenChatView(false);
+      setIsPreviewOpen(true);
+    },
+    onWhatsapp: (lead) => {
+      setSelectedLead(lead);
+      setPreviewTab('Overview');
+      setOpenChatView(true);
+      setIsPreviewOpen(true);
+    },
+    onCall: (lead) => {
+      setSelectedLead(lead);
+    },
+  });
+
+  const headerActions = (
+    <>
+      <RevisitColumnModifier />
+      <LeadsFilterDropdown />
+      <Button className="h-11 rounded-[16px] text-xs font-black text-[#4A1D59] border border-purple-100 bg-[#FBF2FF] px-6 hover:bg-purple-100 transition-colors">
+        <Download className="w-4 h-4 mr-2" /> Download Excel
+      </Button>
+    </>
+  );
+
+  const filterTabs = (
+    <div className="flex items-center gap-4 overflow-x-auto no-scrollbar py-2">
+      {['All', 'Hot/Prospect', 'Warm/Interested', 'Cold/Followup', 'Lost/Dead', 'Ready To Revisit'].map(tab => (
+        <button
+          key={tab}
+          onClick={() => setActiveFilterTab(tab)}
+          className={`px-4 py-3 text-[13px] font-black whitespace-nowrap transition-all flex flex-col items-center gap-1.5 ${activeFilterTab === tab ? 'text-[#371D45]' : 'text-[#B29AC0] hover:text-[#371D45]'}`}
+        >
+          <span>{tab}</span>
+          <div 
+            className={`h-1.5 rounded-full transition-all duration-300 ${activeFilterTab === tab ? 'w-full opacity-100' : 'w-0 opacity-0'}`}
+            style={{ 
+              background: tab === 'All' 
+                ? 'linear-gradient(90deg, #D00000 5.29%, #F9EF30 25%, #7ACFFA 50%, #939393 75%, #1D9825 100%)' 
+                : tab === 'Hot/Prospect' ? '#D00000'
+                : tab === 'Warm/Interested' ? '#F98030'
+                : tab === 'Cold/Followup' ? '#7ACFFA'
+                : tab === 'Lost/Dead' ? '#939393'
+                : tab === 'Ready To Revisit' ? '#1D9825'
+                : '#4A1D59'
+            }}
+          />
+        </button>
+      ))}
+    </div>
+  );
 
   return (
     <div className="min-h-screen bg-slate-50/50">
@@ -156,156 +214,35 @@ const RevisitPage: React.FC = () => {
             />
           </div>
 
-          {/* Revisit Table Card */}
-          <div className="bg-white rounded-[32px] shadow-sm border border-gray-100 p-6 relative">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-              <div className="flex items-center gap-4">
-                <h2 className="text-3xl font-black text-[#1a1a1a] tracking-tight">Revisit Table</h2>
-              </div>
-              
-              <div className="flex flex-1 max-w-2xl relative group">
-                <img 
-                  src={catImage} 
-                  alt="Cat" 
-                  className="absolute -left-28 -top-14 w-32 h-32 object-contain drop-shadow-xl select-none pointer-events-none z-10" 
-                />
-                <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-[#4A1D59] transition-colors" />
-                <Input 
-                  placeholder="Search by Lead Name, Lead ID..." 
-                  className="pl-14 h-14 bg-slate-50/80 border-none rounded-[20px] text-base font-medium placeholder:text-gray-400 focus-visible:ring-2 focus-visible:ring-purple-100 transition-all"
-                />
-              </div>
-            </div>
-
-            {/* Filter Tabs & Advanced Actions */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4 border-b border-gray-100 pb-3">
-              <div className="flex items-center gap-4 overflow-x-auto no-scrollbar py-2">
-                {['All', 'Hot/Prospect', 'Warm/Interested', 'Cold/Followup', 'Lost/Dead', 'Ready To Revisit'].map(tab => (
-                  <button
-                    key={tab}
-                    onClick={() => setActiveFilterTab(tab)}
-                    className={`px-4 py-3 text-[13px] font-black whitespace-nowrap transition-all flex flex-col items-center gap-1.5 ${activeFilterTab === tab ? 'text-[#371D45]' : 'text-[#B29AC0] hover:text-[#371D45]'}`}
-                  >
-                    <span>{tab}</span>
-                    <div 
-                      className={`h-1.5 rounded-full transition-all duration-300 ${activeFilterTab === tab ? 'w-full opacity-100' : 'w-0 opacity-0'}`}
-                      style={{ 
-                        background: tab === 'All' 
-                          ? 'linear-gradient(90deg, #D00000 5.29%, #F9EF30 25%, #7ACFFA 50%, #939393 75%, #1D9825 100%)' 
-                          : tab === 'Hot/Prospect' ? '#D00000'
-                          : tab === 'Warm/Interested' ? '#F98030'
-                          : tab === 'Cold/Followup' ? '#7ACFFA'
-                          : tab === 'Lost/Dead' ? '#939393'
-                          : tab === 'Ready To Revisit' ? '#1D9825'
-                          : '#4A1D59'
-                      }}
-                    />
-                  </button>
-                ))}
-              </div>
-
-              <div className="flex items-center gap-3">
-                <RevisitColumnModifier />
-                <SiteVisitFilterDropdown />
-                <Button className="h-11 rounded-[16px] text-xs font-black text-[#4A1D59] border border-purple-100 bg-[#FBF2FF] px-6 hover:bg-purple-100 transition-colors">
-                  <Download className="w-4 h-4 mr-2" /> Download Excel
-                </Button>
-              </div>
-            </div>
-
-            {/* Table */}
-            <div className="overflow-x-auto rounded-[24px]">
-              <table className="w-full border-separate border-spacing-0">
-                <thead>
-                  <tr className="bg-[#FBF2FF]/80 text-[#4A1D59] text-[11px] font-black uppercase tracking-widest">
-                    <th className="py-3 px-6 text-left border-b border-purple-50">Sr. no</th>
-                    <th className="py-3 px-6 text-left border-b border-purple-50">Client Name</th>
-                    <th className="py-3 px-6 text-left border-b border-purple-50">Contact Number</th>
-                    <th className="py-3 px-6 text-left border-b border-purple-50">Requirement</th>
-                    <th className="py-3 px-6 text-left border-b border-purple-50">Budget</th>
-                    <th className="py-3 px-6 text-left border-b border-purple-50">Revisit Date</th>
-                    <th className="py-3 px-6 text-center border-b border-purple-50">Revisit Count</th>
-                    <th className="py-3 px-6 text-center border-b border-purple-50">Last Visit Date</th>
-                    <th className="py-3 px-6 text-center border-b border-purple-50">Status</th>
-                    <th className="py-3 px-6 text-center border-b border-purple-50">Cost sheet</th>
-                    <th className="py-3 px-6 text-center border-b border-purple-50">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-50">
-                  {[...Array(10)].map((_, i) => {
-                    const rev = revisits[i % revisits.length];
-                    return (
-                      <tr key={i} className="group hover:bg-slate-50/50 transition-all">
-                        <td className="py-3 px-6 text-[11px] font-bold text-gray-400">{rev.id}</td>
-                        <td className="py-3 px-6">
-                          <button 
-                            onClick={() => {
-                              setSelectedLead(rev);
-                              setIsPreviewOpen(true);
-                            }}
-                            className="text-sm font-black text-gray-900 hover:text-purple-600 transition-colors text-left"
-                          >
-                            {rev.name}
-                          </button>
-                        </td>
-                        <td className="py-3 px-6 text-xs font-bold text-gray-600">{rev.contact}</td>
-                        <td className="py-3 px-6 text-xs font-bold text-[#371D45]/80">{rev.requirement}</td>
-                        <td className="py-3 px-6 text-xs font-bold text-[#371D45]/80">{rev.budget}</td>
-                        <td className="py-3 px-6 text-xs font-bold text-gray-500">{rev.revisitDate}</td>
-                        <td className="py-3 px-6 text-center text-xs font-bold text-gray-500">{rev.count}</td>
-                        <td className="py-3 px-6 text-center text-xs font-bold text-gray-500">{rev.lastVisit}</td>
-                        <td className="py-3 px-6">
-                          <div className="flex justify-center">
-                            <Badge className={`${getStatusColor(rev.status)} text-white px-5 py-1 rounded-[12px] text-[10px] font-black uppercase tracking-wider border-none shadow-sm w-[130px] justify-center`}>
-                              {rev.status}
-                            </Badge>
-                          </div>
-                        </td>
-                        <td className="py-3 px-6">
-                          <div className="flex items-center justify-center gap-2">
-                             <Button 
-                                onClick={() => {
-                                  setSelectedLead(rev);
-                                  setIsCostSheetOpen(true);
-                                }}
-                                className="h-8 rounded-lg bg-[#5C3471] hover:bg-[#4A295C] text-white text-[10px] font-black uppercase px-3 shadow-md active:scale-95 transition-all"
-                             >
-                                Create Cost Sheet
-                             </Button>
-                             <button className="p-1.5 hover:bg-slate-100 rounded-lg text-gray-400 transition-colors"><Eye className="w-4 h-4" /></button>
-                             <button className="p-1.5 hover:bg-slate-100 rounded-lg text-gray-400 transition-colors"><Download className="w-4 h-4" /></button>
-                          </div>
-                        </td>
-                        <td className="py-3 px-6 text-center">
-                          <div className="flex items-center justify-center gap-1.5 transition-all">
-                            <button className="p-1.5 hover:bg-blue-50 rounded-xl text-blue-400 hover:text-blue-600 transition-all shadow-sm bg-white border border-gray-50" title="Edit"><Edit2 className="w-4 h-4" /></button>
-                            <button className="p-1.5 hover:bg-green-50 rounded-xl text-green-400 hover:text-green-600 transition-all shadow-sm bg-white border border-gray-50" title="View"><Eye className="w-4 h-4" /></button>
-                            <button className="p-1.5 hover:bg-amber-50 rounded-xl text-amber-400 hover:text-amber-600 transition-all shadow-sm bg-white border border-gray-50" title="History"><History className="w-4 h-4" /></button>
-                            <button className="p-1.5 hover:bg-green-50 rounded-xl text-green-500 hover:text-green-700 transition-all shadow-sm bg-white border border-gray-50" title="WhatsApp"><MessageCircle className="w-4 h-4" /></button>
-                            <button className="p-1.5 hover:bg-blue-50 rounded-xl text-blue-500 hover:text-blue-700 transition-all shadow-sm bg-white border border-gray-50" title="Call"><Phone className="w-4 h-4" /></button>
-                            <button className="p-1.5 hover:bg-red-50 rounded-xl text-red-400 hover:text-red-600 transition-all shadow-sm bg-white border border-gray-50" title="Delete"><Trash2 className="w-4 h-4" /></button>
-                          </div>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </div>
+          {/* Table using SalesTable */}
+          <SalesTable
+            title="Revisit Table"
+            columns={revisitColumns}
+            actions={revisitActions}
+            data={revisits}
+            onRowClick={handleRowClick}
+            headerActions={headerActions}
+            filterTabs={filterTabs}
+          />
         </main>
       </div>
 
       <LeadPreviewPanel 
         isOpen={isPreviewOpen} 
-        onClose={() => setIsPreviewOpen(false)} 
+        onClose={() => { 
+          setIsPreviewOpen(false); 
+          setPreviewTab('Overview'); 
+          setOpenChatView(false);
+        }} 
         lead={selectedLead} 
+        defaultTab={previewTab}
+        openChatView={openChatView}
       />
 
-      <CostSheetForm 
-        isOpen={isCostSheetOpen} 
-        onClose={() => setIsCostSheetOpen(false)} 
-        lead={selectedLead} 
+      <CostSheetForm
+        isOpen={isCostSheetOpen}
+        onClose={() => setIsCostSheetOpen(false)}
+        lead={selectedLead}
       />
     </div>
   );

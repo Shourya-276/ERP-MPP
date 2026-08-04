@@ -4,9 +4,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import DashboardHeader from '@/components/dashboard/DashboardHeader';
 import SalesSidebar from '@/components/dashboard/sales/SalesSidebar';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { 
-  Search, 
   Download, 
   TrendingUp, 
   TrendingDown, 
@@ -16,9 +14,9 @@ import {
   XCircle,
   Filter
 } from 'lucide-react';
-import catImage from '@/assets/cat.png';
 import CancellationColumnModifier from '@/components/dashboard/sales/CancellationColumnModifier';
-import SiteVisitFilterDropdown from '@/components/dashboard/sales/SiteVisitFilterDropdown';
+import SalesTable from '@/components/dashboard/sales/table/SalesTable';
+import cancellationColumns, { CancellationItem } from '@/components/dashboard/sales/columns/cancellationColumns';
 
 const StatCard = ({ label, value, trend, icon, bgGradient, borderTopColor, iconBg }: any) => (
   <div 
@@ -51,7 +49,7 @@ const CancellationPage: React.FC = () => {
   
   if (!isAuthenticated) return <Navigate to="/" replace />;
   
-  const leads = [
+  const leads: CancellationItem[] = [
     { 
       sr: '1', 
       customer: 'Dattatray Raut', 
@@ -64,6 +62,20 @@ const CancellationPage: React.FC = () => {
       reason: 'Not Interested'
     },
   ];
+
+  const tableData = [...Array(10)].map(() => leads[0]);
+
+  const headerActions = (
+    <>
+      <CancellationColumnModifier />
+      <Button variant="outline" className="h-11 rounded-[16px] text-xs font-black text-gray-600 border-gray-100 px-5 bg-white hover:bg-slate-50 shadow-sm transition-all flex items-center gap-2">
+        <Filter className="w-4 h-4 text-[#4A1D59]" /> Filter
+      </Button>
+      <Button className="h-11 rounded-[16px] text-xs font-black text-[#4A1D59] border border-purple-100 bg-[#FBF2FF] px-6 hover:bg-purple-100 transition-colors shadow-sm">
+        <Download className="w-4 h-4 mr-2" /> Download Excel
+      </Button>
+    </>
+  );
 
   return (
     <div className="min-h-screen bg-slate-50/50">
@@ -120,75 +132,13 @@ const CancellationPage: React.FC = () => {
             />
           </div>
 
-          {/* Cancelled Leads Card */}
-          <div className="bg-white rounded-[32px] shadow-sm border border-gray-100 p-6 relative">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-              <div className="flex items-center gap-4">
-                <h2 className="text-3xl font-black text-[#1a1a1a] tracking-tight whitespace-nowrap">Cancelled Leads</h2>
-              </div>
-              
-              <div className="flex flex-1 max-w-2xl relative group">
-                <img 
-                  src={catImage} 
-                  alt="Cat" 
-                  className="absolute -left-28 -top-14 w-32 h-32 object-contain drop-shadow-xl select-none pointer-events-none z-10" 
-                />
-                <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-[#4A1D59] transition-colors" />
-                <Input 
-                  placeholder="Search by Lead Name, Lead ID..." 
-                  className="pl-14 h-14 bg-slate-50/80 border-none rounded-[20px] text-base font-medium placeholder:text-gray-400 focus-visible:ring-2 focus-visible:ring-purple-100 transition-all"
-                />
-              </div>
-            </div>
-
-            {/* Advanced Actions Bar */}
-            <div className="flex items-center justify-end gap-3 mb-6">
-              <CancellationColumnModifier />
-              <Button variant="outline" className="h-11 rounded-[16px] text-xs font-black text-gray-600 border-gray-100 px-5 bg-white hover:bg-slate-50 shadow-sm transition-all flex items-center gap-2">
-                <Filter className="w-4 h-4 text-[#4A1D59]" /> Filter
-              </Button>
-              <Button className="h-11 rounded-[16px] text-xs font-black text-[#4A1D59] border border-purple-100 bg-[#FBF2FF] px-6 hover:bg-purple-100 transition-colors shadow-sm">
-                <Download className="w-4 h-4 mr-2" /> Download Excel
-              </Button>
-            </div>
-
-            {/* Table */}
-            <div className="overflow-x-auto rounded-[24px] megaplex-scrollbar pb-2">
-              <table className="w-full border-separate border-spacing-0">
-                <thead>
-                  <tr className="bg-[#FBF2FF]/80 text-[#4A1D59] text-[10px] font-black uppercase tracking-widest whitespace-nowrap">
-                    <th className="py-3 px-4 text-left border-b border-purple-50">Sr. no</th>
-                    <th className="py-3 px-4 text-left border-b border-purple-50">Customer Name</th>
-                    <th className="py-3 px-4 text-left border-b border-purple-50">Contact No</th>
-                    <th className="py-3 px-4 text-left border-b border-purple-50">Wing</th>
-                    <th className="py-3 px-4 text-left border-b border-purple-50">Floor</th>
-                    <th className="py-3 px-4 text-left border-b border-purple-50">Unit No</th>
-                    <th className="py-3 px-4 text-left border-b border-purple-50">Agreement Value</th>
-                    <th className="py-3 px-4 text-left border-b border-purple-50">All Inclusive</th>
-                    <th className="py-3 px-4 text-left border-b border-purple-50">Reason for Cancellation</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-50">
-                  {[...Array(10)].map((_, i) => {
-                    const item = leads[0];
-                    return (
-                      <tr key={i} className="group hover:bg-slate-50/50 transition-all whitespace-nowrap">
-                        <td className="py-4 px-4 text-[11px] font-bold text-gray-400">{i + 1}</td>
-                        <td className="py-4 px-4 text-xs font-black text-[#1a1a1a]">{item.customer}</td>
-                        <td className="py-4 px-4 text-xs font-bold text-gray-500">{item.contact}</td>
-                        <td className="py-4 px-4 text-xs font-bold text-gray-700">{item.wing}</td>
-                        <td className="py-4 px-4 text-xs font-bold text-gray-700">{item.floor}</td>
-                        <td className="py-4 px-4 text-xs font-black text-[#4A1D59]">{item.unit}</td>
-                        <td className="py-4 px-4 text-xs font-bold text-gray-700">{item.agreementValue}</td>
-                        <td className="py-4 px-4 text-xs font-bold text-gray-700">{item.allInclusive}</td>
-                        <td className="py-4 px-4 text-xs font-bold text-gray-500">{item.reason}</td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </div>
+          {/* Table using SalesTable */}
+          <SalesTable
+            title="Cancelled Leads"
+            columns={cancellationColumns}
+            data={tableData}
+            headerActions={headerActions}
+          />
         </main>
       </div>
     </div>
