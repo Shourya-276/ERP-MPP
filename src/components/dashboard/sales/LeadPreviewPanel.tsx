@@ -43,12 +43,56 @@ import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
+export type LeadSourceContext =
+  | 'leads'
+  | 'sitevisit'
+  | 'revisit'
+  | 'booking'
+  | 'payment'
+  | 'registration'
+  | 'cancellation'
+  | 'salesreport'
+  | 'inventory';
+
+/** Ordered list of pipeline section keys */
+const SECTION_ORDER = ['enquiry', 'visit', 'revisit', 'booking', 'payment', 'registration', 'cancellation'] as const;
+
+/** How many sections (from the start of SECTION_ORDER) are visible for each context */
+const CONTEXT_DEPTH: Record<LeadSourceContext, number> = {
+  leads:        1, // enquiry only
+  sitevisit:    2, // enquiry + visit
+  revisit:      3, // enquiry + visit + revisit
+  booking:      4, // ... + booking
+  payment:      5, // ... + payment
+  registration: 6, // ... + registration
+  cancellation: 7, // all
+  salesreport:  7, // all (sales report shows full history)
+  inventory:    7, // all
+};
+
+export const getDefaultOpenSection = (context: LeadSourceContext): string => {
+  switch (context) {
+    case 'leads': return 'enquiry';
+    case 'sitevisit': return 'visit';
+    case 'revisit': return 'revisit';
+    case 'booking':
+    case 'salesreport':
+    case 'inventory':
+      return 'booking';
+    case 'payment': return 'payment';
+    case 'registration': return 'registration';
+    case 'cancellation': return 'cancellation';
+    default: return 'enquiry';
+  }
+};
+
 interface LeadPreviewPanelProps {
   isOpen: boolean;
   onClose: () => void;
   lead: any;
   defaultTab?: string;
   openChatView?: boolean;
+  sourceContext?: LeadSourceContext;
 }
 
 const FieldItem = ({ label, value }: { label: string; value: any }) => (
@@ -102,12 +146,16 @@ const NoteCard = ({ author, content, time }: any) => (
   </div>
 );
 
-const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, lead, defaultTab, openChatView = false }) => {
+const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, lead, defaultTab, openChatView = false, sourceContext = 'leads' }) => {
   const navigate = useNavigate();
   const [activeMiniTab, setActiveMiniTab] = useState('Overview');
   const [historyFilter, setHistoryFilter] = useState('All');
   const [isChatView, setIsChatView] = useState(false);
   const [chatTarget, setChatTarget] = useState('Lead');
+
+  // Compute which sections are visible based on source context
+  const depth = CONTEXT_DEPTH[sourceContext] ?? CONTEXT_DEPTH.leads;
+  const visibleSections = new Set(SECTION_ORDER.slice(0, depth));
 
   // Accordion Section States (Multiple can stay open, Lead Enquiry Info open by default)
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
@@ -127,12 +175,22 @@ const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, le
     }));
   };
 
-  // Reset activeMiniTab when panel opens based on defaultTab
+  // Reset activeMiniTab and openSections when panel opens based on defaultTab and sourceContext
   useEffect(() => {
     if (isOpen) {
       setActiveMiniTab(defaultTab ?? 'Overview');
+      const defaultSec = getDefaultOpenSection(sourceContext);
+      setOpenSections({
+        enquiry: defaultSec === 'enquiry',
+        visit: defaultSec === 'visit',
+        revisit: defaultSec === 'revisit',
+        booking: defaultSec === 'booking',
+        payment: defaultSec === 'payment',
+        registration: defaultSec === 'registration',
+        cancellation: defaultSec === 'cancellation',
+      });
     }
-  }, [isOpen, defaultTab]);
+  }, [isOpen, defaultTab, sourceContext]);
 
   // Synchronize isChatView when panel opens or openChatView prop changes
   useEffect(() => {
@@ -230,7 +288,7 @@ const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, le
               { icon: Edit2, color: 'text-blue-500 hover:bg-blue-50', title: 'Edit Lead', onClick: () => navigate(`/sales/leads/edit/${leadRawId}`) },
               { icon: FaWhatsapp, color: 'text-emerald-600 hover:bg-emerald-50', title: 'WhatsApp', onClick: () => setIsChatView(true) },
               { icon: Phone, color: 'text-blue-600 hover:bg-blue-50', title: 'Call', onClick: () => {} },
-              { icon: Maximize2, color: 'text-purple-600 hover:bg-purple-50', title: 'Expand Full Page', onClick: () => navigate(`/sales/leads/${leadRawId}/overview`) },
+              { icon: Maximize2, color: 'text-purple-600 hover:bg-purple-50', title: 'Expand Full Page', onClick: () => navigate(`/sales/leads/${leadRawId}/overview`, { state: { sourceContext } }) },
             ].map((action, i) => (
               <button 
                 key={i} 
@@ -416,6 +474,7 @@ const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, le
                     <div className="space-y-3.5 pt-2">
                       
                       {/* 1. Lead Enquiry Info Card */}
+                      {visibleSections.has('enquiry') && (
                       <div className="bg-[#FBF5FF] border border-purple-100/80 rounded-2xl overflow-hidden transition-all duration-300">
                         <div 
                           onClick={() => toggleSection('enquiry')}
@@ -432,7 +491,7 @@ const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, le
                             <button
                               onClick={(e) => {
                                 e.stopPropagation();
-                                navigate(`/sales/leads/${leadRawId}/enquiry`);
+                                navigate(`/sales/leads/${leadRawId}/enquiry`, { state: { sourceContext } });
                               }}
                               className="text-purple-400 hover:text-purple-700 transition-colors p-1"
                               title="Open full page"
@@ -531,8 +590,10 @@ const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, le
                           </div>
                         )}
                       </div>
+                      )}
 
                       {/* 2. Visit Card */}
+                      {visibleSections.has('visit') && (
                       <div className="bg-[#FBF5FF] border border-purple-100/80 rounded-2xl overflow-hidden transition-all duration-300">
                         <div 
                           onClick={() => toggleSection('visit')}
@@ -549,7 +610,7 @@ const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, le
                             <button
                               onClick={(e) => {
                                 e.stopPropagation();
-                                navigate(`/sales/leads/${leadRawId}/visit`);
+                                navigate(`/sales/leads/${leadRawId}/visit`, { state: { sourceContext } });
                               }}
                               className="text-purple-400 hover:text-purple-700 transition-colors p-1"
                               title="Open full page"
@@ -577,8 +638,10 @@ const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, le
                           </div>
                         )}
                       </div>
+                      )}
 
                       {/* 3. Revisit Card */}
+                      {visibleSections.has('revisit') && (
                       <div className="bg-[#FBF5FF] border border-purple-100/80 rounded-2xl overflow-hidden transition-all duration-300">
                         <div 
                           onClick={() => toggleSection('revisit')}
@@ -595,7 +658,7 @@ const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, le
                             <button
                               onClick={(e) => {
                                 e.stopPropagation();
-                                navigate(`/sales/leads/${leadRawId}/revisit`);
+                                navigate(`/sales/leads/${leadRawId}/revisit`, { state: { sourceContext } });
                               }}
                               className="text-purple-400 hover:text-purple-700 transition-colors p-1"
                               title="Open full page"
@@ -620,8 +683,10 @@ const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, le
                           </div>
                         )}
                       </div>
+                      )}
 
                       {/* 4. Booking Card */}
+                      {visibleSections.has('booking') && (
                       <div className="bg-[#FBF5FF] border border-purple-100/80 rounded-2xl overflow-hidden transition-all duration-300">
                         <div 
                           onClick={() => toggleSection('booking')}
@@ -638,7 +703,7 @@ const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, le
                             <button
                               onClick={(e) => {
                                 e.stopPropagation();
-                                navigate(`/sales/leads/${leadRawId}/booking`);
+                                navigate(`/sales/leads/${leadRawId}/booking`, { state: { sourceContext } });
                               }}
                               className="text-purple-400 hover:text-purple-700 transition-colors p-1"
                               title="Open full page"
@@ -676,8 +741,10 @@ const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, le
                           </div>
                         )}
                       </div>
+                      )}
 
                       {/* 5. Payment Card */}
+                      {visibleSections.has('payment') && (
                       <div className="bg-[#FBF5FF] border border-purple-100/80 rounded-2xl overflow-hidden transition-all duration-300">
                         <div 
                           onClick={() => toggleSection('payment')}
@@ -694,7 +761,7 @@ const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, le
                             <button
                               onClick={(e) => {
                                 e.stopPropagation();
-                                navigate(`/sales/leads/${leadRawId}/payment`);
+                                navigate(`/sales/leads/${leadRawId}/payment`, { state: { sourceContext } });
                               }}
                               className="text-purple-400 hover:text-purple-700 transition-colors p-1"
                               title="Open full page"
@@ -718,8 +785,10 @@ const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, le
                           </div>
                         )}
                       </div>
+                      )}
 
                       {/* 6. Registration Card */}
+                      {visibleSections.has('registration') && (
                       <div className="bg-[#FBF5FF] border border-purple-100/80 rounded-2xl overflow-hidden transition-all duration-300">
                         <div 
                           onClick={() => toggleSection('registration')}
@@ -736,7 +805,7 @@ const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, le
                             <button
                               onClick={(e) => {
                                 e.stopPropagation();
-                                navigate(`/sales/leads/${leadRawId}/registration`);
+                                navigate(`/sales/leads/${leadRawId}/registration`, { state: { sourceContext } });
                               }}
                               className="text-purple-400 hover:text-purple-700 transition-colors p-1"
                               title="Open full page"
@@ -759,8 +828,10 @@ const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, le
                           </div>
                         )}
                       </div>
+                      )}
 
                       {/* 7. Cancellation Card (Red Themed Card) */}
+                      {visibleSections.has('cancellation') && (
                       <div className="bg-[#FFF4F4] border border-red-200/80 rounded-2xl overflow-hidden transition-all duration-300">
                         <div 
                           onClick={() => toggleSection('cancellation')}
@@ -777,7 +848,7 @@ const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, le
                             <button
                               onClick={(e) => {
                                 e.stopPropagation();
-                                navigate(`/sales/leads/${leadRawId}/cancellation`);
+                                navigate(`/sales/leads/${leadRawId}/cancellation`, { state: { sourceContext } });
                               }}
                               className="text-red-400 hover:text-red-700 transition-colors p-1"
                               title="Open full page"
@@ -811,6 +882,7 @@ const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, le
                           </div>
                         )}
                       </div>
+                      )}
 
                     </div>
 

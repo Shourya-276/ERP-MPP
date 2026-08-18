@@ -361,6 +361,7 @@ const SiteVisitPage: React.FC = () => {
         lead={selectedLead}
         defaultTab={previewTab}
         openChatView={openChatView}
+        sourceContext="sitevisit"
       />
 
     </div>

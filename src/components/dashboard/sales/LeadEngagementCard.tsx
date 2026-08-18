@@ -57,7 +57,33 @@ const LeadEngagementCard: React.FC = () => {
         <h3 className="text-base font-bold text-foreground">Lead Engagement</h3>
       </div>
 
-      <div className="space-y-3">
+      {/* Mobile view: 3 horizontal pill boxes matching reference screenshot */}
+      <div className="grid grid-cols-3 gap-2 md:hidden">
+        <div className="rounded-xl p-2 bg-gradient-to-b from-[#FFF5F5] to-white border-t border-[#FFCCCB] flex flex-col justify-between">
+          <span className="text-[11px] font-bold text-red-600">0-3 Calls</span>
+          <div className="flex items-center justify-between mt-1">
+            <span className="text-base font-extrabold text-gray-900">18</span>
+            <ChevronRight className="w-3.5 h-3.5 text-red-500" />
+          </div>
+        </div>
+        <div className="rounded-xl p-2 bg-gradient-to-b from-[#FFFBF0] to-white border-t border-[#FFE4B3] flex flex-col justify-between">
+          <span className="text-[11px] font-bold text-amber-600">4-7 Calls</span>
+          <div className="flex items-center justify-between mt-1">
+            <span className="text-base font-extrabold text-gray-900">2</span>
+            <ChevronRight className="w-3.5 h-3.5 text-amber-500" />
+          </div>
+        </div>
+        <div className="rounded-xl p-2 bg-gradient-to-b from-[#F0FDFA] to-white border-t border-[#99F6E4] flex flex-col justify-between">
+          <span className="text-[11px] font-bold text-teal-600">8+ Calls</span>
+          <div className="flex items-center justify-between mt-1">
+            <span className="text-base font-extrabold text-gray-900">32</span>
+            <ChevronRight className="w-3.5 h-3.5 text-teal-500" />
+          </div>
+        </div>
+      </div>
+
+      {/* Desktop view: vertical list */}
+      <div className="hidden md:block space-y-3">
         <EngagementItem
           label="0-3 Calls"
           sublabel="Fresh Leads"

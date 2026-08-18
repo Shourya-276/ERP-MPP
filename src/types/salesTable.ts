@@ -22,6 +22,7 @@ export interface ActionConfig<T = any> {
 
 export interface SalesTableProps<T = any> {
   title?: string;
+  titleClassName?: string;
   columns: ColumnDef<T>[];
   actions?: ActionConfig<T>[];
   data: T[];

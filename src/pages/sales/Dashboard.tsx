@@ -26,31 +26,31 @@ const SalesDashboard: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-muted/30">
+    <div className="min-h-screen bg-[#F8F5FF] md:bg-muted/30">
       <DashboardHeader />
 
-      <div className="flex h-[calc(100vh-64px)] overflow-hidden">
+      <div className="flex h-auto md:h-[calc(100vh-64px)] overflow-y-auto md:overflow-hidden">
         <SalesSidebar />
 
-        <main className="flex-1 p-4 overflow-auto space-y-4">
+        <main className="flex-1 p-2.5 sm:p-3 md:p-4 overflow-x-hidden overflow-y-auto space-y-3 md:space-y-4">
           {/* Top section: Welcome Section (Greeting + Sales Hero + Immediate Updates) + Calendar */}
-          <div className="flex gap-3.5">
+          <div className="flex flex-col md:flex-row gap-3 md:gap-3.5">
             <div className="flex-1 min-w-0">
               <SalesGreetingCard />
             </div>
             {/* Calendar Widget wrapper */}
-            <div className="w-[310px] shrink-0">
-              <CalendarWidget />
+            <div className="w-full md:w-[310px] shrink-0">
+              <CalendarWidget variant="sales" />
             </div>
           </div>
 
-          {/* Stats + Target & Alerts column - side by side */}
-          <div className="flex gap-3.5">
+          {/* Stats + Target & Alerts column */}
+          <div className="flex flex-col md:flex-row gap-3 md:gap-3.5">
             <div className="flex-1 min-w-0">
               <SalesStatCards />
             </div>
-            {/* Achieved Target & Alerts column equal width matching Calendar (310px) */}
-            <div className="w-[310px] shrink-0 flex flex-col gap-3">
+            {/* Achieved Target & Alerts column equal width matching Calendar (310px) on desktop */}
+            <div className="w-full md:w-[310px] shrink-0 flex flex-col gap-3">
               <div className="flex-1">
                 <AchievedTargetCard />
               </div>
@@ -61,8 +61,8 @@ const SalesDashboard: React.FC = () => {
           </div>
 
           {/* Follow Ups, Site Visits, Lead Engagement Container */}
-          <div className="bg-[#C8E1FF80] p-3.5 rounded-[20px]">
-            <div className="grid grid-cols-3 gap-3.5">
+          <div className="bg-[#C8E1FF80] p-2.5 sm:p-3 md:p-3.5 rounded-[20px]">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-3.5">
               <FollowUpsCard />
               <SiteVisitsCard />
               <LeadEngagementCard />
@@ -70,7 +70,7 @@ const SalesDashboard: React.FC = () => {
           </div>
 
           {/* Outcome Tracking Chart */}
-          <div className="bg-[#CDFDD280] p-3.5 rounded-[20px]">
+          <div className="bg-[#CDFDD280] p-2.5 sm:p-3 md:p-3.5 rounded-[20px]">
             <OutcomeTrackingChart />
           </div>
         </main>

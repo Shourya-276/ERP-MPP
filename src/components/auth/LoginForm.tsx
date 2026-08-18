@@ -45,6 +45,10 @@ const LoginForm: React.FC<LoginFormProps> = ({ onToggle }) => {
         navigate('/receptionist');
       } else if (user.role === 'SALES_EXECUTIVE') {
         navigate('/dashboard');
+      } else if (user.role === 'ADMIN') {
+        navigate('/admin/dashboard');
+      } else {
+        navigate('/dashboard');
       }
     }
   }, [user, navigate]);

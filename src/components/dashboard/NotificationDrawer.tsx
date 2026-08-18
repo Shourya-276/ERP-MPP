@@ -164,13 +164,6 @@ const NotificationDrawer: React.FC<NotificationModalProps> = ({ isOpen, onClose 
               today.
             </p>
           </div>
-
-          <button
-            className="w-8 h-8 rounded-full bg-[#E9D4FF] hover:bg-[#DAB2FF] flex items-center justify-center text-[#4A1D59] transition-colors shrink-0 shadow-2xs"
-            title="Filter Settings"
-          >
-            <SlidersHorizontal className="w-3.5 h-3.5" />
-          </button>
         </div>
 
         {/* Tabs: Task List & Announcement */}

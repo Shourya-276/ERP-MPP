@@ -237,6 +237,7 @@ const RevisitPage: React.FC = () => {
         lead={selectedLead} 
         defaultTab={previewTab}
         openChatView={openChatView}
+        sourceContext="revisit"
       />
 
       <CostSheetForm

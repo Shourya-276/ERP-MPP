@@ -1,7 +1,11 @@
 import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-const CalendarWidget: React.FC = () => {
+interface CalendarWidgetProps {
+  variant?: 'default' | 'sales';
+}
+
+const CalendarWidget: React.FC<CalendarWidgetProps> = ({ variant = 'default' }) => {
   const [currentDate, setCurrentDate] = useState(new Date(2025, 11, 1)); // December 2025
   const todayDate = 17; // Highlight 17 as in reference image
 
@@ -70,8 +74,8 @@ const CalendarWidget: React.FC = () => {
     return days;
   };
 
-  return (
-    <div className="bg-white rounded-3xl shadow-2xs border border-purple-100/80 h-[235px] flex flex-col overflow-hidden">
+  const monthCalendarUI = (
+    <div className="bg-white rounded-3xl shadow-2xs border border-purple-100/80 h-full flex flex-col overflow-hidden min-h-[235px]">
       {/* Header */}
       <div
         className="px-3.5 py-2 flex items-center justify-between shrink-0"
@@ -112,6 +116,85 @@ const CalendarWidget: React.FC = () => {
         </div>
       </div>
     </div>
+  );
+
+  if (variant !== 'sales') {
+    return monthCalendarUI;
+  }
+
+  return (
+    <>
+      {/* Mobile View (< md) for Sales Dashboard */}
+      <div className="md:hidden bg-white rounded-2xl p-3 shadow-2xs border border-purple-100/80 space-y-2.5">
+        {/* Header */}
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-1.5">
+            <span className="text-xs font-bold text-gray-900">This Week</span>
+            <span className="text-[10px] text-purple-600 font-semibold bg-purple-50 px-2 py-0.5 rounded-full border border-purple-100">
+              Dec 14 - Dec 20
+            </span>
+          </div>
+          <ChevronRight className="w-4 h-4 text-gray-400 rotate-90" />
+        </div>
+
+        {/* Days of week */}
+        <div className="grid grid-cols-7 gap-1 text-center">
+          {[
+            { day: 'Su', date: 14 },
+            { day: 'Mo', date: 15, active: true },
+            { day: 'Tu', date: 16 },
+            { day: 'We', date: 17 },
+            { day: 'Th', date: 18, hasDot: true },
+            { day: 'Fr', date: 19 },
+            { day: 'Sa', date: 20 },
+          ].map((item) => (
+            <div key={item.date} className="flex flex-col items-center gap-1">
+              <span className="text-[10px] text-gray-400 font-medium">{item.day}</span>
+              <div
+                className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all relative ${
+                  item.active
+                    ? 'bg-[#4A1D59] text-white shadow-xs'
+                    : 'text-gray-700 hover:bg-purple-50'
+                }`}
+              >
+                {item.date}
+                {item.hasDot && !item.active && (
+                  <span className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-purple-600"></span>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Location & Project Details Bar */}
+        <div className="bg-[#FAF5FF] rounded-xl p-2.5 border border-purple-100 flex items-center justify-between text-left gap-2">
+          <div className="flex items-center gap-3 flex-1 overflow-x-auto no-scrollbar">
+            <div>
+              <p className="text-[9px] font-semibold text-gray-400 uppercase">Location</p>
+              <p className="text-xs font-extrabold text-gray-900">Chembur</p>
+            </div>
+            <div className="h-5 w-px bg-purple-200 shrink-0" />
+            <div>
+              <p className="text-[9px] font-semibold text-gray-400 uppercase">Project</p>
+              <p className="text-xs font-extrabold text-gray-900">Swastik</p>
+            </div>
+            <div className="h-5 w-px bg-purple-200 shrink-0" />
+            <div>
+              <p className="text-[9px] font-semibold text-gray-400 uppercase">Project Name</p>
+              <p className="text-xs font-extrabold text-gray-900">Swastik Legacy</p>
+            </div>
+          </div>
+          <div className="w-8 h-8 rounded-xl bg-purple-100/80 flex items-center justify-center shrink-0">
+            <ChevronRight className="w-4 h-4 text-[#4A1D59]" />
+          </div>
+        </div>
+      </div>
+
+      {/* Desktop View (md:) for Sales Dashboard */}
+      <div className="hidden md:block h-[235px]">
+        {monthCalendarUI}
+      </div>
+    </>
   );
 };
 

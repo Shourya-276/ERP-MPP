@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils';
 
 export function SalesTable<T = any>({
   title,
+  titleClassName,
   columns,
   actions,
   data,
@@ -32,6 +33,7 @@ export function SalesTable<T = any>({
     <div className="bg-white rounded-[32px] shadow-sm border border-gray-100 p-6 relative">
       <TableHeader
         title={title}
+        titleClassName={titleClassName}
         searchPlaceholder={searchPlaceholder}
         searchValue={searchValue}
         onSearchChange={onSearchChange}

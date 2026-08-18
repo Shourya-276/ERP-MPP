@@ -40,7 +40,13 @@ const NavItem: React.FC<NavItemProps> = ({ icon, label, isActive, hasSubmenu, on
   </button>
 );
 
-const SalesSidebar: React.FC = () => {
+interface SalesSidebarProps {
+  isMobileDrawer?: boolean;
+  onClose?: () => void;
+  className?: string;
+}
+
+const SalesSidebar: React.FC<SalesSidebarProps> = ({ isMobileDrawer, onClose, className }) => {
   const { logout } = useAuth();
   const navigate = useNavigate();
   const currentPath = window.location.pathname;
@@ -52,22 +58,26 @@ const SalesSidebar: React.FC = () => {
   );
 
   const handleLogout = async () => {
+    onClose?.();
     await logout();
     navigate('/');
+  };
+
+  const handleNavClick = (path: string) => {
+    navigate(path);
+    onClose?.();
   };
 
   const toggleSection = (section: 'dashboard' | 'projects') => {
     setExpandedSection(prev => prev === section ? null : section);
   };
 
+  const sidebarClasses = isMobileDrawer
+    ? "h-full flex flex-col w-full bg-[#FBF2FF]"
+    : `h-[calc(100vh-64px)] hidden md:flex flex-col shrink-0 w-[200px] bg-[#FBF2FF] ${className || ''}`;
+
   return (
-    <aside
-      className="h-[calc(100vh-64px)] flex flex-col shrink-0"
-      style={{
-        width: '200px',
-        background: '#FBF2FF',
-      }}
-    >
+    <aside className={sidebarClasses}>
       <div className="p-3 flex-1 overflow-y-auto no-scrollbar">
         <p className="text-[10px] font-black text-gray-400 px-3 mb-3 uppercase tracking-widest">Main Menu</p>
 
@@ -79,65 +89,65 @@ const SalesSidebar: React.FC = () => {
             hasSubmenu
             onClick={() => {
               toggleSection('dashboard');
-              navigate('/sales')
+              handleNavClick('/sales');
             }}
           />
 
           {expandedSection === 'dashboard' && (
             <div className="pl-3 space-y-1 animate-in slide-in-from-top-2 duration-200">
               <button 
-                onClick={() => navigate('/sales')}
+                onClick={() => handleNavClick('/sales')}
                 className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales' ? 'text-[#4A1D59] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
               >
                 Sales Dashboard
               </button>
               <button 
-                onClick={() => navigate('/sales/leads')}
+                onClick={() => handleNavClick('/sales/leads')}
                 className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales/leads' ? 'text-[#4A1D59] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
               >
                 Leads
               </button>
               <button 
-                onClick={() => navigate('/sales/site-visit')}
+                onClick={() => handleNavClick('/sales/site-visit')}
                 className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales/site-visit' ? 'text-[#4A1D59] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
               >
                 Site Visit
               </button>
               <button 
-                onClick={() => navigate('/sales/revisit')}
+                onClick={() => handleNavClick('/sales/revisit')}
                 className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales/revisit' ? 'text-[#4A1D59] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
               >
                 Revisit
               </button>
               <button 
-                onClick={() => navigate('/sales/report')}
+                onClick={() => handleNavClick('/sales/report')}
                 className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales/report' ? 'text-[#4A1D59] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
               >
                 Sales Report
               </button>
               <button 
-                onClick={() => navigate('/sales/payment')}
+                onClick={() => handleNavClick('/sales/payment')}
                 className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales/payment' ? 'text-[#4A1D59] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
               >
                 Payment
               </button>
               <button 
-                onClick={() => navigate('/sales/registration')}
+                onClick={() => handleNavClick('/sales/registration')}
                 className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales/registration' ? 'text-[#4A1D59] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
               >
                 Registration
               </button>
               <button 
-                onClick={() => navigate('/sales/cancellation')}
+                onClick={() => handleNavClick('/sales/cancellation')}
                 className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales/cancellation' ? 'text-[#4A1D59] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
               >
                 Cancellation
               </button>
               <button 
-                onClick={() => navigate('/sales/incentive')}
+                onClick={() => handleNavClick('/sales/incentive')}
                 className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales/incentive' ? 'text-[#4A1D59] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
               >
-                Incentive
+                — My Performance
               </button>
             </div>
           )}
@@ -153,13 +163,13 @@ const SalesSidebar: React.FC = () => {
           {expandedSection === 'projects' && (
             <div className="pl-3 space-y-1 animate-in slide-in-from-top-2 duration-200">
               <button 
-                onClick={() => navigate('/projects/dashboard')}
+                onClick={() => handleNavClick('/projects/dashboard')}
                 className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/projects/dashboard' ? 'text-[#4A1D59] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
               >
                 — Project Dashboard
               </button>
               <button 
-                onClick={() => navigate('/projects/market-value')}
+                onClick={() => handleNavClick('/projects/market-value')}
                 className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/projects/market-value' ? 'text-[#4A1D59] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
               >
                 Market Value

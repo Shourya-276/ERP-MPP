@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -54,6 +54,20 @@ import BookingForm from '@/components/dashboard/sales/BookingForm';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { type LeadSourceContext, getDefaultOpenSection } from '@/components/dashboard/sales/LeadPreviewPanel';
+
+const SECTION_ORDER_EXPANDED = ['enquiry', 'visit', 'revisit', 'booking', 'payment', 'registration', 'cancellation'] as const;
+const EXPANDED_CONTEXT_DEPTH: Record<LeadSourceContext, number> = {
+  leads:        1,
+  sitevisit:    2,
+  revisit:      3,
+  booking:      4,
+  payment:      5,
+  registration: 6,
+  cancellation: 7,
+  salesreport:  7,
+  inventory:    7,
+};
 
 
 interface LeadExpandedPageProps {
@@ -76,11 +90,16 @@ const SectionHeading = ({ title }: { title: string }) => (
 const LeadExpandedPage: React.FC<LeadExpandedPageProps> = ({ section: propSection }) => {
   const { id, section: urlSection } = useParams<{ id: string; section?: string }>();
   const navigate = useNavigate();
+  const location = useLocation();
+  const sourceContext: LeadSourceContext = (location.state as any)?.sourceContext ?? 'leads';
+  const depth = EXPANDED_CONTEXT_DEPTH[sourceContext];
+  const allowedSections = new Set(SECTION_ORDER_EXPANDED.slice(0, depth));
 
-  // Normalize section key (enquiry / overview maps to 'enquiry')
-  const initialSection = propSection || urlSection || 'enquiry';
+  // Normalize section key (enquiry / overview maps to default open section based on context)
+  const defaultSection = getDefaultOpenSection(sourceContext);
+  const initialSection = propSection || urlSection || defaultSection;
   const [activeSection, setActiveSection] = useState<string>(
-    initialSection === 'overview' ? 'enquiry' : initialSection
+    initialSection === 'overview' ? defaultSection : initialSection
   );
   const [activeTab, setActiveTab] = useState<string>('Overview');
 
@@ -281,7 +300,7 @@ const LeadExpandedPage: React.FC<LeadExpandedPageProps> = ({ section: propSectio
   const handleSectionChange = (key: string) => {
     setActiveSection(key);
     setActiveTab('Overview');
-    navigate(`/sales/leads/${leadRawId}/${key}`, { replace: true });
+    navigate(`/sales/leads/${leadRawId}/${key}`, { replace: true, state: { sourceContext } });
   };
 
 
@@ -300,7 +319,7 @@ const LeadExpandedPage: React.FC<LeadExpandedPageProps> = ({ section: propSectio
     modifiedTime: '15-12-2025 07:19 PM'
   };
 
-  const sectionsList = [
+  const allSectionsList = [
     { key: 'enquiry', label: 'Lead Info' },
     { key: 'visit', label: 'Visit' },
     { key: 'revisit', label: 'Revisit' },
@@ -309,6 +328,7 @@ const LeadExpandedPage: React.FC<LeadExpandedPageProps> = ({ section: propSectio
     { key: 'registration', label: 'Registration' },
     { key: 'cancellation', label: 'Cancellation' },
   ];
+  const sectionsList = allSectionsList.filter(s => allowedSections.has(s.key as any));
 
   return (
     <div className="min-h-screen bg-[#F0EEF6] font-sans flex flex-col text-slate-800">
@@ -1179,7 +1199,7 @@ const LeadExpandedPage: React.FC<LeadExpandedPageProps> = ({ section: propSectio
                               </td>
                               <td className="p-3">
                                 {inst.status === 'Paid' ? (
-                                  <Button size="sm" variant="outline" className="h-7 text-xs">View</Button>
+                                  <span>—</span>
                                 ) : expandedInstallment === inst.num ? (
                                   <Button
                                     size="sm"

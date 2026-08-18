@@ -2,7 +2,7 @@ import React from 'react';
 import { ColumnDef } from '@/types/salesTable';
 import StatusBadge from '../table/StatusBadge';
 import { Button } from '@/components/ui/button';
-import { Eye, Download } from 'lucide-react';
+import { Eye, Download, Printer } from 'lucide-react';
 
 export function getRevisitColumns(
   onOpenCostSheet?: (item: any) => void
@@ -87,14 +87,23 @@ export function getRevisitColumns(
           <button
             onClick={(e) => e.stopPropagation()}
             className="p-1.5 hover:bg-slate-100 rounded-lg text-gray-400 transition-colors"
+            title="View Cost Sheet"
           >
             <Eye className="w-4 h-4" />
           </button>
           <button
             onClick={(e) => e.stopPropagation()}
             className="p-1.5 hover:bg-slate-100 rounded-lg text-gray-400 transition-colors"
+            title="Download Cost Sheet"
           >
             <Download className="w-4 h-4" />
+          </button>
+          <button
+            onClick={(e) => e.stopPropagation()}
+            className="p-1.5 hover:bg-slate-100 rounded-lg text-gray-400 transition-colors"
+            title="Print Cost Sheet"
+          >
+            <Printer className="w-4 h-4" />
           </button>
         </div>
       ),

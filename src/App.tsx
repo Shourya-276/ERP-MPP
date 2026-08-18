@@ -14,7 +14,6 @@ import SalesReportPage from "./pages/sales/SalesReport";
 import PaymentPage from "./pages/sales/Payment";
 import CancellationPage from "./pages/sales/Cancellation";
 import RegistrationPage from "./pages/sales/Registration";
-import InventoryPage from "./pages/sales/Inventory";
 import IncentivePage from "./pages/sales/Incentive";
 import ProjectDashboard from "./pages/sales/ProjectDashboard";
 import EditLeadPage from "./pages/sales/EditLead";
@@ -58,7 +57,6 @@ const App = () => (
             <Route path="/sales/site-visit" element={<SiteVisitPage />} />
             <Route path="/sales/revisit" element={<RevisitPage />} />
             <Route path="/sales/report" element={<SalesReportPage />} />
-            <Route path="/sales/inventory" element={<InventoryPage />} />
             <Route path="/sales/payment" element={<PaymentPage />} />
             <Route path="/sales/cancellation" element={<CancellationPage />} />
             <Route path="/sales/registration" element={<RegistrationPage />} />

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import DashboardHeader from '@/components/dashboard/DashboardHeader';
@@ -11,10 +11,11 @@ import {
   Clock, 
   CheckCircle, 
   RefreshCcw, 
-  XCircle,
-  Filter
+  XCircle
 } from 'lucide-react';
 import CancellationColumnModifier from '@/components/dashboard/sales/CancellationColumnModifier';
+import RegistrationFilterPanel from '@/components/dashboard/sales/RegistrationFilterPanel';
+import LeadPreviewPanel from '@/components/dashboard/sales/LeadPreviewPanel';
 import SalesTable from '@/components/dashboard/sales/table/SalesTable';
 import cancellationColumns, { CancellationItem } from '@/components/dashboard/sales/columns/cancellationColumns';
 
@@ -46,31 +47,33 @@ const StatCard = ({ label, value, trend, icon, bgGradient, borderTopColor, iconB
 
 const CancellationPage: React.FC = () => {
   const { isAuthenticated } = useAuth();
+  const [selectedLead, setSelectedLead] = useState<any>(null);
+  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
+  const [previewTab, setPreviewTab] = useState<string>('Overview');
+  const [openChatView, setOpenChatView] = useState<boolean>(false);
   
   if (!isAuthenticated) return <Navigate to="/" replace />;
+
+  const handleRowClick = (item: any) => {
+    setSelectedLead(item);
+    setPreviewTab('Overview');
+    setOpenChatView(false);
+    setIsPreviewOpen(true);
+  };
   
   const leads: CancellationItem[] = [
-    { 
-      sr: '1', 
-      customer: 'Dattatray Raut', 
-      contact: '******9123', 
-      wing: 'A', 
-      floor: '14', 
-      unit: 'A-2102', 
-      agreementValue: '79,35,900', 
-      allInclusive: '90,21,2131', 
-      reason: 'Not Interested'
-    },
+    { sr: '1', customer: 'Dattatray Raut', contact: '******9123', wing: 'A', floor: '14', unit: 'A-2102', agreementValue: '79,35,900', allInclusive: '90,21,2131', reason: 'Not Interested', cancellationSource: 'Marketing' },
+    { sr: '2', customer: 'Dattatray Raut', contact: '******9123', wing: 'A', floor: '14', unit: 'A-2102', agreementValue: '79,35,900', allInclusive: '90,21,2131', reason: 'Not Interested', cancellationSource: 'Pre-sales' },
+    { sr: '3', customer: 'Dattatray Raut', contact: '******9123', wing: 'A', floor: '14', unit: 'A-2102', agreementValue: '79,35,900', allInclusive: '90,21,2131', reason: 'Not Interested', cancellationSource: 'Referral' },
+    { sr: '4', customer: 'Dattatray Raut', contact: '******9123', wing: 'A', floor: '14', unit: 'A-2102', agreementValue: '79,35,900', allInclusive: '90,21,2131', reason: 'Not Interested', cancellationSource: 'Channel Partner' },
   ];
 
-  const tableData = [...Array(10)].map(() => leads[0]);
+  const tableData = [...Array(10)].map((_, i) => leads[i % leads.length]);
 
   const headerActions = (
     <>
       <CancellationColumnModifier />
-      <Button variant="outline" className="h-11 rounded-[16px] text-xs font-black text-gray-600 border-gray-100 px-5 bg-white hover:bg-slate-50 shadow-sm transition-all flex items-center gap-2">
-        <Filter className="w-4 h-4 text-[#4A1D59]" /> Filter
-      </Button>
+      <RegistrationFilterPanel />
       <Button className="h-11 rounded-[16px] text-xs font-black text-[#4A1D59] border border-purple-100 bg-[#FBF2FF] px-6 hover:bg-purple-100 transition-colors shadow-sm">
         <Download className="w-4 h-4 mr-2" /> Download Excel
       </Button>
@@ -137,10 +140,24 @@ const CancellationPage: React.FC = () => {
             title="Cancelled Leads"
             columns={cancellationColumns}
             data={tableData}
+            onRowClick={handleRowClick}
             headerActions={headerActions}
           />
         </main>
       </div>
+
+      <LeadPreviewPanel
+        isOpen={isPreviewOpen}
+        onClose={() => {
+          setIsPreviewOpen(false);
+          setPreviewTab('Overview');
+          setOpenChatView(false);
+        }}
+        lead={selectedLead}
+        defaultTab={previewTab}
+        openChatView={openChatView}
+        sourceContext="cancellation"
+      />
     </div>
   );
 };

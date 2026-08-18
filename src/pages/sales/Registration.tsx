@@ -1,5 +1,5 @@
-import React from 'react';
-import { Navigate } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import DashboardHeader from '@/components/dashboard/DashboardHeader';
 import SalesSidebar from '@/components/dashboard/sales/SalesSidebar';
@@ -19,6 +19,7 @@ import RegistrationFilterPanel from '@/components/dashboard/sales/RegistrationFi
 import SalesTable from '@/components/dashboard/sales/table/SalesTable';
 import { getRegistrationColumns, RegisteredLeadItem } from '@/components/dashboard/sales/columns/registrationColumns.tsx';
 import createPaymentActions from '@/components/dashboard/sales/actions/paymentActions';
+import LeadPreviewPanel from '@/components/dashboard/sales/LeadPreviewPanel';
 import { cn } from '@/lib/utils';
 
 interface StatCardProps {
@@ -62,9 +63,31 @@ const StatCard = ({ label, value, trend, icon, bgGradient, borderTopColor, iconB
 
 const RegistrationPage: React.FC = () => {
   const { isAuthenticated } = useAuth();
-  const [isReviewMode, setIsReviewMode] = React.useState(false);
+  const navigate = useNavigate();
+  const [isReviewMode, setIsReviewMode] = useState(false);
+  const [selectedLead, setSelectedLead] = useState<any>(null);
+  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
+  const [previewTab, setPreviewTab] = useState<string>('Overview');
+  const [openChatView, setOpenChatView] = useState<boolean>(false);
   
   if (!isAuthenticated) return <Navigate to="/" replace />;
+
+  const handleView = (item: any) => {
+    const rawId = item?.id ? String(item.id).replace('#', '') : (item?.sr ? String(item.sr).replace('#', '') : '13123');
+    navigate(`/sales/leads/${rawId}/registration`, { state: { sourceContext: 'registration', mode: 'view' } });
+  };
+
+  const handleUpdate = (item: any) => {
+    const rawId = item?.id ? String(item.id).replace('#', '') : (item?.sr ? String(item.sr).replace('#', '') : '13123');
+    navigate(`/sales/leads/${rawId}/registration`, { state: { sourceContext: 'registration', mode: 'update' } });
+  };
+
+  const handleRowClick = (item: any) => {
+    setSelectedLead(item);
+    setPreviewTab('Overview');
+    setOpenChatView(false);
+    setIsPreviewOpen(true);
+  };
   
   const registeredLeads: RegisteredLeadItem[] = [
     { 
@@ -74,10 +97,24 @@ const RegistrationPage: React.FC = () => {
       bookingDate: '01/06/2026', 
       regDate: '12/06/2026', 
       timeline: '12 days', 
-      revisitDate: '21/11/25', 
+      firstVisitDate: '21/11/25',
       revisitCount: '3', 
       lastVisit: '1/12/25',
-      status: 'Registered'
+      status: 'Registered',
+      registrationStage: '-',
+    },
+    { 
+      sr: '#13123', 
+      client: 'Rahul Sharma', 
+      contact: '******2413', 
+      bookingDate: '01/06/2026', 
+      regDate: '-', 
+      timeline: '12 days', 
+      firstVisitDate: '21/11/25',
+      revisitCount: '3', 
+      lastVisit: '1/12/25',
+      status: 'Not Registered',
+      registrationStage: 'Document Signing',
     },
   ];
 
@@ -96,9 +133,11 @@ const RegistrationPage: React.FC = () => {
     }
   ];
 
-  const currentLeads = isReviewMode ? pendingLeads : registeredLeads;
-  const tableData = [...Array(10)].map(() => currentLeads[0]);
-  const columns = getRegistrationColumns(isReviewMode);
+  const currentLeads = isReviewMode 
+    ? registeredLeads.filter(lead => lead.status === 'Not Registered') 
+    : registeredLeads;
+  const tableData = [...Array(10)].map((_, i) => currentLeads[i % currentLeads.length]);
+  const columns = getRegistrationColumns(isReviewMode, { onView: handleView, onUpdate: handleUpdate });
 
   const registrationActions = createPaymentActions({
     onComments: () => {},
@@ -196,16 +235,31 @@ const RegistrationPage: React.FC = () => {
              </div>
           </div>
 
-          {/* Table using SalesTable */}
+           {/* Table using SalesTable */}
           <SalesTable
             title={isReviewMode ? 'Pending Registrations' : 'Registered Leads'}
+            titleClassName={isReviewMode ? 'text-lg font-black text-orange-600' : undefined}
             columns={columns}
             data={tableData}
+            onRowClick={handleRowClick}
             headerActions={headerActions}
             tableHeaderClassName={isReviewMode ? "bg-orange-50/80 text-orange-700" : "bg-[#FBF2FF]/80 text-[#4A1D59]"}
           />
         </main>
       </div>
+
+      <LeadPreviewPanel
+        isOpen={isPreviewOpen}
+        onClose={() => {
+          setIsPreviewOpen(false);
+          setPreviewTab('Overview');
+          setOpenChatView(false);
+        }}
+        lead={selectedLead}
+        defaultTab={previewTab}
+        openChatView={openChatView}
+        sourceContext="registration"
+      />
     </div>
   );
 };

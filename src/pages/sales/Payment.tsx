@@ -1,5 +1,5 @@
-import React from 'react';
-import { Navigate } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import DashboardHeader from '@/components/dashboard/DashboardHeader';
 import SalesSidebar from '@/components/dashboard/sales/SalesSidebar';
@@ -15,12 +15,14 @@ import {
   FileText
 } from 'lucide-react';
 import LeadsFilterDropdown from '@/components/dashboard/sales/LeadsFilterPanel';
+import LeadPreviewPanel from '@/components/dashboard/sales/LeadPreviewPanel';
 import PaymentColumnModifier from '@/components/dashboard/sales/PaymentColumnModifier';
 import PaymentCommentsModal from '@/components/dashboard/sales/PaymentCommentsModal';
 import PaymentHistoryModal from '@/components/dashboard/sales/PaymentHistoryModal';
 import SalesTable from '@/components/dashboard/sales/table/SalesTable';
-import paymentColumns from '@/components/dashboard/sales/columns/paymentColumns.tsx';
+import { getPaymentColumns } from '@/components/dashboard/sales/columns/paymentColumns.tsx';
 import createPaymentActions from '@/components/dashboard/sales/actions/paymentActions';
+import { cn } from '@/lib/utils';
 
 const PaymentStatCard = ({ label, value, trend, icon, bgGradient, borderTopColor, iconBg }: any) => (
   <div 
@@ -50,34 +52,76 @@ const PaymentStatCard = ({ label, value, trend, icon, bgGradient, borderTopColor
 
 const PaymentPage: React.FC = () => {
   const { isAuthenticated } = useAuth();
-  const [isCommentsOpen, setIsCommentsOpen] = React.useState(false);
-  const [isHistoryOpen, setIsHistoryOpen] = React.useState(false);
+  const navigate = useNavigate();
+  const [isReviewMode, setIsReviewMode] = useState(false);
+  const [isCommentsOpen, setIsCommentsOpen] = useState(false);
+  const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+  const [selectedLead, setSelectedLead] = useState<any>(null);
+  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
+  const [previewTab, setPreviewTab] = useState<string>('Overview');
+  const [openChatView, setOpenChatView] = useState<boolean>(false);
   
   if (!isAuthenticated) return <Navigate to="/" replace />;
+
+  const handleView = (item: any) => {
+    const rawId = item?.id ? String(item.id).replace('#', '') : (item?.sr ? String(item.sr).replace('#', '') : '13123');
+    navigate(`/sales/leads/${rawId}/payment`, { state: { sourceContext: 'payment', mode: 'view' } });
+  };
+
+  const handleUpdate = (item: any) => {
+    const rawId = item?.id ? String(item.id).replace('#', '') : (item?.sr ? String(item.sr).replace('#', '') : '13123');
+    navigate(`/sales/leads/${rawId}/payment`, { state: { sourceContext: 'payment', mode: 'update' } });
+  };
+
+  const handleRowClick = (item: any) => {
+    setSelectedLead(item);
+    setPreviewTab('Overview');
+    setOpenChatView(false);
+    setIsPreviewOpen(true);
+  };
   
   const payments = [
     { 
       sr: '1', 
       customer: 'Dattatray Raut', 
       unit: 'A-2102', 
-      loan: '0', 
-      mobile: '******4325', 
-      psf: '21,324', 
-      avgValue: '1,34,67,532', 
-      totalReceipts: '1,34,67,532', 
-      rcvdPercent: '86%', 
-      rcvdValue: '1,34,67,532', 
-      rcvblPercent: '14%', 
-      rcvblValue: '34,67,532',
-      carParking: 'N/A',
-      bookingDate: '2022-07-12',
-      bank: 'N/A',
-      status: 'Confirmed',
-      ledger: 'N/A'
+      loanProvider: 'HDFC',
+      ownContribution: '73,40,330',
+      bankLoan: '30,10,000',
+      receivable: '14%',
+      received: '86%',
+    },
+    { 
+      sr: '2', 
+      customer: 'Dattatray Raut', 
+      unit: 'A-2102', 
+      loanProvider: 'HDFC',
+      ownContribution: '73,40,330',
+      bankLoan: '30,10,000',
+      receivable: '0%',
+      received: '100%',
     },
   ];
 
-  const tableData = [...Array(12)].map(() => payments[0]);
+  const currentPayments = isReviewMode 
+    ? payments.filter(p => p.received !== '100%') 
+    : payments;
+
+  const tableData = [...Array(12)].map((_, i) => currentPayments[i % currentPayments.length]);
+
+  const basePaymentColumns = getPaymentColumns({ onView: handleView, onUpdate: handleUpdate });
+
+  const columns = isReviewMode 
+    ? [
+        ...basePaymentColumns, 
+        {
+          key: 'remarks',
+          header: 'Remarks',
+          accessor: () => 'Payment Delay',
+          className: 'text-xs font-bold text-red-500',
+        }
+      ]
+    : basePaymentColumns;
 
   const paymentActions = createPaymentActions({
     onComments: () => setIsCommentsOpen(true),
@@ -152,7 +196,10 @@ const PaymentPage: React.FC = () => {
           </div>
 
           {/* Pending Payments Alert Banner */}
-          <div className="mb-8 p-4 rounded-[24px] bg-white border border-orange-100 flex items-center justify-between shadow-sm relative overflow-hidden group">
+          <div className={cn(
+            "mb-8 p-4 rounded-[24px] border transition-all duration-300 flex items-center justify-between shadow-sm relative overflow-hidden group",
+            isReviewMode ? "bg-orange-50 border-orange-200" : "bg-white border-orange-100"
+          )}>
              <div className="absolute top-2 right-2 w-5 h-5 bg-orange-500 rounded-full flex items-center justify-center text-white text-[10px] font-black border-2 border-white">!</div>
              <div className="flex flex-col gap-1">
                 <h4 className="text-sm font-black text-orange-600 uppercase tracking-tight">Pending Payments</h4>
@@ -161,20 +208,24 @@ const PaymentPage: React.FC = () => {
              <div className="flex items-center gap-6">
                 <div className="flex items-center gap-2">
                    <span className="text-sm font-black text-orange-600">12 Payments</span>
-                   <ChevronUp className="w-5 h-5 text-orange-400" />
+                   <ChevronUp className={cn("w-5 h-5 text-orange-400 transition-transform", isReviewMode && "rotate-180")} />
                 </div>
-                <Button className="h-11 rounded-[16px] px-8 bg-[#F15025] hover:bg-[#D43E19] text-white font-black text-xs uppercase tracking-widest shadow-lg shadow-orange-100 transition-all active:scale-95">
-                   Review
+                <Button 
+                  onClick={() => setIsReviewMode(!isReviewMode)}
+                  className="h-11 rounded-[16px] px-8 bg-[#F15025] hover:bg-[#D43E19] text-white font-black text-xs uppercase tracking-widest shadow-lg shadow-orange-100 transition-all active:scale-95"
+                >
+                   {isReviewMode ? 'Close Review' : 'Review'}
                 </Button>
              </div>
           </div>
 
           {/* Table using SalesTable */}
           <SalesTable
-            title="Payment Report"
-            columns={paymentColumns}
-            actions={paymentActions}
+            title={isReviewMode ? 'Pending Payments' : 'Payment Report'}
+            titleClassName={isReviewMode ? 'text-lg font-black text-orange-600' : undefined}
+            columns={columns}
             data={tableData}
+            onRowClick={handleRowClick}
             headerActions={headerActions}
           />
         </main>
@@ -192,6 +243,19 @@ const PaymentPage: React.FC = () => {
         onClose={() => setIsHistoryOpen(false)}
         customerName="Mrs. Durgadevi Jaiswal"
         unitNo="A-1301"
+      />
+
+      <LeadPreviewPanel
+        isOpen={isPreviewOpen}
+        onClose={() => {
+          setIsPreviewOpen(false);
+          setPreviewTab('Overview');
+          setOpenChatView(false);
+        }}
+        lead={selectedLead}
+        defaultTab={previewTab}
+        openChatView={openChatView}
+        sourceContext="payment"
       />
     </div>
   );

@@ -54,7 +54,34 @@ const SiteVisitsCard: React.FC = () => {
         </div>
       </div>
 
-      <div className="space-y-3">
+      {/* Mobile view: 3 horizontal pill boxes matching reference screenshot */}
+      <div className="grid grid-cols-3 gap-2 md:hidden">
+        <div className="rounded-xl p-2 bg-gradient-to-b from-[#FFF0ED] to-[#FFE5E0] border-t-2 border-[#FF9980] relative flex flex-col justify-between">
+          <span className="absolute -top-1.5 -right-1 w-4 h-4 bg-red-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center">!</span>
+          <span className="text-[11px] font-bold text-red-700">Missed</span>
+          <div className="flex items-center justify-between mt-1">
+            <span className="text-base font-extrabold text-red-900">1</span>
+            <ChevronRight className="w-3.5 h-3.5 text-red-600" />
+          </div>
+        </div>
+        <div className="rounded-xl p-2 bg-gradient-to-b from-[#EEF6FF] to-white border-t border-[#D4E7FF] flex flex-col justify-between">
+          <span className="text-[11px] font-bold text-blue-700">Today's</span>
+          <div className="flex items-center justify-between mt-1">
+            <span className="text-base font-extrabold text-blue-900">12</span>
+            <ChevronRight className="w-3.5 h-3.5 text-blue-600" />
+          </div>
+        </div>
+        <div className="rounded-xl p-2 bg-gradient-to-b from-[#F0FDF4] to-white border-t border-[#BBF7D0] flex flex-col justify-between">
+          <span className="text-[11px] font-bold text-emerald-700">Upcoming</span>
+          <div className="flex items-center justify-between mt-1">
+            <span className="text-base font-extrabold text-emerald-900">32</span>
+            <ChevronRight className="w-3.5 h-3.5 text-emerald-600" />
+          </div>
+        </div>
+      </div>
+
+      {/* Desktop view: vertical list */}
+      <div className="hidden md:block space-y-3">
         <VisitItem
           label="Missed Visits"
           sublabel="Reschedule immediately"

@@ -11,7 +11,8 @@ import {
   TrendingUp,
   TrendingDown,
   UserCheck,
-  PhoneOff
+  PhoneOff,
+  Link as LinkIcon
 } from 'lucide-react';
 import LeadPreviewPanel from '@/components/dashboard/sales/LeadPreviewPanel';
 import LeadsFilterDropdown from '@/components/dashboard/sales/LeadsFilterPanel';
@@ -19,6 +20,8 @@ import ColumnModifierDropdown from '@/components/dashboard/sales/ColumnModifierD
 import SalesTable from '@/components/dashboard/sales/table/SalesTable';
 import leadColumns from '@/components/dashboard/sales/columns/leadColumns.tsx';
 import createLeadActions from '@/components/dashboard/sales/actions/leadActions';
+import StatusBadge from '@/components/dashboard/sales/table/StatusBadge';
+import { ColumnDef } from '@/types/salesTable';
 
 const LeadStatCard = ({ label, value, trend, icon, bgGradient, borderTopColor, iconBg }: any) => (
   <div 
@@ -59,11 +62,115 @@ const SalesLeadsPage: React.FC = () => {
   const location = useLocation();
 
   const leads = [
-    { id: '#13123', date: 'Today', name: 'Rahul Sharma', contact: '******2413', remarks: 'Call Back\nNot Answered', source: '99 Acres', status: 'Hot' },
-    { id: '#13123', date: 'Today', name: 'Rahul Sharma', contact: '******2413', remarks: 'Call Back\nNot Answered', source: '99 Acres', status: 'Warm' },
-    { id: '#13123', date: '20/12/2015', name: 'Rahul Sharma', contact: '******2413', remarks: 'Call Back\nNot Answered', source: '99 Acres', status: 'Cold' },
-    { id: '#13123', date: '20/12/2015', name: 'Rahul Sharma', contact: '******2413', remarks: 'Call Back\nNot Answered', source: '99 Acres', status: 'Lost' },
-    { id: '#13123', date: '20/12/2015', name: 'Rahul Sharma', contact: '******2413', remarks: 'Call Back\nNot Answered', source: '99 Acres', status: 'Ready To Revisit' },
+    { id: '#13101', date: 'Today', name: 'Rahul Sharma', contact: '******2413', visitScheduledOn: '19/05/2026', remarks: 'Call Back\nNot Answered', source: '99 Acres', status: 'Hot' },
+    { id: '#13102', date: 'Today', name: 'Rahul Verma', contact: '******2413', visitScheduledOn: '19/05/2026', remarks: 'Call Back\nNot Answered', source: 'MagicBricks', status: 'Warm' },
+    { id: '#13103', date: '19/06/2026', name: 'R. Sharma', contact: '******2413', visitScheduledOn: '19/05/2026', remarks: 'Meeting Scheduled', source: '99 Acres', status: 'Ready To Visit' },
+    { id: '#13104', date: 'Today', name: 'Priya Gupta', contact: '******8871', visitScheduledOn: '19/05/2026', remarks: 'Visit Scheduled', source: 'Housing.com', status: 'Ready To Visit' },
+    { id: '#13105', date: '18/06/2026', name: 'Priya G.', contact: '******8871', visitScheduledOn: '19/05/2026', remarks: 'Call Back Later', source: '99 Acres', status: 'Cold' },
+    { id: '#13106', date: '17/06/2026', name: 'Amit Kumar', contact: '******5523', visitScheduledOn: '19/05/2026', remarks: 'Not Interested', source: 'MagicBricks', status: 'Lost' },
+    { id: '#13107', date: '16/06/2026', name: 'Sunita Patel', contact: '******7734', visitScheduledOn: '19/05/2026', remarks: 'Site Visit Scheduled', source: 'Housing.com', status: 'Ready To Visit' },
+    { id: '#13108', date: '16/06/2026', name: 'Sunita Patel', contact: '******7734', visitScheduledOn: '19/05/2026', remarks: 'Site Visit Scheduled', source: 'Housing.com', status: 'Ready To Visit' },
+    { id: '#13109', date: '16/06/2026', name: 'Sunita Patel', contact: '******7734', visitScheduledOn: '19/05/2026', remarks: 'Site Visit Scheduled', source: 'Housing.com', status: 'Ready To Visit' },
+    { id: '#13110', date: '16/06/2026', name: 'Sunita Patel', contact: '******7734', visitScheduledOn: '19/05/2026', remarks: 'Site Visit Scheduled', source: 'Housing.com', status: 'Ready To Visit' },
+    { id: '#13111', date: '16/06/2026', name: 'Sunita Patel', contact: '******7734', visitScheduledOn: '19/05/2026', remarks: 'Site Visit Scheduled', source: 'Housing.com', status: 'Ready To Visit' },
+    { id: '#13112', date: '16/06/2026', name: 'Sunita Patel', contact: '******7734', visitScheduledOn: '19/05/2026', remarks: 'Site Visit Scheduled', source: 'Housing.com', status: 'Ready To Visit' },
+  ];
+
+  const isReadyToVisitTab = activeFilterTab === 'Ready To Visit';
+
+  const filteredLeads = leads.filter(lead => {
+    if (activeFilterTab === 'All') return true;
+    if (activeFilterTab === 'Hot/Prospect') return lead.status === 'Hot' || lead.status === 'Hot/Prospect';
+    if (activeFilterTab === 'Warm/Interested') return lead.status === 'Warm' || lead.status === 'Warm/Interested';
+    if (activeFilterTab === 'Cold/Followup') return lead.status === 'Cold' || lead.status === 'Cold/Followup';
+    if (activeFilterTab === 'Lost/Dead') return lead.status === 'Lost' || lead.status === 'Lost/Dead';
+    if (activeFilterTab === 'Ready To Visit') return true;
+    return true;
+  }).map(lead => {
+    if (isReadyToVisitTab) {
+      return { ...lead, status: 'Ready To Visit' };
+    }
+    return lead;
+  });
+
+  const dynamicColumns: ColumnDef[] = [
+    {
+      key: 'id',
+      header: 'Sr. no',
+      accessor: 'id',
+      className: 'text-[11px] font-bold text-gray-400',
+    },
+    {
+      key: 'date',
+      header: 'Date',
+      accessor: 'date',
+      className: 'text-[13px] font-bold text-gray-600',
+    },
+    {
+      key: 'name',
+      header: 'Lead Name',
+      accessor: 'name',
+      cell: (item: any, index?: number) => (
+        <div className="flex items-center gap-2">
+          <span className="text-sm font-black text-gray-900 hover:text-purple-600 transition-colors text-left inline-block">
+            {item.name}
+          </span>
+          {index !== undefined && index < 3 && (
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FFF9E6] border border-[#FDE68A] text-[#D97706] text-[11px] font-bold shrink-0">
+              <LinkIcon className="w-3 h-3 text-[#D97706]" />
+              DUP x3
+            </span>
+          )}
+        </div>
+      ),
+    },
+    {
+      key: 'contact',
+      header: 'Contact No.',
+      accessor: 'contact',
+      className: 'text-xs font-bold text-gray-600',
+    },
+    ...(isReadyToVisitTab ? [
+      {
+        key: 'visitScheduledOn',
+        header: 'Visit Scheduled On',
+        accessor: 'visitScheduledOn',
+        cell: (item: any) => (
+          <span className="text-xs font-bold text-red-600">
+            {item.visitScheduledOn || '19/05/2026'}
+          </span>
+        ),
+      }
+    ] : [
+      {
+        key: 'remarks',
+        header: 'Remarks',
+        accessor: 'remarks',
+        className: 'leading-relaxed',
+        cell: (item: any) => {
+          const parts = item.remarks ? item.remarks.split('\n') : [];
+          return (
+            <div>
+              <span className="text-red-500 block text-xs font-black">{parts[0] || item.remarks}</span>
+              {parts[1] && <span className="text-gray-400 block text-[10px] italic font-bold">{parts[1]}</span>}
+            </div>
+          );
+        },
+      }
+    ]),
+    {
+      key: 'source',
+      header: 'Source',
+      accessor: 'source',
+      className: 'text-[13px] font-bold text-gray-600',
+    },
+    {
+      key: 'status',
+      header: 'Status',
+      accessor: 'status',
+      align: 'center',
+      cell: (item: any) => <StatusBadge status={item.status} variant="lead" />,
+    },
   ];
 
   const handleLeadClick = (lead: any) => {
@@ -229,9 +336,9 @@ const SalesLeadsPage: React.FC = () => {
           {/* Main Table using SalesTable */}
           <SalesTable
             title={activeTab}
-            columns={leadColumns}
+            columns={dynamicColumns}
             actions={leadActions}
-            data={leads}
+            data={filteredLeads}
             onRowClick={handleLeadClick}
             headerActions={headerActions}
             filterTabs={filterTabs}
@@ -249,6 +356,7 @@ const SalesLeadsPage: React.FC = () => {
         lead={selectedLead} 
         defaultTab={previewTab}
         openChatView={openChatView}
+        sourceContext="leads"
       />
     </div>
   );

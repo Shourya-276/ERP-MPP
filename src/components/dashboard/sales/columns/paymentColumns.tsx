@@ -1,134 +1,125 @@
 import React from 'react';
 import { ColumnDef } from '@/types/salesTable';
 import { Badge } from '@/components/ui/badge';
-import StatusBadge from '../table/StatusBadge';
+import { Eye } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
-export const paymentColumns: ColumnDef[] = [
-  {
-    key: 'sr',
-    header: 'Sr. no',
-    accessor: 'sr',
-    className: 'text-[11px] font-bold text-gray-400',
-  },
-  {
-    key: 'customer',
-    header: 'Customer Name',
-    accessor: 'customer',
-    className: 'text-xs font-black text-[#1a1a1a]',
-  },
-  {
-    key: 'unit',
-    header: 'Unit No',
-    accessor: 'unit',
-    align: 'center',
-    className: 'text-xs font-black text-[#4A1D59]',
-  },
-  {
-    key: 'loan',
-    header: 'Loan Flag',
-    accessor: 'loan',
-    align: 'center',
-    className: 'text-xs font-bold text-gray-700',
-  },
-  {
-    key: 'mobile',
-    header: 'Mobile No',
-    accessor: 'mobile',
-    align: 'center',
-    className: 'text-xs font-bold text-gray-500',
-  },
-  {
-    key: 'psf',
-    header: 'PSF',
-    accessor: 'psf',
-    align: 'center',
-    className: 'text-xs font-bold text-gray-700',
-  },
-  {
-    key: 'avgValue',
-    header: 'Avg Value',
-    accessor: 'avgValue',
-    align: 'center',
-    className: 'text-xs font-bold text-gray-700',
-  },
-  {
-    key: 'totalReceipts',
-    header: 'Total Receipts',
-    accessor: 'totalReceipts',
-    align: 'center',
-    className: 'text-xs font-black text-[#1a1a1a]',
-  },
-  {
-    key: 'rcvdPercent',
-    header: 'Rcvd(%)',
-    accessor: 'rcvdPercent',
-    align: 'center',
-    cell: (item) => (
-      <Badge className="bg-[#412B63] text-white border-none px-4 py-1.5 rounded-xl text-[10px] font-black shadow-lg shadow-purple-50">
-        {item.rcvdPercent}
-      </Badge>
-    ),
-  },
-  {
-    key: 'rcvdValue',
-    header: 'Rcvd(₹)',
-    accessor: 'rcvdValue',
-    align: 'center',
-    className: 'text-xs font-black text-[#1a1a1a]',
-  },
-  {
-    key: 'rcvblPercent',
-    header: 'Rcvbl(%)',
-    accessor: 'rcvblPercent',
-    align: 'center',
-    cell: (item) => (
-      <Badge className="bg-[#F15025] text-white border-none px-4 py-1.5 rounded-xl text-[10px] font-black shadow-lg shadow-orange-50">
-        {item.rcvblPercent}
-      </Badge>
-    ),
-  },
-  {
-    key: 'rcvblValue',
-    header: 'Rcvbl(₹)',
-    accessor: 'rcvblValue',
-    align: 'center',
-    className: 'text-xs font-black text-[#1a1a1a]',
-  },
-  {
-    key: 'carParking',
-    header: 'Car Parking',
-    accessor: 'carParking',
-    align: 'center',
-    className: 'text-[10px] font-bold text-gray-400',
-  },
-  {
-    key: 'bookingDate',
-    header: 'Booking Date',
-    accessor: 'bookingDate',
-    align: 'center',
-    className: 'text-xs font-bold text-gray-500',
-  },
-  {
-    key: 'bank',
-    header: 'Bank',
-    accessor: 'bank',
-    align: 'center',
-    className: 'text-[10px] font-bold text-gray-400',
-  },
-  {
-    key: 'status',
-    header: 'Status',
-    accessor: 'status',
-    align: 'center',
-    cell: (item) => <StatusBadge status={item.status} variant="payment" />,
-  },
-  {
-    key: 'ledger',
-    header: 'Ledger',
-    accessor: 'ledger',
-    align: 'center',
-    className: 'text-[10px] font-bold text-gray-400',
-  },
-];
+export interface PaymentActionHandlers {
+  onView?: (item: any, e: React.MouseEvent) => void;
+  onUpdate?: (item: any, e: React.MouseEvent) => void;
+}
 
+export function getPaymentColumns(handlers?: PaymentActionHandlers): ColumnDef[] {
+  return [
+    {
+      key: 'sr',
+      header: 'Sr. no',
+      accessor: (item, index) => index + 1,
+      className: 'text-[11px] font-bold text-gray-400',
+    },
+    {
+      key: 'customer',
+      header: 'Customer Name',
+      accessor: 'customer',
+      className: 'text-xs font-black text-[#1a1a1a]',
+    },
+    {
+      key: 'unit',
+      header: 'Unit No',
+      accessor: 'unit',
+      align: 'center',
+      className: 'text-xs font-black text-[#4A1D59]',
+    },
+    {
+      key: 'loanProvider',
+      header: 'Loan Provider',
+      accessor: 'loanProvider',
+      align: 'center',
+      className: 'text-xs font-bold text-gray-700',
+    },
+    {
+      key: 'ownContribution',
+      header: 'Own Contribution',
+      accessor: 'ownContribution',
+      align: 'center',
+      className: 'text-xs font-bold text-gray-700',
+    },
+    {
+      key: 'bankLoan',
+      header: 'Bank Loan',
+      accessor: 'bankLoan',
+      align: 'center',
+      className: 'text-xs font-bold text-gray-700',
+    },
+    {
+      key: 'receivable',
+      header: 'Receivable',
+      accessor: 'receivable',
+      align: 'center',
+      cell: (item) => (
+        <div className="flex justify-center">
+          <Badge className="bg-[#F15025] text-white border-none px-4 py-1.5 rounded-xl text-[10px] font-black shadow-lg shadow-orange-50 min-w-[52px] justify-center">
+            {item.receivable}
+          </Badge>
+        </div>
+      ),
+    },
+    {
+      key: 'received',
+      header: 'Received',
+      accessor: 'received',
+      align: 'center',
+      cell: (item) => (
+        <div className="flex justify-center">
+          <Badge className="bg-[#412B63] text-white border-none px-4 py-1.5 rounded-xl text-[10px] font-black shadow-lg shadow-purple-50 min-w-[52px] justify-center">
+            {item.received}
+          </Badge>
+        </div>
+      ),
+    },
+    {
+      key: 'action',
+      header: 'Action',
+      align: 'center',
+      cell: (item) => {
+        const isFullyReceived = item.received === '100%';
+        return (
+          <div className="flex justify-center">
+            {isFullyReceived ? (
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (handlers?.onView) {
+                    handlers.onView(item, e);
+                  } else if (item.onView) {
+                    item.onView(item, e);
+                  }
+                }}
+                className="flex items-center gap-1.5 text-[#412B63] hover:text-[#5C3471] text-[11px] font-black transition-colors cursor-pointer"
+              >
+                <Eye className="w-3.5 h-3.5" /> View
+              </button>
+            ) : (
+              <Button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (handlers?.onUpdate) {
+                    handlers.onUpdate(item, e);
+                  } else if (item.onUpdate) {
+                    item.onUpdate(item, e);
+                  }
+                }}
+                className="h-8 rounded-xl bg-[#412B63] hover:bg-[#5C3471] text-white text-[10px] font-black px-5 shadow-md active:scale-95 transition-all cursor-pointer"
+              >
+                Update
+              </Button>
+            )}
+          </div>
+        );
+      },
+    },
+  ];
+}
+
+export const paymentColumns: ColumnDef[] = getPaymentColumns();
 export default paymentColumns;

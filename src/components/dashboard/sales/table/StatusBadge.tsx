@@ -9,14 +9,13 @@ interface StatusBadgeProps {
 }
 
 export const getLeadStatusColor = (status: string) => {
-  switch (status) {
-    case 'Hot': return 'bg-[#FF6B6B]';
-    case 'Warm': return 'bg-[#FFB347]';
-    case 'Cold': return 'bg-[#89CFF0]';
-    case 'Lost': return 'bg-[#C0C0C0]';
-    case 'Ready To Revisit': return 'bg-[#4CAF50]';
-    default: return 'bg-gray-100';
-  }
+  const s = status ? status.toLowerCase().trim() : '';
+  if (s === 'hot') return 'bg-[#FF6B6B]';
+  if (s === 'warm') return 'bg-[#FFB347]';
+  if (s === 'cold') return 'bg-[#89CFF0]';
+  if (s === 'lost') return 'bg-[#C0C0C0]';
+  if (s.includes('ready')) return 'bg-[#22C55E]';
+  return 'bg-[#22C55E]';
 };
 
 const StatusBadge: React.FC<StatusBadgeProps> = ({ status, className, variant = 'lead' }) => {
@@ -33,7 +32,7 @@ const StatusBadge: React.FC<StatusBadgeProps> = ({ status, className, variant = 
     return (
       <div className="flex justify-center">
         <Badge variant="outline" className={cn("bg-white text-yellow-600 border-yellow-200 px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-wider shadow-sm shadow-yellow-50", className)}>
-          Hold
+          Sold
         </Badge>
       </div>
     );

@@ -10,6 +10,7 @@ import {
   SheetTitle 
 } from '@/components/ui/sheet';
 import { ReceptionistSidebarContent } from './receptionist/ReceptionistSidebar';
+import SalesSidebar from './sales/SalesSidebar';
 import { IpadSearch, SearchResult } from './receptionist/IpadSearch';
 import { FeedbackFormModal } from './receptionist/FeedbackFormModal';
 import NotificationDrawer from './NotificationDrawer';
@@ -35,27 +36,39 @@ const DashboardHeader: React.FC<DashboardHeaderProps> = ({ onNotificationClick }
     setIsNotificationOpen(true);
   };
 
+  const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const isSalesRoute = window.location.pathname.startsWith('/sales') || 
+                       window.location.pathname.startsWith('/projects') || 
+                       window.location.pathname === '/dashboard';
+
   return (
     <header className="h-16 bg-[#351C43] flex items-center justify-between px-4 sm:px-6 shrink-0 border-b border-white/10 relative z-40">
       {/* Mobile Menu & Logo */}
       <div className="flex items-center gap-3">
-        <div className="min-[481px]:hidden">
-          <Sheet>
+        <div className="md:hidden">
+          <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="text-white hover:bg-white/10 -ml-2">
                 <Menu className="w-6 h-6" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="p-0 w-72 border-r-0">
-              <SheetHeader className="p-6 bg-[#351C43] text-left">
+            <SheetContent side="left" className="p-0 w-72 border-r-0 bg-[#FBF2FF] z-50">
+              <SheetHeader className="p-4 bg-[#351C43] text-left">
                 <SheetTitle className="text-white gold-text text-xl">Megaplex Prime</SheetTitle>
               </SheetHeader>
-              <div className="pt-4 h-[calc(100vh-80px)]">
-                <ReceptionistSidebarContent />
+              <div className="h-[calc(100vh-64px)] overflow-y-auto">
+                {isSalesRoute ? (
+                  <SalesSidebar isMobileDrawer onClose={() => setIsSheetOpen(false)} />
+                ) : (
+                  <ReceptionistSidebarContent />
+                )}
               </div>
             </SheetContent>
           </Sheet>
         </div>
+        <span className="md:hidden text-white font-bold text-lg gold-text tracking-wider">
+          MEGAPLEX PRIME
+        </span>
       </div>
       
       {/* Search - Hidden on mobile */}
