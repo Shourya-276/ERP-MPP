@@ -9,20 +9,25 @@ interface TableSearchBarProps {
   value?: string;
   onChange?: (value: string) => void;
   className?: string;
+  catClassName?: string;
 }
 
 export const TableSearchBar: React.FC<TableSearchBarProps> = ({
   placeholder = "Search by Lead Name, Lead ID...",
   value,
   onChange,
-  className
+  className,
+  catClassName,
 }) => {
   return (
     <div className={cn("flex flex-1 max-w-2xl relative group", className)}>
       <img 
         src={catImage} 
         alt="Cat" 
-        className="absolute -left-28 -top-14 w-32 h-32 object-contain drop-shadow-xl select-none pointer-events-none z-10" 
+        className={cn(
+          "absolute w-32 h-32 object-contain drop-shadow-xl select-none pointer-events-none z-10",
+          catClassName || "-left-28 -top-14"
+        )} 
       />
       <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-[#4A1D59] transition-colors" />
       <Input 

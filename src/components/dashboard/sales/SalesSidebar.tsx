@@ -147,7 +147,7 @@ const SalesSidebar: React.FC<SalesSidebarProps> = ({ isMobileDrawer, onClose, cl
                 onClick={() => handleNavClick('/sales/incentive')}
                 className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales/incentive' ? 'text-[#4A1D59] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
               >
-                — My Performance
+                My Performance
               </button>
             </div>
           )}
@@ -172,7 +172,7 @@ const SalesSidebar: React.FC<SalesSidebarProps> = ({ isMobileDrawer, onClose, cl
                 onClick={() => handleNavClick('/projects/market-value')}
                 className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/projects/market-value' ? 'text-[#4A1D59] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
               >
-                Market Value
+                {currentPath === '/projects/market-value' ? '— Market Value' : 'Market Value'}
               </button>
             </div>
           )}

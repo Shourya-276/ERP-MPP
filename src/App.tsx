@@ -16,6 +16,7 @@ import CancellationPage from "./pages/sales/Cancellation";
 import RegistrationPage from "./pages/sales/Registration";
 import IncentivePage from "./pages/sales/Incentive";
 import ProjectDashboard from "./pages/sales/ProjectDashboard";
+import MarketValuePage from "./pages/sales/MarketValue";
 import EditLeadPage from "./pages/sales/EditLead";
 import LeadExpandedPage from "./pages/sales/LeadExpandedPage";
 import NotFound from "./pages/NotFound";
@@ -62,6 +63,7 @@ const App = () => (
             <Route path="/sales/registration" element={<RegistrationPage />} />
             <Route path="/sales/incentive" element={<IncentivePage />} />
             <Route path="/projects/dashboard" element={<ProjectDashboard />} />
+            <Route path="/projects/market-value" element={<MarketValuePage />} />
             <Route path="/receptionist" element={<ReceptionistDashboard />} />
             <Route path="/receptionist/ipad-view" element={<IpadView />} />
             <Route path="/receptionist/new-lead" element={<NewLeadForm />} />

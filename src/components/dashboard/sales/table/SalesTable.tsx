@@ -25,6 +25,7 @@ export function SalesTable<T = any>({
   emptyMessage,
   rowClassName,
   tableHeaderClassName,
+  catClassName,
 }: SalesTableProps<T>) {
   const hasActions = actions && actions.length > 0;
   const colSpan = columns.length + (hasActions ? 1 : 0);
@@ -39,6 +40,7 @@ export function SalesTable<T = any>({
         onSearchChange={onSearchChange}
         headerActions={headerActions}
         filterTabs={filterTabs}
+        catClassName={catClassName}
       />
 
       <div className="overflow-x-auto rounded-[24px]">

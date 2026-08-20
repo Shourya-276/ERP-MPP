@@ -39,4 +39,5 @@ export interface SalesTableProps<T = any> {
   emptyMessage?: string;
   rowClassName?: (item: T, index: number) => string;
   tableHeaderClassName?: string;
+  catClassName?: string;
 }

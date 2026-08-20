@@ -11,6 +11,7 @@ interface TableHeaderProps {
   headerActions?: React.ReactNode;
   filterTabs?: React.ReactNode;
   showSearchBar?: boolean;
+  catClassName?: string;
 }
 
 export const TableHeader: React.FC<TableHeaderProps> = ({
@@ -22,6 +23,7 @@ export const TableHeader: React.FC<TableHeaderProps> = ({
   headerActions,
   filterTabs,
   showSearchBar = true,
+  catClassName,
 }) => {
   return (
     <div>
@@ -39,6 +41,7 @@ export const TableHeader: React.FC<TableHeaderProps> = ({
             placeholder={searchPlaceholder}
             value={searchValue}
             onChange={onSearchChange}
+            catClassName={catClassName}
           />
         )}
       </div>
