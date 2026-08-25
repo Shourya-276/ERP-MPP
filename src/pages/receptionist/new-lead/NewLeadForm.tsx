@@ -169,7 +169,10 @@ const NewLeadForm: React.FC = () => {
         setIsSubmitting(true);
         try {
             // Use finalData to avoid stale state issues in the final step
-            const dataToSubmit = finalData ? { ...formData, ...finalData } : formData;
+            const dataToSubmit = finalData ? { ...formData, ...finalData } : { ...formData };
+            if (user?.email && !dataToSubmit.createdByEmail) {
+                dataToSubmit.createdByEmail = user.email;
+            }
             const isUpdate = !!dataToSubmit.friendlyId;
 
             let response;

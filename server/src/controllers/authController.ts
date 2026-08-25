@@ -83,7 +83,7 @@ export const login = async (req: Request, res: Response) => {
             }
 
             const token = jwt.sign(
-                { userId: user.id, role: user.role },
+                { userId: user.id, role: user.role, email: user.email },
                 process.env.JWT_SECRET || 'fallback_secret',
                 { expiresIn: '1d' }
             );

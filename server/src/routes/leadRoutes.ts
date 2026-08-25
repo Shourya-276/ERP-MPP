@@ -1,11 +1,11 @@
 import { Router } from 'express';
 import * as leadController from '../controllers/leadController';
-import { authMiddleware } from '../middleware/authMiddleware';
+import { authMiddleware, optionalAuthMiddleware } from '../middleware/authMiddleware';
 
 const router = Router();
 
-// Lead Actions (Create is public for walk-ins/clients, but others need auth)
-router.post('/', leadController.createLead);
+// Lead Actions (Create uses optional auth so logged-in receptionists are tracked)
+router.post('/', optionalAuthMiddleware, leadController.createLead);
 
 // All other dashboard routes require authentication
 router.use(authMiddleware);

@@ -46,6 +46,7 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   leads     Lead[]   @relation("AssignedLeads")
+  createdLeads Lead[] @relation("CreatedLeads")
 }
 
 model Lead {
@@ -116,6 +117,9 @@ model Lead {
   project         Project?   @relation(fields: [projectId], references: [id])
   assignedToId    Int?
   assignedTo      User?      @relation("AssignedLeads", fields: [assignedToId], references: [id])
+  createdById     Int?
+  createdBy       User?      @relation("CreatedLeads", fields: [createdById], references: [id])
+  createdByEmail  String?
   createdAt       DateTime   @default(now())
   updatedAt       DateTime   @updatedAt
   
@@ -126,6 +130,7 @@ model Lead {
   @@index([friendlyId])
   @@index([phone])
   @@index([createdAt])
+  @@index([createdByEmail])
 }
 
 model Feedback {

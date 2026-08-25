@@ -16,14 +16,47 @@ export class LeadService {
         return `LEAD-${nextNumber.toString().padStart(4, '0')}`;
     }
 
-    static async createLead(data: any) {
+    private static buildCreatorFilter(currentUser?: { userId?: number; email?: string; role?: string }) {
+        if (!currentUser || currentUser.role === 'ADMIN') {
+            return {};
+        }
+
+        const userEmail = currentUser.email?.toLowerCase().trim();
+        if (!userEmail && !currentUser.userId) {
+            return {};
+        }
+
+        const conditions: any[] = [];
+        if (userEmail) {
+            conditions.push({ createdByEmail: { equals: userEmail, mode: 'insensitive' } });
+        }
+        if (currentUser.userId) {
+            conditions.push({ createdById: currentUser.userId });
+        }
+
+        if (conditions.length === 1) {
+            return conditions[0];
+        } else if (conditions.length > 1) {
+            return { OR: conditions };
+        }
+
+        return {};
+    }
+
+    static async createLead(data: any, currentUser?: { userId?: number; email?: string; role?: string }) {
+        const creatorEmail = (currentUser?.email || data.createdByEmail || null)?.toLowerCase().trim() || null;
+        const creatorUserId = currentUser?.userId || data.createdById || null;
+
         // Check if lead already exists by friendlyId
         if (data.friendlyId) {
             const existingById = await (prisma.lead as any).findUnique({
                 where: { friendlyId: data.friendlyId }
             });
             if (existingById) {
-                return await this.updateLead(data.friendlyId, data);
+                return await this.updateLead(data.friendlyId, {
+                    ...data,
+                    ...(existingById.createdByEmail ? {} : { createdByEmail: creatorEmail, createdById: creatorUserId })
+                });
             }
         }
 
@@ -34,7 +67,10 @@ export class LeadService {
             });
 
             if (existingLead) {
-                return await this.updateLead(existingLead.friendlyId, data);
+                return await this.updateLead(existingLead.friendlyId, {
+                    ...data,
+                    ...(existingLead.createdByEmail ? {} : { createdByEmail: creatorEmail, createdById: creatorUserId })
+                });
             }
         }
 
@@ -72,6 +108,8 @@ export class LeadService {
             data: {
                 friendlyId: friendlyId,
                 status: LeadStatus.VISIT,
+                createdById: creatorUserId,
+                createdByEmail: creatorEmail,
 
                 // STEP 1: Personal Info
                 title: data.title,
@@ -135,7 +173,12 @@ export class LeadService {
 
     static async getLeadByFriendlyId(friendlyId: string) {
         const lead = await (prisma.lead as any).findUnique({
-            where: { friendlyId: friendlyId }
+            where: { friendlyId: friendlyId },
+            include: {
+                assignedTo: {
+                    select: { id: true, name: true, email: true, phone: true }
+                }
+            }
         });
 
         if (!lead) {
@@ -162,8 +205,10 @@ export class LeadService {
         });
     }
 
-    static async getRecentLeads(limit: number = 20) {
+    static async getRecentLeads(limit: number = 20, currentUser?: { userId?: number; email?: string; role?: string }) {
+        const creatorFilter = this.buildCreatorFilter(currentUser);
         return await (prisma.lead as any).findMany({
+            where: creatorFilter,
             orderBy: { createdAt: 'desc' },
             take: limit,
             select: {
@@ -185,9 +230,12 @@ export class LeadService {
     }
 
 
-    static async getReceptionistStats() {
+    static async getReceptionistStats(currentUser?: { userId?: number; email?: string; role?: string }) {
+        const creatorFilter = this.buildCreatorFilter(currentUser);
+
         const counts = await (prisma.lead as any).groupBy({
             by: ['status'],
+            where: creatorFilter,
             _count: {
                 _all: true
             }
@@ -197,16 +245,26 @@ export class LeadService {
         const revisitCount = (counts as any[]).find(c => c.status === LeadStatus.REVISIT)?._count._all || 0;
 
         const assignedCount = await (prisma.lead as any).count({
-            where: { assignedToId: { not: null } }
+            where: {
+                ...creatorFilter,
+                assignedToId: { not: null }
+            }
         });
 
         const waitlistCount = await (prisma.lead as any).count({
-            where: { isWaitlisted: true }
+            where: {
+                ...creatorFilter,
+                isWaitlisted: true
+            }
         });
 
-        const totalCount = await (prisma.lead as any).count();
+        const totalCount = await (prisma.lead as any).count({
+            where: creatorFilter
+        });
+
         const pendingCount = await (prisma.lead as any).count({
             where: {
+                ...creatorFilter,
                 assignedToId: null,
                 isWaitlisted: false
             }

@@ -20,6 +20,20 @@ export const authMiddleware = (req: Request, res: Response, next: NextFunction) 
     }
 };
 
+export const optionalAuthMiddleware = (req: Request, res: Response, next: NextFunction) => {
+    const token = req.cookies.token || (req.headers.authorization?.startsWith('Bearer ') ? req.headers.authorization.split(' ')[1] : null);
+
+    if (token) {
+        try {
+            const decoded = jwt.verify(token, JWT_SECRET);
+            (req as any).user = decoded;
+        } catch (error) {
+            // Ignore invalid/expired token in optional authentication
+        }
+    }
+    next();
+};
+
 export const adminOnly = (req: Request, res: Response, next: NextFunction) => {
     const user = (req as any).user;
     if (!user || user.role !== 'ADMIN') {

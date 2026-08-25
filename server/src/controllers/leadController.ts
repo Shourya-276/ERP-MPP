@@ -3,7 +3,7 @@ import { LeadService } from '../services/leadService';
 
 export const createLead = async (req: Request, res: Response) => {
     try {
-        const lead = await LeadService.createLead(req.body);
+        const lead = await LeadService.createLead(req.body, (req as any).user);
         res.status(201).json({
             message: 'Lead created successfully',
             lead
@@ -60,7 +60,7 @@ export const updateToRevisit = async (req: Request, res: Response) => {
 
 export const getRecentLeads = async (req: Request, res: Response) => {
     try {
-        const leads = await LeadService.getRecentLeads(20);
+        const leads = await LeadService.getRecentLeads(20, (req as any).user);
         res.json(leads);
     } catch (error: any) {
         console.error('Fetch recent leads error:', error);
@@ -89,7 +89,7 @@ export const lookupLead = async (req: Request, res: Response) => {
 
 export const getReceptionistStats = async (req: Request, res: Response) => {
     try {
-        const stats = await LeadService.getReceptionistStats();
+        const stats = await LeadService.getReceptionistStats((req as any).user);
         res.json(stats);
     } catch (error: any) {
         console.error('Fetch stats error:', error);
