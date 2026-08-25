@@ -12,6 +12,15 @@ export class AdminService {
                 source: true,
                 purpose: true,
                 createdAt: true,
+                createdByEmail: true,
+                createdById: true,
+                createdBy: {
+                    select: {
+                        id: true,
+                        name: true,
+                        email: true
+                    }
+                }
             }
         });
     }
@@ -21,7 +30,14 @@ export class AdminService {
             where: { friendlyId },
             include: {
                 feedbacks: true,
-                interactions: true
+                interactions: true,
+                createdBy: {
+                    select: {
+                        id: true,
+                        name: true,
+                        email: true
+                    }
+                }
             }
         });
 

@@ -52,6 +52,13 @@ interface Lead {
     source: string;
     purpose: string;
     createdAt: string;
+    createdByEmail?: string | null;
+    createdById?: number | null;
+    createdBy?: {
+        id: number;
+        name: string;
+        email: string;
+    } | null;
 }
 
 interface ChannelPartner {
@@ -110,7 +117,10 @@ const AdminDashboard: React.FC = () => {
         const results = leads.filter(lead =>
             lead.customerName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
             lead.friendlyId?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            lead.phone?.includes(searchTerm)
+            lead.phone?.includes(searchTerm) ||
+            lead.createdByEmail?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            lead.createdBy?.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            lead.createdBy?.email?.toLowerCase().includes(searchTerm.toLowerCase())
         );
         setFilteredLeads(results);
     }, [searchTerm, leads]);
@@ -377,7 +387,8 @@ const AdminDashboard: React.FC = () => {
                                     <Table>
                                         <TableHeader className="bg-slate-50">
                                             <TableRow>
-                                                <TableHead className="w-[120px]">ID</TableHead>
+                                                <TableHead className="w-[110px]">ID</TableHead>
+                                                <TableHead>Captured By</TableHead>
                                                 <TableHead>Customer Name</TableHead>
                                                 <TableHead>Contact</TableHead>
                                                 <TableHead>Source</TableHead>
@@ -390,12 +401,12 @@ const AdminDashboard: React.FC = () => {
                                             {isLoading ? (
                                                 Array(5).fill(0).map((_, i) => (
                                                     <TableRow key={i}>
-                                                        <TableCell colSpan={7} className="h-12 animate-pulse bg-slate-100/50"></TableCell>
+                                                        <TableCell colSpan={8} className="h-12 animate-pulse bg-slate-100/50"></TableCell>
                                                     </TableRow>
                                                 ))
                                             ) : filteredLeads.length === 0 ? (
                                                 <TableRow>
-                                                    <TableCell colSpan={7} className="h-32 text-center text-muted-foreground">
+                                                    <TableCell colSpan={8} className="h-32 text-center text-muted-foreground">
                                                         No leads found
                                                     </TableCell>
                                                 </TableRow>
@@ -404,6 +415,20 @@ const AdminDashboard: React.FC = () => {
                                                     <TableRow key={lead.id} className="hover:bg-slate-50/50 transition-colors">
                                                         <TableCell className="font-medium text-primary">
                                                             {lead.friendlyId}
+                                                        </TableCell>
+                                                        <TableCell>
+                                                            {lead.createdBy?.name ? (
+                                                                <div className="flex flex-col">
+                                                                    <span className="font-semibold text-slate-900 text-xs">{lead.createdBy.name}</span>
+                                                                    <span className="text-[11px] text-muted-foreground">{lead.createdBy.email || lead.createdByEmail}</span>
+                                                                </div>
+                                                            ) : lead.createdByEmail ? (
+                                                                <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-purple-50 text-[#4A1D59] border border-purple-200">
+                                                                    {lead.createdByEmail}
+                                                                </span>
+                                                            ) : (
+                                                                <span className="text-xs text-slate-400 italic">Direct / Walk-in</span>
+                                                            )}
                                                         </TableCell>
                                                         <TableCell>
                                                             <button
@@ -579,6 +604,15 @@ const AdminDashboard: React.FC = () => {
                                 <div className="grid grid-cols-2 gap-y-4 text-sm">
                                     <DetailItem label="Full Name" value={leadDetails?.customerName} />
                                     <DetailItem label="Lead ID" value={leadDetails?.friendlyId} />
+                                    <DetailItem
+                                        label="Captured By"
+                                        value={
+                                            leadDetails?.createdBy?.name
+                                                ? `${leadDetails.createdBy.name} (${leadDetails.createdBy.email || leadDetails.createdByEmail})`
+                                                : leadDetails?.createdByEmail || 'Direct / Walk-in'
+                                        }
+                                        icon={<Users className="h-3 w-3" />}
+                                    />
                                     <DetailItem label="Phone" value={leadDetails?.phone} icon={<Phone className="h-3 w-3" />} />
                                     <DetailItem label="Email" value={leadDetails?.email} />
                                     <DetailItem label="Nationality" value={leadDetails?.nationality} />
