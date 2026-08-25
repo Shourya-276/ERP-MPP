@@ -74,3 +74,23 @@ export const deleteLead = async (req: Request, res: Response) => {
         res.status(500).json({ error: error.message || 'Failed to delete lead' });
     }
 };
+
+export const deleteAllLeads = async (req: Request, res: Response) => {
+    try {
+        await AdminService.deleteAllLeads();
+        res.json({ message: 'All leads deleted successfully' });
+    } catch (error: any) {
+        console.error('Admin Delete All Leads Error:', error);
+        res.status(500).json({ error: error.message || 'Failed to delete all leads' });
+    }
+};
+
+export const deleteAllCPs = async (req: Request, res: Response) => {
+    try {
+        await AdminService.deleteAllCPs();
+        res.json({ message: 'All Channel Partners deleted successfully' });
+    } catch (error: any) {
+        console.error('Admin Delete All CPs Error:', error);
+        res.status(500).json({ error: error.message || 'Failed to delete all Channel Partners' });
+    }
+};

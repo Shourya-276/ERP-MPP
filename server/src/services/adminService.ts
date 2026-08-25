@@ -56,4 +56,16 @@ export class AdminService {
             })
         ]);
     }
+
+    static async deleteAllLeads() {
+        return await (prisma as any).$transaction([
+            (prisma as any).feedback.deleteMany({}),
+            (prisma as any).interaction.deleteMany({}),
+            (prisma.lead as any).deleteMany({})
+        ]);
+    }
+
+    static async deleteAllCPs() {
+        return await prisma.channelPartner.deleteMany({});
+    }
 }

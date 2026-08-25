@@ -87,6 +87,11 @@ const AdminDashboard: React.FC = () => {
     const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
     const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
 
+    // Delete All States
+    const [isDeleteAllLeadsOpen, setIsDeleteAllLeadsOpen] = useState(false);
+    const [isDeleteAllCpsOpen, setIsDeleteAllCpsOpen] = useState(false);
+    const [isBulkDeleting, setIsBulkDeleting] = useState(false);
+
     const navigate = useNavigate();
     const { toast } = useToast();
 
@@ -204,6 +209,54 @@ const AdminDashboard: React.FC = () => {
         }
     };
 
+    const handleDeleteAllLeads = async () => {
+        setIsBulkDeleting(true);
+        try {
+            const response = await api.delete('/admin/leads/all');
+            if (response.status === 200) {
+                toast({
+                    title: "Success",
+                    description: "All leads deleted successfully",
+                });
+                setLeads([]);
+                setFilteredLeads([]);
+            }
+        } catch (error) {
+            toast({
+                variant: "destructive",
+                title: "Error",
+                description: "Could not delete all leads",
+            });
+        } finally {
+            setIsBulkDeleting(false);
+            setIsDeleteAllLeadsOpen(false);
+        }
+    };
+
+    const handleDeleteAllCps = async () => {
+        setIsBulkDeleting(true);
+        try {
+            const response = await api.delete('/admin/cps/all');
+            if (response.status === 200) {
+                toast({
+                    title: "Success",
+                    description: "All Channel Partners deleted successfully",
+                });
+                setCps([]);
+                setFilteredCps([]);
+            }
+        } catch (error) {
+            toast({
+                variant: "destructive",
+                title: "Error",
+                description: "Could not delete all Channel Partners",
+            });
+        } finally {
+            setIsBulkDeleting(false);
+            setIsDeleteAllCpsOpen(false);
+        }
+    };
+
     const handleLogout = async () => {
         try {
             await api.post('/auth/logout');
@@ -305,6 +358,16 @@ const AdminDashboard: React.FC = () => {
                                         </div>
                                         <Button variant="outline" size="icon" onClick={fetchLeads} disabled={isLoading}>
                                             <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
+                                        </Button>
+                                        <Button
+                                            variant="destructive"
+                                            size="sm"
+                                            onClick={() => setIsDeleteAllLeadsOpen(true)}
+                                            disabled={isLoading || leads.length === 0}
+                                            className="flex items-center gap-1.5 shadow-sm whitespace-nowrap"
+                                        >
+                                            <Trash2 className="h-4 w-4" />
+                                            <span>Delete All Leads</span>
                                         </Button>
                                     </div>
                                 </div>
@@ -410,6 +473,16 @@ const AdminDashboard: React.FC = () => {
                                         </div>
                                         <Button variant="outline" size="icon" onClick={fetchCps} disabled={isCpsLoading}>
                                             <RefreshCw className={`h-4 w-4 ${isCpsLoading ? 'animate-spin' : ''}`} />
+                                        </Button>
+                                        <Button
+                                            variant="destructive"
+                                            size="sm"
+                                            onClick={() => setIsDeleteAllCpsOpen(true)}
+                                            disabled={isCpsLoading || cps.length === 0}
+                                            className="flex items-center gap-1.5 shadow-sm whitespace-nowrap"
+                                        >
+                                            <Trash2 className="h-4 w-4" />
+                                            <span>Delete All CPs</span>
                                         </Button>
                                     </div>
                                 </div>
@@ -594,7 +667,7 @@ const AdminDashboard: React.FC = () => {
                 </SheetContent>
             </Sheet>
 
-            {/* Delete Confirmation Dialog */}
+            {/* Delete Single Lead Confirmation Dialog */}
             <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
                 <DialogContent className="sm:max-w-md">
                     <DialogHeader>
@@ -610,6 +683,56 @@ const AdminDashboard: React.FC = () => {
                         </Button>
                         <Button variant="destructive" onClick={handleDelete}>
                             Delete Lead
+                        </Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
+
+            {/* Delete All Leads Confirmation Dialog */}
+            <Dialog open={isDeleteAllLeadsOpen} onOpenChange={setIsDeleteAllLeadsOpen}>
+                <DialogContent className="sm:max-w-md">
+                    <DialogHeader>
+                        <DialogTitle className="text-red-600 flex items-center gap-2">
+                            <Trash2 className="h-5 w-5" />
+                            Delete All Leads
+                        </DialogTitle>
+                        <DialogDescription className="pt-2 text-slate-600">
+                            Are you sure you want to permanently delete <span className="font-bold text-slate-900">all {leads.length} leads</span> from the database?
+                            <br /><br />
+                            <span className="text-red-600 font-semibold">Warning:</span> This action is permanent, cannot be undone, and will erase all associated feedback, visit logs, and interactions.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <DialogFooter className="flex sm:justify-end gap-2 mt-4">
+                        <Button variant="outline" onClick={() => setIsDeleteAllLeadsOpen(false)} disabled={isBulkDeleting}>
+                            Cancel
+                        </Button>
+                        <Button variant="destructive" onClick={handleDeleteAllLeads} disabled={isBulkDeleting}>
+                            {isBulkDeleting ? 'Deleting...' : 'Yes, Delete All Leads'}
+                        </Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
+
+            {/* Delete All Channel Partners Confirmation Dialog */}
+            <Dialog open={isDeleteAllCpsOpen} onOpenChange={setIsDeleteAllCpsOpen}>
+                <DialogContent className="sm:max-w-md">
+                    <DialogHeader>
+                        <DialogTitle className="text-red-600 flex items-center gap-2">
+                            <Trash2 className="h-5 w-5" />
+                            Delete All Channel Partners
+                        </DialogTitle>
+                        <DialogDescription className="pt-2 text-slate-600">
+                            Are you sure you want to permanently delete <span className="font-bold text-slate-900">all {cps.length} Channel Partners</span> from the database?
+                            <br /><br />
+                            <span className="text-red-600 font-semibold">Warning:</span> This action is permanent and cannot be undone.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <DialogFooter className="flex sm:justify-end gap-2 mt-4">
+                        <Button variant="outline" onClick={() => setIsDeleteAllCpsOpen(false)} disabled={isBulkDeleting}>
+                            Cancel
+                        </Button>
+                        <Button variant="destructive" onClick={handleDeleteAllCps} disabled={isBulkDeleting}>
+                            {isBulkDeleting ? 'Deleting...' : 'Yes, Delete All Channel Partners'}
                         </Button>
                     </DialogFooter>
                 </DialogContent>
