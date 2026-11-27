@@ -21,7 +21,17 @@ import SalesTable from '@/components/dashboard/sales/table/SalesTable';
 import getRevisitColumns from '@/components/dashboard/sales/columns/revisitColumns.tsx';
 import createLeadActions from '@/components/dashboard/sales/actions/leadActions';
 
-const RevisitStatCard = ({ label, value, trend, icon, bgGradient, borderTopColor, iconBg }: any) => (
+interface RevisitStatCardProps {
+  label: string;
+  value: string | number;
+  trend?: { value: string; isPositive: boolean };
+  icon: React.ReactNode;
+  bgGradient: string;
+  borderTopColor: string;
+  iconBg: string;
+}
+
+const RevisitStatCard = ({ label, value, trend, icon, bgGradient, borderTopColor, iconBg }: RevisitStatCardProps) => (
   <div 
     className="rounded-[24px] p-5 flex-1 shadow-sm flex items-center justify-between min-w-[240px] relative overflow-hidden border border-white"
     style={{ background: bgGradient, borderTop: `1px solid ${borderTopColor}` }}
@@ -52,7 +62,7 @@ const RevisitPage: React.FC = () => {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('All Revisit');
   const [activeFilterTab, setActiveFilterTab] = useState('All');
-  const [selectedLead, setSelectedLead] = useState<any>(null);
+  const [selectedLead, setSelectedLead] = useState<Record<string, unknown> | null>(null);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [previewTab, setPreviewTab] = useState<string>('Overview');
   const [openChatView, setOpenChatView] = useState<boolean>(false);
@@ -68,19 +78,19 @@ const RevisitPage: React.FC = () => {
     { id: '#13123', name: 'Rahul Sharma', contact: '******2413', requirement: '1 BHK, 2 BHK', budget: '₹90L - ₹1.5 Cr', revisitDate: '13/12/25', count: '1', lastVisit: '1/12/25', status: 'Ready To Revisit' },
   ];
 
-  const handleRowClick = (rev: any) => {
+  const handleRowClick = (rev: Record<string, unknown>) => {
     setSelectedLead(rev);
     setIsPreviewOpen(true);
   };
 
-  const handleOpenCostSheet = (rev: any) => {
+  const handleOpenCostSheet = (rev: Record<string, unknown>) => {
     setSelectedLead(rev);
     setIsCostSheetOpen(true);
   };
 
   const revisitColumns = getRevisitColumns(handleOpenCostSheet);
 
-  const revisitActions = createLeadActions({
+  const revisitActions = createLeadActions<{ id: string; [key: string]: unknown }>({
     onEdit: (lead) => navigate(`/sales/leads/edit/${lead.id.replace('#', '')}`),
     onNotes: (lead) => {
       setSelectedLead(lead);

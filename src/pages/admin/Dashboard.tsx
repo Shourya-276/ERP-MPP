@@ -87,7 +87,59 @@ const AdminDashboard: React.FC = () => {
     // Selection for Detail Drawer
     const [selectedLeadId, setSelectedLeadId] = useState<string | null>(null);
     const [isDetailOpen, setIsDetailOpen] = useState(false);
-    const [leadDetails, setLeadDetails] = useState<any>(null);
+    const [leadDetails, setLeadDetails] = useState<{
+        friendlyId: string;
+        customerName?: string | null;
+        phone: string;
+        email?: string | null;
+        createdAt: string;
+        createdByEmail?: string | null;
+        createdBy?: { id: number; name: string; email: string } | null;
+        signature?: string | null;
+        title?: string | null;
+        gender?: string | null;
+        age?: string | null;
+        nationality?: string | null;
+        maritalStatus?: string | null;
+        dob?: string | null;
+        spouseName?: string | null;
+        spousePhone?: string | null;
+        aadhar?: string | null;
+        residenceType?: string | null;
+        address?: string | null;
+        location?: string | null;
+        city?: string | null;
+        subLocation?: string | null;
+        pinCode?: string | null;
+        workType?: string | null;
+        jobTitle?: string | null;
+        orgName?: string | null;
+        companyType?: string | null;
+        businessType?: string | null;
+        yearsInBusiness?: string | null;
+        fieldOfWork?: string | null;
+        yearsOfExperience?: string | null;
+        prevOccupation?: string | null;
+        yearsSinceRetirement?: string | null;
+        department?: string | null;
+        designation?: string | null;
+        yearsOfService?: string | null;
+        purpose?: string | null;
+        config?: string | null;
+        budget?: string | null;
+        possession?: string | null;
+        floor?: string | null;
+        view?: string | null;
+        source?: string | null;
+        sourcesList?: string | null;
+        refName?: string | null;
+        refContact?: string | null;
+        cpFirm?: string | null;
+        cpExec?: string | null;
+        cpPhone?: string | null;
+        feedbacks?: Array<{ id: number; overall: number; comment?: string | null }>;
+        interactions?: Array<{ id: number; type: string; content?: string | null; createdAt: string }>;
+    } | null>(null);
     const [isDetailsLoading, setIsDetailsLoading] = useState(false);
 
     // Selection for Delete Dialog
@@ -776,7 +828,7 @@ const AdminDashboard: React.FC = () => {
 };
 
 // Helper component for detail items
-const DetailItem = ({ label, value, icon }: { label: string, value: any, icon?: React.ReactNode }) => {
+const DetailItem = ({ label, value, icon }: { label: string, value: React.ReactNode, icon?: React.ReactNode }) => {
     if (!value || value === '' || value === 'N/A') return null;
 
     return (

@@ -22,7 +22,7 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 
-const SectionHeader = ({ title, isOpen, onToggle }: any) => (
+const SectionHeader = ({ title, isOpen, onToggle }: { title: string; isOpen: boolean; onToggle: () => void }) => (
   <button 
     type="button"
     onClick={onToggle}
@@ -35,7 +35,19 @@ const SectionHeader = ({ title, isOpen, onToggle }: any) => (
   </button>
 );
 
-const FormInput = ({ label, placeholder, value, onChange, type = "text", required, disabled, prefix, suffix }: any) => (
+interface FormInputProps {
+  label?: string;
+  placeholder?: string;
+  value?: string;
+  onChange?: (val: string) => void;
+  type?: string;
+  required?: boolean;
+  disabled?: boolean;
+  prefix?: React.ReactNode;
+  suffix?: React.ReactNode;
+}
+
+const FormInput = ({ label, placeholder, value, onChange, type = "text", required, disabled, prefix, suffix }: FormInputProps) => (
   <div className="space-y-1.5 flex-1 min-w-[200px]">
     {label && (
       <label className="text-[11px] font-black text-[#371D45] uppercase tracking-wider flex items-center gap-1">
@@ -70,7 +82,17 @@ const FormInput = ({ label, placeholder, value, onChange, type = "text", require
   </div>
 );
 
-const FormSelect = ({ label, value, onChange, options, required, disabled, placeholder = "Select" }: any) => (
+interface FormSelectProps {
+  label?: string;
+  value?: string;
+  onChange?: (val: string) => void;
+  options: string[];
+  required?: boolean;
+  disabled?: boolean;
+  placeholder?: string;
+}
+
+const FormSelect = ({ label, value, onChange, options, required, disabled, placeholder = "Select" }: FormSelectProps) => (
   <div className="space-y-1.5 flex-1 min-w-[200px]">
     {label && (
       <label className="text-[11px] font-black text-[#371D45] uppercase tracking-wider flex items-center gap-1">
@@ -98,11 +120,18 @@ const FormSelect = ({ label, value, onChange, options, required, disabled, place
   </div>
 );
 
-const CheckboxGroup = ({ label, options, selected, onChange }: any) => (
+interface CheckboxGroupProps {
+  label: string;
+  options: string[];
+  selected: string[];
+  onChange: (next: string[]) => void;
+}
+
+const CheckboxGroup = ({ label, options, selected, onChange }: CheckboxGroupProps) => (
   <div className="space-y-4">
     <p className="text-sm font-black text-[#371D45] tracking-tight">{label}</p>
     <div className="flex flex-wrap gap-3">
-      {options.map((opt: any) => {
+      {options.map((opt: string) => {
         const isSelected = selected.includes(opt);
         return (
           <button 
@@ -136,7 +165,7 @@ const CheckboxGroup = ({ label, options, selected, onChange }: any) => (
   </div>
 );
 
-const SourceOption = ({ label, selected, onClick }: any) => (
+const SourceOption = ({ label, selected, onClick }: { label: string; selected: boolean; onClick: () => void }) => (
   <button
     type="button"
     onClick={onClick}
@@ -246,7 +275,7 @@ const EditLeadPage: React.FC = () => {
   const [referrerPhone, setReferrerPhone] = useState('');
 
   const handleTabClick = (tab: string) => {
-    const sectionMap: any = {
+    const sectionMap: Record<string, string> = {
       'Lead Info': 'leadInfo',
       'Contact & Work Info': 'contactWork',
       'Enquiry Info': 'enquiryInfo'

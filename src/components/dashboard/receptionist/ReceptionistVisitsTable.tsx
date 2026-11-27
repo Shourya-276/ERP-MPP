@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import axios from 'axios';
 import { Button } from '@/components/ui/button';
 import { Filter, Download, Search, X, Minus, Plus, Loader2, Printer } from 'lucide-react';
 import { Input } from '@/components/ui/input';
@@ -72,10 +73,10 @@ export const ReceptionistVisitsTable: React.FC<ReceptionistVisitsTableProps> = (
                 console.error('API did not return an array:', response.data);
                 setLeads([]);
             }
-        } catch (error: any) {
+        } catch (error: unknown) {
             console.error('Failed to fetch leads:', error);
             // Log more specific error info if available
-            if (error.code === 'ERR_NETWORK') {
+            if (axios.isAxiosError(error) && error.code === 'ERR_NETWORK') {
                 console.error('Network Error: Check if VITE_BACKEND_BASE_URL is correct and accessible.');
             }
             setLeads([]);

@@ -11,6 +11,8 @@
  */
 
 import api from '@/lib/api';
+import axios from 'axios';
+import { getApiErrorMessage } from '@/lib/utils';
 
 // ── Constants ──────────────────────────────────────────────────────────
 const DB_NAME = 'erp-mpp-offline';
@@ -21,7 +23,7 @@ const STORE_NAME = 'pendingLeads';
 export interface PendingLead {
     id: string;           // UUID
     timestamp: number;    // Date.now() when saved
-    data: Record<string, any>;  // The full lead form payload
+    data: Record<string, unknown>;  // The full lead form payload
     status: 'pending' | 'syncing' | 'failed';
     errorMessage?: string;
 }
@@ -77,7 +79,7 @@ function uuid(): string {
  * Add a lead to the offline queue.
  * @returns The generated offline ID for reference in the UI.
  */
-export async function addToQueue(leadData: Record<string, any>): Promise<string> {
+export async function addToQueue(leadData: Record<string, unknown>): Promise<string> {
     const store = await getStore('readwrite');
     const id = uuid();
 
@@ -213,16 +215,16 @@ export async function syncAll(): Promise<SyncResult> {
             await api.post('/leads', entry.data);
             await removeFromQueue(entry.id);
             result.synced++;
-        } catch (error: any) {
+        } catch (error: unknown) {
             // Distinguish between network errors and server validation errors
-            if (!error.response) {
+            if (!axios.isAxiosError(error) || !error.response) {
                 // Network error — stop syncing, we're still offline
                 await updateEntry(entry.id, { status: 'pending' });
                 break;
             }
 
             // Server responded with an error
-            const message = error.response?.data?.error || 'Unknown server error';
+            const message = getApiErrorMessage(error, 'Unknown server error');
 
             if (error.response.status >= 500) {
                 // 5xx (including 503 for DB down) — keep as pending to retry later

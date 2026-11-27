@@ -28,7 +28,7 @@ const SiteVisitPage: React.FC = () => {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('All Visit');
   const [activeFilterTab, setActiveFilterTab] = useState('All');
-  const [selectedLead, setSelectedLead] = useState<any>(null);
+  const [selectedLead, setSelectedLead] = useState<Record<string, unknown> | null>(null);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [previewTab, setPreviewTab] = useState<string>('Overview');
   const [openChatView, setOpenChatView] = useState<boolean>(false);
@@ -44,12 +44,12 @@ const SiteVisitPage: React.FC = () => {
     { id: '#13123', name: 'Rahul Sharma', contact: '******2413', requirement: '1 BHK, 2 BHK', budget: '₹90L - ₹1.5 Cr', status: 'Hot', source: 'Marketing' },
   ];
 
-  const handleRowClick = (visit: any) => {
+  const handleRowClick = (visit: Record<string, unknown>) => {
     setSelectedLead(visit);
     setIsPreviewOpen(true);
   };
 
-  const siteVisitActions = createLeadActions({
+  const siteVisitActions = createLeadActions<{ id: string; [key: string]: unknown }>({
     onEdit: (lead) => navigate(`/sales/leads/edit/${lead.id.replace('#', '')}`),
     onNotes: (lead) => {
       setSelectedLead(lead);

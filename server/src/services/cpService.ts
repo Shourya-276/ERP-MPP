@@ -1,5 +1,10 @@
+/**
+ * @file cpService.ts
+ * @description Business logic for Channel Partner creation and retrieval.
+ */
 import prisma from '../config/prisma';
 
+/** Service managing Channel Partner records. */
 export class ChannelPartnerService {
     static async createCP(data: { cpName: string; firmName: string; reraNumber?: string; phone: string; email?: string; visitingCard?: string; location?: string }) {
         // Check if phone already exists

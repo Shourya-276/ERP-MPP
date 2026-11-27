@@ -19,7 +19,17 @@ import LeadPreviewPanel from '@/components/dashboard/sales/LeadPreviewPanel';
 import SalesTable from '@/components/dashboard/sales/table/SalesTable';
 import cancellationColumns, { CancellationItem } from '@/components/dashboard/sales/columns/cancellationColumns';
 
-const StatCard = ({ label, value, trend, icon, bgGradient, borderTopColor, iconBg }: any) => (
+interface StatCardProps {
+  label: string;
+  value: string | number;
+  trend?: { value: string; isPositive: boolean };
+  icon: React.ReactNode;
+  bgGradient: string;
+  borderTopColor: string;
+  iconBg: string;
+}
+
+const StatCard = ({ label, value, trend, icon, bgGradient, borderTopColor, iconBg }: StatCardProps) => (
   <div 
     className="rounded-[24px] p-5 flex-1 shadow-sm flex items-center justify-between min-w-[240px] relative overflow-hidden border border-white"
     style={{ background: bgGradient, borderTop: `1px solid ${borderTopColor}` }}
@@ -47,15 +57,15 @@ const StatCard = ({ label, value, trend, icon, bgGradient, borderTopColor, iconB
 
 const CancellationPage: React.FC = () => {
   const { isAuthenticated } = useAuth();
-  const [selectedLead, setSelectedLead] = useState<any>(null);
+  const [selectedLead, setSelectedLead] = useState<Record<string, unknown> | null>(null);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [previewTab, setPreviewTab] = useState<string>('Overview');
   const [openChatView, setOpenChatView] = useState<boolean>(false);
   
   if (!isAuthenticated) return <Navigate to="/" replace />;
 
-  const handleRowClick = (item: any) => {
-    setSelectedLead(item);
+  const handleRowClick = (item: CancellationItem) => {
+    setSelectedLead(item as unknown as Record<string, unknown>);
     setPreviewTab('Overview');
     setOpenChatView(false);
     setIsPreviewOpen(true);

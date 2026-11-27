@@ -21,7 +21,7 @@ export const leadColumns: ColumnDef[] = [
     accessor: 'name',
     cell: (item) => (
       <span className="text-sm font-black text-gray-900 hover:text-purple-600 transition-colors text-left inline-block">
-        {item.name}
+        {String(item.name ?? '')}
       </span>
     ),
   },
@@ -37,10 +37,11 @@ export const leadColumns: ColumnDef[] = [
     accessor: 'remarks',
     className: 'leading-relaxed',
     cell: (item) => {
-      const parts = item.remarks ? item.remarks.split('\n') : [];
+      const remarks = String(item.remarks ?? '');
+      const parts = remarks ? remarks.split('\n') : [];
       return (
         <div>
-          <span className="text-red-500 block text-xs font-black">{parts[0] || item.remarks}</span>
+          <span className="text-red-500 block text-xs font-black">{parts[0] || remarks}</span>
           {parts[1] && <span className="text-gray-400 block text-[10px] italic font-bold">{parts[1]}</span>}
         </div>
       );
@@ -57,7 +58,7 @@ export const leadColumns: ColumnDef[] = [
     header: 'Status',
     accessor: 'status',
     align: 'center',
-    cell: (item) => <StatusBadge status={item.status} variant="lead" />,
+    cell: (item) => <StatusBadge status={String(item.status ?? '')} variant="lead" />,
   },
 ];
 

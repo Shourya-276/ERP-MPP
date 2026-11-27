@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Lock, Mail, Loader2 } from 'lucide-react';
 import api from '@/lib/api';
+import { getApiErrorMessage } from '@/lib/utils';
 
 const AdminLogin: React.FC = () => {
     const [email, setEmail] = useState('');
@@ -39,11 +40,11 @@ const AdminLogin: React.FC = () => {
                     description: data.message || "Invalid credentials",
                 });
             }
-        } catch (error: any) {
+        } catch (error: unknown) {
             toast({
                 variant: "destructive",
                 title: "Error",
-                description: error.response?.data?.message || "Something went wrong. Please try again.",
+                description: getApiErrorMessage(error, "Something went wrong. Please try again."),
             });
         } finally {
             setIsLoading(false);

@@ -5,12 +5,13 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { translations, Language } from '../translations';
+import { LeadFormData } from '../types';
 
 interface ContactWorkInfoStepProps {
-    onNext: (data: any) => void;
+    onNext: (data: Partial<LeadFormData>) => void;
     onBack: () => void;
     language: Language;
-    initialData: any;
+    initialData: LeadFormData;
     isReadOnly?: boolean;
 }
 

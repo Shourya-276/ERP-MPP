@@ -1,3 +1,7 @@
+/**
+ * @file api.ts
+ * @description Pre-configured Axios client for backend API requests with HttpOnly cookie support.
+ */
 import axios from 'axios';
 
 const API_BASE_URL = import.meta.env.VITE_BACKEND_BASE_URL || '/api';

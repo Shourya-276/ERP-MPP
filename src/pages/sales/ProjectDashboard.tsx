@@ -31,11 +31,24 @@ import {
 import { cn } from '@/lib/utils';
 import welcomeIllustration from '@/assets/project-dashboard-illustration.png';
 import manImage from '@/assets/man-project.png';
-import buildingImage from '@/assets/building behind man.png';
+import buildingImage from '@/assets/building-behind-man.png';
 import LocationSummaryModal from '@/components/dashboard/sales/LocationSummaryModal';
 
-const StatCard = ({ label, value, subValue, total, icon, boxColor, progressColor, type = 'default', customPercentage, onViewMore }: any) => {
-  const percentage = customPercentage !== undefined ? customPercentage : (total ? (parseInt(value) / total) * 100 : value);
+interface StatCardProps {
+  label: string;
+  value: string | number;
+  subValue?: string;
+  total?: number;
+  icon: React.ReactElement<{ className?: string; style?: React.CSSProperties }>;
+  boxColor: string;
+  progressColor: string;
+  type?: string;
+  customPercentage?: number;
+  onViewMore?: () => void;
+}
+
+const StatCard = ({ label, value, subValue, total, icon, boxColor, progressColor, type = 'default', customPercentage, onViewMore }: StatCardProps) => {
+  const percentage = customPercentage !== undefined ? customPercentage : (total ? (parseInt(String(value), 10) / total) * 100 : value);
   
   return (
     <div className="bg-white rounded-[24px] p-5 shadow-sm border border-gray-100 flex flex-col gap-4 relative overflow-hidden group hover:shadow-md transition-all duration-300">

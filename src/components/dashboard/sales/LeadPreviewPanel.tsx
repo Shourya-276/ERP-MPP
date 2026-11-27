@@ -86,16 +86,27 @@ export const getDefaultOpenSection = (context: LeadSourceContext): string => {
   }
 };
 
+interface PreviewLead {
+  id?: string;
+  name?: string;
+  email?: string;
+  phone?: string;
+  location?: string;
+  client?: string;
+  customer?: string;
+  [key: string]: unknown;
+}
+
 interface LeadPreviewPanelProps {
   isOpen: boolean;
   onClose: () => void;
-  lead: any;
+  lead: PreviewLead | null;
   defaultTab?: string;
   openChatView?: boolean;
   sourceContext?: LeadSourceContext;
 }
 
-const FieldItem = ({ label, value }: { label: string; value: any }) => (
+const FieldItem = ({ label, value }: { label: string; value: React.ReactNode }) => (
   <div className="space-y-1">
     <p className="text-[10px] font-black text-[#371D45]/60 uppercase tracking-widest">{label}</p>
     <p className="text-xs font-bold text-[#371D45] break-words">{value || '---'}</p>
@@ -108,7 +119,15 @@ const SectionSubHeader = ({ title }: { title: string }) => (
   </div>
 );
 
-const TimelineItem = ({ user, time, children, note, isContact }: any) => (
+interface TimelineItemProps {
+  user: string;
+  time: string;
+  children?: React.ReactNode;
+  note?: string;
+  isContact?: boolean;
+}
+
+const TimelineItem = ({ user, time, children, note, isContact }: TimelineItemProps) => (
   <div className="relative pl-8 pb-8 last:pb-0">
     <div className="absolute left-[3px] top-1.5 w-3 h-3 rounded-full bg-gray-200 border-2 border-white z-10"></div>
     <div className="flex justify-between items-start mb-2">
@@ -136,7 +155,7 @@ const TimelineItem = ({ user, time, children, note, isContact }: any) => (
   </div>
 );
 
-const NoteCard = ({ author, content, time }: any) => (
+const NoteCard = ({ author, content, time }: { author: string; content: string; time: string }) => (
   <div className="flex flex-col items-end gap-1 ml-16">
     <div className="w-full bg-[#FFF9E7] border border-[#FFE7A5]/40 rounded-2xl p-4 shadow-sm">
       <p className="text-sm font-black text-[#371D45] mb-2">{author}</p>
@@ -211,7 +230,22 @@ const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, le
   const [isDiscountedDatePickerOpen, setIsDiscountedDatePickerOpen] = useState(false);
 
   const handleMicClick = () => {
-    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    type SpeechRecognitionCtor = new () => {
+      continuous: boolean;
+      interimResults: boolean;
+      lang: string;
+      onstart: () => void;
+      onend: () => void;
+      onerror: () => void;
+      onresult: (event: { results: ArrayLike<ArrayLike<{ transcript?: string }>> }) => void;
+      start: () => void;
+      stop: () => void;
+    };
+    const speechWindow = window as Window & {
+      SpeechRecognition?: SpeechRecognitionCtor;
+      webkitSpeechRecognition?: SpeechRecognitionCtor;
+    };
+    const SpeechRecognition = speechWindow.SpeechRecognition || speechWindow.webkitSpeechRecognition;
     if (SpeechRecognition) {
       const recognition = new SpeechRecognition();
       recognition.continuous = false;
@@ -222,7 +256,7 @@ const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, le
       recognition.onend = () => setIsListening(false);
       recognition.onerror = () => setIsListening(false);
       
-      recognition.onresult = (event: any) => {
+      recognition.onresult = (event) => {
         const transcript = event.results[0]?.[0]?.transcript || '';
         if (transcript) {
           setNotesText((prev) => (prev ? `${prev} ${transcript}` : transcript));

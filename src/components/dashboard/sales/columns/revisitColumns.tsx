@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Eye, Download, Printer } from 'lucide-react';
 
 export function getRevisitColumns(
-  onOpenCostSheet?: (item: any) => void
+  onOpenCostSheet?: (item: Record<string, unknown>) => void
 ): ColumnDef[] {
   return [
     {
@@ -20,7 +20,7 @@ export function getRevisitColumns(
       accessor: 'name',
       cell: (item) => (
         <span className="text-sm font-black text-gray-900 hover:text-purple-600 transition-colors text-left inline-block">
-          {item.name}
+          {String(item.name ?? '')}
         </span>
       ),
     },
@@ -67,7 +67,7 @@ export function getRevisitColumns(
       header: 'Status',
       accessor: 'status',
       align: 'center',
-      cell: (item) => <StatusBadge status={item.status} variant="lead" />,
+      cell: (item) => <StatusBadge status={String(item.status ?? '')} variant="lead" />,
     },
     {
       key: 'costSheet',

@@ -1,3 +1,8 @@
+/**
+ * @file App.tsx
+ * @description Root application component configuring React Query, Auth/Network contexts,
+ * toast notifications, and client-side routes for Auth, Sales, Receptionist, and Admin portals.
+ */
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";

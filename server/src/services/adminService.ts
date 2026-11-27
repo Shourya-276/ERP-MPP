@@ -1,8 +1,13 @@
+/**
+ * @file adminService.ts
+ * @description Database operations for admin lead inspection and cascading deletions.
+ */
 import prisma from '../config/prisma';
 
+/** Service encapsulating privileged admin queries and transactional deletes. */
 export class AdminService {
     static async getAllLeads() {
-        return await (prisma.lead as any).findMany({
+        return await prisma.lead.findMany({
             orderBy: { createdAt: 'desc' },
             select: {
                 id: true,
@@ -26,7 +31,7 @@ export class AdminService {
     }
 
     static async getLeadDetails(friendlyId: string) {
-        const lead = await (prisma.lead as any).findUnique({
+        const lead = await prisma.lead.findUnique({
             where: { friendlyId },
             include: {
                 feedbacks: true,
@@ -50,7 +55,7 @@ export class AdminService {
 
     static async deleteLead(friendlyId: string) {
         // First get the lead to ensure it exists and get its internal ID
-        const lead = await (prisma.lead as any).findUnique({
+        const lead = await prisma.lead.findUnique({
             where: { friendlyId },
             select: { id: true }
         });
@@ -60,24 +65,24 @@ export class AdminService {
         }
 
         // Use a transaction to ensure all related records and the lead are deleted together
-        return await (prisma as any).$transaction([
-            (prisma as any).feedback.deleteMany({
+        return await prisma.$transaction([
+            prisma.feedback.deleteMany({
                 where: { leadId: lead.id }
             }),
-            (prisma as any).interaction.deleteMany({
+            prisma.interaction.deleteMany({
                 where: { leadId: lead.id }
             }),
-            (prisma.lead as any).delete({
+            prisma.lead.delete({
                 where: { friendlyId }
             })
         ]);
     }
 
     static async deleteAllLeads() {
-        return await (prisma as any).$transaction([
-            (prisma as any).feedback.deleteMany({}),
-            (prisma as any).interaction.deleteMany({}),
-            (prisma.lead as any).deleteMany({})
+        return await prisma.$transaction([
+            prisma.feedback.deleteMany({}),
+            prisma.interaction.deleteMany({}),
+            prisma.lead.deleteMany({})
         ]);
     }
 

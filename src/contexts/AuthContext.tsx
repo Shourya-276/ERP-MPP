@@ -1,3 +1,8 @@
+/**
+ * @file AuthContext.tsx
+ * @description Authentication state provider managing user session persistence,
+ * login, and logout across the application.
+ */
 import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 import api from '@/lib/api';
 
@@ -21,11 +26,15 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Persistence: Check for user on mount
+  // Persistence: Restore user profile on mount (clear if stored JSON is malformed)
   useEffect(() => {
     const savedUser = localStorage.getItem('erp_user');
     if (savedUser) {
-      setUser(JSON.parse(savedUser));
+      try {
+        setUser(JSON.parse(savedUser));
+      } catch {
+        localStorage.removeItem('erp_user');
+      }
     }
     setIsLoading(false);
   }, []);

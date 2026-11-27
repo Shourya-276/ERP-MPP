@@ -37,10 +37,18 @@ import {
 } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
 
+interface CostSheetLead {
+  id?: string;
+  name?: string;
+  client?: string;
+  customer?: string;
+  [key: string]: unknown;
+}
+
 interface CostSheetFormProps {
   isOpen: boolean;
   onClose: () => void;
-  lead?: any;
+  lead?: CostSheetLead | null;
 }
 
 interface PaymentMilestone {

@@ -23,7 +23,17 @@ import createLeadActions from '@/components/dashboard/sales/actions/leadActions'
 import StatusBadge from '@/components/dashboard/sales/table/StatusBadge';
 import { ColumnDef } from '@/types/salesTable';
 
-const LeadStatCard = ({ label, value, trend, icon, bgGradient, borderTopColor, iconBg }: any) => (
+interface LeadStatCardProps {
+  label: string;
+  value: string | number;
+  trend?: { value: string; isPositive: boolean };
+  icon: React.ReactNode;
+  bgGradient: string;
+  borderTopColor: string;
+  iconBg: string;
+}
+
+const LeadStatCard = ({ label, value, trend, icon, bgGradient, borderTopColor, iconBg }: LeadStatCardProps) => (
   <div 
     className="rounded-[24px] p-5 flex-1 shadow-sm flex items-center justify-between min-w-[240px] relative overflow-hidden border border-white"
     style={{ background: bgGradient, borderTop: `1px solid ${borderTopColor}` }}
@@ -49,12 +59,24 @@ const LeadStatCard = ({ label, value, trend, icon, bgGradient, borderTopColor, i
   </div>
 );
 
+interface SalesLeadItem {
+  id: string;
+  date?: string;
+  name: string;
+  contact?: string;
+  visitScheduledOn?: string;
+  remarks?: string;
+  source?: string;
+  status?: string;
+  [key: string]: unknown;
+}
+
 const SalesLeadsPage: React.FC = () => {
   const { isAuthenticated, user } = useAuth();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('Lead Basket');
   const [activeFilterTab, setActiveFilterTab] = useState('All');
-  const [selectedLead, setSelectedLead] = useState<any>(null);
+  const [selectedLead, setSelectedLead] = useState<SalesLeadItem | null>(null);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [previewTab, setPreviewTab] = useState<string>('Overview');
   const [openChatView, setOpenChatView] = useState<boolean>(false);
@@ -93,7 +115,7 @@ const SalesLeadsPage: React.FC = () => {
     return lead;
   });
 
-  const dynamicColumns: ColumnDef[] = [
+  const dynamicColumns: ColumnDef<SalesLeadItem>[] = [
     {
       key: 'id',
       header: 'Sr. no',
@@ -110,7 +132,7 @@ const SalesLeadsPage: React.FC = () => {
       key: 'name',
       header: 'Lead Name',
       accessor: 'name',
-      cell: (item: any, index?: number) => (
+      cell: (item: SalesLeadItem, index?: number) => (
         <div className="flex items-center gap-2">
           <span className="text-sm font-black text-gray-900 hover:text-purple-600 transition-colors text-left inline-block">
             {item.name}
@@ -135,7 +157,7 @@ const SalesLeadsPage: React.FC = () => {
         key: 'visitScheduledOn',
         header: 'Visit Scheduled On',
         accessor: 'visitScheduledOn',
-        cell: (item: any) => (
+        cell: (item: SalesLeadItem) => (
           <span className="text-xs font-bold text-red-600">
             {item.visitScheduledOn || '19/05/2026'}
           </span>
@@ -147,7 +169,7 @@ const SalesLeadsPage: React.FC = () => {
         header: 'Remarks',
         accessor: 'remarks',
         className: 'leading-relaxed',
-        cell: (item: any) => {
+        cell: (item: SalesLeadItem) => {
           const parts = item.remarks ? item.remarks.split('\n') : [];
           return (
             <div>
@@ -169,11 +191,11 @@ const SalesLeadsPage: React.FC = () => {
       header: 'Status',
       accessor: 'status',
       align: 'center',
-      cell: (item: any) => <StatusBadge status={item.status} variant="lead" />,
+      cell: (item: SalesLeadItem) => <StatusBadge status={item.status} variant="lead" />,
     },
   ];
 
-  const handleLeadClick = (lead: any) => {
+  const handleLeadClick = (lead: SalesLeadItem) => {
     setSelectedLead(lead);
     setIsPreviewOpen(true);
     setPreviewTab('Overview');
@@ -199,7 +221,7 @@ const SalesLeadsPage: React.FC = () => {
   if (!isAuthenticated) return <Navigate to="/" replace />;
   if (user?.role === 'Receptionist') return <Navigate to="/receptionist" replace />;
 
-  const leadActions = createLeadActions({
+  const leadActions = createLeadActions<SalesLeadItem>({
     onEdit: (lead) => navigate(`/sales/leads/edit/${lead.id.replace('#', '')}`),
     onNotes: (lead) => {
       setSelectedLead(lead);

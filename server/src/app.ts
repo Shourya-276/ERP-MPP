@@ -1,3 +1,8 @@
+/**
+ * @file app.ts
+ * @description Express application setup: configures CORS, JSON/cookie middleware,
+ * API route mounts, database seeding endpoint, and health check.
+ */
 import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
@@ -5,11 +10,15 @@ import authRoutes from './routes/authRoutes';
 import leadRoutes from './routes/leadRoutes';
 import cpRoutes from './routes/cpRoutes';
 import adminRoutes from './routes/adminRoutes';
+import { getErrorMessage } from './utils/errorUtils';
 
 // Force Vercel to bundle the prisma CLI for the automatic migrations
 try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     require('prisma');
-} catch (e) { }
+} catch {
+    // Prisma CLI is optional at runtime outside migration contexts
+}
 
 const app = express();
 
@@ -82,17 +91,17 @@ app.get('/api/seed', async (req, res) => {
         }
 
         res.json({ status: 'success', message: '✅ Database schema created and seeded successfully with default users and projects!' });
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('Seeding error:', error);
 
-        // If the shell command failed, capture the exact output to show on screen
+        const errObj = typeof error === 'object' && error !== null ? (error as { stdout?: Buffer | string; stderr?: Buffer | string }) : {};
         let details = '';
-        if (error.stdout) details += `\nSTDOUT:\n${error.stdout.toString()}`;
-        if (error.stderr) details += `\nSTDERR:\n${error.stderr.toString()}`;
+        if (errObj.stdout) details += `\nSTDOUT:\n${errObj.stdout.toString()}`;
+        if (errObj.stderr) details += `\nSTDERR:\n${errObj.stderr.toString()}`;
 
         res.status(500).json({
             status: 'error',
-            error: error.message || error,
+            error: getErrorMessage(error, 'Database seeding failed'),
             details: details || undefined
         });
     }

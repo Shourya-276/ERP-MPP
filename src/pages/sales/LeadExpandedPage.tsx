@@ -74,7 +74,7 @@ interface LeadExpandedPageProps {
   section?: string;
 }
 
-const FieldGroup = ({ label, value, valueClass }: { label: string; value: any; valueClass?: string }) => (
+const FieldGroup = ({ label, value, valueClass }: { label: string; value: React.ReactNode; valueClass?: string }) => (
   <div className="space-y-1">
     <p className="text-[10px] font-black text-[#371D45]/60 uppercase tracking-widest">{label}</p>
     <p className={cn("text-xs font-bold text-[#371D45] break-words", valueClass)}>{value || '---'}</p>
@@ -91,7 +91,7 @@ const LeadExpandedPage: React.FC<LeadExpandedPageProps> = ({ section: propSectio
   const { id, section: urlSection } = useParams<{ id: string; section?: string }>();
   const navigate = useNavigate();
   const location = useLocation();
-  const sourceContext: LeadSourceContext = (location.state as any)?.sourceContext ?? 'leads';
+  const sourceContext: LeadSourceContext = (location.state as { sourceContext?: LeadSourceContext } | null)?.sourceContext ?? 'leads';
   const depth = EXPANDED_CONTEXT_DEPTH[sourceContext];
   const allowedSections = new Set(SECTION_ORDER_EXPANDED.slice(0, depth));
 
@@ -120,7 +120,22 @@ const LeadExpandedPage: React.FC<LeadExpandedPageProps> = ({ section: propSectio
   const [historyFilter, setHistoryFilter] = useState('All');
 
   const handleMicClick = () => {
-    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    type SpeechRecognitionCtor = new () => {
+      continuous: boolean;
+      interimResults: boolean;
+      lang: string;
+      onstart: () => void;
+      onend: () => void;
+      onerror: () => void;
+      onresult: (event: { results: ArrayLike<ArrayLike<{ transcript?: string }>> }) => void;
+      start: () => void;
+      stop: () => void;
+    };
+    const speechWindow = window as Window & {
+      SpeechRecognition?: SpeechRecognitionCtor;
+      webkitSpeechRecognition?: SpeechRecognitionCtor;
+    };
+    const SpeechRecognition = speechWindow.SpeechRecognition || speechWindow.webkitSpeechRecognition;
     if (SpeechRecognition) {
       const recognition = new SpeechRecognition();
       recognition.continuous = false;
@@ -131,7 +146,7 @@ const LeadExpandedPage: React.FC<LeadExpandedPageProps> = ({ section: propSectio
       recognition.onend = () => setIsListening(false);
       recognition.onerror = () => setIsListening(false);
       
-      recognition.onresult = (event: any) => {
+      recognition.onresult = (event) => {
         const transcript = event.results[0]?.[0]?.transcript || '';
         if (transcript) {
           setNotesText((prev) => (prev ? `${prev} ${transcript}` : transcript));
@@ -261,7 +276,7 @@ const LeadExpandedPage: React.FC<LeadExpandedPageProps> = ({ section: propSectio
     }
   };
 
-  const handleSaveChanges = (installment: any) => {
+  const handleSaveChanges = (installment: { num: number; dueDate: string; dueAmount: string; mode: string; paymentDate: string; amountReceived: string; status: string }) => {
     console.log('Save installment update', { installment, paymentMode, amountReceived, paymentDelayed, delayType, delayDuration });
     setExpandedInstallment(null);
     resetUpdateForm();
@@ -328,7 +343,7 @@ const LeadExpandedPage: React.FC<LeadExpandedPageProps> = ({ section: propSectio
     { key: 'registration', label: 'Registration' },
     { key: 'cancellation', label: 'Cancellation' },
   ];
-  const sectionsList = allSectionsList.filter(s => allowedSections.has(s.key as any));
+  const sectionsList = allSectionsList.filter(s => allowedSections.has(s.key as (typeof SECTION_ORDER_EXPANDED)[number]));
 
   return (
     <div className="min-h-screen bg-[#F0EEF6] font-sans flex flex-col text-slate-800">
@@ -1969,13 +1984,13 @@ const LeadExpandedPage: React.FC<LeadExpandedPageProps> = ({ section: propSectio
                       <div className="space-y-1.5 border-t border-gray-50 pt-3">
                         <label className="text-xs font-black text-[#371D45]">Mode</label>
                         <div className="flex items-center gap-5">
-                          {['Physical', 'Online Meeting', 'Video Call'].map(m => (
+                          {(['Physical', 'Online Meeting', 'Video Call'] as const).map(m => (
                             <label key={m} className="flex items-center gap-2 cursor-pointer text-xs font-bold text-[#371D45]">
                               <input
                                 type="radio"
                                 name="readingMode"
                                 checked={readingMode === m}
-                                onChange={() => setReadingMode(m as any)}
+                                onChange={() => setReadingMode(m)}
                                 className="accent-[#4A1D59] cursor-pointer"
                               />
                               <span>{m}</span>
@@ -2108,13 +2123,13 @@ const LeadExpandedPage: React.FC<LeadExpandedPageProps> = ({ section: propSectio
                               <div className="space-y-1">
                                 <label className="text-[10px] font-black text-[#371D45]/60 uppercase tracking-widest">Signing Mode</label>
                                 <div className="flex items-center gap-4">
-                                  {['Physical', 'Digital'].map(sm => (
+                                  {(['Physical', 'Digital'] as const).map(sm => (
                                     <label key={sm} className="flex items-center gap-1.5 cursor-pointer text-xs font-bold text-[#371D45]">
                                       <input
                                         type="radio"
                                         name="customerSigningMode"
                                         checked={customerSigningMode === sm}
-                                        onChange={() => setCustomerSigningMode(sm as any)}
+                                        onChange={() => setCustomerSigningMode(sm)}
                                         className="accent-[#4A1D59] cursor-pointer"
                                       />
                                       <span>{sm}</span>

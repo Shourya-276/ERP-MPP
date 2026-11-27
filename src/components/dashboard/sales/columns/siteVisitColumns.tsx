@@ -15,7 +15,7 @@ export const siteVisitColumns: ColumnDef[] = [
     accessor: 'name',
     cell: (item) => (
       <span className="text-sm font-black text-gray-900 hover:text-purple-600 transition-colors text-left inline-block">
-        {item.name}
+        {String(item.name ?? '')}
       </span>
     ),
   },
@@ -42,7 +42,7 @@ export const siteVisitColumns: ColumnDef[] = [
     header: 'Status',
     accessor: 'status',
     align: 'center',
-    cell: (item) => <StatusBadge status={item.status} variant="lead" />,
+    cell: (item) => <StatusBadge status={String(item.status ?? '')} variant="lead" />,
   },
   {
     key: 'source',

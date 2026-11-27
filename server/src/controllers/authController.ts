@@ -1,3 +1,7 @@
+/**
+ * @file authController.ts
+ * @description Authentication handlers for login, signup, and logout with DB + in-memory fallback.
+ */
 import { Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';

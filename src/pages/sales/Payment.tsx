@@ -24,7 +24,17 @@ import { getPaymentColumns } from '@/components/dashboard/sales/columns/paymentC
 import createPaymentActions from '@/components/dashboard/sales/actions/paymentActions';
 import { cn } from '@/lib/utils';
 
-const PaymentStatCard = ({ label, value, trend, icon, bgGradient, borderTopColor, iconBg }: any) => (
+interface PaymentStatCardProps {
+  label: string;
+  value: string | number;
+  trend?: { value: string; isPositive: boolean };
+  icon: React.ReactNode;
+  bgGradient: string;
+  borderTopColor: string;
+  iconBg: string;
+}
+
+const PaymentStatCard = ({ label, value, trend, icon, bgGradient, borderTopColor, iconBg }: PaymentStatCardProps) => (
   <div 
     className="rounded-[24px] p-5 flex-1 shadow-sm flex items-center justify-between min-w-[240px] relative overflow-hidden border border-white"
     style={{ background: bgGradient, borderTop: `1px solid ${borderTopColor}` }}
@@ -56,24 +66,24 @@ const PaymentPage: React.FC = () => {
   const [isReviewMode, setIsReviewMode] = useState(false);
   const [isCommentsOpen, setIsCommentsOpen] = useState(false);
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
-  const [selectedLead, setSelectedLead] = useState<any>(null);
+  const [selectedLead, setSelectedLead] = useState<Record<string, unknown> | null>(null);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [previewTab, setPreviewTab] = useState<string>('Overview');
   const [openChatView, setOpenChatView] = useState<boolean>(false);
   
   if (!isAuthenticated) return <Navigate to="/" replace />;
 
-  const handleView = (item: any) => {
+  const handleView = (item: Record<string, unknown>) => {
     const rawId = item?.id ? String(item.id).replace('#', '') : (item?.sr ? String(item.sr).replace('#', '') : '13123');
     navigate(`/sales/leads/${rawId}/payment`, { state: { sourceContext: 'payment', mode: 'view' } });
   };
 
-  const handleUpdate = (item: any) => {
+  const handleUpdate = (item: Record<string, unknown>) => {
     const rawId = item?.id ? String(item.id).replace('#', '') : (item?.sr ? String(item.sr).replace('#', '') : '13123');
     navigate(`/sales/leads/${rawId}/payment`, { state: { sourceContext: 'payment', mode: 'update' } });
   };
 
-  const handleRowClick = (item: any) => {
+  const handleRowClick = (item: Record<string, unknown>) => {
     setSelectedLead(item);
     setPreviewTab('Overview');
     setOpenChatView(false);

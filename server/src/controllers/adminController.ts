@@ -1,6 +1,11 @@
+/**
+ * @file adminController.ts
+ * @description HTTP handlers for admin authentication, lead inspection, and bulk cleanup actions.
+ */
 import { Request, Response } from 'express';
 import { AdminService } from '../services/adminService';
 import jwt from 'jsonwebtoken';
+import { getErrorMessage } from '../utils/errorUtils';
 
 // Hardcoded admin credentials as per requirement
 const ADMIN_EMAIL = 'test@gmail.com';
@@ -47,7 +52,7 @@ export const getAllLeads = async (req: Request, res: Response) => {
     try {
         const leads = await AdminService.getAllLeads();
         res.json(leads);
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('Admin Fetch Leads Error:', error);
         res.status(500).json({ error: 'Failed to fetch leads' });
     }
@@ -58,9 +63,9 @@ export const getLeadDetails = async (req: Request, res: Response) => {
         const { friendlyId } = req.params;
         const lead = await AdminService.getLeadDetails(friendlyId as string);
         res.json(lead);
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('Admin Fetch Lead Details Error:', error);
-        res.status(404).json({ error: error.message });
+        res.status(404).json({ error: getErrorMessage(error, 'Lead not found') });
     }
 };
 
@@ -69,9 +74,9 @@ export const deleteLead = async (req: Request, res: Response) => {
         const { friendlyId } = req.params;
         await AdminService.deleteLead(friendlyId as string);
         res.json({ message: 'Lead deleted successfully' });
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('Admin Delete Lead Error:', error);
-        res.status(500).json({ error: error.message || 'Failed to delete lead' });
+        res.status(500).json({ error: getErrorMessage(error, 'Failed to delete lead') });
     }
 };
 
@@ -79,9 +84,9 @@ export const deleteAllLeads = async (req: Request, res: Response) => {
     try {
         await AdminService.deleteAllLeads();
         res.json({ message: 'All leads deleted successfully' });
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('Admin Delete All Leads Error:', error);
-        res.status(500).json({ error: error.message || 'Failed to delete all leads' });
+        res.status(500).json({ error: getErrorMessage(error, 'Failed to delete all leads') });
     }
 };
 
@@ -89,8 +94,8 @@ export const deleteAllCPs = async (req: Request, res: Response) => {
     try {
         await AdminService.deleteAllCPs();
         res.json({ message: 'All Channel Partners deleted successfully' });
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('Admin Delete All CPs Error:', error);
-        res.status(500).json({ error: error.message || 'Failed to delete all Channel Partners' });
+        res.status(500).json({ error: getErrorMessage(error, 'Failed to delete all Channel Partners') });
     }
 };

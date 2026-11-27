@@ -20,7 +20,7 @@ export const salesReportColumns: ColumnDef[] = [
     header: 'Status',
     accessor: 'status',
     align: 'center',
-    cell: (item) => <StatusBadge status={item.status} variant="report" />,
+    cell: (item) => <StatusBadge status={String(item.status ?? '')} variant="report" />,
   },
   {
     key: 'source',

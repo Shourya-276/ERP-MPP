@@ -11,10 +11,12 @@ import FeedbackStep from './steps/FeedbackStep';
 import ThankYouStep from './steps/ThankYouStep';
 import { translations, Language } from './translations';
 import api from '@/lib/api';
+import axios from 'axios';
 import { toast } from 'sonner';
 import { addToQueue } from '@/lib/offlineLeadQueue';
 import { useNetworkStatus } from '@/contexts/NetworkStatusContext';
 import OfflineStatusBanner from '@/components/OfflineStatusBanner';
+import { LeadFormData } from './types';
 
 const getTodayDateString = () => {
     const today = new Date();
@@ -37,7 +39,7 @@ const NewLeadForm: React.FC = () => {
     const isReadOnly = location.state?.isReadOnly || false;
 
     // Centralized form data — maps all DB fields so every step pre-fills correctly
-    const [formData, setFormData] = useState<any>({
+    const [formData, setFormData] = useState<LeadFormData>({
         // ── Step 1: Personal Info ──────────────────────────────────────────────
         title:          preFilledData?.title        || '',
         firstName:      preFilledData?.firstName    || '',
@@ -112,11 +114,11 @@ const NewLeadForm: React.FC = () => {
         { number: 4, label: t.common.feedback },
     ];
 
-    const updateData = (newData: any) => {
-        setFormData((prev: any) => ({ ...prev, ...newData }));
+    const updateData = (newData: Partial<LeadFormData>) => {
+        setFormData((prev) => ({ ...prev, ...newData }));
     };
 
-    const handleNext = (stepData?: any) => {
+    const handleNext = (stepData?: Partial<LeadFormData>) => {
         if (stepData) {
             updateData(stepData);
         }
@@ -165,11 +167,11 @@ const NewLeadForm: React.FC = () => {
         setCurrentStep(1);
     };
 
-    const submitForm = async (finalData?: any) => {
+    const submitForm = async (finalData?: Partial<LeadFormData>) => {
         setIsSubmitting(true);
         try {
             // Use finalData to avoid stale state issues in the final step
-            const dataToSubmit = finalData ? { ...formData, ...finalData } : { ...formData };
+            const dataToSubmit: LeadFormData = finalData ? { ...formData, ...finalData } : { ...formData };
             if (user?.email && !dataToSubmit.createdByEmail) {
                 dataToSubmit.createdByEmail = user.email;
             }
@@ -180,8 +182,8 @@ const NewLeadForm: React.FC = () => {
                 try {
                     response = await api.patch(`/leads/${dataToSubmit.friendlyId}`, dataToSubmit);
                     toast.success('Lead updated successfully!');
-                } catch (patchError: any) {
-                    if (patchError.response?.status === 404) {
+                } catch (patchError: unknown) {
+                    if (axios.isAxiosError(patchError) && patchError.response?.status === 404) {
                         // If friendlyId was not found in DB, fallback to creating a new lead
                         response = await api.post('/leads', dataToSubmit);
                         toast.success('Lead created successfully!');
@@ -197,11 +199,11 @@ const NewLeadForm: React.FC = () => {
             updateData({ friendlyId: response.data.lead.friendlyId });
             setIsOfflineSave(false);
             setCurrentStep(5); // Show Thank You
-        } catch (error: any) {
+        } catch (error: unknown) {
             console.error('Submission error:', error);
 
             // Network error (no response) or server/database down (5xx)
-            const isOfflineError = !error.response || error.response.status >= 500;
+            const isOfflineError = !axios.isAxiosError(error) || !error.response || error.response.status >= 500;
 
             if (isOfflineError) {
                 try {

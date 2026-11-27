@@ -56,7 +56,7 @@ const StatCard = ({ label, value, trend, icon, bgGradient, borderTopColor, iconB
       className="w-14 h-14 rounded-[18px] flex items-center justify-center shadow-lg shadow-black/5"
       style={{ background: iconBg }}
     >
-      {React.isValidElement(icon) && React.cloneElement(icon as React.ReactElement<any>, { className: 'w-7 h-7 text-white' })}
+      {React.isValidElement(icon) && React.cloneElement(icon as React.ReactElement<{ className?: string }>, { className: 'w-7 h-7 text-white' })}
     </div>
   </div>
 );
@@ -65,25 +65,25 @@ const RegistrationPage: React.FC = () => {
   const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
   const [isReviewMode, setIsReviewMode] = useState(false);
-  const [selectedLead, setSelectedLead] = useState<any>(null);
+  const [selectedLead, setSelectedLead] = useState<Record<string, unknown> | null>(null);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [previewTab, setPreviewTab] = useState<string>('Overview');
   const [openChatView, setOpenChatView] = useState<boolean>(false);
   
   if (!isAuthenticated) return <Navigate to="/" replace />;
 
-  const handleView = (item: any) => {
+  const handleView = (item: Record<string, unknown>) => {
     const rawId = item?.id ? String(item.id).replace('#', '') : (item?.sr ? String(item.sr).replace('#', '') : '13123');
     navigate(`/sales/leads/${rawId}/registration`, { state: { sourceContext: 'registration', mode: 'view' } });
   };
 
-  const handleUpdate = (item: any) => {
+  const handleUpdate = (item: Record<string, unknown>) => {
     const rawId = item?.id ? String(item.id).replace('#', '') : (item?.sr ? String(item.sr).replace('#', '') : '13123');
     navigate(`/sales/leads/${rawId}/registration`, { state: { sourceContext: 'registration', mode: 'update' } });
   };
 
-  const handleRowClick = (item: any) => {
-    setSelectedLead(item);
+  const handleRowClick = (item: RegisteredLeadItem) => {
+    setSelectedLead(item as unknown as Record<string, unknown>);
     setPreviewTab('Overview');
     setOpenChatView(false);
     setIsPreviewOpen(true);
@@ -240,8 +240,8 @@ const RegistrationPage: React.FC = () => {
             title={isReviewMode ? 'Pending Registrations' : 'Registered Leads'}
             titleClassName={isReviewMode ? 'text-lg font-black text-orange-600' : undefined}
             columns={columns}
-            data={tableData}
-            onRowClick={handleRowClick}
+            data={tableData as unknown as Record<string, unknown>[]}
+            onRowClick={(item) => handleRowClick(item as unknown as RegisteredLeadItem)}
             headerActions={headerActions}
             tableHeaderClassName={isReviewMode ? "bg-orange-50/80 text-orange-700" : "bg-[#FBF2FF]/80 text-[#4A1D59]"}
           />

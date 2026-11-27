@@ -2,14 +2,14 @@ import React from 'react';
 import { ActionConfig } from '@/types/salesTable';
 import { cn } from '@/lib/utils';
 
-interface ActionButtonsProps<T = any> {
+interface ActionButtonsProps<T = Record<string, unknown>> {
   actions: ActionConfig<T>[];
   item: T;
   containerClassName?: string;
   variant?: 'boxed' | 'plain';
 }
 
-export function ActionButtons<T = any>({
+export function ActionButtons<T = Record<string, unknown>>({
   actions,
   item,
   containerClassName,
@@ -44,8 +44,10 @@ export function ActionButtons<T = any>({
             {React.isValidElement(IconComponent) ? (
               IconComponent
             ) : typeof IconComponent === 'function' || (typeof IconComponent === 'object' && IconComponent !== null) ? (
-              // @ts-ignore
-              <IconComponent className="w-4 h-4" />
+              (() => {
+                const IconComp = IconComponent as React.ComponentType<{ className?: string }>;
+                return <IconComp className="w-4 h-4" />;
+              })()
             ) : null}
           </button>
         );

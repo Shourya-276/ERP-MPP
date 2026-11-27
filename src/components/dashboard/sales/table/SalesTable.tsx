@@ -6,7 +6,7 @@ import TableEmptyState from './TableEmptyState';
 import ActionButtons from './ActionButtons';
 import { cn } from '@/lib/utils';
 
-export function SalesTable<T = any>({
+export function SalesTable<T = Record<string, unknown>>({
   title,
   titleClassName,
   columns,
@@ -93,7 +93,7 @@ export function SalesTable<T = any>({
                     } else if (typeof col.accessor === 'function') {
                       cellContent = col.accessor(item, index);
                     } else if (col.accessor) {
-                      cellContent = (item as any)[col.accessor];
+                      cellContent = item[col.accessor] as React.ReactNode;
                     } else {
                       cellContent = null;
                     }

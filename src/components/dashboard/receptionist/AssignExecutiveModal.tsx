@@ -3,6 +3,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { Button } from '@/components/ui/button';
 import { Loader2, UserCheck, AlertCircle, ChevronDown } from 'lucide-react';
 import api from '@/lib/api';
+import { getApiErrorMessage } from '@/lib/utils';
 
 interface SalesExecutive {
     id: number;
@@ -48,7 +49,7 @@ export const AssignExecutiveModal: React.FC<AssignExecutiveModalProps> = ({
         try {
             const response = await api.get('/leads/sales-executives');
             setExecutives(Array.isArray(response.data) ? response.data : []);
-        } catch (err: any) {
+        } catch (err: unknown) {
             console.error('Failed to fetch sales executives:', err);
             setFetchError('Could not load sales executives. Please try again.');
             setExecutives([]);
@@ -73,10 +74,10 @@ export const AssignExecutiveModal: React.FC<AssignExecutiveModalProps> = ({
             });
             onAssignSuccess();
             onOpenChange(false);
-        } catch (err: any) {
+        } catch (err: unknown) {
             console.error('Assign lead error:', err);
             setAssignError(
-                err?.response?.data?.error || 'Failed to assign lead. Please try again.'
+                getApiErrorMessage(err, 'Failed to assign lead. Please try again.')
             );
         } finally {
             setIsAssigning(false);
@@ -90,10 +91,10 @@ export const AssignExecutiveModal: React.FC<AssignExecutiveModalProps> = ({
             await api.patch(`/leads/${leadFriendlyId}/waitlist`);
             onAssignSuccess();
             onOpenChange(false);
-        } catch (err: any) {
+        } catch (err: unknown) {
             console.error('Move to waitlist error:', err);
             setAssignError(
-                err?.response?.data?.error || 'Failed to move lead to waitlist. Please try again.'
+                getApiErrorMessage(err, 'Failed to move lead to waitlist. Please try again.')
             );
         } finally {
             setIsMovingToWaitlist(false);

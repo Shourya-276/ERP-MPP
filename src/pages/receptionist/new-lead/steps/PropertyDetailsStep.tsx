@@ -3,12 +3,13 @@ import { Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { translations, Language } from '../translations';
+import { LeadFormData } from '../types';
 
 interface PropertyDetailsStepProps {
-    onNext: (data: any) => void;
+    onNext: (data: Partial<LeadFormData>) => void;
     onBack: () => void;
     language: Language;
-    initialData: any;
+    initialData: LeadFormData;
     isReadOnly?: boolean;
 }
 

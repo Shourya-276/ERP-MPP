@@ -3,7 +3,7 @@ import { ActionConfig } from '@/types/salesTable';
 import { Edit2, Eye, FileText, History, Phone, Trash2, MessageCircle } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 
-export interface LeadActionHandlers<T = any> {
+export interface LeadActionHandlers<T = Record<string, unknown>> {
   onEdit?: (item: T, e: React.MouseEvent) => void;
   onView?: (item: T, e: React.MouseEvent) => void;
   onNotes?: (item: T, e: React.MouseEvent) => void;
@@ -13,7 +13,7 @@ export interface LeadActionHandlers<T = any> {
   onDelete?: (item: T, e: React.MouseEvent) => void;
 }
 
-export function createLeadActions<T = any>(handlers: LeadActionHandlers<T>): ActionConfig<T>[] {
+export function createLeadActions<T = Record<string, unknown>>(handlers: LeadActionHandlers<T>): ActionConfig<T>[] {
   const actions: ActionConfig<T>[] = [];
 
   if (handlers.onEdit) {

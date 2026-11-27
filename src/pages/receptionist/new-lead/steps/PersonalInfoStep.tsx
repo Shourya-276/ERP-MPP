@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { translations, Language } from '../translations';
+import { LeadFormData } from '../types';
 
 /* Custom styles for date input pseudo-elements to hide browser icons */
 const dateInputStyles = `
@@ -25,9 +26,9 @@ const dateInputStyles = `
 `;
 
 interface PersonalInfoStepProps {
-    onNext: (data: any) => void;
+    onNext: (data: Partial<LeadFormData>) => void;
     language: Language;
-    initialData: any;
+    initialData: LeadFormData;
     isReadOnly?: boolean;
 }
 

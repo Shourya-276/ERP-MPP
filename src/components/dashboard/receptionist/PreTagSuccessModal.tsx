@@ -73,7 +73,7 @@ interface PreTagSuccessModalProps {
     partnerPhone?: string | null;
     partnerEmail?: string | null;
     friendlyId: string;
-    leadData: any;
+    leadData?: Record<string, unknown> | null;
     preSalesExec?: { name: string; phone: string | null; email: string | null } | null;
     isExistingLead?: boolean;
     customerPhone?: string | null;

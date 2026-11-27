@@ -22,9 +22,9 @@ export interface RegisteredLeadItem {
   status: string;
 }
 
-export interface RegistrationActionHandlers {
-  onView?: (item: any, e: React.MouseEvent) => void;
-  onUpdate?: (item: any, e: React.MouseEvent) => void;
+export interface RegistrationActionHandlers<T = Record<string, unknown>> {
+  onView?: (item: T, e: React.MouseEvent) => void;
+  onUpdate?: (item: T, e: React.MouseEvent) => void;
 }
 
 function createActionColumn(handlers?: RegistrationActionHandlers): ColumnDef {
@@ -34,6 +34,8 @@ function createActionColumn(handlers?: RegistrationActionHandlers): ColumnDef {
     align: 'center',
     cell: (item) => {
       const isRegistered = item.status === 'Registered';
+      const rowOnView = item.onView as ((row: Record<string, unknown>, e: React.MouseEvent) => void) | undefined;
+      const rowOnUpdate = item.onUpdate as ((row: Record<string, unknown>, e: React.MouseEvent) => void) | undefined;
       return (
         <div className="flex justify-center">
           {isRegistered ? (
@@ -42,8 +44,8 @@ function createActionColumn(handlers?: RegistrationActionHandlers): ColumnDef {
                 e.stopPropagation();
                 if (handlers?.onView) {
                   handlers.onView(item, e);
-                } else if (item.onView) {
-                  item.onView(item, e);
+                } else if (rowOnView) {
+                  rowOnView(item, e);
                 }
               }}
               className="flex items-center gap-1.5 text-[#412B63] hover:text-[#5C3471] text-[11px] font-black transition-colors cursor-pointer"
@@ -56,8 +58,8 @@ function createActionColumn(handlers?: RegistrationActionHandlers): ColumnDef {
                 e.stopPropagation();
                 if (handlers?.onUpdate) {
                   handlers.onUpdate(item, e);
-                } else if (item.onUpdate) {
-                  item.onUpdate(item, e);
+                } else if (rowOnUpdate) {
+                  rowOnUpdate(item, e);
                 }
               }}
               className="h-8 rounded-xl bg-[#412B63] hover:bg-[#5C3471] text-white text-[10px] font-black px-5 shadow-md active:scale-95 transition-all cursor-pointer"
@@ -100,7 +102,7 @@ export function getRegisteredColumns(handlers?: RegistrationActionHandlers): Col
     {
       key: 'regDate',
       header: 'Reg Date',
-      accessor: (item) => item.regDate ?? '-',
+      accessor: (item) => String(item.regDate ?? '-'),
       className: 'text-xs font-bold text-gray-700',
     },
     {
@@ -133,12 +135,12 @@ export function getRegisteredColumns(handlers?: RegistrationActionHandlers): Col
       header: 'Registration Status',
       accessor: 'status',
       align: 'center',
-      cell: (item) => <StatusBadge status={item.status} variant="registration" />,
+      cell: (item) => <StatusBadge status={String(item.status ?? '')} variant="registration" />,
     },
     {
       key: 'registrationStage',
       header: 'Registration Stage',
-      accessor: (item) => item.registrationStage ?? '-',
+      accessor: (item) => String(item.registrationStage ?? '-'),
       align: 'center',
       className: 'text-xs font-bold text-gray-500',
     },
@@ -208,7 +210,7 @@ export function getPendingRegistrationColumns(handlers?: RegistrationActionHandl
       header: 'Registration Status',
       accessor: 'status',
       align: 'center',
-      cell: (item) => <StatusBadge status={item.status} variant="registration" />,
+      cell: (item) => <StatusBadge status={String(item.status ?? '')} variant="registration" />,
     },
     createActionColumn(handlers),
   ];

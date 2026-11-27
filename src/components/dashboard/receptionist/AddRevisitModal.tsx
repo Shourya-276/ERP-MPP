@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Search, Check, Loader2 } from 'lucide-react';
 import api from '@/lib/api';
+import { getApiErrorMessage } from '@/lib/utils';
 import { toast } from 'sonner';
 
 interface AddRevisitModalProps {
@@ -12,12 +13,28 @@ interface AddRevisitModalProps {
     onOpenChange: (open: boolean) => void;
 }
 
+interface SearchResultItem {
+    friendlyId: string;
+    customerName: string | null;
+    phone: string;
+}
+
+interface RevisitLeadDetails {
+    friendlyId: string;
+    customerName: string | null;
+    phone: string;
+    status?: string;
+    purpose?: string | null;
+    config?: string | null;
+    createdAt?: string;
+}
+
 export const AddRevisitModal: React.FC<AddRevisitModalProps> = ({ open, onOpenChange }) => {
     const [step, setStep] = useState<'search' | 'select' | 'result'>('search');
     const [searchQuery, setSearchQuery] = useState('');
-    const [searchResults, setSearchResults] = useState<any[]>([]);
+    const [searchResults, setSearchResults] = useState<SearchResultItem[]>([]);
     const [isLoading, setIsLoading] = useState(false);
-    const [lead, setLead] = useState<any>(null);
+    const [lead, setLead] = useState<RevisitLeadDetails | null>(null);
 
     const handleSearch = async () => {
         if (!searchQuery.trim()) return;
@@ -43,8 +60,8 @@ export const AddRevisitModal: React.FC<AddRevisitModalProps> = ({ open, onOpenCh
                 setSearchResults(results);
                 setStep('select');
             }
-        } catch (error: any) {
-            toast.error(error.response?.data?.error || 'Failed to search lead');
+        } catch (error: unknown) {
+            toast.error(getApiErrorMessage(error, 'Failed to search lead'));
         } finally {
             setIsLoading(false);
         }
@@ -71,8 +88,8 @@ export const AddRevisitModal: React.FC<AddRevisitModalProps> = ({ open, onOpenCh
                 setSearchResults([]);
                 setLead(null);
             }, 300);
-        } catch (error: any) {
-            toast.error(error.response?.data?.error || 'Failed to log revisit');
+        } catch (error: unknown) {
+            toast.error(getApiErrorMessage(error, 'Failed to log revisit'));
         } finally {
             setIsLoading(false);
         }
@@ -129,7 +146,7 @@ export const AddRevisitModal: React.FC<AddRevisitModalProps> = ({ open, onOpenCh
                                                 const leadResponse = await api.get(`/leads/${result.friendlyId}`);
                                                 setLead(leadResponse.data);
                                                 setStep('result');
-                                            } catch (error: any) {
+                                            } catch {
                                                 toast.error('Failed to load lead details');
                                             } finally {
                                                 setIsLoading(false);

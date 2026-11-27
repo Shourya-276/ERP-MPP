@@ -1,23 +1,30 @@
+/**
+ * @file leadController.ts
+ * @description HTTP handlers for lead creation, search, lookup, revisit/waitlist updates,
+ * sales executive assignment, and customer feedback.
+ */
 import { Request, Response } from 'express';
 import { LeadService } from '../services/leadService';
+import { AuthenticatedRequest, getErrorCode, getErrorMessage } from '../utils/errorUtils';
 
-export const createLead = async (req: Request, res: Response) => {
+export const createLead = async (req: AuthenticatedRequest, res: Response) => {
     try {
-        const lead = await LeadService.createLead(req.body, (req as any).user);
+        const lead = await LeadService.createLead(req.body, req.user);
         res.status(201).json({
             message: 'Lead created successfully',
             lead
         });
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('Create lead error:', error);
 
         // Detect Prisma / database connectivity errors and return 503 so the
         // frontend can fall back to the offline queue instead of showing a
         // hard failure.
-        const msg = error.message || '';
+        const msg = getErrorMessage(error, '');
+        const errorName = error instanceof Error ? error.constructor?.name : '';
         const isDbConnError =
-            error.constructor?.name === 'PrismaClientInitializationError' ||
-            error.constructor?.name === 'PrismaClientKnownRequestError' ||
+            errorName === 'PrismaClientInitializationError' ||
+            errorName === 'PrismaClientKnownRequestError' ||
             msg.includes("Can't reach database") ||
             msg.includes('connection pool') ||
             msg.includes('Timed out') ||
@@ -38,8 +45,8 @@ export const getLeadByFriendlyId = async (req: Request, res: Response) => {
     try {
         const lead = await LeadService.getLeadByFriendlyId(friendlyId as string);
         res.json(lead);
-    } catch (error: any) {
-        res.status(404).json({ error: error.message });
+    } catch (error: unknown) {
+        res.status(404).json({ error: getErrorMessage(error, 'Lead not found') });
     }
 };
 
@@ -51,18 +58,19 @@ export const updateToRevisit = async (req: Request, res: Response) => {
             message: 'Lead updated to Revisit status',
             lead
         });
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('Revisit update error:', error);
-        const status = error.message === 'Lead ID not found' ? 404 : 400;
-        res.status(status).json({ error: error.message });
+        const msg = getErrorMessage(error, 'Failed to update lead to Revisit status');
+        const status = msg === 'Lead ID not found' ? 404 : 400;
+        res.status(status).json({ error: msg });
     }
 };
 
-export const getRecentLeads = async (req: Request, res: Response) => {
+export const getRecentLeads = async (req: AuthenticatedRequest, res: Response) => {
     try {
-        const leads = await LeadService.getRecentLeads(20, (req as any).user);
+        const leads = await LeadService.getRecentLeads(20, req.user);
         res.json(leads);
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('Fetch recent leads error:', error);
         res.status(500).json({ error: 'Failed to fetch leads' });
     }
@@ -80,18 +88,18 @@ export const lookupLead = async (req: Request, res: Response) => {
             phone4 as string
         );
         res.json({ found: !!result, lead: result || null });
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('Lookup lead error:', error);
         res.status(500).json({ error: 'Failed to lookup lead' });
     }
 };
 
 
-export const getReceptionistStats = async (req: Request, res: Response) => {
+export const getReceptionistStats = async (req: AuthenticatedRequest, res: Response) => {
     try {
-        const stats = await LeadService.getReceptionistStats((req as any).user);
+        const stats = await LeadService.getReceptionistStats(req.user);
         res.json(stats);
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('Fetch stats error:', error);
         res.status(500).json({ error: 'Failed to fetch statistics' });
     }
@@ -102,7 +110,7 @@ export const searchLeads = async (req: Request, res: Response) => {
     try {
         const leads = await LeadService.searchLeads(query as string);
         res.json(leads);
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('Search leads error:', error);
         res.status(500).json({ error: 'Failed to search leads' });
     }
@@ -116,10 +124,11 @@ export const saveFeedback = async (req: Request, res: Response) => {
             message: 'Feedback saved successfully',
             feedback
         });
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('Save feedback error:', error);
-        const status = error.message === 'Lead ID not found' ? 404 : 400;
-        res.status(status).json({ error: error.message || 'Failed to save feedback' });
+        const msg = getErrorMessage(error, 'Failed to save feedback');
+        const status = msg === 'Lead ID not found' ? 404 : 400;
+        res.status(status).json({ error: msg });
     }
 };
 
@@ -131,15 +140,16 @@ export const updateLead = async (req: Request, res: Response) => {
             message: 'Lead updated successfully',
             lead
         });
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('Update lead error:', error);
-        if (error.message === 'Lead ID not found' || error.message === 'Lead not found') {
+        const msg = getErrorMessage(error, 'Failed to update lead');
+        if (msg === 'Lead ID not found' || msg === 'Lead not found') {
             return res.status(404).json({ error: 'Lead ID not found' });
         }
-        if (error.code === 'P2002' || error.message?.includes('Unique constraint')) {
+        if (getErrorCode(error) === 'P2002' || msg.includes('Unique constraint')) {
             return res.status(400).json({ error: 'A lead with this phone number already exists' });
         }
-        res.status(400).json({ error: error.message || 'Failed to update lead' });
+        res.status(400).json({ error: msg });
     }
 };
 
@@ -147,7 +157,7 @@ export const getSalesExecutives = async (req: Request, res: Response) => {
     try {
         const executives = await LeadService.getSalesExecutives();
         res.json(executives);
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('Fetch sales executives error:', error);
         res.status(500).json({ error: 'Failed to fetch sales executives' });
     }
@@ -165,10 +175,11 @@ export const assignLead = async (req: Request, res: Response) => {
     try {
         const lead = await LeadService.assignLead(friendlyId as string, Number(salesExecutiveId));
         res.json({ message: 'Lead assigned successfully', lead });
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('Assign lead error:', error);
-        const status = error.message === 'Lead not found' || error.message === 'Sales executive not found' ? 404 : 400;
-        res.status(status).json({ error: error.message || 'Failed to assign lead' });
+        const msg = getErrorMessage(error, 'Failed to assign lead');
+        const status = msg === 'Lead not found' || msg === 'Sales executive not found' ? 404 : 400;
+        res.status(status).json({ error: msg });
     }
 };
 
@@ -177,10 +188,11 @@ export const moveToWaitlist = async (req: Request, res: Response) => {
     try {
         const lead = await LeadService.moveToWaitlist(friendlyId as string);
         res.json({ message: 'Lead moved to waitlist successfully', lead });
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('Move to waitlist error:', error);
-        const status = error.message === 'Lead ID not found' || error.message === 'Lead not found' ? 404 : 400;
-        res.status(status).json({ error: error.message || 'Failed to move lead to waitlist' });
+        const msg = getErrorMessage(error, 'Failed to move lead to waitlist');
+        const status = msg === 'Lead ID not found' || msg === 'Lead not found' ? 404 : 400;
+        res.status(status).json({ error: msg });
     }
 };
 

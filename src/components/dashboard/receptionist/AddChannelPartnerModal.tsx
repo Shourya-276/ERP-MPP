@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Handshake, Check, Loader2, UploadCloud, X } from 'lucide-react';
 import api from '@/lib/api';
+import { getApiErrorMessage } from '@/lib/utils';
 import { toast } from 'sonner';
 
 interface AddChannelPartnerModalProps {
@@ -81,9 +82,9 @@ export const AddChannelPartnerModal: React.FC<AddChannelPartnerModalProps> = ({ 
             }
             resetForm();
             onOpenChange(false);
-        } catch (error: any) {
+        } catch (error: unknown) {
             console.error('Registration error:', error);
-            toast.error(error.response?.data?.error || 'Failed to register Channel Partner');
+            toast.error(getApiErrorMessage(error, 'Failed to register Channel Partner'));
         } finally {
             setIsSubmitting(false);
         }

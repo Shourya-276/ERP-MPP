@@ -6,6 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { toast } from 'sonner';
 
 import api from '@/lib/api';
+import { getApiErrorMessage } from '@/lib/utils';
 
 interface SignupFormProps {
   onToggle: () => void;
@@ -43,9 +44,8 @@ const SignupForm: React.FC<SignupFormProps> = ({ onToggle }) => {
       await api.post('/auth/signup', formData);
       toast.success('Account created successfully! Please login.');
       onToggle();
-    } catch (error: any) {
-      const message = error.response?.data?.error || 'Signup failed';
-      toast.error(message);
+    } catch (error: unknown) {
+      toast.error(getApiErrorMessage(error, 'Signup failed'));
     } finally {
       setIsLoading(false);
     }

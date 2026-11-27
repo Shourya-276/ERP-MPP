@@ -30,7 +30,17 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 
-const ReportStatCard = ({ label, value, trend, icon, bgGradient, borderTopColor, iconBg }: any) => (
+interface ReportStatCardProps {
+  label: string;
+  value: string | number;
+  trend?: { value: string; isPositive: boolean };
+  icon: React.ReactNode;
+  bgGradient: string;
+  borderTopColor: string;
+  iconBg: string;
+}
+
+const ReportStatCard = ({ label, value, trend, icon, bgGradient, borderTopColor, iconBg }: ReportStatCardProps) => (
   <div 
     className="rounded-[24px] p-5 flex-1 shadow-sm flex items-center justify-between min-w-[240px] relative overflow-hidden border border-white"
     style={{ background: bgGradient, borderTop: `1px solid ${borderTopColor}` }}
@@ -59,7 +69,7 @@ const ReportStatCard = ({ label, value, trend, icon, bgGradient, borderTopColor,
 const SalesReportPage: React.FC = () => {
   const { isAuthenticated } = useAuth();
   const [viewMode, setViewMode] = useState<'table' | 'unit'>('table');
-  const [selectedLead, setSelectedLead] = useState<any>(null);
+  const [selectedLead, setSelectedLead] = useState<Record<string, unknown> | null>(null);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [previewTab, setPreviewTab] = useState<string>('Overview');
   const [openChatView, setOpenChatView] = useState<boolean>(false);
@@ -67,7 +77,7 @@ const SalesReportPage: React.FC = () => {
   
   if (!isAuthenticated) return <Navigate to="/" replace />;
 
-  const handleRowClick = (item: any) => {
+  const handleRowClick = (item: Record<string, unknown>) => {
     setSelectedLead(item);
     setPreviewTab('Overview');
     setOpenChatView(false);

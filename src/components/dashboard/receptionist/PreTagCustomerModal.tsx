@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { QrCode, Loader2, AlertTriangle, AlertCircle } from 'lucide-react';
 import api from '@/lib/api';
+import { getApiErrorMessage } from '@/lib/utils';
 import { toast } from 'sonner';
 import { PreTagSuccessModal } from './PreTagSuccessModal';
 
@@ -34,6 +35,19 @@ interface FoundLead {
     assignedTo: { name: string; phone: string | null; email: string | null } | null;
 }
 
+interface CreatedLeadState {
+    customerName: string;
+    partnerName: string;
+    partnerPhone?: string | null;
+    partnerEmail?: string | null;
+    friendlyId: string;
+    leadData: Record<string, unknown>;
+    preSalesExec: { name: string; phone: string | null; email: string | null } | null;
+    isExistingLead: boolean;
+    customerPhone: string | null;
+    customerEmail: string | null;
+}
+
 export const PreTagCustomerModal: React.FC<PreTagCustomerModalProps> = ({ open, onOpenChange }) => {
     const [channelPartners, setChannelPartners] = useState<ChannelPartner[]>([]);
     const [selectedPartner, setSelectedPartner] = useState<number | null>(null);
@@ -49,7 +63,7 @@ export const PreTagCustomerModal: React.FC<PreTagCustomerModalProps> = ({ open, 
 
     // Success Screen State
     const [isSuccess, setIsSuccess] = useState(false);
-    const [createdLead, setCreatedLead] = useState<any>(null);
+    const [createdLead, setCreatedLead] = useState<CreatedLeadState | null>(null);
 
     // ── Fetch Channel Partners when modal opens ──────────────────────────────
     useEffect(() => {
@@ -60,7 +74,7 @@ export const PreTagCustomerModal: React.FC<PreTagCustomerModalProps> = ({ open, 
                 try {
                     const response = await api.get('/cps');
                     setChannelPartners(response.data);
-                } catch (err: any) {
+                } catch (err: unknown) {
                     console.error('Error fetching channel partners:', err);
                     setError('Failed to load channel partners. Please try again.');
                 } finally {
@@ -136,7 +150,7 @@ export const PreTagCustomerModal: React.FC<PreTagCustomerModalProps> = ({ open, 
             const firstName = nameParts[0] || '';
             const lastName = nameParts.slice(1).join(' ') || 'Customer';
 
-            let responseData: any;
+            let responseData: { friendlyId: string; [key: string]: unknown };
 
             if (foundLead) {
                 // ── Existing lead: PATCH to attach the CP ────────────────────
@@ -182,9 +196,9 @@ export const PreTagCustomerModal: React.FC<PreTagCustomerModalProps> = ({ open, 
 
             setIsSuccess(true);
             toast.success('Customer pre-tagged successfully!');
-        } catch (err: any) {
+        } catch (err: unknown) {
             console.error('Pre-tagging submission error:', err);
-            const errMsg = err.response?.data?.error || err.message || 'Failed to pre-tag customer.';
+            const errMsg = getApiErrorMessage(err, 'Failed to pre-tag customer.');
             setError(errMsg);
             toast.error(errMsg);
         } finally {

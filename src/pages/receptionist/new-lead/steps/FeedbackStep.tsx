@@ -9,12 +9,13 @@ import SignatureCanvas from 'react-signature-canvas';
 import { cn } from '@/lib/utils';
 import api from '@/lib/api';
 import { AddChannelPartnerModal } from '@/components/dashboard/receptionist/AddChannelPartnerModal';
+import { LeadFormData } from '../types';
 
 interface FeedbackStepProps {
-    onNext: (data: any) => void;
+    onNext: (data: Partial<LeadFormData>) => void;
     onBack: () => void;
     language: Language;
-    initialData: any;
+    initialData: LeadFormData;
     isSubmitting?: boolean;
     isReadOnly?: boolean;
 }

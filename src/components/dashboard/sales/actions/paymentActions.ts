@@ -2,14 +2,14 @@ import React from 'react';
 import { ActionConfig } from '@/types/salesTable';
 import { MessageSquare, History, Phone, Trash2 } from 'lucide-react';
 
-export interface PaymentActionHandlers<T = any> {
+export interface PaymentActionHandlers<T = Record<string, unknown>> {
   onComments?: (item: T, e: React.MouseEvent) => void;
   onHistory?: (item: T, e: React.MouseEvent) => void;
   onCall?: (item: T, e: React.MouseEvent) => void;
   onDelete?: (item: T, e: React.MouseEvent) => void;
 }
 
-export function createPaymentActions<T = any>(handlers: PaymentActionHandlers<T>): ActionConfig<T>[] {
+export function createPaymentActions<T = Record<string, unknown>>(handlers: PaymentActionHandlers<T>): ActionConfig<T>[] {
   const actions: ActionConfig<T>[] = [];
 
   if (handlers.onComments) {

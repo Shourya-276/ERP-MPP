@@ -1,13 +1,93 @@
+/**
+ * @file leadService.ts
+ * @description Business logic and Prisma queries for lead lifecycle management,
+ * receptionist statistics, executive assignment, and customer feedback.
+ */
 import prisma from '../config/prisma';
-import { LeadStatus, LeadSource } from '@prisma/client';
-// Service for managing lead-related operations and feedback.
+import { LeadStatus, LeadSource, Prisma } from '@prisma/client';
 
+export interface LeadUserContext {
+    userId?: number;
+    id?: number;
+    email?: string;
+    role?: string;
+}
+
+export interface LeadInput {
+    friendlyId?: string;
+    createdByEmail?: string | null;
+    createdById?: number | null;
+    title?: string;
+    firstName?: string;
+    middleName?: string;
+    lastName?: string;
+    gender?: string;
+    age?: string | number;
+    nationality?: string;
+    aadhar?: string;
+    email?: string;
+    phone?: string;
+    maritalStatus?: string;
+    dob?: string;
+    spouseName?: string;
+    spousePhone?: string;
+    residenceType?: string;
+    address?: string;
+    location?: string;
+    city?: string;
+    subLocation?: string;
+    pinCode?: string;
+    workType?: string;
+    jobTitle?: string;
+    orgName?: string;
+    companyType?: string;
+    businessType?: string;
+    yearsInBusiness?: string | number;
+    fieldOfWork?: string;
+    yearsOfExperience?: string | number;
+    prevOccupation?: string;
+    yearsSinceRetirement?: string | number;
+    department?: string;
+    designation?: string;
+    yearsOfService?: string | number;
+    purpose?: string;
+    config?: string;
+    budget?: string;
+    possession?: string;
+    floor?: string;
+    view?: string;
+    source?: string;
+    selectedSources?: string[];
+    sourcesList?: string;
+    showChannelPartner?: boolean;
+    refName?: string;
+    refContact?: string;
+    cpFirm?: string;
+    cpExec?: string;
+    cpPhone?: string;
+    signature?: string;
+    consent?: boolean;
+}
+
+export interface FeedbackInput {
+    onboarding: number;
+    staff: number;
+    projectShared: number;
+    explanation: number;
+    overall: number;
+    comment?: string;
+}
+
+const SOCIAL_MEDIA_SOURCES = ['Facebook', 'Instagram', 'Youtube', 'Reels'];
+const AD_SOURCES = ['Newspaper Ads', 'Billboards', 'Station Hoarding', 'Site Branding', 'Pole Branding'];
+
+// Service for managing lead-related operations and feedback.
 export class LeadService {
     /**
      * Generates a unique friendly ID like LEAD-0001
      */
     private static async generateFriendlyId(): Promise<string> {
-        const lastLead = await (prisma.lead as any).findFirst({
+        const lastLead = await prisma.lead.findFirst({
             orderBy: { id: 'desc' },
             select: { id: true }
         });
@@ -16,22 +96,23 @@ export class LeadService {
         return `LEAD-${nextNumber.toString().padStart(4, '0')}`;
     }
 
-    private static buildCreatorFilter(currentUser?: { userId?: number; email?: string; role?: string }) {
+    private static buildCreatorFilter(currentUser?: LeadUserContext): Prisma.LeadWhereInput {
         if (!currentUser || currentUser.role === 'ADMIN') {
             return {};
         }
 
         const userEmail = currentUser.email?.toLowerCase().trim();
-        if (!userEmail && !currentUser.userId) {
+        const userId = currentUser.userId ?? currentUser.id;
+        if (!userEmail && !userId) {
             return {};
         }
 
-        const conditions: any[] = [];
+        const conditions: Prisma.LeadWhereInput[] = [];
         if (userEmail) {
             conditions.push({ createdByEmail: { equals: userEmail, mode: 'insensitive' } });
         }
-        if (currentUser.userId) {
-            conditions.push({ createdById: currentUser.userId });
+        if (userId) {
+            conditions.push({ createdById: userId });
         }
 
         if (conditions.length === 1) {
@@ -43,13 +124,54 @@ export class LeadService {
         return {};
     }
 
-    static async createLead(data: any, currentUser?: { userId?: number; email?: string; role?: string }) {
+    /**
+     * Maps frontend source selection into the LeadSource Prisma enum.
+     */
+    private static resolveLeadSource(data: LeadInput, fallback: LeadSource = LeadSource.WALK_IN): LeadSource {
+        if (data.showChannelPartner) {
+            return LeadSource.CHANNEL_PARTNER;
+        }
+
+        const selected = Array.isArray(data.selectedSources) && data.selectedSources.length > 0
+            ? data.selectedSources[0]
+            : null;
+
+        if (selected) {
+            if (SOCIAL_MEDIA_SOURCES.includes(selected)) {
+                return LeadSource.SOCIAL_MEDIA;
+            }
+            if (selected === 'Google/Website') {
+                return LeadSource.GOOGLE;
+            }
+            if (selected === 'Property portal') {
+                return LeadSource.PROPERTY_PORTAL;
+            }
+            if (AD_SOURCES.includes(selected)) {
+                return LeadSource.ADVERTISEMENT;
+            }
+            if (selected === 'Reference') {
+                return LeadSource.REFERRAL;
+            }
+            if (selected === 'Walk-in' || selected === 'Walk-in / Direct' || selected === 'WALK_IN') {
+                return LeadSource.WALK_IN;
+            }
+            return LeadSource.OTHER;
+        }
+
+        if (data.source && Object.values(LeadSource).includes(data.source as LeadSource)) {
+            return data.source as LeadSource;
+        }
+
+        return fallback;
+    }
+
+    static async createLead(data: LeadInput, currentUser?: LeadUserContext) {
         const creatorEmail = (currentUser?.email || data.createdByEmail || null)?.toLowerCase().trim() || null;
-        const creatorUserId = currentUser?.userId || data.createdById || null;
+        const creatorUserId = currentUser?.userId ?? currentUser?.id ?? data.createdById ?? null;
 
         // Check if lead already exists by friendlyId
         if (data.friendlyId) {
-            const existingById = await (prisma.lead as any).findUnique({
+            const existingById = await prisma.lead.findUnique({
                 where: { friendlyId: data.friendlyId }
             });
             if (existingById) {
@@ -62,7 +184,7 @@ export class LeadService {
 
         // Check if phone already exists
         if (data.phone) {
-            const existingLead = await (prisma.lead as any).findUnique({
+            const existingLead = await prisma.lead.findUnique({
                 where: { phone: data.phone }
             });
 
@@ -78,35 +200,11 @@ export class LeadService {
 
         // Clean data and build searchable customer name
         const customerName = `${data.firstName || ''} ${data.lastName || ''}`.trim();
+        const sourceEnum = this.resolveLeadSource(data, LeadSource.WALK_IN);
 
-        // Map frontend source to backend enum based on user selection
-        let sourceEnum: LeadSource = LeadSource.WALK_IN;
-        const selected = Array.isArray(data.selectedSources) ? data.selectedSources[0] : null;
-
-        if (data.showChannelPartner) {
-            sourceEnum = LeadSource.CHANNEL_PARTNER;
-        } else if (selected) {
-            const socialMedia = ['Facebook', 'Instagram', 'Youtube', 'Reels'];
-            const ads = ['Newspaper Ads', 'Billboards', 'Station Hoarding', 'Site Branding', 'Pole Branding'];
-
-            if (socialMedia.includes(selected)) {
-                sourceEnum = LeadSource.SOCIAL_MEDIA;
-            } else if (selected === 'Google/Website') {
-                sourceEnum = LeadSource.GOOGLE;
-            } else if (selected === 'Property portal') {
-                sourceEnum = LeadSource.PROPERTY_PORTAL;
-            } else if (ads.includes(selected)) {
-                sourceEnum = LeadSource.ADVERTISEMENT;
-            } else if (selected === 'Reference') {
-                sourceEnum = LeadSource.REFERRAL;
-            } else {
-                sourceEnum = LeadSource.OTHER;
-            }
-        }
-
-        return await (prisma.lead as any).create({
+        return await prisma.lead.create({
             data: {
-                friendlyId: friendlyId,
+                friendlyId,
                 status: LeadStatus.VISIT,
                 createdById: creatorUserId,
                 createdByEmail: creatorEmail,
@@ -122,7 +220,7 @@ export class LeadService {
                 nationality: data.nationality,
                 aadhar: data.aadhar,
                 email: data.email,
-                phone: data.phone,
+                phone: data.phone || '',
                 maritalStatus: data.maritalStatus,
                 dob: data.dob,
                 spouseName: data.spouseName,
@@ -172,8 +270,8 @@ export class LeadService {
     }
 
     static async getLeadByFriendlyId(friendlyId: string) {
-        const lead = await (prisma.lead as any).findUnique({
-            where: { friendlyId: friendlyId },
+        const lead = await prisma.lead.findUnique({
+            where: { friendlyId },
             include: {
                 assignedTo: {
                     select: { id: true, name: true, email: true, phone: true }
@@ -191,8 +289,8 @@ export class LeadService {
     static async updateToRevisit(friendlyId: string) {
         await this.getLeadByFriendlyId(friendlyId);
 
-        return await (prisma.lead as any).update({
-            where: { friendlyId: friendlyId },
+        return await prisma.lead.update({
+            where: { friendlyId },
             data: {
                 status: LeadStatus.REVISIT,
                 interactions: {
@@ -205,9 +303,9 @@ export class LeadService {
         });
     }
 
-    static async getRecentLeads(limit: number = 20, currentUser?: { userId?: number; email?: string; role?: string }) {
+    static async getRecentLeads(limit: number = 20, currentUser?: LeadUserContext) {
         const creatorFilter = this.buildCreatorFilter(currentUser);
-        return await (prisma.lead as any).findMany({
+        return await prisma.lead.findMany({
             where: creatorFilter,
             orderBy: { createdAt: 'desc' },
             take: limit,
@@ -229,11 +327,10 @@ export class LeadService {
         });
     }
 
-
-    static async getReceptionistStats(currentUser?: { userId?: number; email?: string; role?: string }) {
+    static async getReceptionistStats(currentUser?: LeadUserContext) {
         const creatorFilter = this.buildCreatorFilter(currentUser);
 
-        const counts = await (prisma.lead as any).groupBy({
+        const counts = await prisma.lead.groupBy({
             by: ['status'],
             where: creatorFilter,
             _count: {
@@ -241,28 +338,28 @@ export class LeadService {
             }
         });
 
-        const visitCount = (counts as any[]).find(c => c.status === LeadStatus.VISIT)?._count._all || 0;
-        const revisitCount = (counts as any[]).find(c => c.status === LeadStatus.REVISIT)?._count._all || 0;
+        const visitCount = counts.find(c => c.status === LeadStatus.VISIT)?._count._all || 0;
+        const revisitCount = counts.find(c => c.status === LeadStatus.REVISIT)?._count._all || 0;
 
-        const assignedCount = await (prisma.lead as any).count({
+        const assignedCount = await prisma.lead.count({
             where: {
                 ...creatorFilter,
                 assignedToId: { not: null }
             }
         });
 
-        const waitlistCount = await (prisma.lead as any).count({
+        const waitlistCount = await prisma.lead.count({
             where: {
                 ...creatorFilter,
                 isWaitlisted: true
             }
         });
 
-        const totalCount = await (prisma.lead as any).count({
+        const totalCount = await prisma.lead.count({
             where: creatorFilter
         });
 
-        const pendingCount = await (prisma.lead as any).count({
+        const pendingCount = await prisma.lead.count({
             where: {
                 ...creatorFilter,
                 assignedToId: null,
@@ -282,18 +379,16 @@ export class LeadService {
     }
 
     static async searchLeads(query: string) {
-        let searchQuery = query.trim();
+        const searchQuery = query.trim();
 
         // If it's just numbers, try to match it as the numeric part of LEAD-XXXX
-        // or just see if the friendlyId contains it.
-        // If the user types '0001', we want it to match 'LEAD-0001'
         const isNumeric = /^\d+$/.test(searchQuery);
 
-        const leads = await (prisma.lead as any).findMany({
+        const leads = await prisma.lead.findMany({
             where: {
                 OR: [
                     { friendlyId: { contains: searchQuery, mode: 'insensitive' } },
-                    ...(isNumeric ? [{ friendlyId: { contains: searchQuery.padStart(4, '0'), mode: 'insensitive' } }] : []),
+                    ...(isNumeric ? [{ friendlyId: { contains: searchQuery.padStart(4, '0'), mode: 'insensitive' as const } }] : []),
                     { customerName: { contains: searchQuery, mode: 'insensitive' } },
                     { phone: { contains: searchQuery, mode: 'insensitive' } }
                 ]
@@ -310,11 +405,11 @@ export class LeadService {
             }
         });
 
-        return (leads as any[]).map(lead => ({
+        return leads.map(lead => ({
             friendlyId: lead.friendlyId,
             customerName: lead.customerName,
             phone: lead.phone,
-            hasFeedback: lead.feedbacks && lead.feedbacks.length > 0
+            hasFeedback: lead.feedbacks.length > 0
         }));
     }
 
@@ -323,7 +418,7 @@ export class LeadService {
      * Used by the Pre-Tag flow to detect existing leads before creating a duplicate.
      */
     static async lookupByNameAndPhone4(name: string, phone4: string) {
-        const leads = await (prisma.lead as any).findMany({
+        const leads = await prisma.lead.findMany({
             where: {
                 AND: [
                     { customerName: { contains: name.trim(), mode: 'insensitive' } },
@@ -351,7 +446,7 @@ export class LeadService {
 
         if (leads.length === 0) return null;
 
-        const lead = leads[0] as any;
+        const lead = leads[0];
         return {
             friendlyId: lead.friendlyId,
             customerName: lead.customerName,
@@ -370,10 +465,9 @@ export class LeadService {
         };
     }
 
-
-    static async saveFeedback(friendlyId: string, feedbackData: any) {
-        const lead = await (prisma.lead as any).findUnique({
-            where: { friendlyId: friendlyId },
+    static async saveFeedback(friendlyId: string, feedbackData: FeedbackInput) {
+        const lead = await prisma.lead.findUnique({
+            where: { friendlyId },
             select: { id: true }
         });
 
@@ -381,7 +475,7 @@ export class LeadService {
             throw new Error('Lead ID not found');
         }
 
-        return await (prisma as any).feedback.create({
+        return await prisma.feedback.create({
             data: {
                 leadId: lead.id,
                 onboarding: feedbackData.onboarding,
@@ -399,7 +493,7 @@ export class LeadService {
      * are currently assigned to each of them.
      */
     static async getSalesExecutives() {
-        const executives = await (prisma.user as any).findMany({
+        const executives = await prisma.user.findMany({
             where: { role: 'SALES_EXECUTIVE' },
             select: {
                 id: true,
@@ -413,7 +507,7 @@ export class LeadService {
             orderBy: { name: 'asc' }
         });
 
-        return (executives as any[]).map((exec) => ({
+        return executives.map((exec) => ({
             id: exec.id,
             name: exec.name,
             email: exec.email,
@@ -427,7 +521,7 @@ export class LeadService {
      * Does NOT create any new records.
      */
     static async assignLead(friendlyId: string, salesExecutiveId: number) {
-        const lead = await (prisma.lead as any).findUnique({
+        const lead = await prisma.lead.findUnique({
             where: { friendlyId },
             select: { id: true }
         });
@@ -436,7 +530,7 @@ export class LeadService {
             throw new Error('Lead not found');
         }
 
-        const executive = await (prisma.user as any).findFirst({
+        const executive = await prisma.user.findFirst({
             where: { id: salesExecutiveId, role: 'SALES_EXECUTIVE' },
             select: { id: true, name: true }
         });
@@ -445,7 +539,7 @@ export class LeadService {
             throw new Error('Sales executive not found');
         }
 
-        return await (prisma.lead as any).update({
+        return await prisma.lead.update({
             where: { friendlyId },
             data: {
                 assignedToId: salesExecutiveId,
@@ -463,7 +557,7 @@ export class LeadService {
     static async moveToWaitlist(friendlyId: string) {
         await this.getLeadByFriendlyId(friendlyId);
 
-        return await (prisma.lead as any).update({
+        return await prisma.lead.update({
             where: { friendlyId },
             data: {
                 isWaitlisted: true,
@@ -479,10 +573,10 @@ export class LeadService {
         });
     }
 
-    static async updateLead(friendlyId: string, data: any) {
+    static async updateLead(friendlyId: string, data: LeadInput) {
         const lead = await this.getLeadByFriendlyId(friendlyId);
 
-        const getValue = (incomingVal: any, existingVal: any) => {
+        const getValue = <T>(incomingVal: T | undefined | null | '', existingVal: T): T => {
             if (incomingVal !== undefined && incomingVal !== null && incomingVal !== '') {
                 return incomingVal;
             }
@@ -492,36 +586,10 @@ export class LeadService {
         const firstName = getValue(data.firstName, lead.firstName) || '';
         const lastName = getValue(data.lastName, lead.lastName) || '';
         const customerName = `${firstName} ${lastName}`.trim() || lead.customerName;
+        const sourceEnum = this.resolveLeadSource(data, lead.source);
 
-        let sourceEnum: LeadSource = lead.source;
-        if (data.showChannelPartner) {
-            sourceEnum = LeadSource.CHANNEL_PARTNER;
-        } else if (Array.isArray(data.selectedSources) && data.selectedSources.length > 0) {
-            const selected = data.selectedSources[0];
-            const socialMedia = ['Facebook', 'Instagram', 'Youtube', 'Reels'];
-            const ads = ['Newspaper Ads', 'Billboards', 'Station Hoarding', 'Site Branding', 'Pole Branding'];
-
-            if (socialMedia.includes(selected)) {
-                sourceEnum = LeadSource.SOCIAL_MEDIA;
-            } else if (selected === 'Google/Website') {
-                sourceEnum = LeadSource.GOOGLE;
-            } else if (selected === 'Property portal') {
-                sourceEnum = LeadSource.PROPERTY_PORTAL;
-            } else if (ads.includes(selected)) {
-                sourceEnum = LeadSource.ADVERTISEMENT;
-            } else if (selected === 'Reference') {
-                sourceEnum = LeadSource.REFERRAL;
-            } else if (selected === 'Walk-in' || selected === 'Walk-in / Direct' || selected === 'WALK_IN') {
-                sourceEnum = LeadSource.WALK_IN;
-            } else {
-                sourceEnum = LeadSource.OTHER;
-            }
-        } else if (data.source && Object.values(LeadSource).includes(data.source as LeadSource)) {
-            sourceEnum = data.source as LeadSource;
-        }
-
-        return await (prisma.lead as any).update({
-            where: { friendlyId: friendlyId },
+        return await prisma.lead.update({
+            where: { friendlyId },
             data: {
                 title: getValue(data.title, lead.title),
                 firstName: getValue(data.firstName, lead.firstName),
@@ -581,4 +649,3 @@ export class LeadService {
         });
     }
 }
-
