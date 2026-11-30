@@ -33,6 +33,7 @@ import NewLeadForm from "./pages/receptionist/new-lead/NewLeadForm";
 import ForgotPassword from "./pages/auth/ForgotPassword";
 import AdminLogin from "./pages/admin/Login";
 import AdminDashboard from "./pages/admin/Dashboard";
+import OperationsDashboard from "./pages/operations/Dashboard";
 
 const queryClient = new QueryClient();
 
@@ -74,6 +75,7 @@ const App = () => (
             <Route path="/receptionist/new-lead" element={<NewLeadForm />} />
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/admin/dashboard" element={<AdminDashboard />} />
+            <Route path="/operations/dashboard" element={<OperationsDashboard />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

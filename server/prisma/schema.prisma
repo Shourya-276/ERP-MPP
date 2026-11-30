@@ -14,6 +14,7 @@ enum Role {
   RECEPTIONIST
   RECEPTIONIST_2
   ADMIN
+  OPERATIONS
 }
 
 enum LeadStatus {
