@@ -148,7 +148,7 @@ const EditLeadPage: React.FC = () => {
           </button>
           
         
-          <h1 className="text-xl font-black text-[#371D45] tracking-tight">Create New Lead</h1>
+          <h1 className="text-xl font-black text-[#371D45] tracking-tight">{id ? 'Edit Lead' : 'Create New Lead'}</h1>
 
           <div className="flex items-center bg-[#F1F5F9] p-1 rounded-full ml-4">
             {['Lead Info', 'Contact & Work Info', 'Enquiry Info'].map(tab => (
