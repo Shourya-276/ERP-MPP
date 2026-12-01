@@ -16,12 +16,12 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
 import OperationsLayout from '../components/OperationsLayout';
-import { SAMPLE_DEVELOPERS } from './developersSampleData';
+import { SAMPLE_DEVELOPERS } from '../shared/operationsSampleData';
 import {
   filterDevelopers,
   getDeveloperStatusOptions,
 } from './filterDevelopers';
-import type { DeveloperStatus } from './types';
+import type { DeveloperStatus } from '../shared/types';
 import DeveloperListTable from './DeveloperListTable';
 import DeveloperCardGrid from './DeveloperCardGrid';
 

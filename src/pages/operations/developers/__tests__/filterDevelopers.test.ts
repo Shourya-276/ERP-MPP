@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import {
   SAMPLE_DEVELOPERS,
-  SAMPLE_DEVELOPER_PROJECTS,
-} from '../developersSampleData';
+  SAMPLE_PROJECTS,
+} from '../../shared/operationsSampleData';
 import {
   filterDeveloperProjects,
   filterDevelopers,
@@ -19,23 +19,23 @@ describe('operations developers filtering and pagination', () => {
       'Approval Pending',
       'Unapproved',
     ]);
-    expect(filterDevelopers(SAMPLE_DEVELOPERS, '', [])).toHaveLength(6);
+    expect(filterDevelopers(SAMPLE_DEVELOPERS, '', [])).toHaveLength(11);
     expect(filterDevelopers(SAMPLE_DEVELOPERS, 'lodha', [])).toHaveLength(1);
     expect(
       filterDevelopers(SAMPLE_DEVELOPERS, '', ['Approval Pending'])
-    ).toHaveLength(2);
+    ).toHaveLength(7);
     expect(filterDevelopers(SAMPLE_DEVELOPERS, 'unknown', [])).toHaveLength(0);
   });
 
   it('calculates total and active project counts per developer', () => {
     expect(
-      getDeveloperProjectCounts('lodha-group', SAMPLE_DEVELOPER_PROJECTS)
+      getDeveloperProjectCounts('lodha-group', SAMPLE_PROJECTS)
     ).toEqual({
       totalProjects: 5,
       activeProjects: 4,
     });
     expect(
-      getDeveloperProjectCounts('godrej-properties', SAMPLE_DEVELOPER_PROJECTS)
+      getDeveloperProjectCounts('godrej-properties', SAMPLE_PROJECTS)
     ).toEqual({
       totalProjects: 0,
       activeProjects: 0,
@@ -43,7 +43,7 @@ describe('operations developers filtering and pagination', () => {
   });
 
   it('filters and paginates developer projects', () => {
-    const lodhaProjects = SAMPLE_DEVELOPER_PROJECTS.filter(
+    const lodhaProjects = SAMPLE_PROJECTS.filter(
       (p) => p.developerId === 'lodha-group'
     );
     expect(getDeveloperProjectStatusOptions(lodhaProjects)).toEqual([

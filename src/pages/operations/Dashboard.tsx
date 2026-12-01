@@ -1,20 +1,23 @@
 import { useMemo, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
-import { SAMPLE_PROJECTS, SUMMARY_CARDS } from './dashboard/projectSampleData';
+import {
+  buildSummaryCards,
+  getProjectsWithDevelopers,
+} from './shared/operationsSampleData';
 import {
   filterProjects,
   getDeveloperOptions,
   getStatusOptions,
   paginateProjects,
 } from './dashboard/filterProjects';
-import type { ProjectStatus } from './dashboard/types';
+import type { ProjectStatus } from './shared/types';
 import OperationsLayout from './components/OperationsLayout';
 import WelcomeBanner from './dashboard/WelcomeBanner';
 import MonthCalendar from './dashboard/MonthCalendar';
 import PeriodPills from './dashboard/PeriodPills';
 import SummaryCards from './dashboard/SummaryCards';
-import ProjectListTable from './dashboard/ProjectListTable';
-import ProjectTablePagination from './dashboard/ProjectTablePagination';
+import ProjectListTable from './shared/ProjectListTable';
+import ProjectTablePagination from './shared/ProjectTablePagination';
 
 const OperationsDashboard = () => {
   const { user } = useAuth();
@@ -24,18 +27,24 @@ const OperationsDashboard = () => {
   const [rowsPerPage, setRowsPerPage] = useState(5);
   const [currentPage, setCurrentPage] = useState(1);
 
-  const statusOptions = useMemo(() => getStatusOptions(SAMPLE_PROJECTS), []);
-  const developerOptions = useMemo(() => getDeveloperOptions(SAMPLE_PROJECTS), []);
+  const allProjects = useMemo(() => getProjectsWithDevelopers(), []);
+  const summaryCards = useMemo(() => buildSummaryCards(), []);
+
+  const statusOptions = useMemo(() => getStatusOptions(allProjects), [allProjects]);
+  const developerOptions = useMemo(
+    () => getDeveloperOptions(allProjects),
+    [allProjects]
+  );
 
   const filteredProjects = useMemo(
     () =>
       filterProjects(
-        SAMPLE_PROJECTS,
+        allProjects,
         searchQuery,
         selectedStatuses,
         selectedDevelopers
       ),
-    [searchQuery, selectedStatuses, selectedDevelopers]
+    [allProjects, searchQuery, selectedStatuses, selectedDevelopers]
   );
 
   const pagination = useMemo(
@@ -91,7 +100,7 @@ const OperationsDashboard = () => {
         </div>
       </div>
 
-      <SummaryCards cards={SUMMARY_CARDS} />
+      <SummaryCards cards={summaryCards} />
 
       <section className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
         <ProjectListTable

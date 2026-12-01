@@ -1,9 +1,9 @@
 import type {
   DeveloperItem,
-  DeveloperProjectItem,
-  DeveloperProjectStatus,
   DeveloperStatus,
-} from './types';
+  ProjectRow,
+  ProjectStatus,
+} from '../shared/types';
 
 export function getDeveloperStatusOptions(
   developers: DeveloperItem[]
@@ -28,7 +28,7 @@ export function filterDevelopers(
 
 export function getDeveloperProjectCounts(
   developerId: string,
-  projects: DeveloperProjectItem[]
+  projects: ProjectRow[]
 ): { totalProjects: number; activeProjects: number } {
   const devProjects = projects.filter((p) => p.developerId === developerId);
   const activeProjects = devProjects.filter(
@@ -41,16 +41,16 @@ export function getDeveloperProjectCounts(
 }
 
 export function getDeveloperProjectStatusOptions(
-  projects: DeveloperProjectItem[]
-): DeveloperProjectStatus[] {
+  projects: ProjectRow[]
+): ProjectStatus[] {
   return Array.from(new Set(projects.map((p) => p.status)));
 }
 
 export function filterDeveloperProjects(
-  projects: DeveloperProjectItem[],
+  projects: ProjectRow[],
   searchQuery: string,
-  selectedStatuses: DeveloperProjectStatus[]
-): DeveloperProjectItem[] {
+  selectedStatuses: ProjectStatus[]
+): ProjectRow[] {
   const normalized = searchQuery.trim().toLowerCase();
   return projects.filter((project) => {
     const matchesSearch =

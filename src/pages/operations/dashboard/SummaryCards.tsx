@@ -1,6 +1,6 @@
 import { Building2, FolderKanban, Users } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import type { SummaryCardItem } from './types';
+import type { SummaryCardItem } from '../shared/types';
 
 interface SummaryCardsProps {
   cards: SummaryCardItem[];

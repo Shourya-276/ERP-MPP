@@ -17,25 +17,25 @@ import { cn } from '@/lib/utils';
 import OperationsLayout from '../components/OperationsLayout';
 import {
   SAMPLE_DEVELOPERS,
-  SAMPLE_DEVELOPER_PROJECTS,
-} from './developersSampleData';
+  SAMPLE_PROJECTS,
+} from '../shared/operationsSampleData';
 import {
   filterDeveloperProjects,
   getDeveloperProjectStatusOptions,
   paginateItems,
 } from './filterDevelopers';
 import type {
-  DeveloperDocumentStatus,
-  DeveloperProjectStatus,
-} from './types';
+  DocumentStatus,
+  ProjectStatus,
+} from '../shared/types';
 
-const STATUS_BADGE_STYLES: Record<DeveloperProjectStatus, string> = {
+const STATUS_BADGE_STYLES: Record<ProjectStatus, string> = {
   'Under Construction': 'bg-amber-100 text-amber-800',
   'Near Possession': 'bg-blue-100 text-blue-700',
   Ready: 'bg-emerald-100 text-emerald-700',
 };
 
-const DOC_BADGE_STYLES: Record<DeveloperDocumentStatus, string> = {
+const DOC_BADGE_STYLES: Record<DocumentStatus, string> = {
   Complete: 'bg-emerald-100 text-emerald-700',
   Partial: 'bg-amber-100 text-amber-800',
   Missing: 'bg-red-100 text-red-700',
@@ -47,16 +47,15 @@ const DeveloperProjectsPage = () => {
   const { developerId } = useParams();
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedStatuses, setSelectedStatuses] = useState<
-    DeveloperProjectStatus[]
-  >([]);
+  const [selectedStatuses, setSelectedStatuses] = useState<ProjectStatus[]>(
+    []
+  );
   const [currentPage, setCurrentPage] = useState(1);
 
   const developer = SAMPLE_DEVELOPERS.find((d) => d.id === developerId);
 
   const developerProjects = useMemo(
-    () =>
-      SAMPLE_DEVELOPER_PROJECTS.filter((p) => p.developerId === developerId),
+    () => SAMPLE_PROJECTS.filter((p) => p.developerId === developerId),
     [developerId]
   );
 
@@ -103,7 +102,7 @@ const DeveloperProjectsPage = () => {
     setCurrentPage(1);
   };
 
-  const handleToggleStatus = (status: DeveloperProjectStatus) => {
+  const handleToggleStatus = (status: ProjectStatus) => {
     setSelectedStatuses((prev) =>
       prev.includes(status) ? prev.filter((s) => s !== status) : [...prev, status]
     );

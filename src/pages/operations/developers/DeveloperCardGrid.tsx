@@ -1,8 +1,8 @@
 import { Building2, FolderKanban } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { SAMPLE_DEVELOPER_PROJECTS } from './developersSampleData';
+import { SAMPLE_PROJECTS } from '../shared/operationsSampleData';
 import { getDeveloperProjectCounts } from './filterDevelopers';
-import type { DeveloperItem, DeveloperStatus } from './types';
+import type { DeveloperItem, DeveloperStatus } from '../shared/types';
 
 interface DeveloperCardGridProps {
   developers: DeveloperItem[];
@@ -30,7 +30,7 @@ const DeveloperCardGrid = ({
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
       {developers.map((dev) => {
-        const counts = getDeveloperProjectCounts(dev.id, SAMPLE_DEVELOPER_PROJECTS);
+        const counts = getDeveloperProjectCounts(dev.id, SAMPLE_PROJECTS);
 
         return (
           <div

@@ -1,19 +1,19 @@
-import type { ProjectRow, ProjectStatus } from './types';
+import type { ProjectStatus, ProjectWithDeveloper } from '../shared/types';
 
-export function getStatusOptions(projects: ProjectRow[]): ProjectStatus[] {
+export function getStatusOptions(projects: ProjectWithDeveloper[]): ProjectStatus[] {
   return Array.from(new Set(projects.map((p) => p.status)));
 }
 
-export function getDeveloperOptions(projects: ProjectRow[]): string[] {
+export function getDeveloperOptions(projects: ProjectWithDeveloper[]): string[] {
   return Array.from(new Set(projects.map((p) => p.developer)));
 }
 
 export function filterProjects(
-  projects: ProjectRow[],
+  projects: ProjectWithDeveloper[],
   searchQuery: string,
   selectedStatuses: ProjectStatus[],
   selectedDevelopers: string[]
-): ProjectRow[] {
+): ProjectWithDeveloper[] {
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   return projects.filter((project) => {
@@ -34,11 +34,11 @@ export function filterProjects(
 }
 
 export function paginateProjects(
-  projects: ProjectRow[],
+  projects: ProjectWithDeveloper[],
   currentPage: number,
   rowsPerPage: number
 ): {
-  items: ProjectRow[];
+  items: ProjectWithDeveloper[];
   totalItems: number;
   totalPages: number;
   safePage: number;

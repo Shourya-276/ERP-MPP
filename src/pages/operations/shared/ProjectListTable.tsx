@@ -1,21 +1,14 @@
-import {
-  SlidersHorizontal,
-  Download,
-  Search,
-  ChevronDown,
-  Pencil,
-} from 'lucide-react';
-import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+import { SlidersHorizontal, Download, Pencil, Eye } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import type { DocumentStatus, ProjectRow, ProjectStatus } from './types';
+import ProjectListFilters from './ProjectListFilters';
+import type {
+  DocumentStatus,
+  ProjectStatus,
+  ProjectWithDeveloper,
+} from './types';
 
 interface ProjectListTableProps {
-  items: ProjectRow[];
+  items: ProjectWithDeveloper[];
   searchQuery: string;
   onSearchChange: (value: string) => void;
   statusOptions: ProjectStatus[];
@@ -26,6 +19,12 @@ interface ProjectListTableProps {
   selectedDevelopers: string[];
   onToggleDeveloper: (developer: string) => void;
   onClearDevelopers: () => void;
+  showHeader?: boolean;
+  actionMode?: 'edit' | 'icons';
+  onActionClick?: (
+    action: 'view' | 'edit' | 'download',
+    project: ProjectWithDeveloper
+  ) => void;
 }
 
 const STATUS_BADGE_STYLES: Record<ProjectStatus, string> = {
@@ -52,116 +51,46 @@ const ProjectListTable = ({
   selectedDevelopers,
   onToggleDeveloper,
   onClearDevelopers,
+  showHeader = true,
+  actionMode = 'edit',
+  onActionClick,
 }: ProjectListTableProps) => {
-  const statusLabel =
-    selectedStatuses.length === 0
-      ? 'All Status'
-      : selectedStatuses.length === 1
-        ? selectedStatuses[0]
-        : `${selectedStatuses.length} Statuses`;
-
-  const developerLabel =
-    selectedDevelopers.length === 0
-      ? 'All Developers'
-      : selectedDevelopers.length === 1
-        ? selectedDevelopers[0]
-        : `${selectedDevelopers.length} Developers`;
-
   return (
     <div className="p-5 space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-base font-bold text-[#1a1a1a]">Project List</h2>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-200 bg-white text-xs font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
-          >
-            <SlidersHorizontal className="w-3.5 h-3.5" />
-            <span>Filter</span>
-          </button>
-          <button
-            type="button"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#EDE3F5] text-xs font-semibold text-[#4A1D59] hover:bg-[#E2D2F0] transition-colors"
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span>Export</span>
-          </button>
-        </div>
-      </div>
-
-      <div className="flex flex-wrap items-center gap-3">
-        <div className="relative flex-1 min-w-[220px]">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
-          <input
-            type="text"
-            aria-label="Search project name"
-            placeholder="Search project name"
-            value={searchQuery}
-            onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full h-9 pl-9 pr-3 rounded-lg border border-gray-200 bg-white text-xs text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-200"
-          />
-        </div>
-
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
+      {showHeader && (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-base font-bold text-[#1a1a1a]">Project List</h2>
+          <div className="flex items-center gap-2">
             <button
               type="button"
-              aria-label="Filter by status"
-              className="h-9 px-3 rounded-lg border border-gray-200 bg-white text-xs font-medium text-gray-700 inline-flex items-center justify-between gap-3 min-w-[140px] hover:bg-gray-50"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-200 bg-white text-xs font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
             >
-              <span className="truncate">{statusLabel}</span>
-              <ChevronDown className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+              <span>Filter</span>
             </button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-48">
-            <DropdownMenuCheckboxItem
-              checked={selectedStatuses.length === 0}
-              onCheckedChange={onClearStatuses}
-            >
-              All Status
-            </DropdownMenuCheckboxItem>
-            {statusOptions.map((status) => (
-              <DropdownMenuCheckboxItem
-                key={status}
-                checked={selectedStatuses.includes(status)}
-                onCheckedChange={() => onToggleStatus(status)}
-              >
-                {status}
-              </DropdownMenuCheckboxItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
-
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
             <button
               type="button"
-              aria-label="Filter by developer"
-              className="h-9 px-3 rounded-lg border border-gray-200 bg-white text-xs font-medium text-gray-700 inline-flex items-center justify-between gap-3 min-w-[160px] hover:bg-gray-50"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#EDE3F5] text-xs font-semibold text-[#4A1D59] hover:bg-[#E2D2F0] transition-colors"
             >
-              <span className="truncate">{developerLabel}</span>
-              <ChevronDown className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+              <Download className="w-3.5 h-3.5" />
+              <span>Export</span>
             </button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-56">
-            <DropdownMenuCheckboxItem
-              checked={selectedDevelopers.length === 0}
-              onCheckedChange={onClearDevelopers}
-            >
-              All Developers
-            </DropdownMenuCheckboxItem>
-            {developerOptions.map((developer) => (
-              <DropdownMenuCheckboxItem
-                key={developer}
-                checked={selectedDevelopers.includes(developer)}
-                onCheckedChange={() => onToggleDeveloper(developer)}
-              >
-                {developer}
-              </DropdownMenuCheckboxItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </div>
+          </div>
+        </div>
+      )}
+
+      <ProjectListFilters
+        searchQuery={searchQuery}
+        onSearchChange={onSearchChange}
+        statusOptions={statusOptions}
+        selectedStatuses={selectedStatuses}
+        onToggleStatus={onToggleStatus}
+        onClearStatuses={onClearStatuses}
+        developerOptions={developerOptions}
+        selectedDevelopers={selectedDevelopers}
+        onToggleDeveloper={onToggleDeveloper}
+        onClearDevelopers={onClearDevelopers}
+      />
 
       <div className="overflow-x-auto">
         <table className="w-full text-xs text-left min-w-[960px]">
@@ -251,13 +180,42 @@ const ProjectListTable = ({
                     {project.lastUpdated}
                   </td>
                   <td className="py-3.5 pl-3 text-right">
-                    <button
-                      type="button"
-                      className="inline-flex items-center gap-1 text-[#7C3AED] hover:text-[#4A1D59] font-semibold"
-                    >
-                      <Pencil className="w-3.5 h-3.5" />
-                      <span>Edit</span>
-                    </button>
+                    {actionMode === 'icons' ? (
+                      <div className="inline-flex items-center justify-end gap-1.5">
+                        <button
+                          type="button"
+                          aria-label={`View ${project.name}`}
+                          onClick={() => onActionClick?.('view', project)}
+                          className="p-1.5 rounded-md text-gray-600 hover:bg-gray-100"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          aria-label={`Edit ${project.name}`}
+                          onClick={() => onActionClick?.('edit', project)}
+                          className="p-1.5 rounded-md text-[#7C3AED] hover:bg-purple-50"
+                        >
+                          <Pencil className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          aria-label={`Download ${project.name}`}
+                          onClick={() => onActionClick?.('download', project)}
+                          className="p-1.5 rounded-md text-gray-600 hover:bg-gray-100"
+                        >
+                          <Download className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        className="inline-flex items-center gap-1 text-[#7C3AED] hover:text-[#4A1D59] font-semibold"
+                      >
+                        <Pencil className="w-3.5 h-3.5" />
+                        <span>Edit</span>
+                      </button>
+                    )}
                   </td>
                 </tr>
               ))

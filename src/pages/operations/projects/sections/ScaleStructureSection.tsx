@@ -1,0 +1,332 @@
+import { useState } from 'react';
+import { ChevronDown, ChevronUp, Pencil, Plus, Trash2 } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import type { ProjectTypeOption } from '../types';
+import {
+  createEmptyWing,
+  type ScaleStructureState,
+  type WingConfig,
+} from '../scaleStructureTypes';
+import TowerModal from './TowerModal';
+import WingFormFields from './WingFormFields';
+import SeriesPlanTable from './SeriesPlanTable';
+
+interface ScaleStructureSectionProps {
+  projectType: ProjectTypeOption;
+  state: ScaleStructureState;
+  onChangeState: (next: ScaleStructureState) => void;
+}
+
+const ScaleStructureSection = ({
+  projectType,
+  state,
+  onChangeState,
+}: ScaleStructureSectionProps) => {
+  const [openWingIds, setOpenWingIds] = useState<string[]>(() => {
+    const firstTower = state.towers[0];
+    return firstTower?.wings[1] ? [firstTower.wings[1].id] : [];
+  });
+  const [towerModalOpen, setTowerModalOpen] = useState(false);
+  const [towerModalMode, setTowerModalMode] = useState<'add' | 'edit'>('add');
+
+  const activeTower =
+    state.towers.find((t) => t.id === state.activeTowerId) ?? state.towers[0];
+
+  const wings =
+    projectType === 'Township'
+      ? activeTower?.wings ?? []
+      : state.towers[0]?.wings ?? [];
+
+  const toggleWing = (wingId: string) => {
+    setOpenWingIds((prev) =>
+      prev.includes(wingId)
+        ? prev.filter((id) => id !== wingId)
+        : [...prev, wingId]
+    );
+  };
+
+  const handleAddWing = () => {
+    const newWing = createEmptyWing(`Wing ${wings.length + 1}`);
+    const targetTowerId =
+      projectType === 'Township' ? activeTower.id : state.towers[0].id;
+    onChangeState({
+      ...state,
+      towers: state.towers.map((t) =>
+        t.id === targetTowerId ? { ...t, wings: [...t.wings, newWing] } : t
+      ),
+    });
+    setOpenWingIds((prev) => [...prev, newWing.id]);
+  };
+
+  const handleRemoveWing = (wingId: string) => {
+    const targetTowerId =
+      projectType === 'Township' ? activeTower.id : state.towers[0].id;
+    onChangeState({
+      ...state,
+      towers: state.towers.map((t) =>
+        t.id === targetTowerId
+          ? { ...t, wings: t.wings.filter((w) => w.id !== wingId) }
+          : t
+      ),
+    });
+  };
+
+  const handleUpdateWing = (
+    wingId: string,
+    key: keyof WingConfig,
+    value: string | boolean
+  ) => {
+    const targetTowerId =
+      projectType === 'Township' ? activeTower.id : state.towers[0].id;
+    onChangeState({
+      ...state,
+      towers: state.towers.map((t) =>
+        t.id === targetTowerId
+          ? {
+              ...t,
+              wings: t.wings.map((w) =>
+                w.id === wingId ? { ...w, [key]: value } : w
+              ),
+            }
+          : t
+      ),
+    });
+  };
+
+  const handleSaveTower = (name: string, reraNumber: string) => {
+    if (towerModalMode === 'add') {
+      const id = `tower-${Date.now()}`;
+      onChangeState({
+        ...state,
+        towers: [...state.towers, { id, name, reraNumber, wings: [] }],
+        activeTowerId: id,
+      });
+      return;
+    }
+    onChangeState({
+      ...state,
+      towers: state.towers.map((t) =>
+        t.id === activeTower.id ? { ...t, name, reraNumber } : t
+      ),
+    });
+  };
+
+  return (
+    <div className="space-y-5">
+      <div className="bg-white rounded-xl border border-gray-200 p-4 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-gray-100">
+          <div>
+            <h3 className="text-sm font-bold text-[#1a1a1a]">
+              A) Tower/Wing/Standalone Configuration Plan
+            </h3>
+            <p className="text-[11px] text-gray-500">
+              Add and manage details for each tower/wing/building in this project
+            </p>
+          </div>
+          {projectType === 'Township' && (
+            <button
+              type="button"
+              onClick={() => {
+                setTowerModalMode('add');
+                setTowerModalOpen(true);
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#371D45]"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              <span>Add Tower</span>
+            </button>
+          )}
+          {projectType === 'Complex' && (
+            <button
+              type="button"
+              onClick={handleAddWing}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#371D45]"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              <span>Add Wing</span>
+            </button>
+          )}
+        </div>
+
+        {projectType === 'Township' && (
+          <>
+            <p className="text-xs font-semibold text-gray-600">
+              <span className="font-bold text-gray-900">Township</span> &gt;{' '}
+              {state.towers.length} Towers Added
+            </p>
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-gray-100">
+              <div className="flex flex-wrap items-center gap-2">
+                {state.towers.map((tower) => {
+                  const isActive = tower.id === activeTower.id;
+                  return (
+                    <button
+                      key={tower.id}
+                      type="button"
+                      onClick={() =>
+                        onChangeState({ ...state, activeTowerId: tower.id })
+                      }
+                      className={cn(
+                        'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors',
+                        isActive
+                          ? 'bg-[#4A1D59] text-white border-[#4A1D59]'
+                          : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'
+                      )}
+                    >
+                      <span>{tower.name}</span>
+                      {isActive && (
+                        <Pencil
+                          className="w-3 h-3"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setTowerModalMode('edit');
+                            setTowerModalOpen(true);
+                          }}
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+              <button
+                type="button"
+                onClick={handleAddWing}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-purple-200 bg-[#FAF7FD] text-[#4A1D59] text-xs font-semibold hover:bg-[#F3ECFB]"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>Add Wing</span>
+              </button>
+            </div>
+          </>
+        )}
+
+        {projectType === 'Complex' && (
+          <p className="text-xs font-semibold text-gray-600">
+            <span className="font-bold text-gray-900">Complex</span> &gt;{' '}
+            {wings.length} Wings Added
+          </p>
+        )}
+
+        {projectType === 'Standalone' ? (
+          <div className="space-y-2">
+            <p className="text-xs font-bold text-gray-900">
+              Standalone Building
+            </p>
+            <WingFormFields
+              wing={state.standaloneWing}
+              nameLabel="Name of Building"
+              onChange={(key, value) =>
+                onChangeState({
+                  ...state,
+                  standaloneWing: { ...state.standaloneWing, [key]: value },
+                })
+              }
+            />
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {wings.length === 0 ? (
+              <p className="text-xs text-gray-500 py-4 text-center border border-dashed border-gray-200 rounded-lg">
+                No wings added yet. Click + Add Wing to configure one.
+              </p>
+            ) : (
+              wings.map((wing, idx) => {
+                const isOpen = openWingIds.includes(wing.id);
+                return (
+                  <div
+                    key={wing.id}
+                    className="border border-gray-200 rounded-xl overflow-hidden"
+                  >
+                    <div
+                      onClick={() => toggleWing(wing.id)}
+                      className="px-4 py-2.5 bg-[#FFF8DB] flex items-center justify-between cursor-pointer"
+                    >
+                      <span className="text-xs font-bold text-gray-800">
+                        Wing {idx + 1}
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          aria-label={`Delete Wing ${idx + 1}`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleRemoveWing(wing.id);
+                          }}
+                          className="p-1 rounded text-red-500 hover:bg-red-50"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                        {isOpen ? (
+                          <ChevronUp className="w-4 h-4 text-gray-600" />
+                        ) : (
+                          <ChevronDown className="w-4 h-4 text-gray-600" />
+                        )}
+                      </div>
+                    </div>
+                    {isOpen && (
+                      <WingFormFields
+                        wing={wing}
+                        nameLabel="Name of Wing"
+                        onChange={(key, value) =>
+                          handleUpdateWing(wing.id, key, value)
+                        }
+                      />
+                    )}
+                  </div>
+                );
+              })
+            )}
+          </div>
+        )}
+      </div>
+
+      <SeriesPlanTable
+        title={
+          projectType === 'Township'
+            ? 'B) Tower Series Plan'
+            : 'B) Complex Series Plan'
+        }
+        series={state.series}
+        onAddSeries={() =>
+          onChangeState({
+            ...state,
+            series: [
+              ...state.series,
+              {
+                id: `series-${Date.now()}`,
+                buildingName: '',
+                configuration: '',
+                carpetArea: '',
+                apartments: '0',
+              },
+            ],
+          })
+        }
+        onUpdateSeries={(id, key, value) =>
+          onChangeState({
+            ...state,
+            series: state.series.map((row) =>
+              row.id === id ? { ...row, [key]: value } : row
+            ),
+          })
+        }
+        onRemoveSeries={(id) =>
+          onChangeState({
+            ...state,
+            series: state.series.filter((row) => row.id !== id),
+          })
+        }
+      />
+
+      <TowerModal
+        open={towerModalOpen}
+        onOpenChange={setTowerModalOpen}
+        mode={towerModalMode}
+        initialName={towerModalMode === 'edit' ? activeTower?.name : ''}
+        initialRera={towerModalMode === 'edit' ? activeTower?.reraNumber : ''}
+        onSave={handleSaveTower}
+      />
+    </div>
+  );
+};
+
+export default ScaleStructureSection;

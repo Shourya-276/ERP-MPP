@@ -1,10 +1,10 @@
 import { Building2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type {
-  DeveloperDocumentStatus,
   DeveloperItem,
   DeveloperStatus,
-} from './types';
+  DocumentStatus,
+} from '../shared/types';
 
 interface DeveloperListTableProps {
   developers: DeveloperItem[];
@@ -17,7 +17,7 @@ const STATUS_BADGE_STYLES: Record<DeveloperStatus, string> = {
   Unapproved: 'bg-red-100 text-red-700',
 };
 
-const DOC_BADGE_STYLES: Record<DeveloperDocumentStatus, string> = {
+const DOC_BADGE_STYLES: Record<DocumentStatus, string> = {
   Complete: 'bg-emerald-100 text-emerald-700',
   Partial: 'bg-amber-100 text-amber-800',
   Missing: 'bg-red-100 text-red-700',
