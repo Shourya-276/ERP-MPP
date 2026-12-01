@@ -18,9 +18,14 @@ import {
   INITIAL_SCALE_STRUCTURE,
   type ScaleStructureState,
 } from './scaleStructureTypes';
+import {
+  INITIAL_PARKING_AMENITIES,
+  type ParkingAmenitiesState,
+} from './parkingAmenitiesTypes';
 import ProjectBasicInfoSection from './sections/ProjectBasicInfoSection';
 import ReraDetailsSection from './sections/ReraDetailsSection';
 import ScaleStructureSection from './sections/ScaleStructureSection';
+import ParkingAmenitiesSection from './sections/ParkingAmenitiesSection';
 import PlaceholderSection from './sections/PlaceholderSection';
 
 const AddProjectPage = () => {
@@ -36,6 +41,8 @@ const AddProjectPage = () => {
   const [scaleStructure, setScaleStructure] = useState<ScaleStructureState>(
     INITIAL_SCALE_STRUCTURE
   );
+  const [parkingAmenities, setParkingAmenities] =
+    useState<ParkingAmenitiesState>(INITIAL_PARKING_AMENITIES);
   const [errors, setErrors] = useState<{
     projectName?: string;
     developerId?: string;
@@ -144,6 +151,13 @@ const AddProjectPage = () => {
               projectType={basicInfo.projectType}
               state={scaleStructure}
               onChangeState={setScaleStructure}
+            />
+          ) : activeSectionIndex === 3 ? (
+            <ParkingAmenitiesSection
+              projectType={basicInfo.projectType}
+              scaleStructure={scaleStructure}
+              state={parkingAmenities}
+              onChangeState={setParkingAmenities}
             />
           ) : (
             <PlaceholderSection
