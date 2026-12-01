@@ -1,3 +1,4 @@
+import { useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutGrid,
   Building2,
@@ -19,14 +20,24 @@ interface OpSidebarProps {
 }
 
 const MAIN_MENU_ITEMS = [
-  { id: 'dashboard', label: 'Dashboard', icon: LayoutGrid, active: true },
-  { id: 'developers', label: 'Developers', icon: Building2, active: false },
-  { id: 'projects', label: 'Projects', icon: FolderKanban, active: false },
-  { id: 'teams', label: 'Teams', icon: Users, active: false },
-  { id: 'masters', label: 'Masters', icon: Clock, active: false },
+  { id: 'dashboard', label: 'Dashboard', icon: LayoutGrid, path: '/operations/dashboard' },
+  { id: 'developers', label: 'Developers', icon: Building2, path: '/operations/developers' },
+  { id: 'projects', label: 'Projects', icon: FolderKanban },
+  { id: 'teams', label: 'Teams', icon: Users },
+  { id: 'masters', label: 'Masters', icon: Clock },
 ];
 
 const OpSidebar = ({ collapsed, onToggleCollapse, onLogout }: OpSidebarProps) => {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+
+  const isItemActive = (path?: string) => {
+    if (!path) return false;
+    if (path === '/operations/developers') {
+      return pathname.startsWith('/operations/developers');
+    }
+    return pathname === path;
+  };
   return (
     <aside
       className={cn(
@@ -56,13 +67,15 @@ const OpSidebar = ({ collapsed, onToggleCollapse, onLogout }: OpSidebarProps) =>
         <nav aria-label="Operations navigation" className="space-y-1">
           {MAIN_MENU_ITEMS.map((item) => {
             const Icon = item.icon;
+            const active = isItemActive(item.path);
             return (
               <button
                 key={item.id}
                 type="button"
+                onClick={item.path ? () => navigate(item.path) : undefined}
                 className={cn(
                   'w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors',
-                  item.active
+                  active
                     ? 'bg-[#EDE3F5] text-[#371D45] font-bold'
                     : 'text-gray-600 hover:bg-gray-50 hover:text-[#371D45]',
                   collapsed && 'justify-center px-2'

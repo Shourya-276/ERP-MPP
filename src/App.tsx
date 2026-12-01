@@ -34,6 +34,9 @@ import ForgotPassword from "./pages/auth/ForgotPassword";
 import AdminLogin from "./pages/admin/Login";
 import AdminDashboard from "./pages/admin/Dashboard";
 import OperationsDashboard from "./pages/operations/Dashboard";
+import DevelopersPage from "./pages/operations/developers/DevelopersPage";
+import DeveloperProjectsPage from "./pages/operations/developers/DeveloperProjectsPage";
+import AddDeveloperPage from "./pages/operations/developers/AddDeveloperPage";
 
 const queryClient = new QueryClient();
 
@@ -76,6 +79,9 @@ const App = () => (
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/admin/dashboard" element={<AdminDashboard />} />
             <Route path="/operations/dashboard" element={<OperationsDashboard />} />
+            <Route path="/operations/developers" element={<DevelopersPage />} />
+            <Route path="/operations/developers/add" element={<AddDeveloperPage />} />
+            <Route path="/operations/developers/:developerId/projects" element={<DeveloperProjectsPage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
