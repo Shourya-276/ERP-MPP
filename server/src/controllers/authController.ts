@@ -42,12 +42,18 @@ const DEFAULT_USERS: FallbackUser[] = [
         password: '1234',
         role: 'ADMIN',
     },
+    {
+        email: 'op@gmail.com',
+        name: 'Operations',
+        password: '1234',
+        role: 'OPERATIONS',
+    },
 ];
 
 // In-memory array of users signed up during runtime
 const memoryUsers: FallbackUser[] = [...DEFAULT_USERS];
 
-const VALID_ROLES = ['SALES_EXECUTIVE', 'RECEPTIONIST', 'RECEPTIONIST_2', 'ADMIN'];
+const VALID_ROLES = ['SALES_EXECUTIVE', 'RECEPTIONIST', 'RECEPTIONIST_2', 'ADMIN', 'OPERATIONS'];
 
 const sanitizeRole = (role?: string): Role => {
     if (role && VALID_ROLES.includes(role)) {
