@@ -39,6 +39,8 @@ import DeveloperProjectsPage from "./pages/operations/developers/DeveloperProjec
 import AddDeveloperPage from "./pages/operations/developers/AddDeveloperPage";
 import ProjectsPage from "./pages/operations/projects/ProjectsPage";
 import AddProjectPage from "./pages/operations/projects/AddProjectPage";
+import TeamsPage from "./pages/operations/teams/TeamsPage";
+import MastersPage from "./pages/operations/masters/MastersPage";
 
 const queryClient = new QueryClient();
 
@@ -86,6 +88,8 @@ const App = () => (
             <Route path="/operations/developers/:developerId/projects" element={<DeveloperProjectsPage />} />
             <Route path="/operations/projects" element={<ProjectsPage />} />
             <Route path="/operations/projects/add" element={<AddProjectPage />} />
+            <Route path="/operations/teams/*" element={<TeamsPage />} />
+            <Route path="/operations/masters" element={<MastersPage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
