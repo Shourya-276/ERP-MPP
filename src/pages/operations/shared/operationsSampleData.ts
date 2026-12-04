@@ -292,6 +292,7 @@ export function buildSummaryCards(
       unapproved: devUnapproved,
       accent: 'blue',
     },
+    // Sample placeholder counts (not derived from live Teams state)
     {
       id: 'teams',
       title: 'Total Teams',

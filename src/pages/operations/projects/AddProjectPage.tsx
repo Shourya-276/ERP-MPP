@@ -22,10 +22,40 @@ import {
   INITIAL_PARKING_AMENITIES,
   type ParkingAmenitiesState,
 } from './parkingAmenitiesTypes';
+import {
+  INITIAL_CONSTRUCTION_STATUS,
+  type ConstructionStatusState,
+} from './constructionStatusTypes';
+import {
+  INITIAL_PROJECT_FINANCIALS,
+  type ProjectFinancialsState,
+} from './projectFinancialsTypes';
+import {
+  INITIAL_INVENTORY_STATE,
+  type InventoryState,
+} from './inventoryTypes';
+import {
+  INITIAL_COST_SHEET_STATE,
+  type CostSheetSectionState,
+} from './costSheetTypes';
+import {
+  INITIAL_BOOKING_FORM_STATE,
+  type BookingFormSectionState,
+} from './bookingFormTypes';
+import {
+  INITIAL_PROJECT_DOCUMENTS,
+  type ProjectDocumentRow,
+} from './uploadDocumentsTypes';
 import ProjectBasicInfoSection from './sections/ProjectBasicInfoSection';
 import ReraDetailsSection from './sections/ReraDetailsSection';
 import ScaleStructureSection from './sections/ScaleStructureSection';
 import ParkingAmenitiesSection from './sections/ParkingAmenitiesSection';
+import ConstructionStatusSection from './sections/ConstructionStatusSection';
+import ProjectFinancialsSection from './sections/ProjectFinancialsSection';
+import InventorySection from './sections/InventorySection';
+import CostSheetSection from './sections/CostSheetSection';
+import BookingFormSection from './sections/BookingFormSection';
+import UploadDocumentsSection from './sections/UploadDocumentsSection';
 import PlaceholderSection from './sections/PlaceholderSection';
 
 const AddProjectPage = () => {
@@ -43,6 +73,22 @@ const AddProjectPage = () => {
   );
   const [parkingAmenities, setParkingAmenities] =
     useState<ParkingAmenitiesState>(INITIAL_PARKING_AMENITIES);
+  const [constructionStatus, setConstructionStatus] =
+    useState<ConstructionStatusState>(INITIAL_CONSTRUCTION_STATUS);
+  const [projectFinancials, setProjectFinancials] =
+    useState<ProjectFinancialsState>(INITIAL_PROJECT_FINANCIALS);
+  const [inventory, setInventory] = useState<InventoryState>(
+    INITIAL_INVENTORY_STATE
+  );
+  const [costSheet, setCostSheet] = useState<CostSheetSectionState>(
+    INITIAL_COST_SHEET_STATE
+  );
+  const [bookingForm, setBookingForm] = useState<BookingFormSectionState>(
+    INITIAL_BOOKING_FORM_STATE
+  );
+  const [projectDocuments, setProjectDocuments] = useState<
+    ProjectDocumentRow[]
+  >(INITIAL_PROJECT_DOCUMENTS);
   const [errors, setErrors] = useState<{
     projectName?: string;
     developerId?: string;
@@ -158,6 +204,40 @@ const AddProjectPage = () => {
               scaleStructure={scaleStructure}
               state={parkingAmenities}
               onChangeState={setParkingAmenities}
+            />
+          ) : activeSectionIndex === 4 ? (
+            <ConstructionStatusSection
+              projectType={basicInfo.projectType}
+              scaleStructure={scaleStructure}
+              state={constructionStatus}
+              onChangeState={setConstructionStatus}
+            />
+          ) : activeSectionIndex === 5 ? (
+            <ProjectFinancialsSection
+              state={projectFinancials}
+              onChangeState={setProjectFinancials}
+            />
+          ) : activeSectionIndex === 6 ? (
+            <InventorySection
+              projectType={basicInfo.projectType}
+              scaleStructure={scaleStructure}
+              state={inventory}
+              onChangeState={setInventory}
+            />
+          ) : activeSectionIndex === 7 ? (
+            <CostSheetSection
+              state={costSheet}
+              onChangeState={setCostSheet}
+            />
+          ) : activeSectionIndex === 8 ? (
+            <BookingFormSection
+              state={bookingForm}
+              onChangeState={setBookingForm}
+            />
+          ) : activeSectionIndex === 9 ? (
+            <UploadDocumentsSection
+              documents={projectDocuments}
+              onChangeDocuments={setProjectDocuments}
             />
           ) : (
             <PlaceholderSection

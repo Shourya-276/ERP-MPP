@@ -23,8 +23,8 @@ const MAIN_MENU_ITEMS = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutGrid, path: '/operations/dashboard' },
   { id: 'developers', label: 'Developers', icon: Building2, path: '/operations/developers' },
   { id: 'projects', label: 'Projects', icon: FolderKanban, path: '/operations/projects' },
-  { id: 'teams', label: 'Teams', icon: Users },
-  { id: 'masters', label: 'Masters', icon: Clock },
+  { id: 'teams', label: 'Teams', icon: Users, path: '/operations/teams' },
+  { id: 'masters', label: 'Masters', icon: Clock, path: '/operations/masters' },
 ];
 
 const OpSidebar = ({ collapsed, onToggleCollapse, onLogout }: OpSidebarProps) => {
@@ -38,6 +38,12 @@ const OpSidebar = ({ collapsed, onToggleCollapse, onLogout }: OpSidebarProps) =>
     }
     if (path === '/operations/projects') {
       return pathname.startsWith('/operations/projects');
+    }
+    if (path === '/operations/teams') {
+      return pathname.startsWith('/operations/teams');
+    }
+    if (path === '/operations/masters') {
+      return pathname.startsWith('/operations/masters');
     }
     return pathname === path;
   };
