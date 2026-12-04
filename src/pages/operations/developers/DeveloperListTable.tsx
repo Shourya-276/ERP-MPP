@@ -5,7 +5,7 @@ import type {
   DeveloperStatus,
   DocumentStatus,
 } from '../shared/types';
-
+// List Table
 interface DeveloperListTableProps {
   developers: DeveloperItem[];
   onViewProjects: (developerId: string) => void;
