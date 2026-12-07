@@ -5,10 +5,10 @@ import { GST_ROWS } from '../leadExpandedConfig';
 /** Displays the GST Tracking table and GST summary totals. */
 export const GstTrackingSection: React.FC = () => (
   <div className="space-y-3">
-    <p className="text-xs font-black text-[#371D45]">GST Tracking</p>
+    <p className="text-xs font-black text-[#60337C]">GST Tracking</p>
     <div className="overflow-x-auto rounded-2xl border border-gray-100">
       <table className="w-full text-left text-xs">
-        <thead className="bg-purple-50/50 text-[#371D45] font-black border-b border-purple-100">
+        <thead className="bg-purple-50/50 text-[#60337C] font-black border-b border-purple-100">
           <tr>
             <th className="p-3">GST Stage</th>
             <th className="p-3">Amount</th>
@@ -41,7 +41,7 @@ export const GstTrackingSection: React.FC = () => (
     </div>
     <div className="flex gap-8 text-xs font-bold pt-1">
       <div>
-        <span className="text-gray-500">Total GST</span> <span className="text-[#371D45] ml-2">₹6,00,000</span>
+        <span className="text-gray-500">Total GST</span> <span className="text-[#60337C] ml-2">₹6,00,000</span>
       </div>
       <div>
         <span className="text-gray-500">GST Paid</span> <span className="text-emerald-600 ml-2">₹1,20,000</span>

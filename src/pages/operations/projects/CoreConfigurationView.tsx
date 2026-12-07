@@ -18,12 +18,12 @@ const CoreConfigurationView = ({
         <button
           type="button"
           onClick={onCancel}
-          className="hover:text-[#371D45] transition-colors"
+          className="hover:text-[#60337C] transition-colors"
         >
           Projects
         </button>
         <span>&gt;</span>
-        <span className="text-[#371D45] font-semibold">Add Project</span>
+        <span className="text-[#60337C] font-semibold">Add Project</span>
       </div>
 
       <h1 className="text-xl font-extrabold text-[#1a1a1a]">
@@ -61,7 +61,7 @@ const CoreConfigurationView = ({
         <button
           type="button"
           onClick={onSaveChanges}
-          className="px-4 py-2 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#371D45]"
+          className="px-4 py-2 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#60337C]"
         >
           Save Changes
         </button>

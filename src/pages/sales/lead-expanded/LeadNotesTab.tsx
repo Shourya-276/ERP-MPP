@@ -24,9 +24,9 @@ export const LeadNotesTab: React.FC<LeadNotesTabProps> = ({
 }) => (
   <div className="space-y-6 animate-in slide-in-from-right-4 duration-300">
     <div className="bg-white rounded-3xl p-6 md:p-8 shadow-xs border border-purple-100/70 space-y-6">
-      <h3 className="text-base font-black text-[#371D45] tracking-tight">Notes</h3>
+      <h3 className="text-base font-black text-[#60337C] tracking-tight">Notes</h3>
       <div className="bg-[#FFF9E7] border border-[#FFE7A5]/40 rounded-2xl p-4 space-y-2">
-        <p className="text-xs font-black text-[#371D45]">Sanjana Maurya</p>
+        <p className="text-xs font-black text-[#60337C]">Sanjana Maurya</p>
         <p className="text-xs font-bold text-gray-600">Not interested</p>
         <p className="text-[10px] font-bold text-gray-400 text-right">16-12-2024 • 01:24 PM</p>
       </div>
@@ -44,14 +44,14 @@ export const LeadNotesTab: React.FC<LeadNotesTabProps> = ({
               type="button"
               onClick={onMicClick}
               className={cn(
-                'p-2 text-[#371D45] hover:bg-purple-50 rounded-xl transition-all cursor-pointer',
+                'p-2 text-[#60337C] hover:bg-purple-50 rounded-xl transition-all cursor-pointer',
                 isListening && 'text-red-500 bg-red-50 animate-pulse'
               )}
               title={isListening ? 'Listening...' : 'Voice Note'}
             >
               <Mic className="w-5 h-5" />
             </button>
-            <Button className="h-10 w-10 md:h-11 md:w-11 rounded-xl bg-[#371D45] hover:bg-[#25132F] text-white p-0 flex items-center justify-center shrink-0 shadow-md active:scale-95 transition-all">
+            <Button className="h-10 w-10 md:h-11 md:w-11 rounded-xl bg-[#60337C] hover:bg-[#25132F] text-white p-0 flex items-center justify-center shrink-0 shadow-md active:scale-95 transition-all">
               <Check className="w-5 h-5 stroke-[2.5]" />
             </Button>
           </div>

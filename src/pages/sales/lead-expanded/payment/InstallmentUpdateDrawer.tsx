@@ -96,7 +96,7 @@ export const InstallmentUpdateDrawer: React.FC<InstallmentUpdateDrawerProps> = (
   <div className="bg-[#F5F0FA] border-t border-purple-100 px-6 py-5 space-y-5 animate-in fade-in slide-in-from-top-1 duration-200">
     {/* Header */}
     <div className="flex items-center justify-between">
-      <h4 className="text-sm font-black text-[#371D45]">
+      <h4 className="text-sm font-black text-[#60337C]">
         Update Installment {installment.num} — Due {installment.dueDate}
       </h4>
       <button
@@ -212,7 +212,7 @@ export const InstallmentUpdateDrawer: React.FC<InstallmentUpdateDrawerProps> = (
       </Button>
       <Button
         size="sm"
-        className="px-5 text-xs font-black bg-[#4A1D59] hover:bg-[#371D45] text-white"
+        className="px-5 text-xs font-black bg-[#4A1D59] hover:bg-[#60337C] text-white"
         onClick={() => onSaveChanges(installment)}
       >
         Save Changes

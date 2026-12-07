@@ -52,7 +52,7 @@ const DepartmentCard = ({
       <button
         type="button"
         onClick={() => onViewDepartment(department.id)}
-        className="w-full h-9 rounded-lg bg-[#4A1D59] hover:bg-[#371D45] text-white text-xs font-semibold transition-colors"
+        className="w-full h-9 rounded-lg bg-[#60337C] hover:bg-[#60337C] text-white text-xs font-semibold transition-colors"
       >
         View Team Members
       </button>

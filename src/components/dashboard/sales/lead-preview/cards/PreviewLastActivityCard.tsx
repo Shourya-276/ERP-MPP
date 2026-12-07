@@ -3,7 +3,7 @@ import React from 'react';
 /** Last Activity summary section at the bottom of the Overview tab in LeadPreviewPanel. */
 export const PreviewLastActivityCard: React.FC = () => (
   <div className="pt-4 border-t border-gray-200 space-y-2">
-    <p className="text-xs font-black text-[#371D45] tracking-tight">Last Activity</p>
+    <p className="text-xs font-black text-[#60337C] tracking-tight">Last Activity</p>
     <div className="grid grid-cols-2 gap-4 text-xs font-bold text-gray-500">
       <div>
         <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Created</p>

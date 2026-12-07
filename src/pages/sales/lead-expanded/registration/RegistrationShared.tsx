@@ -9,7 +9,7 @@ export const LockedStageView: React.FC = () => (
       <div className="w-9 h-5 rounded-full bg-[#4A1D59] flex items-center p-0.5">
         <div className="w-4 h-4 rounded-full bg-white ml-auto shadow-sm" />
       </div>
-      <span className="text-xs font-bold text-[#371D45]">Mark Stage Complete</span>
+      <span className="text-xs font-bold text-[#60337C]">Mark Stage Complete</span>
       <span className="flex items-center gap-1 text-xs font-bold text-purple-900">
         <Lock className="w-3 h-3" /> Locked
       </span>
@@ -20,7 +20,7 @@ export const LockedStageView: React.FC = () => (
           <Lock className="w-4 h-4" />
         </div>
         <div>
-          <p className="text-xs font-black text-[#371D45]">
+          <p className="text-xs font-black text-[#60337C]">
             Stage locked by <span className="text-[#4A1D59]">@rajesh.kumar</span>
           </p>
           <p className="text-[11px] font-bold text-gray-500">Rajesh Kumar · Sales Manager</p>
@@ -47,7 +47,7 @@ export const LockStageModal: React.FC<LockStageModalProps> = ({ onCancel, onConf
         <Lock className="w-6 h-6" />
       </div>
       <div className="space-y-2">
-        <h3 className="text-lg font-black text-[#371D45]">Lock Stage?</h3>
+        <h3 className="text-lg font-black text-[#60337C]">Lock Stage?</h3>
         <p className="text-xs font-bold text-gray-500 leading-relaxed max-w-xs mx-auto">
           Are you sure this stage is completed? Once locked, no further edits can be made to this section.
         </p>
@@ -56,13 +56,13 @@ export const LockStageModal: React.FC<LockStageModalProps> = ({ onCancel, onConf
         <Button
           variant="outline"
           onClick={onCancel}
-          className="flex-1 h-11 border-gray-200 text-[#371D45] font-bold text-sm rounded-2xl hover:bg-gray-50"
+          className="flex-1 h-11 border-gray-200 text-[#60337C] font-bold text-sm rounded-2xl hover:bg-gray-50"
         >
           No, Go Back
         </Button>
         <Button
           onClick={onConfirm}
-          className="flex-1 h-11 bg-[#4A1D59] hover:bg-[#371D45] text-white font-black text-sm rounded-2xl shadow-sm"
+          className="flex-1 h-11 bg-[#4A1D59] hover:bg-[#60337C] text-white font-black text-sm rounded-2xl shadow-sm"
         >
           Yes, Lock Stage
         </Button>

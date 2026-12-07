@@ -42,7 +42,7 @@ const CostSheetFormControlsTab = ({
         <button
           type="button"
           onClick={onAddField}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#371D45]"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#60337C]"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Add Custom Field</span>

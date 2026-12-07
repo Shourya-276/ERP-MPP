@@ -16,18 +16,18 @@ const PerformanceAnalyticsTab: React.FC<{ activeQ: string; setActiveQ: (q: strin
     <div className="space-y-6">
       {/* Top Header Control Bar */}
       <div className="flex items-center justify-between flex-wrap gap-4">
-        <h2 className="text-xl sm:text-2xl font-extrabold text-[#371D45] tracking-tight">Performance Analytics</h2>
+        <h2 className="text-xl sm:text-2xl font-extrabold text-[#60337C] tracking-tight">Performance Analytics</h2>
 
         <div className="flex items-center gap-3">
           {/* All Projects Select Pill */}
           <div className="relative">
-            <select className="appearance-none bg-white border border-gray-200/80 rounded-full px-5 py-2 pr-9 text-xs sm:text-sm font-extrabold text-[#371D45] shadow-2xs focus:outline-none focus:ring-2 focus:ring-purple-200 cursor-pointer">
+            <select className="appearance-none bg-white border border-gray-200/80 rounded-full px-5 py-2 pr-9 text-xs sm:text-sm font-extrabold text-[#60337C] shadow-2xs focus:outline-none focus:ring-2 focus:ring-purple-200 cursor-pointer">
               <option>All Projects</option>
               <option>Vighnaharta Aaradhya</option>
               <option>Vighnaharta Enclave</option>
               <option>Swastik Platinum</option>
             </select>
-            <ChevronRight className="absolute right-3.5 top-1/2 -translate-y-1/2 rotate-90 w-3.5 h-3.5 text-[#371D45] pointer-events-none stroke-[2.5]" />
+            <ChevronRight className="absolute right-3.5 top-1/2 -translate-y-1/2 rotate-90 w-3.5 h-3.5 text-[#60337C] pointer-events-none stroke-[2.5]" />
           </div>
 
           {/* Unified Quarter Tabs + Calendar Pill Bar */}
@@ -38,7 +38,7 @@ const PerformanceAnalyticsTab: React.FC<{ activeQ: string; setActiveQ: (q: strin
                 onClick={() => setActiveQ(q)}
                 className={cn(
                   'px-4 py-1.5 rounded-full text-xs font-extrabold transition-all cursor-pointer',
-                  activeQ === q ? 'bg-[#371D45] text-white shadow-xs' : 'text-[#371D45] hover:bg-purple-50'
+                  activeQ === q ? 'bg-[#60337C] text-white shadow-xs' : 'text-[#60337C] hover:bg-purple-50'
                 )}
               >
                 {q}

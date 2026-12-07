@@ -78,8 +78,8 @@ export default function CancellationColumnModifier() {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button 
-          variant="outline" 
+        <Button
+          variant="outline"
           className="h-11 rounded-[16px] text-xs font-black text-gray-600 border-gray-100 px-5 bg-white hover:bg-slate-50 shadow-sm transition-all flex items-center gap-2"
         >
           <Settings className="w-4 h-4 text-[#4A1D59]" />
@@ -94,16 +94,16 @@ export default function CancellationColumnModifier() {
           </div>
 
           <div className="flex gap-2">
-            <Button 
-              variant="outline" 
+            <Button
+              variant="outline"
               onClick={clearAll}
               className="flex-1 h-7 rounded-lg text-[9px] font-black uppercase tracking-widest border-gray-100 hover:bg-slate-50 text-gray-500"
             >
               Clear
             </Button>
-            <Button 
+            <Button
               onClick={selectAll}
-              className="flex-1 h-7 rounded-lg text-[9px] font-black uppercase tracking-widest bg-[#4A1D59] hover:bg-[#371D45] text-white"
+              className="flex-1 h-7 rounded-lg text-[9px] font-black uppercase tracking-widest bg-[#4A1D59] hover:bg-[#60337C] text-white"
             >
               All
             </Button>
@@ -119,8 +119,8 @@ export default function CancellationColumnModifier() {
                 >
                   <div className={cn(
                     "w-5 h-5 rounded-md border-2 transition-all flex items-center justify-center",
-                    selectedColumns.includes(column) 
-                      ? "bg-[#4A1D59] border-[#4A1D59]" 
+                    selectedColumns.includes(column)
+                      ? "bg-[#4A1D59] border-[#4A1D59]"
                       : "border-slate-200 group-hover:border-purple-200"
                   )}>
                     {selectedColumns.includes(column) && <Check className="w-3.5 h-3.5 text-white stroke-[3]" />}

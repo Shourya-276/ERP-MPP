@@ -166,7 +166,7 @@ const UploadDocumentsSection = ({
             type="button"
             disabled={!newDocName.trim()}
             onClick={handleSaveNewDocument}
-            className="h-9 px-4 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#371D45] disabled:opacity-40"
+            className="h-9 px-4 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#60337C] disabled:opacity-40"
           >
             Save Changes
           </button>

@@ -53,7 +53,7 @@ export const AgreementValueDialog: React.FC<AgreementValueDialogProps> = ({
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
-          <DialogTitle className="text-xl font-black text-[#371D45] tracking-tight">
+          <DialogTitle className="text-xl font-black text-[#60337C] tracking-tight">
             Agreement Value
           </DialogTitle>
         </div>

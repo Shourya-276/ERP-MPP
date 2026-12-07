@@ -23,7 +23,7 @@ export const PreviewRevisitCard: React.FC<PreviewRevisitCardProps> = ({
     >
       <div className="flex items-center gap-3">
         <RotateCcw className="w-4 h-4 text-[#4A1D59]" />
-        <span className="text-sm font-black text-[#371D45]">Revisit</span>
+        <span className="text-sm font-black text-[#60337C]">Revisit</span>
       </div>
       <div className="flex items-center gap-2.5">
         <Badge className="bg-slate-100 text-slate-600 hover:bg-slate-100 font-bold text-[11px] px-2.5 py-0.5 rounded-full border-none">
@@ -48,7 +48,7 @@ export const PreviewRevisitCard: React.FC<PreviewRevisitCardProps> = ({
         <div className="grid grid-cols-2 md:grid-cols-4 gap-y-4 gap-x-3">
           <FieldItem label="Revisit Scheduled" value="No" />
           <div className="space-y-1">
-            <p className="text-[10px] font-black text-[#371D45]/60 uppercase tracking-widest">Status</p>
+            <p className="text-[10px] font-black text-[#60337C]/60 uppercase tracking-widest">Status</p>
             <span className="inline-block px-2.5 py-0.5 bg-amber-100 text-amber-700 rounded-full text-xs font-black">Pending</span>
           </div>
           <FieldItem label="Scheduled Date" value="" />

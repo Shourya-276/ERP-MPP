@@ -198,12 +198,12 @@ const AddDeveloperPage = () => {
         <button
           type="button"
           onClick={handleCancel}
-          className="hover:text-[#371D45] transition-colors"
+          className="hover:text-[#60337C] transition-colors"
         >
           Developers
         </button>
         <span>&gt;</span>
-        <span className="text-[#371D45] font-semibold">Add Developer</span>
+        <span className="text-[#60337C] font-semibold">Add Developer</span>
       </div>
 
       <h1 className="text-xl font-extrabold text-[#1a1a1a]">Developer Profile</h1>
@@ -308,7 +308,7 @@ const AddDeveloperPage = () => {
         <button
           type="button"
           onClick={handleSendForApproval}
-          className="px-4 py-2 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#371D45]"
+          className="px-4 py-2 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#60337C]"
         >
           Send For Approval
         </button>

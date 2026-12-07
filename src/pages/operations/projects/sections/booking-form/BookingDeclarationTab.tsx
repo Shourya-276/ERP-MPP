@@ -66,7 +66,7 @@ const BookingDeclarationTab = ({
           onClick={() =>
             toast.info('Preview only — declaration content was not saved.')
           }
-          className="px-4 py-2 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#371D45]"
+          className="px-4 py-2 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#60337C]"
         >
           Save Declaration Content
         </button>

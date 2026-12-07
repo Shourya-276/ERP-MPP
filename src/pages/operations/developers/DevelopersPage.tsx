@@ -59,7 +59,7 @@ const DevelopersPage = () => {
       <div className="text-xs font-medium text-gray-500 flex items-center gap-1.5">
         <span>Developers</span>
         <span>&gt;</span>
-        <span className="text-[#371D45] font-semibold">Developer List</span>
+        <span className="text-[#60337C] font-semibold">Developer List</span>
       </div>
 
       <section className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 space-y-5">
@@ -79,7 +79,7 @@ const DevelopersPage = () => {
                 className={cn(
                   'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors',
                   viewMode === 'card'
-                    ? 'bg-white text-[#371D45] shadow-2xs'
+                    ? 'bg-white text-[#60337C] shadow-2xs'
                     : 'text-gray-600 hover:text-gray-900'
                 )}
               >
@@ -92,7 +92,7 @@ const DevelopersPage = () => {
                 className={cn(
                   'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors',
                   viewMode === 'list'
-                    ? 'bg-white text-[#371D45] shadow-2xs'
+                    ? 'bg-white text-[#60337C] shadow-2xs'
                     : 'text-gray-600 hover:text-gray-900'
                 )}
               >
@@ -112,7 +112,7 @@ const DevelopersPage = () => {
             <button
               type="button"
               onClick={() => navigate('/operations/developers/add')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#371D45] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#60337C] transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Developer</span>

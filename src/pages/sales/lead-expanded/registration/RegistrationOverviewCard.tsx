@@ -16,9 +16,9 @@ export const RegistrationOverviewCard: React.FC<RegistrationOverviewCardProps> =
     <button
       type="button"
       onClick={onToggle}
-      className="w-full px-5 py-4 flex items-center justify-between text-left font-bold text-[#371D45] select-none cursor-pointer hover:bg-purple-50/20 transition-colors"
+      className="w-full px-5 py-4 flex items-center justify-between text-left font-bold text-[#60337C] select-none cursor-pointer hover:bg-purple-50/20 transition-colors"
     >
-      <span className="text-sm font-black text-[#371D45]">Registration Overview</span>
+      <span className="text-sm font-black text-[#60337C]">Registration Overview</span>
       <div className="text-purple-400">
         {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
       </div>
@@ -35,7 +35,7 @@ export const RegistrationOverviewCard: React.FC<RegistrationOverviewCardProps> =
           <FieldGroup label="Assigned Relationship Manager" value="Priya Nair" />
         </div>
         <div className="mt-4 pt-3 border-t border-gray-50 space-y-1">
-          <p className="text-[10px] font-black text-[#371D45]/60 uppercase tracking-widest">Registration Status</p>
+          <p className="text-[10px] font-black text-[#60337C]/60 uppercase tracking-widest">Registration Status</p>
           <span className="inline-block px-3 py-1 bg-[#FFF9E7] text-[#B45309] rounded-full text-xs font-bold border border-[#FDE68A]">
             Documentation In Progress
           </span>

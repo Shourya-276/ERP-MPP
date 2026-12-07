@@ -30,7 +30,7 @@ const UnitConfigurationsCard = ({
         <button
           type="button"
           onClick={onAddClick}
-          className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-lg bg-[#4A1D59] hover:bg-[#371D45] text-white text-xs font-semibold transition-colors"
+          className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-lg bg-[#4A1D59] hover:bg-[#60337C] text-white text-xs font-semibold transition-colors"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Add New Configuration</span>

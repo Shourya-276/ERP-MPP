@@ -41,7 +41,7 @@ export const CostSheetHistorySheet: React.FC<CostSheetHistorySheetProps> = ({
       {/* Subheader info card */}
       <div className="bg-[#FAF3FB] px-6 py-4 border-b border-[#E9DDF4] shrink-0">
         <p className="text-[9px] font-black text-gray-400 uppercase tracking-widest">Cost Sheet For</p>
-        <p className="text-base font-black text-[#371D45] mt-0.5">{clientName}</p>
+        <p className="text-base font-black text-[#60337C] mt-0.5">{clientName}</p>
         <p className="text-[11px] font-semibold text-gray-400 mt-0.5">
           {projectName} · Unit {unitNumber} · {configuration} · {floor} Floor
         </p>
@@ -52,7 +52,7 @@ export const CostSheetHistorySheet: React.FC<CostSheetHistorySheetProps> = ({
         {/* Version 1 (Approved) */}
         <div className="border border-gray-100 rounded-2xl p-4 space-y-3 relative hover:shadow-md transition-all duration-200">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-black text-[#371D45]">Cost Sheet - v.1</span>
+            <span className="text-sm font-black text-[#60337C]">Cost Sheet - v.1</span>
             <span className="bg-emerald-50 border border-emerald-100 text-emerald-600 px-3 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider">
               Approved
             </span>
@@ -78,7 +78,7 @@ export const CostSheetHistorySheet: React.FC<CostSheetHistorySheetProps> = ({
         {/* Version 2 (Approved) */}
         <div className="border border-gray-100 rounded-2xl p-4 space-y-3 relative hover:shadow-md transition-all duration-200">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-black text-[#371D45]">Cost Sheet - v.2</span>
+            <span className="text-sm font-black text-[#60337C]">Cost Sheet - v.2</span>
             <span className="bg-emerald-50 border border-emerald-100 text-emerald-600 px-3 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider">
               Approved
             </span>
@@ -104,7 +104,7 @@ export const CostSheetHistorySheet: React.FC<CostSheetHistorySheetProps> = ({
         {/* Version 3 (Pending - Highlighted) */}
         <div className="border-l-4 border-[#5C3471] bg-[#FAF3FB] border-t border-r border-b border-purple-100/60 rounded-r-2xl p-4 space-y-3 relative shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-black text-[#371D45]">Cost Sheet v.3 — Current</span>
+            <span className="text-sm font-black text-[#60337C]">Cost Sheet v.3 — Current</span>
             <span className="bg-[#FFF6D8] border border-[#FFE7A5] text-[#C45E12] px-3 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider">
               Pending
             </span>

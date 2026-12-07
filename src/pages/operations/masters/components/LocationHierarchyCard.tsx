@@ -112,7 +112,7 @@ const LocationHierarchyCard = ({
         <button
           type="button"
           onClick={() => handleAddEntry(level)}
-          className="inline-flex items-center gap-1 h-8 px-3 rounded-lg bg-[#4A1D59] text-white text-[11px] font-semibold hover:bg-[#371D45]"
+          className="inline-flex items-center gap-1 h-8 px-3 rounded-lg bg-[#4A1D59] text-white text-[11px] font-semibold hover:bg-[#60337C]"
         >
           <Plus className="w-3 h-3" />
           <span>Add</span>

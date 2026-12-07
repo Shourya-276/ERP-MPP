@@ -16,10 +16,10 @@ export const RegistrationKycCard: React.FC<RegistrationKycCardProps> = ({
     <button
       type="button"
       onClick={onToggle}
-      className="w-full px-5 py-4 flex items-center justify-between text-left font-bold text-[#371D45] select-none cursor-pointer hover:bg-purple-50/20 transition-colors"
+      className="w-full px-5 py-4 flex items-center justify-between text-left font-bold text-[#60337C] select-none cursor-pointer hover:bg-purple-50/20 transition-colors"
     >
       <div className="flex items-center gap-3">
-        <span className="text-sm font-black text-[#371D45]">KYC Collection Status</span>
+        <span className="text-sm font-black text-[#60337C]">KYC Collection Status</span>
         <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border bg-amber-100 text-amber-800 border-amber-200">
           KYC Pending
         </span>
@@ -33,7 +33,7 @@ export const RegistrationKycCard: React.FC<RegistrationKycCardProps> = ({
       <div className="px-5 pb-5 pt-1 border-t border-gray-50 space-y-4 animate-in fade-in duration-150">
         <div className="overflow-x-auto rounded-xl border border-gray-100 mt-2">
           <table className="w-full text-left text-xs">
-            <thead className="bg-purple-50/30 text-[#371D45] font-black border-b border-purple-100">
+            <thead className="bg-purple-50/30 text-[#60337C] font-black border-b border-purple-100">
               <tr>
                 <th className="p-3">Document</th>
                 <th className="p-3">Uploaded</th>
@@ -44,7 +44,7 @@ export const RegistrationKycCard: React.FC<RegistrationKycCardProps> = ({
             <tbody className="divide-y divide-gray-100 font-bold text-gray-700">
               {KYC_DOCUMENTS.map((row) => (
                 <tr key={row.name}>
-                  <td className="p-3 text-[#371D45]">{row.name}</td>
+                  <td className="p-3 text-[#60337C]">{row.name}</td>
                   <td className="p-3">
                     {row.uploaded ? (
                       <span className="flex items-center gap-1 text-emerald-600 font-bold">
@@ -81,14 +81,14 @@ export const RegistrationKycCard: React.FC<RegistrationKycCardProps> = ({
         {/* KYC Status Badge & Remarks */}
         <div className="space-y-2 pt-2">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-black text-[#371D45]">KYC Status</label>
+            <label className="text-xs font-black text-[#60337C]">KYC Status</label>
             <span className="px-3 py-0.5 bg-slate-100 text-slate-600 rounded-full text-[10px] font-bold">Pending</span>
           </div>
           <div className="space-y-1">
-            <label className="text-xs font-black text-[#371D45]">KYC Remarks</label>
+            <label className="text-xs font-black text-[#60337C]">KYC Remarks</label>
             <textarea
               rows={3}
-              className="w-full bg-[#F9FAFB] border border-gray-200 rounded-xl px-3 py-2.5 text-xs font-bold text-[#371D45] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-200 resize-none"
+              className="w-full bg-[#F9FAFB] border border-gray-200 rounded-xl px-3 py-2.5 text-xs font-bold text-[#60337C] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-200 resize-none"
               placeholder="Enter KYC remarks..."
             />
           </div>

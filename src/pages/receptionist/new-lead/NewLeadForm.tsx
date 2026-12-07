@@ -234,7 +234,7 @@ const NewLeadForm: React.FC = () => {
     return (
         <div className="min-h-screen bg-white flex flex-col">
             <OfflineStatusBanner />
-            <header className="bg-[#4A1D59] py-6 px-8 text-white relative overflow-hidden">
+            <header className="bg-gradient-to-r from-[#2D1B4E] to-[#4A3066] py-6 px-8 text-white relative overflow-hidden">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.1),transparent)]"></div>
                 <div className="w-full flex justify-between items-center relative z-10">
                     <div className="flex items-center gap-4">

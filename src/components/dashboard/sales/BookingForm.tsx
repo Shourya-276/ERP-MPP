@@ -1,10 +1,10 @@
 import React from 'react';
-import { 
-  X, 
-  Plus, 
-  Download, 
-  Upload, 
-  Check, 
+import {
+  X,
+  Plus,
+  Download,
+  Upload,
+  Check,
   Calendar as CalendarIcon,
   Search,
   ChevronDown,
@@ -16,12 +16,12 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
-import { 
-  Select, 
-  SelectContent, 
-  SelectItem, 
-  SelectTrigger, 
-  SelectValue 
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
 } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -35,7 +35,7 @@ interface BookingFormProps {
 
 const FormSection = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <div className="bg-white rounded-[32px] p-8 border border-gray-100 shadow-sm space-y-6">
-    <h3 className="text-lg font-black text-[#371D45] tracking-tight border-l-4 border-[#371D45] pl-4">{title}</h3>
+    <h3 className="text-lg font-black text-[#60337C] tracking-tight border-l-4 border-[#60337C] pl-4">{title}</h3>
     <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
       {children}
     </div>
@@ -43,7 +43,7 @@ const FormSection = ({ title, children }: { title: string; children: React.React
 );
 
 const LabelWithStar = ({ children, required }: { children: string; required?: boolean }) => (
-  <Label className="text-[13px] font-black text-[#371D45] mb-2 block uppercase tracking-wider">
+  <Label className="text-[13px] font-black text-[#60337C] mb-2 block uppercase tracking-wider">
     {children} {required && <span className="text-red-500">*</span>}
   </Label>
 );
@@ -52,9 +52,9 @@ const BookingForm: React.FC<BookingFormProps> = ({ onClose, leadName }) => {
   return (
     <div className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 md:p-8 animate-in fade-in duration-300">
       <div className="bg-[#F1F5F9] w-full max-w-5xl h-full rounded-[40px] shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-bottom-10 duration-500">
-        
+
         {/* Header */}
-        <div className="bg-[#371D45] p-6 px-10 flex items-center justify-between shrink-0">
+        <div className="bg-[#60337C] p-6 px-10 flex items-center justify-between shrink-0">
           <div className="sr-only">
             <span>Booking Form</span>
             <span>Form to process apartment bookings for {leadName || 'lead'}.</span>
@@ -64,7 +64,7 @@ const BookingForm: React.FC<BookingFormProps> = ({ onClose, leadName }) => {
             <p className="text-purple-200/60 text-xs font-bold uppercase tracking-widest">Complete all required fields to process the booking</p>
           </div>
 
-          <button 
+          <button
             onClick={onClose}
             className="w-12 h-12 rounded-2xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-all active:scale-95"
           >
@@ -74,17 +74,17 @@ const BookingForm: React.FC<BookingFormProps> = ({ onClose, leadName }) => {
 
         {/* Form Body */}
         <div className="flex-1 overflow-y-auto p-10 space-y-10 no-scrollbar">
-          
+
           <div className="flex items-center gap-3">
-             <div className="bg-[#FFF6D8] border border-[#FFE7A5] px-6 py-2.5 rounded-xl text-[11px] font-black text-[#371D45] shadow-sm flex items-center gap-4">
-                Book
-             </div>
-             <button 
-               onClick={onClose}
-               className="p-2 hover:bg-gray-100 rounded-full transition-colors"
-             >
-                <X className="w-4 h-4 text-gray-400" />
-             </button>
+            <div className="bg-[#FFF6D8] border border-[#FFE7A5] px-6 py-2.5 rounded-xl text-[11px] font-black text-[#60337C] shadow-sm flex items-center gap-4">
+              Book
+            </div>
+            <button
+              onClick={onClose}
+              className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+            >
+              <X className="w-4 h-4 text-gray-400" />
+            </button>
           </div>
 
           {/* Apartment Details */}
@@ -128,9 +128,9 @@ const BookingForm: React.FC<BookingFormProps> = ({ onClose, leadName }) => {
                   <SelectValue placeholder="Select Floor" />
                 </SelectTrigger>
                 <SelectContent className="rounded-2xl max-h-60 overflow-y-auto">
-                   {Array.from({length: 20}, (_, i) => (
-                     <SelectItem key={i+1} value={(i+1).toString()}>{i+1} Floor</SelectItem>
-                   ))}
+                  {Array.from({ length: 20 }, (_, i) => (
+                    <SelectItem key={i + 1} value={(i + 1).toString()}>{i + 1} Floor</SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>
@@ -143,8 +143,8 @@ const BookingForm: React.FC<BookingFormProps> = ({ onClose, leadName }) => {
               <RadioGroup defaultValue="1bhk" className="flex flex-wrap gap-6">
                 {['1 BHK', '2 BHK', '3 BHK', 'Jodi'].map(type => (
                   <div key={type} className="flex items-center space-x-3 bg-slate-50 border border-gray-100 px-6 py-4 rounded-2xl min-w-[140px] cursor-pointer hover:bg-white hover:shadow-sm transition-all">
-                    <RadioGroupItem value={type.toLowerCase()} id={type} className="text-[#371D45]" />
-                    <Label htmlFor={type} className="font-black text-sm text-[#371D45] cursor-pointer">{type}</Label>
+                    <RadioGroupItem value={type.toLowerCase()} id={type} className="text-[#60337C]" />
+                    <Label htmlFor={type} className="font-black text-sm text-[#60337C] cursor-pointer">{type}</Label>
                   </div>
                 ))}
               </RadioGroup>
@@ -171,7 +171,7 @@ const BookingForm: React.FC<BookingFormProps> = ({ onClose, leadName }) => {
                 {['Regular', 'Premium'].map(type => (
                   <div key={type} className="flex items-center space-x-3 bg-slate-50 border border-gray-100 px-8 py-4 rounded-2xl min-w-[160px] cursor-pointer">
                     <RadioGroupItem value={type.toLowerCase()} id={type} />
-                    <Label htmlFor={type} className="font-black text-sm text-[#371D45] cursor-pointer">{type}</Label>
+                    <Label htmlFor={type} className="font-black text-sm text-[#60337C] cursor-pointer">{type}</Label>
                   </div>
                 ))}
               </RadioGroup>
@@ -225,11 +225,11 @@ const BookingForm: React.FC<BookingFormProps> = ({ onClose, leadName }) => {
               <div className="flex flex-wrap gap-4">
                 <div className="flex items-center space-x-3 bg-slate-50 border border-gray-100 px-6 py-4 rounded-2xl flex-1 min-w-[280px]">
                   <Checkbox id="addr-res" className="rounded-lg w-5 h-5 border-gray-300" />
-                  <Label htmlFor="addr-res" className="font-bold text-xs text-[#371D45] cursor-pointer">Send all communication to Residential Address</Label>
+                  <Label htmlFor="addr-res" className="font-bold text-xs text-[#60337C] cursor-pointer">Send all communication to Residential Address</Label>
                 </div>
                 <div className="flex items-center space-x-3 bg-slate-50 border border-gray-100 px-6 py-4 rounded-2xl flex-1 min-w-[280px]">
                   <Checkbox id="addr-off" className="rounded-lg w-5 h-5 border-gray-300" />
-                  <Label htmlFor="addr-off" className="font-bold text-xs text-[#371D45] cursor-pointer">Send all communication to Office Address</Label>
+                  <Label htmlFor="addr-off" className="font-bold text-xs text-[#60337C] cursor-pointer">Send all communication to Office Address</Label>
                 </div>
               </div>
             </div>
@@ -243,7 +243,7 @@ const BookingForm: React.FC<BookingFormProps> = ({ onClose, leadName }) => {
                 {['Cheque', 'RTGS / UTR'].map(type => (
                   <div key={type} className="flex items-center space-x-3 bg-slate-50 border border-gray-100 px-8 py-4 rounded-2xl flex-1 cursor-pointer">
                     <RadioGroupItem value={type.toLowerCase().replace(/\s/g, '')} id={type} />
-                    <Label htmlFor={type} className="font-black text-sm text-[#371D45] cursor-pointer">{type}</Label>
+                    <Label htmlFor={type} className="font-black text-sm text-[#60337C] cursor-pointer">{type}</Label>
                   </div>
                 ))}
               </RadioGroup>
@@ -297,58 +297,58 @@ const BookingForm: React.FC<BookingFormProps> = ({ onClose, leadName }) => {
               <Input placeholder="e.g., 2.5" className="h-14 rounded-2xl border-gray-200 bg-white px-6 font-bold" />
             </div>
             <div className="md:col-span-2 space-y-4">
-               <LabelWithStar>CP Signature</LabelWithStar>
-               <div className="flex items-center gap-6">
-                  <Button variant="outline" className="h-12 rounded-xl border-dashed border-2 border-gray-200 px-6 font-bold text-gray-400 bg-white hover:bg-slate-50 transition-all">
-                     <Upload className="w-4 h-4 mr-2" /> Upload Signature
-                  </Button>
-                  <span className="text-xs font-bold text-gray-300">or use digital signature</span>
-               </div>
+              <LabelWithStar>CP Signature</LabelWithStar>
+              <div className="flex items-center gap-6">
+                <Button variant="outline" className="h-12 rounded-xl border-dashed border-2 border-gray-200 px-6 font-bold text-gray-400 bg-white hover:bg-slate-50 transition-all">
+                  <Upload className="w-4 h-4 mr-2" /> Upload Signature
+                </Button>
+                <span className="text-xs font-bold text-gray-300">or use digital signature</span>
+              </div>
             </div>
           </FormSection>
 
           {/* Declaration */}
           <div className="bg-[#FBF2FF] rounded-[32px] p-8 border border-purple-100 shadow-sm space-y-6">
-             <div className="flex gap-4">
-                <div className="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center shrink-0">
-                   <Info className="w-5 h-5 text-purple-600" />
+            <div className="flex gap-4">
+              <div className="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center shrink-0">
+                <Info className="w-5 h-5 text-purple-600" />
+              </div>
+              <div className="space-y-4">
+                <h3 className="text-lg font-black text-[#60337C] tracking-tight">Declaration</h3>
+                <p className="text-[11px] font-bold text-gray-500 leading-relaxed italic">
+                  I/We, Mr./Mrs. <span className="text-[#60337C] font-black underline">{leadName || 'Applicant'}</span>, hereby declare that the above information furnished by me/us is true and correct to the best of my/our knowledge and belief. I/We understand that any false or misleading information provided may result in the cancellation of this booking and forfeiture of the booking amount. I/We have read and understood all the terms and conditions mentioned in the booking form and agreement, and I/we agree to abide by them. I/we authorize the company to verify the information provided and to contact me/us for any additional documentation or clarification as required. I/We also confirm that the funds used for this booking are from legitimate sources and comply with all applicable laws and regulations.
+                </p>
+                <div className="flex items-center space-x-3 pt-2">
+                  <Checkbox id="decl" className="rounded-lg w-5 h-5 border-gray-300" />
+                  <Label htmlFor="decl" className="font-bold text-[13px] text-[#60337C] cursor-pointer">I agree to the terms and conditions mentioned above <span className="text-red-500">*</span></Label>
                 </div>
-                <div className="space-y-4">
-                   <h3 className="text-lg font-black text-[#371D45] tracking-tight">Declaration</h3>
-                   <p className="text-[11px] font-bold text-gray-500 leading-relaxed italic">
-                      I/We, Mr./Mrs. <span className="text-[#371D45] font-black underline">{leadName || 'Applicant'}</span>, hereby declare that the above information furnished by me/us is true and correct to the best of my/our knowledge and belief. I/We understand that any false or misleading information provided may result in the cancellation of this booking and forfeiture of the booking amount. I/We have read and understood all the terms and conditions mentioned in the booking form and agreement, and I/we agree to abide by them. I/we authorize the company to verify the information provided and to contact me/us for any additional documentation or clarification as required. I/We also confirm that the funds used for this booking are from legitimate sources and comply with all applicable laws and regulations.
-                   </p>
-                   <div className="flex items-center space-x-3 pt-2">
-                      <Checkbox id="decl" className="rounded-lg w-5 h-5 border-gray-300" />
-                      <Label htmlFor="decl" className="font-bold text-[13px] text-[#371D45] cursor-pointer">I agree to the terms and conditions mentioned above <span className="text-red-500">*</span></Label>
-                   </div>
-                </div>
-             </div>
+              </div>
+            </div>
           </div>
 
           {/* Signatures */}
           <FormSection title="Signatures">
             <div className="md:col-span-2 space-y-4">
-               <LabelWithStar required>Customer Name</LabelWithStar>
-               <Input placeholder="Enter customer name" defaultValue={leadName} className="h-14 rounded-2xl border-gray-200 bg-white px-6 font-bold" />
+              <LabelWithStar required>Customer Name</LabelWithStar>
+              <Input placeholder="Enter customer name" defaultValue={leadName} className="h-14 rounded-2xl border-gray-200 bg-white px-6 font-bold" />
             </div>
             <div className="md:col-span-2 space-y-4">
-               <LabelWithStar required>Customer Signature</LabelWithStar>
-               <div className="w-full h-64 border-2 border-dashed border-gray-200 rounded-[32px] bg-slate-50/50 flex items-center justify-center group hover:bg-white transition-all cursor-crosshair relative">
-                  <span className="text-sm font-black text-gray-300 group-hover:text-gray-400 transition-colors">Sign here</span>
-                  <div className="absolute top-6 left-6 p-4 rounded-2xl bg-white/50 backdrop-blur shadow-sm border border-white">
-                     <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Status</p>
-                     <p className="text-xs font-black text-amber-500">Awaiting Signature</p>
-                  </div>
-               </div>
+              <LabelWithStar required>Customer Signature</LabelWithStar>
+              <div className="w-full h-64 border-2 border-dashed border-gray-200 rounded-[32px] bg-slate-50/50 flex items-center justify-center group hover:bg-white transition-all cursor-crosshair relative">
+                <span className="text-sm font-black text-gray-300 group-hover:text-gray-400 transition-colors">Sign here</span>
+                <div className="absolute top-6 left-6 p-4 rounded-2xl bg-white/50 backdrop-blur shadow-sm border border-white">
+                  <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Status</p>
+                  <p className="text-xs font-black text-amber-500">Awaiting Signature</p>
+                </div>
+              </div>
             </div>
             <div className="space-y-2">
-               <LabelWithStar required>Sales Executive / Manager Name</LabelWithStar>
-               <Input placeholder="Enter sales executive name" className="h-14 rounded-2xl border-gray-200 bg-white px-6 font-bold" />
+              <LabelWithStar required>Sales Executive / Manager Name</LabelWithStar>
+              <Input placeholder="Enter sales executive name" className="h-14 rounded-2xl border-gray-200 bg-white px-6 font-bold" />
             </div>
             <div className="space-y-2">
-               <LabelWithStar required>Sales Head Name</LabelWithStar>
-               <Input placeholder="Enter sales head name" className="h-14 rounded-2xl border-gray-200 bg-white px-6 font-bold" />
+              <LabelWithStar required>Sales Head Name</LabelWithStar>
+              <Input placeholder="Enter sales head name" className="h-14 rounded-2xl border-gray-200 bg-white px-6 font-bold" />
             </div>
             <div className="space-y-2 md:col-span-2">
               <LabelWithStar>Date</LabelWithStar>
@@ -366,7 +366,7 @@ const BookingForm: React.FC<BookingFormProps> = ({ onClose, leadName }) => {
             <Download className="w-5 h-5 mr-2" /> Save Draft
           </Button>
           <Button className="h-14 rounded-2xl px-12 bg-[#5C3471] hover:bg-[#4A295C] text-white font-black text-sm tracking-tight shadow-xl shadow-purple-100 active:scale-[0.98] transition-all">
-             <Send className="w-5 h-5 mr-3" /> Submit Booking
+            <Send className="w-5 h-5 mr-3" /> Submit Booking
           </Button>
         </div>
 

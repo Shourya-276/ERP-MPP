@@ -74,7 +74,7 @@ export const EditLeadEnquirySection: React.FC<EditLeadEnquirySectionProps> = ({
       <div className="p-8 space-y-10">
         {/* Property Preferences (Unchanged) */}
         <div className="space-y-8 border-b border-gray-100 pb-8">
-          <h3 className="text-base font-black text-[#371D45] tracking-tight">Property Preferences</h3>
+          <h3 className="text-base font-black text-[#60337C] tracking-tight">Property Preferences</h3>
 
           <CheckboxGroup
             label="What is your purpose of buying?"
@@ -122,7 +122,7 @@ export const EditLeadEnquirySection: React.FC<EditLeadEnquirySectionProps> = ({
         {/* Lead Source */}
         <div className="space-y-6">
           <div>
-            <h3 className="text-base font-black text-[#371D45] tracking-tight">Lead Source</h3>
+            <h3 className="text-base font-black text-[#60337C] tracking-tight">Lead Source</h3>
             <p className="text-xs font-bold text-gray-500 mt-1">How did you hear about us?</p>
           </div>
 
@@ -195,7 +195,7 @@ export const EditLeadEnquirySection: React.FC<EditLeadEnquirySectionProps> = ({
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[11px] font-black text-[#371D45] uppercase tracking-wider flex items-center gap-1">
+                <label className="text-[11px] font-black text-[#60337C] uppercase tracking-wider flex items-center gap-1">
                   Email Address <span className="text-red-500">*</span>
                 </label>
                 <div className="h-12 bg-[#FBF8FF] border border-gray-200/80 rounded-xl flex items-center justify-between px-4 cursor-pointer hover:bg-[#FBF8FF]/80 transition-all text-gray-400">
@@ -205,7 +205,7 @@ export const EditLeadEnquirySection: React.FC<EditLeadEnquirySectionProps> = ({
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[11px] font-black text-[#371D45] uppercase tracking-wider">
+                <label className="text-[11px] font-black text-[#60337C] uppercase tracking-wider">
                   Visiting Card
                 </label>
                 <div className="h-12 bg-[#FBF8FF] border border-gray-200/80 rounded-xl flex items-center justify-between px-4 cursor-pointer hover:bg-[#FBF8FF]/80 transition-all text-gray-400">
@@ -227,7 +227,7 @@ export const EditLeadEnquirySection: React.FC<EditLeadEnquirySectionProps> = ({
                   onClick={() => {
                     alert("Channel Partner Registered successfully!");
                   }}
-                  className="px-8 py-2.5 bg-[#371D45] hover:bg-[#25132F] text-white text-sm font-black rounded-xl shadow-xs transition-all active:scale-95 cursor-pointer"
+                  className="px-8 py-2.5 bg-[#60337C] hover:bg-[#25132F] text-white text-sm font-black rounded-xl shadow-xs transition-all active:scale-95 cursor-pointer"
                 >
                   Register CP
                 </button>
@@ -238,7 +238,7 @@ export const EditLeadEnquirySection: React.FC<EditLeadEnquirySectionProps> = ({
           {/* Reference Details Card */}
           {leadSource === 'Reference' && (
             <div className="bg-[#FBF8FF]/50 border border-purple-100 rounded-[24px] p-6 space-y-4 animate-in fade-in duration-200">
-              <h4 className="text-xs font-black text-[#371D45] uppercase tracking-wider">Reference Details</h4>
+              <h4 className="text-xs font-black text-[#60337C] uppercase tracking-wider">Reference Details</h4>
               <div className="flex flex-wrap gap-6">
                 <FormInput
                   label="Referrer Name"

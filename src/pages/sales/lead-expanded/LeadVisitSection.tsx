@@ -13,7 +13,7 @@ export const LeadVisitSection: React.FC = () => (
     <div className="flex items-center justify-between border-b border-purple-50 pb-4">
       <div className="flex items-center gap-3">
         <Calendar className="w-5 h-5 text-[#4A1D59]" />
-        <h3 className="text-base font-black text-[#371D45]">Visit</h3>
+        <h3 className="text-base font-black text-[#60337C]">Visit</h3>
       </div>
       <Badge className="bg-emerald-100 text-emerald-700 hover:bg-emerald-100 font-bold text-xs px-3 py-0.5 rounded-full border-none">
         Scheduled
@@ -22,11 +22,11 @@ export const LeadVisitSection: React.FC = () => (
 
     <div className="grid grid-cols-2 md:grid-cols-4 gap-y-5 gap-x-4">
       <div className="space-y-1">
-        <p className="text-[10px] font-black text-[#371D45]/60 uppercase tracking-widest">Visit Scheduled</p>
+        <p className="text-[10px] font-black text-[#60337C]/60 uppercase tracking-widest">Visit Scheduled</p>
         <span className="inline-block px-2.5 py-0.5 bg-emerald-100 text-emerald-700 rounded-full text-xs font-black">Yes</span>
       </div>
       <div className="space-y-1">
-        <p className="text-[10px] font-black text-[#371D45]/60 uppercase tracking-widest">Status</p>
+        <p className="text-[10px] font-black text-[#60337C]/60 uppercase tracking-widest">Status</p>
         <span className="inline-block px-2.5 py-0.5 bg-emerald-100 text-emerald-700 rounded-full text-xs font-black">Confirmed</span>
       </div>
       <FieldGroup label="Scheduled Date" value="15 Jan 2026, 11:00 AM" />

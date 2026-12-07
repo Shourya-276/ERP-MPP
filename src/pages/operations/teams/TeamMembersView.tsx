@@ -55,7 +55,7 @@ const TeamMembersView = ({
         <button
           type="button"
           onClick={onBackToDepartments}
-          className="hover:text-[#371D45] transition-colors"
+          className="hover:text-[#60337C] transition-colors"
         >
           Teams
         </button>
@@ -63,12 +63,12 @@ const TeamMembersView = ({
         <button
           type="button"
           onClick={onBackToDepartment}
-          className="hover:text-[#371D45] transition-colors"
+          className="hover:text-[#60337C] transition-colors"
         >
           {department.name}
         </button>
         <span>&gt;</span>
-        <span className="text-[#371D45] font-semibold">{team.name}</span>
+        <span className="text-[#60337C] font-semibold">{team.name}</span>
       </nav>
 
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -95,7 +95,7 @@ const TeamMembersView = ({
           <button
             type="button"
             onClick={() => setAddMemberOpen(true)}
-            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-[#4A1D59] hover:bg-[#371D45] text-white text-xs font-semibold transition-colors"
+            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-[#4A1D59] hover:bg-[#60337C] text-white text-xs font-semibold transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Member</span>

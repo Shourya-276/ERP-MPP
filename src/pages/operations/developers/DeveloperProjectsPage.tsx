@@ -88,7 +88,7 @@ const DeveloperProjectsPage = () => {
           <button
             type="button"
             onClick={() => navigate('/operations/developers')}
-            className="px-4 py-2 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#371D45] transition-colors"
+            className="px-4 py-2 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#60337C] transition-colors"
           >
             Back to Developers
           </button>
@@ -127,7 +127,7 @@ const DeveloperProjectsPage = () => {
         <button
           type="button"
           onClick={() => navigate('/operations/developers')}
-          className="hover:text-[#371D45] transition-colors"
+          className="hover:text-[#60337C] transition-colors"
         >
           Developers
         </button>
@@ -135,12 +135,12 @@ const DeveloperProjectsPage = () => {
         <button
           type="button"
           onClick={() => navigate('/operations/developers')}
-          className="hover:text-[#371D45] transition-colors"
+          className="hover:text-[#60337C] transition-colors"
         >
           Developer List
         </button>
         <span>&gt;</span>
-        <span className="text-[#371D45] font-semibold">{developer.name}</span>
+        <span className="text-[#60337C] font-semibold">{developer.name}</span>
       </div>
 
       <section className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 space-y-5">
@@ -156,7 +156,7 @@ const DeveloperProjectsPage = () => {
 
           <button
             type="button"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#371D45] transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#60337C] transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Project</span>

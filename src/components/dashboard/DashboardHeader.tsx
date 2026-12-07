@@ -42,7 +42,7 @@ const DashboardHeader: React.FC<DashboardHeaderProps> = ({ onNotificationClick }
                        window.location.pathname === '/dashboard';
 
   return (
-    <header className="h-16 bg-[#351C43] flex items-center justify-between px-4 sm:px-6 shrink-0 border-b border-white/10 relative z-40">
+    <header className="h-16 bg-gradient-to-r from-[#2D1B4E] to-[#4A3066] flex items-center justify-between px-4 sm:px-6 shrink-0 border-b border-white/10 relative z-40">
       {/* Mobile Menu & Logo */}
       <div className="flex items-center gap-3">
         <div className="md:hidden">
@@ -53,7 +53,7 @@ const DashboardHeader: React.FC<DashboardHeaderProps> = ({ onNotificationClick }
               </Button>
             </SheetTrigger>
             <SheetContent side="left" className="p-0 w-72 border-r-0 bg-[#FBF2FF] z-50">
-              <SheetHeader className="p-4 bg-[#351C43] text-left">
+              <SheetHeader className="p-4 bg-gradient-to-r from-[#2D1B4E] to-[#4A3066] text-left">
                 <SheetTitle className="text-white gold-text text-xl">Megaplex Prime</SheetTitle>
               </SheetHeader>
               <div className="h-[calc(100vh-64px)] overflow-y-auto">

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { 
+import {
   SlidersHorizontal,
   X,
   ChevronLeft,
@@ -335,18 +335,18 @@ const LeadsFilterDropdown: React.FC<FilterDropdownProps> = ({ onApply, onClear }
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger asChild>
-        <Button 
-          variant="outline" 
+        <Button
+          variant="outline"
           className="h-11 rounded-[16px] text-xs font-bold text-gray-600 border-gray-100 px-5 bg-white hover:bg-slate-50 shadow-sm"
         >
           <SlidersHorizontal className="w-4 h-4 mr-2 text-gray-500" /> Filter
         </Button>
       </PopoverTrigger>
-      <PopoverContent 
+      <PopoverContent
         side="bottom"
         align="end"
         sideOffset={8}
-        className="w-auto p-0 border-none bg-transparent shadow-none z-50" 
+        className="w-auto p-0 border-none bg-transparent shadow-none z-50"
       >
         <div className="flex flex-col md:flex-row gap-3 items-start relative">
           {/* Main Filter Dropdown Card */}
@@ -357,7 +357,7 @@ const LeadsFilterDropdown: React.FC<FilterDropdownProps> = ({ onApply, onClear }
                 <SlidersHorizontal className="w-4 h-4 text-gray-700" />
                 <h2 className="text-sm font-bold text-[#1A1A1A]">Filter</h2>
               </div>
-              <button 
+              <button
                 onClick={() => setIsOpen(false)}
                 className="p-1 rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
               >
@@ -373,7 +373,7 @@ const LeadsFilterDropdown: React.FC<FilterDropdownProps> = ({ onApply, onClear }
 
                 return (
                   <div key={section.title} className="space-y-1.5">
-                    <button 
+                    <button
                       type="button"
                       onClick={() => setExpandedSection(isExpanded ? null : section.title)}
                       className="w-full bg-[#F2F2F2] hover:bg-[#EAEAEA] transition-colors rounded-xl px-4 py-2.5 flex items-center justify-between group cursor-pointer"
@@ -406,7 +406,7 @@ const LeadsFilterDropdown: React.FC<FilterDropdownProps> = ({ onApply, onClear }
                               </div>
                               <span className={cn(
                                 "text-xs transition-colors",
-                                isSelected ? "text-[#371D45] font-semibold" : "text-gray-700 font-medium group-hover:text-gray-900"
+                                isSelected ? "text-[#60337C] font-semibold" : "text-gray-700 font-medium group-hover:text-gray-900"
                               )}>
                                 {option}
                               </span>
@@ -422,7 +422,7 @@ const LeadsFilterDropdown: React.FC<FilterDropdownProps> = ({ onApply, onClear }
 
             {/* Footer Buttons */}
             <div className="px-4 py-3 border-t border-gray-100 bg-white flex items-center justify-between gap-3 shrink-0">
-              <Button 
+              <Button
                 type="button"
                 variant="ghost"
                 onClick={handleClearFilters}
@@ -430,10 +430,10 @@ const LeadsFilterDropdown: React.FC<FilterDropdownProps> = ({ onApply, onClear }
               >
                 Clear Filters
               </Button>
-              <Button 
+              <Button
                 type="button"
                 onClick={handleApplyFilters}
-                className="bg-[#4A1D59] hover:bg-[#371D45] text-white font-bold text-xs px-5 py-2 h-8 rounded-xl shadow-md transition-all active:scale-[0.98]"
+                className="bg-[#4A1D59] hover:bg-[#60337C] text-white font-bold text-xs px-5 py-2 h-8 rounded-xl shadow-md transition-all active:scale-[0.98]"
               >
                 Apply Filters
               </Button>

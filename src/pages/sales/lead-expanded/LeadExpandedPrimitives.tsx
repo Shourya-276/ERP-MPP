@@ -15,8 +15,8 @@ interface FieldGroupProps {
 /** Label-value pair used across LeadExpandedPage overview cards. */
 export const FieldGroup: React.FC<FieldGroupProps> = ({ label, value, valueClass }) => (
   <div className="space-y-1">
-    <p className="text-[10px] font-black text-[#371D45]/60 uppercase tracking-widest">{label}</p>
-    <p className={cn('text-xs font-bold text-[#371D45] break-words', valueClass)}>{value || '---'}</p>
+    <p className="text-[10px] font-black text-[#60337C]/60 uppercase tracking-widest">{label}</p>
+    <p className={cn('text-xs font-bold text-[#60337C] break-words', valueClass)}>{value || '---'}</p>
   </div>
 );
 

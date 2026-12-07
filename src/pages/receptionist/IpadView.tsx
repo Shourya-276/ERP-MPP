@@ -55,7 +55,7 @@ const IpadView: React.FC = () => {
         <div className="min-h-screen bg-white flex flex-col">
             <OfflineStatusBanner />
             {/* Header */}
-            <header className="bg-[#4A1D59] py-4 px-4 sm:px-8 text-white relative shadow-md shrink-0">
+            <header className="bg-gradient-to-r from-[#2D1B4E] to-[#4A3066] py-4 px-4 sm:px-8 text-white relative shadow-md shrink-0">
                 <div className="w-full flex justify-between items-center relative z-10">
                     <div className="flex items-center gap-3">
                         <div className="w-9 h-9 bg-white/10 rounded-xl flex items-center justify-center backdrop-blur-md border border-white/20">

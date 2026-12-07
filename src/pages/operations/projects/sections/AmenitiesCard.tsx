@@ -51,7 +51,7 @@ const AmenitiesCard = ({
         <button
           type="button"
           onClick={() => toast.info('Preview only — amenities were not saved.')}
-          className="px-3 py-1.5 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#371D45]"
+          className="px-3 py-1.5 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#60337C]"
         >
           Save
         </button>

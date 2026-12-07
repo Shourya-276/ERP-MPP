@@ -113,13 +113,13 @@ export const LeadPaymentSection: React.FC<LeadPaymentSectionProps> = ({
     <div className="flex items-center justify-between border-b border-purple-50 pb-4">
       <div className="flex items-center gap-3">
         <CreditCard className="w-5 h-5 text-[#4A1D59]" />
-        <h3 className="text-base font-black text-[#371D45]">Payment</h3>
+        <h3 className="text-base font-black text-[#60337C]">Payment</h3>
       </div>
       <div className="flex items-center gap-3">
         <Badge className="bg-amber-100 text-amber-700 font-bold text-xs px-3 py-0.5 rounded-full border-none">
           Pending
         </Badge>
-        <Button size="sm" className="bg-[#4A1D59] hover:bg-[#371D45] text-white font-bold text-xs rounded-xl px-4">
+        <Button size="sm" className="bg-[#4A1D59] hover:bg-[#60337C] text-white font-bold text-xs rounded-xl px-4">
           Update Payment
         </Button>
       </div>
@@ -209,7 +209,7 @@ export const LeadPaymentSection: React.FC<LeadPaymentSectionProps> = ({
         <Button variant="outline" size="sm" className="border-purple-200 text-[#4A1D59] font-bold text-xs rounded-xl hover:bg-purple-50">
           Download Statement
         </Button>
-        <Button size="sm" className="bg-[#4A1D59] hover:bg-[#371D45] text-white font-black text-xs rounded-xl px-5">
+        <Button size="sm" className="bg-[#4A1D59] hover:bg-[#60337C] text-white font-black text-xs rounded-xl px-5">
           Save Changes
         </Button>
       </div>

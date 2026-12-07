@@ -233,7 +233,7 @@ const AddDepartmentModal = ({
           <button
             type="submit"
             disabled={!canSave}
-            className="w-full h-10 rounded-xl bg-[#4A1D59] hover:bg-[#371D45] text-white text-xs font-semibold transition-colors disabled:opacity-40"
+            className="w-full h-10 rounded-xl bg-[#4A1D59] hover:bg-[#60337C] text-white text-xs font-semibold transition-colors disabled:opacity-40"
           >
             Save
           </button>

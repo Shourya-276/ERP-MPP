@@ -107,13 +107,13 @@ export const PerformanceDateFilter: React.FC<PerformanceDateFilterProps> = ({ on
     }}>
       <PopoverTrigger asChild>
         <button
-          className="p-1.5 px-2 hover:bg-purple-50 rounded-full text-[#371D45] transition cursor-pointer flex items-center justify-center"
+          className="p-1.5 px-2 hover:bg-purple-50 rounded-full text-[#60337C] transition cursor-pointer flex items-center justify-center"
           title={activePreset}
         >
-          <CalendarIcon className="w-4 h-4 text-[#371D45]" />
+          <CalendarIcon className="w-4 h-4 text-[#60337C]" />
         </button>
       </PopoverTrigger>
-      
+
       <PopoverContent align="end" className="w-auto p-0 rounded-2xl border border-purple-100 shadow-xl bg-white overflow-hidden z-50">
         {!showCustomCalendar ? (
           <div className="w-48 p-2 space-y-1">
@@ -175,7 +175,7 @@ export const PerformanceDateFilter: React.FC<PerformanceDateFilterProps> = ({ on
 
             {/* Month & Year Selection Bar */}
             <div className="flex items-center justify-between px-0.5">
-              <button 
+              <button
                 onClick={prevMonth}
                 className="p-1 hover:bg-gray-100 rounded-lg text-gray-700 transition cursor-pointer"
               >
@@ -212,7 +212,7 @@ export const PerformanceDateFilter: React.FC<PerformanceDateFilterProps> = ({ on
                 </div>
               </div>
 
-              <button 
+              <button
                 onClick={nextMonth}
                 className="p-1 hover:bg-gray-100 rounded-lg text-gray-700 transition cursor-pointer"
               >

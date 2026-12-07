@@ -7,15 +7,15 @@ interface DashboardHeaderProps {
 
 const DashboardHeader = ({ onLogout }: DashboardHeaderProps) => {
     return (
-        <header className="sticky top-0 z-30 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <header className="sticky top-0 z-30 w-full border-b border-white/10 bg-gradient-to-r from-[#2D1B4E] to-[#4A3066] text-white">
             <div className="container flex h-16 items-center justify-between">
-                <div className="flex items-center gap-2 font-bold text-xl">
-                    <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center text-primary-foreground">
+                <div className="flex items-center gap-2 font-bold text-xl text-white">
+                    <div className="h-8 w-8 rounded-lg bg-white/15 border border-white/20 flex items-center justify-center text-white">
                         A
                     </div>
                     <span>Admin Dashboard</span>
                 </div>
-                <Button variant="ghost" size="sm" onClick={onLogout}>
+                <Button variant="ghost" size="sm" onClick={onLogout} className="text-white hover:bg-white/10 hover:text-white">
                     <LogOut className="mr-2 h-4 w-4" />
                     Logout
                 </Button>

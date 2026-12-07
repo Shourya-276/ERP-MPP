@@ -13,7 +13,7 @@ export const LeadBookingSection: React.FC = () => (
     <div className="flex items-center justify-between border-b border-purple-50 pb-4">
       <div className="flex items-center gap-3">
         <Bookmark className="w-5 h-5 text-[#4A1D59]" />
-        <h3 className="text-base font-black text-[#371D45]">Booking</h3>
+        <h3 className="text-base font-black text-[#60337C]">Booking</h3>
       </div>
       <Badge className="bg-slate-100 text-slate-600 font-bold text-xs px-3 py-0.5 rounded-full border-none">
         Not Booked
@@ -23,7 +23,7 @@ export const LeadBookingSection: React.FC = () => (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-y-5 gap-x-4">
       <FieldGroup label="Flat / Unit Booked" value="" />
       <div className="space-y-1">
-        <p className="text-[10px] font-black text-[#371D45]/60 uppercase tracking-widest">Car Parking Taken</p>
+        <p className="text-[10px] font-black text-[#60337C]/60 uppercase tracking-widest">Car Parking Taken</p>
         <span className="inline-block px-2.5 py-0.5 bg-gray-100 text-gray-700 rounded-full text-xs font-bold">No</span>
       </div>
       <FieldGroup label="Configuration" value="" />
@@ -31,7 +31,7 @@ export const LeadBookingSection: React.FC = () => (
     </div>
 
     <div className="space-y-2">
-      <p className="text-[10px] font-black text-[#371D45]/60 uppercase tracking-widest">Booking Form</p>
+      <p className="text-[10px] font-black text-[#60337C]/60 uppercase tracking-widest">Booking Form</p>
       <button className="flex items-center gap-2 px-3.5 py-1.5 bg-purple-50 border border-purple-200 text-purple-800 rounded-full text-xs font-bold hover:bg-purple-100 transition-colors">
         <FileText className="w-3.5 h-3.5 text-purple-600" />
         Booking_Form.pdf

@@ -52,7 +52,7 @@ const ProjectTablePagination = ({
             type="button"
             disabled={safePage >= totalPages || totalItems === 0}
             onClick={() => onPageChange(safePage + 1)}
-            className="px-3 py-1.5 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#371D45] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="px-3 py-1.5 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#60337C] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             Next
           </button>

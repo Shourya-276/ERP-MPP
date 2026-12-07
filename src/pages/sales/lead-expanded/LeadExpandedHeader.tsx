@@ -36,7 +36,7 @@ export const LeadExpandedHeader: React.FC<LeadExpandedHeaderProps> = ({
     { icon: FileText, title: 'Note', color: 'text-amber-500 hover:bg-amber-50', onClick: onOpenNotes },
     { icon: Clock, title: 'History', color: 'text-slate-500 hover:bg-slate-50', onClick: onOpenHistory },
     { icon: FaWhatsapp, title: 'WhatsApp', color: 'text-emerald-600 hover:bg-emerald-50', onClick: onOpenWhatsApp },
-    { icon: Phone, title: 'Call', color: 'text-blue-600 hover:bg-blue-50', onClick: () => {} },
+    { icon: Phone, title: 'Call', color: 'text-blue-600 hover:bg-blue-50', onClick: () => { } },
     { icon: Minimize2, title: 'Close Full Screen', color: 'text-purple-600 hover:bg-purple-50', onClick: onMinimize },
   ];
 
@@ -46,7 +46,7 @@ export const LeadExpandedHeader: React.FC<LeadExpandedHeaderProps> = ({
         <div className="flex items-center gap-3">
           <button
             onClick={onBack}
-            className="flex items-center gap-2 text-[#371D45] hover:text-purple-900 font-black text-lg transition-colors cursor-pointer"
+            className="flex items-center gap-2 text-[#60337C] hover:text-purple-900 font-black text-lg transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-5 h-5 text-gray-700" />
             Lead Preview
@@ -76,11 +76,11 @@ export const LeadExpandedHeader: React.FC<LeadExpandedHeaderProps> = ({
             onClick={() => onSelectTab(tab)}
             className={cn(
               'py-3 text-xs font-black transition-all relative cursor-pointer',
-              activeTab === tab ? 'text-[#371D45]' : 'text-gray-400 hover:text-gray-600'
+              activeTab === tab ? 'text-[#60337C]' : 'text-gray-400 hover:text-gray-600'
             )}
           >
             {tab}
-            {activeTab === tab && <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#371D45] rounded-full" />}
+            {activeTab === tab && <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#60337C] rounded-full" />}
           </button>
         ))}
       </div>

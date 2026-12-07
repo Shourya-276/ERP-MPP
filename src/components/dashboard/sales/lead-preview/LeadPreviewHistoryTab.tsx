@@ -22,13 +22,13 @@ export const LeadPreviewHistoryTab: React.FC<LeadPreviewHistoryTabProps> = ({
         >
           <div className={cn(
             "w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all",
-            historyFilter === filter ? "border-[#371D45] bg-[#371D45]" : "border-gray-300 group-hover:border-purple-200"
+            historyFilter === filter ? "border-[#60337C] bg-[#60337C]" : "border-gray-300 group-hover:border-purple-200"
           )}>
             {historyFilter === filter && <div className="w-2 h-2 rounded-full bg-white"></div>}
           </div>
           <span className={cn(
             "text-sm font-bold transition-all",
-            historyFilter === filter ? "text-[#371D45]" : "text-gray-400 group-hover:text-gray-600"
+            historyFilter === filter ? "text-[#60337C]" : "text-gray-400 group-hover:text-gray-600"
           )}>{filter}</span>
         </button>
       ))}
@@ -39,7 +39,7 @@ export const LeadPreviewHistoryTab: React.FC<LeadPreviewHistoryTabProps> = ({
       <div className="space-y-8">
         <div className="flex gap-10">
           <div className="w-16 shrink-0 pt-1">
-            <p className="text-sm font-black text-[#371D45] text-right">Today</p>
+            <p className="text-sm font-black text-[#60337C] text-right">Today</p>
           </div>
           <div className="relative flex-1">
             <div className="absolute -left-[14.5px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#FFF6D8] border-2 border-white shadow-sm z-20"></div>
@@ -48,14 +48,14 @@ export const LeadPreviewHistoryTab: React.FC<LeadPreviewHistoryTabProps> = ({
                 <div className="space-y-2">
                   <p className="text-[11px] font-bold text-gray-500 flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-gray-300"></span>
-                    Reason updated <span className="font-black text-[#371D45]/60 ml-2">Not Answered → Different Requirements</span>
+                    Reason updated <span className="font-black text-[#60337C]/60 ml-2">Not Answered → Different Requirements</span>
                   </p>
                   <div className="rounded-xl p-3 text-xs font-bold bg-[#FFF8E7] border border-[#FFE7A5]/50 text-amber-950">
                     <span className="font-black">Notes:</span> booked with competitor
                   </div>
                   <p className="text-[11px] font-bold text-gray-500 flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-gray-300"></span>
-                    Lead Status updated <span className="font-black text-[#371D45]/60 ml-2">Callback → Not Interested</span>
+                    Lead Status updated <span className="font-black text-[#60337C]/60 ml-2">Callback → Not Interested</span>
                   </p>
                 </div>
               </TimelineItem>

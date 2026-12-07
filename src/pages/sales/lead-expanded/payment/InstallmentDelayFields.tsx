@@ -28,7 +28,7 @@ export const InstallmentDelayFields: React.FC<InstallmentDelayFieldsProps> = ({
   onDelayRemarksChange,
 }) => (
   <div className="space-y-3">
-    <p className="text-xs font-black text-[#371D45]">Payment Delay</p>
+    <p className="text-xs font-black text-[#60337C]">Payment Delay</p>
     <label className="flex items-center gap-2 cursor-pointer select-none">
       <input
         type="checkbox"
@@ -44,14 +44,14 @@ export const InstallmentDelayFields: React.FC<InstallmentDelayFieldsProps> = ({
         }}
         className="w-4 h-4 rounded border-gray-300 accent-[#4A1D59] cursor-pointer"
       />
-      <span className="text-xs font-bold text-[#371D45]">Payment Delayed</span>
+      <span className="text-xs font-bold text-[#60337C]">Payment Delayed</span>
     </label>
 
     {paymentDelayed && (
       <div className="space-y-4 pl-1 animate-in fade-in duration-150">
         {/* Delay Type */}
         <div className="space-y-2">
-          <p className="text-xs font-black text-[#371D45]">Delay Type</p>
+          <p className="text-xs font-black text-[#60337C]">Delay Type</p>
           <div className="flex flex-wrap gap-3">
             {DELAY_TYPE_OPTIONS.map((opt) => (
               <label key={opt} className="flex items-center gap-2 cursor-pointer">
@@ -108,7 +108,7 @@ export const InstallmentDelayFields: React.FC<InstallmentDelayFieldsProps> = ({
         <div>
           <label className={labelCls}>Remarks</label>
           <textarea
-            className="w-full bg-white border border-gray-200 rounded-xl px-3 py-2 text-xs font-bold text-[#371D45] placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-200 transition-all resize-none"
+            className="w-full bg-white border border-gray-200 rounded-xl px-3 py-2 text-xs font-bold text-[#60337C] placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-200 transition-all resize-none"
             rows={3}
             placeholder="Add remarks..."
             value={delayRemarks}

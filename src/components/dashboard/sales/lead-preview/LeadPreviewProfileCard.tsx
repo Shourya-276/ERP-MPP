@@ -17,7 +17,7 @@ export const LeadPreviewProfileCard: React.FC<LeadPreviewProfileCardProps> = ({ 
         <AvatarImage src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${lead.name}`} />
         <AvatarFallback className="bg-purple-100 text-purple-900 font-black">{lead.name ? lead.name[0] : 'L'}</AvatarFallback>
       </Avatar>
-      <h3 className="text-lg font-black text-[#371D45] text-center">{lead.name || 'Sunny Jaiswal'}</h3>
+      <h3 className="text-lg font-black text-[#60337C] text-center">{lead.name || 'Sunny Jaiswal'}</h3>
     </div>
     <div className="flex-1 space-y-3.5 relative z-10">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-y-2.5 gap-x-4">
@@ -35,7 +35,7 @@ export const LeadPreviewProfileCard: React.FC<LeadPreviewProfileCardProps> = ({ 
         </div>
       </div>
       <div className="pt-2 border-t border-purple-50/80 flex flex-wrap gap-2">
-        <Badge variant="outline" className="bg-[#FBF2FF] text-[#371D45] border-purple-100 px-3.5 py-1 rounded-full font-black text-[10px] uppercase tracking-wider">
+        <Badge variant="outline" className="bg-[#FBF2FF] text-[#60337C] border-purple-100 px-3.5 py-1 rounded-full font-black text-[10px] uppercase tracking-wider">
           Buy • Residential • Flat • 1 BHK • ~ INR 87.78 Lacs
         </Badge>
       </div>

@@ -337,8 +337,8 @@ const LeadExpandedPage: React.FC<LeadExpandedPageProps> = ({ section: propSectio
                     className={cn(
                       "px-5 py-2 rounded-full text-xs font-black transition-all border cursor-pointer shrink-0",
                       activeSection === sec.key
-                        ? "bg-[#371D45] text-white border-[#371D45] shadow-md"
-                        : "bg-white/80 text-[#371D45] border-transparent hover:bg-white hover:border-purple-100"
+                        ? "bg-[#60337C] text-white border-[#60337C] shadow-md"
+                        : "bg-white/80 text-[#60337C] border-transparent hover:bg-white hover:border-purple-100"
                     )}
                   >
                     {sec.label}

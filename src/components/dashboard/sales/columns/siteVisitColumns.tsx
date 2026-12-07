@@ -29,13 +29,13 @@ export const siteVisitColumns: ColumnDef[] = [
     key: 'requirement',
     header: 'Requirement',
     accessor: 'requirement',
-    className: 'text-xs font-bold text-[#371D45]/80',
+    className: 'text-xs font-bold text-[#60337C]/80',
   },
   {
     key: 'budget',
     header: 'Budget',
     accessor: 'budget',
-    className: 'text-xs font-bold text-[#371D45]/80',
+    className: 'text-xs font-bold text-[#60337C]/80',
   },
   {
     key: 'status',
