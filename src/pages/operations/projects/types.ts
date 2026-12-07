@@ -29,7 +29,7 @@ export const INITIAL_PROJECT_BASIC_INFO: ProjectBasicInfoState = {
   reraRegisteredName: '',
   developerId: '',
   subOrganization: '',
-  projectType: 'Standalone',
+  projectType: 'Township',
   projectCategory: 'Residential',
   location: '',
   sublocation: '',

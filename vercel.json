@@ -24,6 +24,9 @@
     {
       "src": "/(.*)",
       "status": 200,
+      "headers": {
+        "Permissions-Policy": "unload=(self)"
+      },
       "dest": "/index.html"
     }
   ]

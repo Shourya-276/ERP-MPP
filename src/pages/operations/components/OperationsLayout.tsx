@@ -21,10 +21,10 @@ const OperationsLayout = ({ children }: OperationsLayoutProps) => {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F6FA] flex flex-col">
+    <div className="h-screen overflow-hidden bg-[#F5F6FA] flex flex-col">
       <OpHeader userName={user?.name} />
 
-      <div className="flex flex-1 min-h-0">
+      <div className="flex flex-1 min-h-0 overflow-hidden">
         <OpSidebar
           collapsed={sidebarCollapsed}
           onToggleCollapse={() => setSidebarCollapsed((prev) => !prev)}

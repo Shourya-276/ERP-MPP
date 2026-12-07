@@ -50,8 +50,8 @@ const INITIAL_PROJECTS: DeveloperProjectDraft[] = [
 ];
 
 const INITIAL_DOCUMENTS: DocumentDraft[] = [
-  { id: 'doc-logo', label: 'Company Logo', isCustom: false, fileName: null },
-  { id: 'doc-gst', label: 'GST Certificate', isCustom: false, fileName: null },
+  { id: 'doc-logo', label: 'Company Logo', isCustom: false, fileName: null, fileUrl: null },
+  { id: 'doc-gst', label: 'GST Certificate', isCustom: false, fileName: null, fileUrl: null },
 ];
 
 const AddDeveloperPage = () => {
@@ -155,7 +155,7 @@ const AddDeveloperPage = () => {
   const handleAddLegalDocument = () => {
     setDocuments((prev) => [
       ...prev,
-      { id: createId(), label: '', isCustom: true, fileName: null },
+      { id: createId(), label: '', isCustom: true, fileName: null, fileUrl: null },
     ]);
   };
 
@@ -252,18 +252,45 @@ const AddDeveloperPage = () => {
           }
           onSelectFile={(id, file) =>
             setDocuments((prev) =>
-              prev.map((d) =>
-                d.id === id ? { ...d, fileName: file ? file.name : null } : d
-              )
+              prev.map((d) => {
+                if (d.id !== id) return d;
+                if (d.fileUrl) {
+                  URL.revokeObjectURL(d.fileUrl);
+                }
+                return {
+                  ...d,
+                  fileName: file ? file.name : null,
+                  fileUrl: file ? URL.createObjectURL(file) : null,
+                };
+              })
             )
           }
-          onViewFile={(doc) =>
-            toast.info(`Selected local file: ${doc.fileName ?? 'None'}`)
-          }
+          onViewFile={(doc) => {
+            if (doc.fileUrl) {
+              window.open(doc.fileUrl, '_blank', 'noopener,noreferrer');
+              return;
+            }
+            toast.info(`Selected local file: ${doc.fileName ?? 'None'}`);
+          }}
           onRemoveFile={(id) =>
             setDocuments((prev) =>
-              prev.map((d) => (d.id === id ? { ...d, fileName: null } : d))
+              prev.map((d) => {
+                if (d.id !== id) return d;
+                if (d.fileUrl) {
+                  URL.revokeObjectURL(d.fileUrl);
+                }
+                return { ...d, fileName: null, fileUrl: null };
+              })
             )
+          }
+          onRemoveRow={(id) =>
+            setDocuments((prev) => {
+              const target = prev.find((d) => d.id === id);
+              if (target?.fileUrl) {
+                URL.revokeObjectURL(target.fileUrl);
+              }
+              return prev.filter((d) => d.id !== id);
+            })
           }
           onSaveChanges={handleSaveChanges}
           onCancel={handleCancel}

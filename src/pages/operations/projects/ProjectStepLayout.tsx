@@ -54,7 +54,7 @@ const ProjectStepLayout = ({
         </span>
       </div>
 
-      <div className="bg-white rounded-xl border border-gray-200 px-3 py-2 overflow-x-auto">
+      <div className="bg-[#EAE1F0] rounded-2xl px-1 py-2 overflow-x-none">
         <div className="flex items-center gap-1.5 min-w-max">
           {PROJECT_SECTIONS.map((section, index) => (
             <button
@@ -62,10 +62,10 @@ const ProjectStepLayout = ({
               type="button"
               onClick={() => onSelectSection(index)}
               className={cn(
-                'px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors',
+                'px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors',
                 index === activeIndex
-                  ? 'bg-[#371D45] text-white'
-                  : 'text-gray-600 hover:bg-gray-100'
+                  ? 'bg-[#4A1D59] text-white shadow-2xs'
+                  : 'text-[#371D45] hover:bg-white/60'
               )}
             >
               {section.tabLabel}
@@ -74,9 +74,9 @@ const ProjectStepLayout = ({
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl border border-gray-200 shadow-2xs overflow-hidden">
-        <div className="px-5 py-3.5 bg-[#FAF7FD] border-b border-purple-100">
-          <h1 className="text-sm font-bold text-[#4A1D59]">
+      <div className="bg-white rounded-2xl border border-[#E5E7EB] shadow-2xs overflow-hidden">
+        <div className="px-5 py-3.5 bg-[#EFF6FF] border-b border-[#E5E7EB]">
+          <h1 className="text-sm font-bold text-[#1E3A8A]">
             {currentSection.number}. {currentSection.title}
           </h1>
         </div>

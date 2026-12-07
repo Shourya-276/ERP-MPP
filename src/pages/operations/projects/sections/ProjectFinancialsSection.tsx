@@ -158,9 +158,9 @@ const ProjectFinancialsSection = ({
           ].map((item) => (
             <div
               key={item.key}
-              className="rounded-xl border border-purple-100 bg-[#FAF7FD] p-4 space-y-2"
+              className="rounded-xl border border-[#E0E7FF] bg-[#EEF2FF] p-4 space-y-2"
             >
-              <label className="block text-[11px] font-semibold text-[#4A1D59]">
+              <label className="block text-[11px] font-semibold text-[#4F46E5]">
                 {item.label}
               </label>
               <div className="relative">
@@ -171,7 +171,7 @@ const ProjectFinancialsSection = ({
                   type="text"
                   value={item.value}
                   onChange={(e) => updateAverage(item.key, e.target.value)}
-                  className="w-full h-9 pl-7 pr-3 rounded-lg border border-gray-200 bg-white text-xs text-gray-800 focus:outline-none focus:ring-2 focus:ring-purple-200"
+                  className="w-full h-9 pl-7 pr-3 rounded-lg border border-gray-200 bg-white text-xs text-gray-800 focus:outline-none focus:ring-2 focus:ring-indigo-200"
                 />
               </div>
             </div>

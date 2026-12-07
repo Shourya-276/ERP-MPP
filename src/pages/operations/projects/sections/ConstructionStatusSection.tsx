@@ -129,10 +129,10 @@ const ConstructionStatusSection = ({
                       : [...prev, wing.id]
                   )
                 }
-                className="px-4 py-2.5 bg-[#FFF8DB] flex flex-wrap items-center justify-between gap-3 cursor-pointer"
+                className="px-4 py-2.5 bg-[#FFF7CE] flex flex-wrap items-center justify-between gap-3 cursor-pointer"
               >
                 <div className="flex items-center gap-3">
-                  <span className="text-xs font-bold text-gray-800">
+                  <span className="text-xs font-bold text-[#5C3D00]">
                     {projectType === 'Standalone'
                       ? 'Building'
                       : `Wing ${idx + 1}`}
@@ -171,7 +171,7 @@ const ConstructionStatusSection = ({
                     <span>Overall Progress</span>
                     <span>Current Stage: {latestStage}</span>
                   </div>
-                  <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
+                  <div className="h-2 bg-[#EDE3F5] rounded-full overflow-hidden">
                     <div
                       className="h-full bg-[#4A1D59] rounded-full transition-all"
                       style={{ width: `${avgProgress}%` }}

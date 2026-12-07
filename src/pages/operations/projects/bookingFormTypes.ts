@@ -1,4 +1,4 @@
-export type BookingFormTabId =
+ export type BookingFormTabId =
   | 'apartment'
   | 'customer'
   | 'address'

@@ -44,7 +44,7 @@ const AmenitiesCard = ({
         <button
           type="button"
           onClick={onClearAll}
-          className="px-3 py-1.5 rounded-lg border border-gray-200 text-xs font-semibold text-gray-700 hover:bg-gray-50"
+          className="px-3 py-1.5 rounded-lg border border-red-300 text-xs font-semibold text-red-500 hover:bg-red-50"
         >
           Clear All
         </button>
@@ -66,9 +66,9 @@ const AmenitiesCard = ({
               type="button"
               onClick={() => onToggleAmenity(amenity)}
               className={cn(
-                'px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors',
+                'px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors',
                 isSelected
-                  ? 'bg-[#EDE3F5] border-[#4A1D59] text-[#4A1D59]'
+                  ? 'bg-[#EDE3F5] border-[#D8C5E8] text-[#4A1D59]'
                   : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50'
               )}
             >

@@ -50,7 +50,7 @@ const OpSidebar = ({ collapsed, onToggleCollapse, onLogout }: OpSidebarProps) =>
   return (
     <aside
       className={cn(
-        'bg-white border-r border-gray-200 flex flex-col justify-between shrink-0 transition-all duration-200',
+        'bg-white border-r border-gray-200 flex flex-col justify-between shrink-0 h-full overflow-y-auto transition-all duration-200',
         collapsed ? 'w-[72px]' : 'w-56'
       )}
     >
@@ -128,11 +128,11 @@ const OpSidebar = ({ collapsed, onToggleCollapse, onLogout }: OpSidebarProps) =>
       </div>
 
       {!collapsed && (
-        <div className="p-4 flex justify-center">
+        <div className="mt-auto p-4 pt-2 flex justify-center shrink-0">
           <img
             src={salesTeamIllustration}
             alt="Operations team illustration"
-            className="w-36 h-auto object-contain"
+            className="w-40 h-auto object-contain"
           />
         </div>
       )}
