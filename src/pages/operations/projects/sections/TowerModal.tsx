@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Trash2 } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -14,6 +15,7 @@ interface TowerModalProps {
   initialRera?: string;
   mode: 'add' | 'edit';
   onSave: (name: string, reraNumber: string) => void;
+  onDelete?: () => void;
 }
 
 const TowerModal = ({
@@ -23,6 +25,7 @@ const TowerModal = ({
   initialRera = '',
   mode,
   onSave,
+  onDelete,
 }: TowerModalProps) => {
   const [name, setName] = useState(initialName);
   const [reraNumber, setReraNumber] = useState(initialRera);
@@ -74,22 +77,39 @@ const TowerModal = ({
             />
           </div>
         </div>
-        <DialogFooter className="gap-2">
-          <button
-            type="button"
-            onClick={() => onOpenChange(false)}
-            className="px-3 py-1.5 rounded-lg border border-gray-200 text-xs font-semibold text-gray-700 hover:bg-gray-50"
-          >
-            Cancel
-          </button>
-          <button
-            type="button"
-            disabled={!name.trim()}
-            onClick={handleSubmit}
-            className="px-3 py-1.5 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#371D45] disabled:opacity-40"
-          >
-            {mode === 'add' ? 'Add Tower' : 'Update Tower'}
-          </button>
+        <DialogFooter className="gap-2 sm:justify-between">
+          {mode === 'edit' && onDelete ? (
+            <button
+              type="button"
+              onClick={() => {
+                onDelete();
+                onOpenChange(false);
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-red-200 text-xs font-semibold text-red-600 hover:bg-red-50 mr-auto"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              <span>Delete Tower</span>
+            </button>
+          ) : (
+            <span />
+          )}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => onOpenChange(false)}
+              className="px-3 py-1.5 rounded-lg border border-gray-200 text-xs font-semibold text-gray-700 hover:bg-gray-50"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              disabled={!name.trim()}
+              onClick={handleSubmit}
+              className="px-3 py-1.5 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#371D45] disabled:opacity-40"
+            >
+              {mode === 'add' ? 'Add Tower' : 'Update Tower'}
+            </button>
+          </div>
         </DialogFooter>
       </DialogContent>
     </Dialog>

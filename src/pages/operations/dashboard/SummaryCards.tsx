@@ -63,7 +63,12 @@ const SummaryCards = ({ cards }: SummaryCardsProps) => {
               </div>
             </div>
 
-            <div className="flex items-center justify-between text-[11px] font-semibold pt-1 border-t border-gray-100">
+            <div
+              className={cn(
+                'flex items-center justify-between text-[11px] font-semibold pt-2.5 border-t',
+                style.border
+              )}
+            >
               <span className={style.text}>Approved: {card.approved}</span>
               <span className={style.text}>Pending: {card.pending}</span>
               <span className={style.text}>Unapproved: {card.unapproved}</span>

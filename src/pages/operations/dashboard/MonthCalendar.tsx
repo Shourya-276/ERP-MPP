@@ -39,22 +39,25 @@ const MonthCalendar = () => {
     year === today.getFullYear();
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-      <div className="bg-[#EDE3F5] px-4 py-2.5 flex items-center justify-between">
+    <div className="bg-white rounded-2xl border border-purple-100/80 shadow-sm overflow-hidden">
+      <div
+        className="px-4 py-2.5 flex items-center justify-between"
+        style={{ background: 'linear-gradient(90deg, #E9D4FF 0%, #DAB2FF 100%)' }}
+      >
         <button
           type="button"
           onClick={handlePrevMonth}
           aria-label="Previous month"
-          className="p-1 rounded-md text-[#371D45] hover:bg-white/60 transition-colors"
+          className="p-1 rounded-md text-[#59168B] hover:bg-white/40 transition-colors"
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
-        <span className="text-xs font-extrabold text-[#371D45]">{monthLabel}</span>
+        <span className="text-xs font-extrabold text-[#59168B]">{monthLabel}</span>
         <button
           type="button"
           onClick={handleNextMonth}
           aria-label="Next month"
-          className="p-1 rounded-md text-[#371D45] hover:bg-white/60 transition-colors"
+          className="p-1 rounded-md text-[#59168B] hover:bg-white/40 transition-colors"
         >
           <ChevronRight className="w-4 h-4" />
         </button>
@@ -76,7 +79,7 @@ const MonthCalendar = () => {
                   className={cn(
                     'w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-medium',
                     isToday(day)
-                      ? 'bg-[#EDE3F5] text-[#371D45] font-extrabold'
+                      ? 'bg-[#59168B] text-white font-bold shadow-2xs'
                       : 'text-gray-700'
                   )}
                 >

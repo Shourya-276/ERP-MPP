@@ -30,19 +30,23 @@ const CoreConfigurationView = ({
         Projects - Core Configuration
       </h1>
 
-      <div className="bg-white rounded-2xl border border-gray-200 shadow-2xs p-5 space-y-3">
+      <div className="bg-white rounded-2xl border border-[#E5E7EB] shadow-2xs p-5 space-y-3">
         {PROJECT_SECTIONS.map((section, index) => (
-          <button
+          <div
             key={section.id}
-            type="button"
-            onClick={() => onSelectSection(index)}
-            className="w-full px-5 py-3.5 rounded-xl border border-purple-100 bg-[#FAF7FD] hover:bg-[#F3ECFB] flex items-center justify-between text-left transition-colors"
+            className="bg-white rounded-[14px] border border-[#E5E7EB] p-[1px] overflow-hidden"
           >
-            <span className="text-sm font-bold text-[#4A1D59]">
-              {section.number}. {section.title}
-            </span>
-            <Plus className="w-4 h-4 text-[#4A1D59] shrink-0" />
-          </button>
+            <button
+              type="button"
+              onClick={() => onSelectSection(index)}
+              className="w-full px-5 py-4 rounded-[13px] bg-[#EFF6FF] hover:bg-[#E4EEFF] flex items-center justify-between text-left transition-colors"
+            >
+              <span className="text-sm font-bold text-[#1E3A8A]">
+                {section.number}. {section.title}
+              </span>
+              <Plus className="w-4 h-4 text-[#1E3A8A] shrink-0" />
+            </button>
+          </div>
         ))}
       </div>
 

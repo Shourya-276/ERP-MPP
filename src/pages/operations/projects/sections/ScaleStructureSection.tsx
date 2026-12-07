@@ -48,7 +48,8 @@ const ScaleStructureSection = ({
   const handleAddWing = () => {
     const newWing = createEmptyWing(`Wing ${wings.length + 1}`);
     const targetTowerId =
-      projectType === 'Township' ? activeTower.id : state.towers[0].id;
+      projectType === 'Township' ? activeTower?.id : state.towers[0]?.id;
+    if (!targetTowerId) return;
     onChangeState({
       ...state,
       towers: state.towers.map((t) =>
@@ -60,7 +61,8 @@ const ScaleStructureSection = ({
 
   const handleRemoveWing = (wingId: string) => {
     const targetTowerId =
-      projectType === 'Township' ? activeTower.id : state.towers[0].id;
+      projectType === 'Township' ? activeTower?.id : state.towers[0]?.id;
+    if (!targetTowerId) return;
     onChangeState({
       ...state,
       towers: state.towers.map((t) =>
@@ -77,7 +79,8 @@ const ScaleStructureSection = ({
     value: string | boolean
   ) => {
     const targetTowerId =
-      projectType === 'Township' ? activeTower.id : state.towers[0].id;
+      projectType === 'Township' ? activeTower?.id : state.towers[0]?.id;
+    if (!targetTowerId) return;
     onChangeState({
       ...state,
       towers: state.towers.map((t) =>
@@ -106,8 +109,18 @@ const ScaleStructureSection = ({
     onChangeState({
       ...state,
       towers: state.towers.map((t) =>
-        t.id === activeTower.id ? { ...t, name, reraNumber } : t
+        t.id === activeTower?.id ? { ...t, name, reraNumber } : t
       ),
+    });
+  };
+
+  const handleDeleteTower = () => {
+    if (!activeTower) return;
+    const remainingTowers = state.towers.filter((t) => t.id !== activeTower.id);
+    onChangeState({
+      ...state,
+      towers: remainingTowers,
+      activeTowerId: remainingTowers[0]?.id ?? '',
     });
   };
 
@@ -130,7 +143,7 @@ const ScaleStructureSection = ({
                 setTowerModalMode('add');
                 setTowerModalOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#371D45]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#371D45]"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Tower</span>
@@ -140,7 +153,7 @@ const ScaleStructureSection = ({
             <button
               type="button"
               onClick={handleAddWing}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#371D45]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#371D45]"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Wing</span>
@@ -157,7 +170,7 @@ const ScaleStructureSection = ({
             <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-gray-100">
               <div className="flex flex-wrap items-center gap-2">
                 {state.towers.map((tower) => {
-                  const isActive = tower.id === activeTower.id;
+                  const isActive = tower.id === activeTower?.id;
                   return (
                     <button
                       key={tower.id}
@@ -166,10 +179,10 @@ const ScaleStructureSection = ({
                         onChangeState({ ...state, activeTowerId: tower.id })
                       }
                       className={cn(
-                        'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors',
+                        'inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold border transition-colors',
                         isActive
                           ? 'bg-[#4A1D59] text-white border-[#4A1D59]'
-                          : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'
+                          : 'bg-white text-gray-800 border-gray-200 hover:bg-gray-50'
                       )}
                     >
                       <span>{tower.name}</span>
@@ -190,7 +203,7 @@ const ScaleStructureSection = ({
               <button
                 type="button"
                 onClick={handleAddWing}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-purple-200 bg-[#FAF7FD] text-[#4A1D59] text-xs font-semibold hover:bg-[#F3ECFB]"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[#E2D2F0] bg-[#F5EFFB] text-[#4A1D59] text-xs font-semibold hover:bg-[#EDE3F5]"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Wing</span>
@@ -234,14 +247,14 @@ const ScaleStructureSection = ({
                 return (
                   <div
                     key={wing.id}
-                    className="border border-gray-200 rounded-xl overflow-hidden"
+                    className="border border-[#F3E5AB] rounded-xl overflow-hidden bg-white"
                   >
                     <div
                       onClick={() => toggleWing(wing.id)}
-                      className="px-4 py-2.5 bg-[#FFF8DB] flex items-center justify-between cursor-pointer"
+                      className="px-4 py-3 bg-[#FFF7CE] flex items-center justify-between cursor-pointer"
                     >
-                      <span className="text-xs font-bold text-gray-800">
-                        Wing {idx + 1}
+                      <span className="text-xs font-bold text-[#5C3D00]">
+                        {wing.name?.trim() || `Wing ${idx + 1}`}
                       </span>
                       <div className="flex items-center gap-2">
                         <button
@@ -256,9 +269,9 @@ const ScaleStructureSection = ({
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
                         {isOpen ? (
-                          <ChevronUp className="w-4 h-4 text-gray-600" />
+                          <ChevronUp className="w-4 h-4 text-[#5C3D00]" />
                         ) : (
-                          <ChevronDown className="w-4 h-4 text-gray-600" />
+                          <ChevronDown className="w-4 h-4 text-[#5C3D00]" />
                         )}
                       </div>
                     </div>
@@ -286,21 +299,37 @@ const ScaleStructureSection = ({
             : 'B) Complex Series Plan'
         }
         series={state.series}
-        onAddSeries={() =>
+        buildingOptions={Array.from(
+          new Set([
+            ...(projectType === 'Township' && state.towers.length >= 2
+              ? [`${state.towers[0].name} and ${state.towers[1].name.replace(/^Tower\s+/i, '')}`]
+              : []),
+            ...state.towers.flatMap((tower) =>
+              tower.wings.length > 0
+                ? tower.wings.map(
+                    (w, wIdx) => `${tower.name} - ${w.name?.trim() || `Wing ${wIdx + 1}`}`
+                  )
+                : [tower.name]
+            ),
+          ])
+        )}
+        onAddSeries={() => {
+          const id = `series-${Date.now()}`;
           onChangeState({
             ...state,
             series: [
               ...state.series,
               {
-                id: `series-${Date.now()}`,
+                id,
                 buildingName: '',
                 configuration: '',
                 carpetArea: '',
                 apartments: '0',
               },
             ],
-          })
-        }
+          });
+          return id;
+        }}
         onUpdateSeries={(id, key, value) =>
           onChangeState({
             ...state,
@@ -324,6 +353,7 @@ const ScaleStructureSection = ({
         initialName={towerModalMode === 'edit' ? activeTower?.name : ''}
         initialRera={towerModalMode === 'edit' ? activeTower?.reraNumber : ''}
         onSave={handleSaveTower}
+        onDelete={towerModalMode === 'edit' ? handleDeleteTower : undefined}
       />
     </div>
   );

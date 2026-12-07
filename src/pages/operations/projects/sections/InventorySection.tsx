@@ -150,7 +150,7 @@ const InventorySection = ({
                   className={cn(
                     'px-3 py-1 rounded-md text-xs font-semibold border transition-colors',
                     isActive
-                      ? 'bg-[#FFF8DB] border-[#E6D690] text-gray-900'
+                      ? 'bg-[#FFF7CE] border-[#E6D690] text-[#5C3D00]'
                       : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50'
                   )}
                 >

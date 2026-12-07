@@ -5,11 +5,13 @@ import type {
   DeveloperStatus,
   DocumentStatus,
 } from '../shared/types';
+
 // List Table
 interface DeveloperListTableProps {
   developers: DeveloperItem[];
   onViewProjects: (developerId: string) => void;
 }
+
 
 const STATUS_BADGE_STYLES: Record<DeveloperStatus, string> = {
   Approved: 'bg-emerald-100 text-emerald-700',

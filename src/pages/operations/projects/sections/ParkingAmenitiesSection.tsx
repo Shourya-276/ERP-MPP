@@ -161,9 +161,9 @@ const ParkingAmenitiesSection = ({
               >
                 <div
                   onClick={() => toggleWing(wing.id)}
-                  className="px-4 py-2.5 bg-[#FFF8DB] flex items-center justify-between cursor-pointer"
+                  className="px-4 py-2.5 bg-[#FFF7CE] flex items-center justify-between cursor-pointer"
                 >
-                  <div className="flex items-center gap-2 text-xs font-semibold text-gray-700">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#5C3D00]">
                     <span>Wing Name:</span>
                     <span className="px-2.5 py-0.5 rounded bg-white border border-gray-200 text-gray-800">
                       {wing.name || `Wing ${idx + 1}`}
