@@ -5,10 +5,10 @@ import { STATUTORY_PAYMENT_ROWS } from '../leadExpandedConfig';
 /** Displays the Statutory Payments table and charge summary totals. */
 export const StatutoryPaymentsSection: React.FC = () => (
   <div className="space-y-3">
-    <p className="text-xs font-black text-[#371D45]">Statutory Payments</p>
+    <p className="text-xs font-black text-[#60337C]">Statutory Payments</p>
     <div className="overflow-x-auto rounded-2xl border border-gray-100">
       <table className="w-full text-left text-xs">
-        <thead className="bg-purple-50/50 text-[#371D45] font-black border-b border-purple-100">
+        <thead className="bg-purple-50/50 text-[#60337C] font-black border-b border-purple-100">
           <tr>
             <th className="p-3">Charge Type</th>
             <th className="p-3">Amount</th>
@@ -40,7 +40,7 @@ export const StatutoryPaymentsSection: React.FC = () => (
     <div className="flex gap-8 text-xs font-bold pt-1">
       <div>
         <span className="text-gray-500">Total Statutory Charges</span>{' '}
-        <span className="text-[#371D45] ml-2">₹4,35,000</span>
+        <span className="text-[#60337C] ml-2">₹4,35,000</span>
       </div>
       <div>
         <span className="text-gray-500">Paid</span> <span className="text-emerald-600 ml-2">₹2,65,000</span>

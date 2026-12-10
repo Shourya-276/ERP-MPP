@@ -49,18 +49,18 @@ export const AgreementValueDialog: React.FC<AgreementValueDialogProps> = ({
         <div className="flex items-center gap-3">
           <button
             onClick={() => onOpenChange(false)}
-            className="w-9 h-9 rounded-full bg-slate-50 flex items-center justify-center text-[#4A1D59] hover:bg-slate-100 transition-all"
+            className="w-9 h-9 rounded-full bg-slate-50 flex items-center justify-center text-[#60337C] hover:bg-slate-100 transition-all"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
-          <DialogTitle className="text-xl font-black text-[#371D45] tracking-tight">
+          <DialogTitle className="text-xl font-black text-[#60337C] tracking-tight">
             Agreement Value
           </DialogTitle>
         </div>
 
         <div className="space-y-5">
           <div className="space-y-1.5">
-            <Label className="text-xs font-bold text-[#4A1D59]">Base Ag. Value <span className="text-red-500">*</span></Label>
+            <Label className="text-xs font-bold text-[#60337C]">Base Ag. Value <span className="text-red-500">*</span></Label>
             <Input
               value={baseAgValue}
               onChange={(e) => onBaseAgValueChange(e.target.value)}
@@ -70,7 +70,7 @@ export const AgreementValueDialog: React.FC<AgreementValueDialogProps> = ({
           </div>
 
           <div className="space-y-1.5">
-            <Label className="text-xs font-bold text-[#4A1D59]">Ag. with Car <span className="text-red-500">*</span></Label>
+            <Label className="text-xs font-bold text-[#60337C]">Ag. with Car <span className="text-red-500">*</span></Label>
             <Input
               value={agWithCar}
               onChange={(e) => onAgWithCarChange(e.target.value)}
@@ -80,7 +80,7 @@ export const AgreementValueDialog: React.FC<AgreementValueDialogProps> = ({
           </div>
 
           <div className="space-y-1.5">
-            <Label className="text-xs font-bold text-[#4A1D59]">Parking Type <span className="text-red-500">*</span></Label>
+            <Label className="text-xs font-bold text-[#60337C]">Parking Type <span className="text-red-500">*</span></Label>
             <Select value={parkingType} onValueChange={onParkingTypeChange}>
               <SelectTrigger className="h-11 rounded-xl bg-slate-50/50 border-gray-100 font-bold text-xs focus:ring-purple-200 text-gray-500">
                 <SelectValue placeholder="Select Parking" />
@@ -94,7 +94,7 @@ export const AgreementValueDialog: React.FC<AgreementValueDialogProps> = ({
           </div>
 
           <div className="space-y-1.5">
-            <Label className="text-xs font-bold text-[#4A1D59]">Show Parking With Cost Sheet <span className="text-red-500">*</span></Label>
+            <Label className="text-xs font-bold text-[#60337C]">Show Parking With Cost Sheet <span className="text-red-500">*</span></Label>
             <Input
               value={showParkingCostSheet}
               onChange={(e) => onShowParkingCostSheetChange(e.target.value)}

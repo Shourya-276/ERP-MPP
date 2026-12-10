@@ -94,7 +94,7 @@ const ParkingCategoryRow = ({
             <button
               type="button"
               onClick={onOpenAddType}
-              className="w-full mt-1 pt-1.5 border-t border-gray-100 text-left px-2 py-1 text-xs font-semibold text-[#4A1D59] hover:bg-purple-50 rounded inline-flex items-center gap-1"
+              className="w-full mt-1 pt-1.5 border-t border-gray-100 text-left px-2 py-1 text-xs font-semibold text-[#60337C] hover:bg-purple-50 rounded inline-flex items-center gap-1"
             >
               <Plus className="w-3 h-3" />
               <span>Add New Parking Type</span>
@@ -107,7 +107,7 @@ const ParkingCategoryRow = ({
             {selectedOptions.map((opt) => (
               <span
                 key={opt.id}
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EDE3F5] text-[#4A1D59] text-[10px] font-semibold"
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EDE3F5] text-[#60337C] text-[10px] font-semibold"
               >
                 <span>
                   {opt.name} {opt.price}

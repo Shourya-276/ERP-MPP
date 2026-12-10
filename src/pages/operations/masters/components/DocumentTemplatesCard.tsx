@@ -44,7 +44,7 @@ const DocumentTemplatesCard = ({
                   {template.name}
                 </p>
                 {template.templateFileName && (
-                  <p className="text-[10px] text-[#4A1D59] truncate">
+                  <p className="text-[10px] text-[#60337C] truncate">
                     Selected: {template.templateFileName}
                   </p>
                 )}

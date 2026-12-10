@@ -4,7 +4,7 @@ import React from 'react';
 export const PaymentPlanCard: React.FC = () => (
   <div className="space-y-2">
     <div className="flex items-center gap-2">
-      <p className="text-xs font-black text-[#371D45]">Payment Plan</p>
+      <p className="text-xs font-black text-[#60337C]">Payment Plan</p>
       <span className="px-2.5 py-0.5 bg-purple-100 text-purple-800 rounded-full text-[10px] font-bold">
         Auto-synced from Booking
       </span>

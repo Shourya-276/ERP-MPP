@@ -54,7 +54,7 @@ const SeriesPlanTable = ({
               setEditingRowId(createdId);
             }
           }}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#371D45]"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#60337C] text-white text-xs font-semibold hover:bg-[#60337C]"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Add Series</span>
@@ -153,7 +153,7 @@ const SeriesPlanTable = ({
                           type="button"
                           aria-label={`Confirm series ${idx + 1}`}
                           onClick={() => setEditingRowId(null)}
-                          className="p-1.5 rounded-md bg-[#4A1D59] text-white hover:bg-[#371D45]"
+                          className="p-1.5 rounded-md bg-[#60337C] text-white hover:bg-[#60337C]"
                         >
                           <Check className="w-3.5 h-3.5" />
                         </button>

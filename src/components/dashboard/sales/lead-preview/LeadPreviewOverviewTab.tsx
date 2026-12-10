@@ -25,11 +25,11 @@ export const LeadPreviewOverviewTab: React.FC<LeadPreviewOverviewTabProps> = ({
     {/* Lead Status */}
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-black text-[#371D45] tracking-tight">Lead Status</h3>
+        <h3 className="text-sm font-black text-[#60337C] tracking-tight">Lead Status</h3>
         <Button
           onClick={onChangeStatusClick}
           size="sm"
-          className="bg-[#4A1D59] hover:bg-[#371D45] text-white rounded-xl font-black text-[10px] uppercase tracking-wider px-3.5 h-8 cursor-pointer"
+          className="bg-[#60337C] hover:bg-[#60337C] text-white rounded-xl font-black text-[10px] uppercase tracking-wider px-3.5 h-8 cursor-pointer"
         >
           Change Status
         </Button>
@@ -48,7 +48,7 @@ export const LeadPreviewOverviewTab: React.FC<LeadPreviewOverviewTabProps> = ({
 
     {/* Tags */}
     <div className="space-y-2.5">
-      <p className="text-sm font-black text-[#371D45] tracking-tight">Tags</p>
+      <p className="text-sm font-black text-[#60337C] tracking-tight">Tags</p>
       <div className="flex flex-wrap gap-2">
         {['Hot', 'Warm', 'Cold', 'Lost', 'Ready To Visit'].map(tag => (
           <button
@@ -56,7 +56,7 @@ export const LeadPreviewOverviewTab: React.FC<LeadPreviewOverviewTabProps> = ({
             className={cn(
               "px-4 py-2 rounded-xl text-[11px] font-black uppercase tracking-wider transition-all border flex items-center gap-1.5 cursor-pointer",
               tag === 'Lost'
-                ? "bg-[#FFF6D8] border-[#FFE7A5] text-[#371D45] shadow-xs"
+                ? "bg-[#FFF6D8] border-[#FFE7A5] text-[#60337C] shadow-xs"
                 : "bg-white border-gray-100 text-gray-400 hover:border-purple-200"
             )}
           >
@@ -69,14 +69,14 @@ export const LeadPreviewOverviewTab: React.FC<LeadPreviewOverviewTabProps> = ({
 
     {/* Assigned To */}
     <div className="space-y-2.5">
-      <p className="text-sm font-black text-[#371D45] tracking-tight">Assigned To</p>
+      <p className="text-sm font-black text-[#60337C] tracking-tight">Assigned To</p>
       <div className="bg-[#FBF5FF] rounded-2xl p-3.5 flex items-center gap-3.5 border border-purple-100/70">
         <Avatar className="w-11 h-11 border-2 border-white shadow-xs">
           <AvatarImage src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sanjana" />
           <AvatarFallback className="bg-purple-100 text-purple-900 font-bold text-xs">SM</AvatarFallback>
         </Avatar>
         <div>
-          <p className="text-sm font-black text-[#371D45]">Sanjana Maurya</p>
+          <p className="text-sm font-black text-[#60337C]">Sanjana Maurya</p>
           <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Sales Executive</p>
         </div>
       </div>

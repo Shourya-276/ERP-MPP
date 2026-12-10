@@ -78,7 +78,7 @@ const AssignProjectsModal = ({
             </button>
             <button
               type="submit"
-              className="h-9 px-4 rounded-lg bg-[#4A1D59] hover:bg-[#371D45] text-white text-xs font-semibold"
+              className="h-9 px-4 rounded-lg bg-[#60337C] hover:bg-[#60337C] text-white text-xs font-semibold"
             >
               Save
             </button>

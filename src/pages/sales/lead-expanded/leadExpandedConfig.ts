@@ -90,10 +90,10 @@ export interface LeadExpandedSummary {
 }
 
 export const inputCls =
-  'w-full h-10 bg-white border border-gray-200 rounded-xl px-3 text-xs font-bold text-[#371D45] placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-200 transition-all';
-export const labelCls = 'block text-xs font-black text-[#371D45] mb-1';
+  'w-full h-10 bg-white border border-gray-200 rounded-xl px-3 text-xs font-bold text-[#60337C] placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-200 transition-all';
+export const labelCls = 'block text-xs font-black text-[#60337C] mb-1';
 export const selectCls =
-  'w-full h-10 bg-white border border-gray-200 rounded-xl px-3 text-xs font-bold text-[#371D45] focus:outline-none focus:ring-2 focus:ring-purple-200 appearance-none cursor-pointer transition-all';
+  'w-full h-10 bg-white border border-gray-200 rounded-xl px-3 text-xs font-bold text-[#60337C] focus:outline-none focus:ring-2 focus:ring-purple-200 appearance-none cursor-pointer transition-all';
 
 export const DELAY_TYPE_OPTIONS = [
   'Customer Requested Delay',

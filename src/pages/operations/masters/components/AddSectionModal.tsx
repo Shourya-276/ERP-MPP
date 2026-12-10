@@ -40,12 +40,12 @@ const AddSectionModal = ({
       purpose: purpose.trim(),
       items: initialItem.trim()
         ? [
-            {
-              id: `item-${Date.now()}`,
-              label: initialItem.trim(),
-              enabled: true,
-            },
-          ]
+          {
+            id: `item-${Date.now()}`,
+            label: initialItem.trim(),
+            enabled: true,
+          },
+        ]
         : [],
     });
 
@@ -129,8 +129,8 @@ const AddSectionModal = ({
             </button>
             <button
               type="submit"
-              disabled={!title.trim()}
-              className="h-9 px-4 rounded-lg bg-[#4A1D59] hover:bg-[#371D45] text-white text-xs font-semibold disabled:opacity-40"
+              // disabled={!title.trim()}
+              // className="h-9 px-4 rounded-lg bg-[#60337C] hover:bg-[#60337C] text-white text-xs font-semibold disabled:opacity-40"
             >
               Create Section
             </button>

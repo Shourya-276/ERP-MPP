@@ -34,7 +34,7 @@ const FloorProgressTrackerTable = ({
         <button
           type="button"
           onClick={onAddRow}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-[#4A1D59] hover:underline"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-[#60337C] hover:underline"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Add Floor Range</span>
@@ -99,7 +99,7 @@ const FloorProgressTrackerTable = ({
                       onChange={(e) =>
                         onUpdateRow(row.id, 'completion', Number(e.target.value))
                       }
-                      className="flex-1 accent-[#4A1D59]"
+                      className="flex-1 accent-[#60337C]"
                     />
                     <div className="flex items-center gap-1">
                       <input

@@ -40,13 +40,13 @@ const UploadDocumentsSection = ({
         onClick={onToggle}
         className="w-full px-5 py-3.5 bg-[#FAF7FD] flex items-center justify-between text-left"
       >
-        <span className="text-sm font-bold text-[#4A1D59]">
+        <span className="text-sm font-bold text-[#60337C]">
           C. Upload Documents
         </span>
         {isOpen ? (
-          <Minus className="w-4 h-4 text-[#4A1D59]" />
+          <Minus className="w-4 h-4 text-[#60337C]" />
         ) : (
-          <Plus className="w-4 h-4 text-[#4A1D59]" />
+          <Plus className="w-4 h-4 text-[#60337C]" />
         )}
       </button>
 
@@ -112,7 +112,7 @@ const UploadDocumentsSection = ({
                           </>
                         ) : (
                           <>
-                            <label className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-[#E2D2F0] bg-[#FAF7FD] text-xs font-semibold text-[#4A1D59] hover:bg-[#F3ECFB] cursor-pointer">
+                            <label className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-[#E2D2F0] bg-[#FAF7FD] text-xs font-semibold text-[#60337C] hover:bg-[#F3ECFB] cursor-pointer">
                               <Upload className="w-3.5 h-3.5" />
                               <span>Upload</span>
                               <input
@@ -150,7 +150,7 @@ const UploadDocumentsSection = ({
           <button
             type="button"
             onClick={onAddLegalDocument}
-            className="text-xs font-semibold text-[#4A1D59] hover:underline"
+            className="text-xs font-semibold text-[#60337C] hover:underline"
           >
             + Add Legal Document
           </button>

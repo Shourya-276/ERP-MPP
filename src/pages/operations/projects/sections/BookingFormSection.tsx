@@ -19,14 +19,14 @@ const BOOKING_SUB_TABS: {
   label: string;
   heading: string;
 }[] = [
-  { id: 'apartment', label: 'Apartment Details', heading: 'Apartment Details Configuration' },
-  { id: 'customer', label: 'Customer Information', heading: 'Customer Information Controls' },
-  { id: 'address', label: 'Address Details', heading: 'Address & Communication Settings' },
-  { id: 'payment', label: 'Payment Information', heading: 'Payment Structure Controls' },
-  { id: 'source', label: 'Source of Booking', heading: 'Booking Source & Channel Partner Controls' },
-  { id: 'declaration', label: 'Declaration', heading: 'Declaration Text Master' },
-  { id: 'signatures', label: 'Signatures', heading: 'Signature & Approval Controls' },
-];
+    { id: 'apartment', label: 'Apartment Details', heading: 'Apartment Details Configuration' },
+    { id: 'customer', label: 'Customer Information', heading: 'Customer Information Controls' },
+    { id: 'address', label: 'Address Details', heading: 'Address & Communication Settings' },
+    { id: 'payment', label: 'Payment Information', heading: 'Payment Structure Controls' },
+    { id: 'source', label: 'Source of Booking', heading: 'Booking Source & Channel Partner Controls' },
+    { id: 'declaration', label: 'Declaration', heading: 'Declaration Text Master' },
+    { id: 'signatures', label: 'Signatures', heading: 'Signature & Approval Controls' },
+  ];
 
 const BookingFormSection = ({
   state,
@@ -61,7 +61,7 @@ const BookingFormSection = ({
               className={cn(
                 'pb-2.5 text-xs font-semibold border-b-2 whitespace-nowrap transition-colors',
                 activeTab === tab.id
-                  ? 'border-[#4A1D59] text-[#4A1D59]'
+                  ? 'border-[#60337C] text-[#60337C]'
                   : 'border-transparent text-gray-500 hover:text-gray-800'
               )}
             >

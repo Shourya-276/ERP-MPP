@@ -173,7 +173,7 @@ export const EditLeadInfoSection: React.FC<EditLeadInfoSectionProps> = ({
             suffix={
               <button
                 type="button"
-                className="h-9 px-5 bg-[#371D45] hover:bg-[#25132F] text-white font-bold text-xs rounded-lg transition-all shadow-xs cursor-pointer"
+                className="h-9 px-5 bg-[#60337C] hover:bg-[#25132F] text-white font-bold text-xs rounded-lg transition-all shadow-xs cursor-pointer"
               >
                 Verify
               </button>
@@ -201,7 +201,7 @@ export const EditLeadInfoSection: React.FC<EditLeadInfoSectionProps> = ({
             <div className="bg-white rounded-xl p-5 border border-gray-100/80 shadow-xs space-y-3">
               <div className="flex items-center justify-between">
                 <div>
-                  <h4 className="font-black text-[#371D45] text-base">Rahul Verma</h4>
+                  <h4 className="font-black text-[#60337C] text-base">Rahul Verma</h4>
                   <p className="text-xs font-bold text-gray-400">Lead ID: LD-10452</p>
                 </div>
               </div>
@@ -223,7 +223,7 @@ export const EditLeadInfoSection: React.FC<EditLeadInfoSectionProps> = ({
 
               <button
                 type="button"
-                className="w-full mt-2 py-3 bg-[#371D45] hover:bg-[#25132F] text-white font-black text-sm rounded-xl transition-all shadow-xs active:scale-[0.99] cursor-pointer"
+                className="w-full mt-2 py-3 bg-[#60337C] hover:bg-[#25132F] text-white font-black text-sm rounded-xl transition-all shadow-xs active:scale-[0.99] cursor-pointer"
               >
                 View Existing Lead
               </button>
@@ -237,7 +237,7 @@ export const EditLeadInfoSection: React.FC<EditLeadInfoSectionProps> = ({
             <button
               type="button"
               onClick={onShowAlternateNumber}
-              className="text-[11px] font-black text-[#371D45] uppercase tracking-wider hover:text-purple-600 transition-all flex items-center gap-1.5 cursor-pointer"
+              className="text-[11px] font-black text-[#60337C] uppercase tracking-wider hover:text-purple-600 transition-all flex items-center gap-1.5 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" /> Add alternate number
             </button>

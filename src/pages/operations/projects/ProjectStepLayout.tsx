@@ -36,7 +36,7 @@ const ProjectStepLayout = ({
         <button
           type="button"
           onClick={onDiscard}
-          className="hover:text-[#371D45] transition-colors"
+          className="hover:text-[#60337C] transition-colors"
         >
           Projects
         </button>
@@ -44,12 +44,12 @@ const ProjectStepLayout = ({
         <button
           type="button"
           onClick={onBackToCoreConfig}
-          className="hover:text-[#371D45] transition-colors"
+          className="hover:text-[#60337C] transition-colors"
         >
           Add Project
         </button>
         <span>&gt;</span>
-        <span className="text-[#371D45] font-semibold">
+        <span className="text-[#60337C] font-semibold">
           {currentSection.title}
         </span>
       </div>
@@ -64,8 +64,8 @@ const ProjectStepLayout = ({
               className={cn(
                 'px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors',
                 index === activeIndex
-                  ? 'bg-[#4A1D59] text-white shadow-2xs'
-                  : 'text-[#371D45] hover:bg-white/60'
+                  ? 'bg-[#60337C] text-white shadow-2xs'
+                  : 'text-[#60337C] hover:bg-white/60'
               )}
             >
               {section.tabLabel}
@@ -98,7 +98,7 @@ const ProjectStepLayout = ({
               type="button"
               disabled={isLast}
               onClick={onNext}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#371D45] disabled:opacity-40 disabled:cursor-not-allowed"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#60337C] text-white text-xs font-semibold hover:bg-[#60337C] disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <span>Next</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -116,7 +116,7 @@ const ProjectStepLayout = ({
                 className={cn(
                   'h-1.5 rounded-full transition-all',
                   index === activeIndex
-                    ? 'w-4 bg-[#4A1D59]'
+                    ? 'w-4 bg-[#16A34A]'
                     : 'w-2 bg-gray-200'
                 )}
               />
@@ -149,7 +149,7 @@ const ProjectStepLayout = ({
           <button
             type="button"
             onClick={onSubmit}
-            className="px-4 py-2 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#371D45]"
+            className="px-4 py-2 rounded-lg bg-[#60337C] text-white text-xs font-semibold hover:bg-[#60337C]"
           >
             Submit Project
           </button>

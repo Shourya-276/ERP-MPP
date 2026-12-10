@@ -72,7 +72,7 @@ const PropertyDetailsStep: React.FC<PropertyDetailsStepProps> = ({ onNext, onBac
             className={cn(
                 "rounded-xl border-2 px-4 py-3.5 flex items-center gap-3 transition-all text-sm font-bold shadow-sm",
                 selected
-                    ? "border-[#4A1D59] bg-[#F5ECF9] text-[#4A1D59]"
+                    ? "border-[#60337C] bg-[#F5ECF9] text-[#60337C]"
                     : "border-gray-100 bg-white text-gray-400",
                 !isReadOnly && "hover:border-gray-200 cursor-pointer",
                 fullWidth ? "w-full" : "flex-1"
@@ -80,7 +80,7 @@ const PropertyDetailsStep: React.FC<PropertyDetailsStepProps> = ({ onNext, onBac
         >
             <div className={cn(
                 "w-5 h-5 rounded-full flex items-center justify-center border transition-all",
-                selected ? "bg-[#4A1D59] border-[#4A1D59] scale-110 shadow-sm" : "border-gray-200 bg-white"
+                selected ? "bg-[#60337C] border-[#60337C] scale-110 shadow-sm" : "border-gray-200 bg-white"
             )}>
                 {selected && <Check className="text-white w-3 h-3" />}
             </div>
@@ -97,7 +97,7 @@ const PropertyDetailsStep: React.FC<PropertyDetailsStepProps> = ({ onNext, onBac
 
             {/* Purpose */}
             <div className="space-y-4">
-                <label className="text-xs font-bold text-[#4A1D59] uppercase tracking-wider">{t.purpose}<span className="text-red-500">*</span></label>
+                <label className="text-xs font-bold text-[#60337C] uppercase tracking-wider">{t.purpose}<span className="text-red-500">*</span></label>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {['Primary Residence', 'Investment', 'Second Home'].map(opt => (
                         <OptionButton
@@ -114,7 +114,7 @@ const PropertyDetailsStep: React.FC<PropertyDetailsStepProps> = ({ onNext, onBac
 
             {/* Configuration */}
             <div className="space-y-4">
-                <label className="text-xs font-bold text-[#4A1D59] uppercase tracking-wider">{t.configuration}<span className="text-red-500">*</span></label>
+                <label className="text-xs font-bold text-[#60337C] uppercase tracking-wider">{t.configuration}<span className="text-red-500">*</span></label>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     {['1 BHK', '2 BHK', '3 BHK', 'Jodi'].map(opt => (
                         <OptionButton
@@ -130,7 +130,7 @@ const PropertyDetailsStep: React.FC<PropertyDetailsStepProps> = ({ onNext, onBac
 
             {/* Budget */}
             <div className="space-y-4">
-                <label className="text-xs font-bold text-[#4A1D59] uppercase tracking-wider">{t.budget}<span className="text-red-500">*</span></label>
+                <label className="text-xs font-bold text-[#60337C] uppercase tracking-wider">{t.budget}<span className="text-red-500">*</span></label>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                     {['71 lacs - 80 lacs', '81 lacs - 90 lacs', '90 lacs - 1 Cr', '1.01 Cr - 1.20 Cr', '1.20 Crs & Above'].map(opt => (
                         <OptionButton
@@ -146,7 +146,7 @@ const PropertyDetailsStep: React.FC<PropertyDetailsStepProps> = ({ onNext, onBac
 
             {/* Possession */}
             <div className="space-y-4">
-                <label className="text-xs font-bold text-[#4A1D59] uppercase tracking-wider">{t.possession}<span className="text-red-500">*</span></label>
+                <label className="text-xs font-bold text-[#60337C] uppercase tracking-wider">{t.possession}<span className="text-red-500">*</span></label>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                     {['2027', '2028', '2029'].map(opt => (
                         <OptionButton
@@ -162,7 +162,7 @@ const PropertyDetailsStep: React.FC<PropertyDetailsStepProps> = ({ onNext, onBac
 
             {/* Floor Level */}
             <div className="space-y-4">
-                <label className="text-xs font-bold text-[#4A1D59] uppercase tracking-wider">{t.floor}<span className="text-red-500">*</span></label>
+                <label className="text-xs font-bold text-[#60337C] uppercase tracking-wider">{t.floor}<span className="text-red-500">*</span></label>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {['Lower level', 'Middle level', 'Upper level'].map(opt => (
                         <OptionButton
@@ -179,7 +179,7 @@ const PropertyDetailsStep: React.FC<PropertyDetailsStepProps> = ({ onNext, onBac
 
             {/* View */}
             <div className="space-y-4">
-                <label className="text-xs font-bold text-[#4A1D59] uppercase tracking-wider">{t.view}</label>
+                <label className="text-xs font-bold text-[#60337C] uppercase tracking-wider">{t.view}</label>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {['City view', 'Mangrove view', 'Both'].map(opt => (
                         <OptionButton
@@ -196,7 +196,7 @@ const PropertyDetailsStep: React.FC<PropertyDetailsStepProps> = ({ onNext, onBac
 
             {/* Footer Actions */}
             <div className="flex justify-between items-center mt-12 pt-6 border-t border-gray-100">
-                <Button onClick={onBack} variant="ghost" className="text-gray-400 font-medium hover:text-[#4A1D59]">{tc.back}</Button>
+                <Button onClick={onBack} variant="ghost" className="text-gray-400 font-medium hover:text-[#60337C]">{tc.back}</Button>
                 <div className="flex flex-col items-end gap-2">
                     {!isStepValid() && (
                         <p className="text-[10px] text-red-500 font-bold animate-pulse">Required fields (*) missing or incorrect</p>
@@ -205,7 +205,7 @@ const PropertyDetailsStep: React.FC<PropertyDetailsStepProps> = ({ onNext, onBac
                         onClick={() => onNext({ purpose, config, budget, possession, floor, view })}
                         disabled={!isReadOnly && !isStepValid()}
                         className={cn(
-                            "bg-[#4A1D59] hover:bg-[#3d184a] text-white rounded-xl px-12 py-6 text-sm font-bold transition-all shadow-lg active:scale-95",
+                            "bg-[#60337C] hover:bg-[#3d184a] text-white rounded-xl px-12 py-6 text-sm font-bold transition-all shadow-lg active:scale-95",
                             (!isReadOnly && !isStepValid()) && "opacity-50 cursor-not-allowed bg-gray-400 grayscale shadow-none"
                         )}
                     >

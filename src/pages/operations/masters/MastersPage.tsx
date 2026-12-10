@@ -31,7 +31,7 @@ const MastersPage = () => {
           <button
             type="button"
             onClick={() => state.setIsAddSectionOpen(true)}
-            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-[#4A1D59] hover:bg-[#371D45] text-white text-xs font-semibold transition-colors"
+            className="assign_master_btn inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-[#60337C ] hover:bg-[#60337C] text-white text-xs font-semibold transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add New Section</span>

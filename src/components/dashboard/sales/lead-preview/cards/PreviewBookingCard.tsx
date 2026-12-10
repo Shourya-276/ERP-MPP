@@ -22,8 +22,8 @@ export const PreviewBookingCard: React.FC<PreviewBookingCardProps> = ({
       className="px-4 py-3.5 flex items-center justify-between cursor-pointer select-none hover:bg-purple-50/40 transition-colors"
     >
       <div className="flex items-center gap-3">
-        <Bookmark className="w-4 h-4 text-[#4A1D59]" />
-        <span className="text-sm font-black text-[#371D45]">Booking</span>
+        <Bookmark className="w-4 h-4 text-[#60337C]" />
+        <span className="text-sm font-black text-[#60337C]">Booking</span>
       </div>
       <div className="flex items-center gap-2.5">
         <Badge className="bg-slate-100 text-slate-600 hover:bg-slate-100 font-bold text-[11px] px-2.5 py-0.5 rounded-full border-none">
@@ -52,7 +52,7 @@ export const PreviewBookingCard: React.FC<PreviewBookingCardProps> = ({
           <FieldItem label="Carpet Area" value="" />
           <FieldItem label="Booking Rate" value="" />
           <div className="space-y-1 md:col-span-2">
-            <p className="text-[10px] font-black text-[#371D45]/60 uppercase tracking-widest">Booking Form</p>
+            <p className="text-[10px] font-black text-[#60337C]/60 uppercase tracking-widest">Booking Form</p>
             <button className="flex items-center gap-1.5 px-3 py-1 bg-purple-50 border border-purple-200 text-purple-800 rounded-full text-xs font-black hover:bg-purple-100 transition-colors">
               <FileText className="w-3.5 h-3.5 text-purple-600" />
               Booking Form.pdf

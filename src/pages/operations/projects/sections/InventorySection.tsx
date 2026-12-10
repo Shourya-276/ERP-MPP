@@ -63,20 +63,20 @@ const InventorySection = ({
       floors.map((floor) =>
         floor.id === targetFloorId
           ? {
-              ...floor,
-              cards: [
-                ...floor.cards,
-                {
-                  id: `card-${Date.now()}`,
-                  title: `Series ${index + 1}`,
-                  unitCode: `U-${floor.cards.length + 1}`,
-                  config: series.configuration || '2BHK',
-                  carpetArea: `${series.carpetArea || '0'} sq ft`,
-                  unitsPerFloor: 1,
-                  tone,
-                },
-              ],
-            }
+            ...floor,
+            cards: [
+              ...floor.cards,
+              {
+                id: `card-${Date.now()}`,
+                title: `Series ${index + 1}`,
+                unitCode: `U-${floor.cards.length + 1}`,
+                config: series.configuration || '2BHK',
+                carpetArea: `${series.carpetArea || '0'} sq ft`,
+                unitsPerFloor: 1,
+                tone,
+              },
+            ],
+          }
           : floor
       )
     );
@@ -114,7 +114,7 @@ const InventorySection = ({
                   className={cn(
                     'px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors text-left',
                     isActive
-                      ? 'bg-[#4A1D59] text-white border-[#4A1D59]'
+                      ? 'bg-[#60337C] text-white border-[#60337C]'
                       : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'
                   )}
                 >

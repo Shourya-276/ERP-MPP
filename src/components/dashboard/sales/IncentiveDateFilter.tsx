@@ -21,10 +21,10 @@ const IncentiveDateFilter = () => {
   return (
     <Popover onOpenChange={(open) => { if (!open) setShowCalendar(false); }}>
       <PopoverTrigger asChild>
-        <button className="p-2 text-gray-400 hover:text-[#4A1D59] transition-colors relative">
+        <button className="p-2 text-gray-400 hover:text-[#60337C] transition-colors relative">
           <CalendarIcon className="w-4 h-4" />
           {selectedOption !== 'this-month' && (
-            <span className="absolute top-1 right-1 w-1.5 h-1.5 bg-[#4A1D59] rounded-full border border-white" />
+            <span className="absolute top-1 right-1 w-1.5 h-1.5 bg-[#60337C] rounded-full border border-white" />
           )}
         </button>
       </PopoverTrigger>
@@ -44,18 +44,18 @@ const IncentiveDateFilter = () => {
                   }}
                   className={cn(
                     "w-full flex items-center justify-between p-3 rounded-[16px] transition-all group",
-                    selectedOption === option.id ? "bg-[#FBF2FF] text-[#4A1D59]" : "hover:bg-gray-50 text-gray-500"
+                    selectedOption === option.id ? "bg-[#FBF2FF] text-[#60337C]" : "hover:bg-gray-50 text-gray-500"
                   )}
                 >
                   <span className={cn(
                     "text-xs font-bold",
-                    selectedOption === option.id ? "text-[#4A1D59]" : "text-gray-600"
+                    selectedOption === option.id ? "text-[#60337C]" : "text-gray-600"
                   )}>
                     {option.label}
                   </span>
                   <div className={cn(
                     "w-5 h-5 rounded-md border-2 transition-all flex items-center justify-center",
-                    selectedOption === option.id ? "bg-[#4A1D59] border-[#4A1D59]" : "border-gray-200 group-hover:border-purple-200 bg-white"
+                    selectedOption === option.id ? "bg-[#60337C] border-[#60337C]" : "border-gray-200 group-hover:border-purple-200 bg-white"
                   )}>
                     {selectedOption === option.id && <Check className="w-3 h-3 text-white" />}
                   </div>
@@ -67,20 +67,20 @@ const IncentiveDateFilter = () => {
           <div className="w-[280px] bg-white rounded-[32px] p-0 shadow-2xl border border-gray-100 overflow-hidden animate-in slide-in-from-right-4 duration-300">
             {/* Header */}
             <div className="p-5 pb-4 border-b border-gray-50 flex items-center justify-between text-center relative">
-               <div className="flex-1">
-                  <p className="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1">From</p>
-                  <p className="text-[11px] font-black text-[#4A1D59]">{dateRange.from}</p>
-               </div>
-               <div className="w-[1px] h-8 bg-purple-100" />
-               <div className="flex-1">
-                  <p className="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1">To</p>
-                  <p className="text-[11px] font-black text-[#4A1D59]">{dateRange.to}</p>
-               </div>
+              <div className="flex-1">
+                <p className="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1">From</p>
+                <p className="text-[11px] font-black text-[#60337C]">{dateRange.from}</p>
+              </div>
+              <div className="w-[1px] h-8 bg-purple-100" />
+              <div className="flex-1">
+                <p className="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1">To</p>
+                <p className="text-[11px] font-black text-[#60337C]">{dateRange.to}</p>
+              </div>
             </div>
 
             {/* Controls */}
             <div className="p-4 flex items-center justify-between">
-              <button className="p-1.5 hover:bg-slate-50 rounded-lg transition-colors text-gray-400 hover:text-[#4A1D59]">
+              <button className="p-1.5 hover:bg-slate-50 rounded-lg transition-colors text-gray-400 hover:text-[#60337C]">
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <div className="flex items-center gap-2">
@@ -93,7 +93,7 @@ const IncentiveDateFilter = () => {
                   <option>2026</option>
                 </select>
               </div>
-              <button className="p-1.5 hover:bg-slate-50 rounded-lg transition-colors text-gray-400 hover:text-[#4A1D59]">
+              <button className="p-1.5 hover:bg-slate-50 rounded-lg transition-colors text-gray-400 hover:text-[#60337C]">
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>
@@ -120,8 +120,8 @@ const IncentiveDateFilter = () => {
                       key={day}
                       className={cn(
                         "aspect-square text-[11px] font-bold rounded-lg flex items-center justify-center transition-all relative",
-                        isStart || isEnd ? "bg-[#4A1D59] text-white shadow-md shadow-purple-200 z-10" : 
-                        isInRange ? "bg-[#FBF2FF] text-[#4A1D59] rounded-none" : "text-gray-600 hover:bg-slate-50"
+                        isStart || isEnd ? "bg-[#60337C] text-white shadow-md shadow-purple-200 z-10" :
+                          isInRange ? "bg-[#FBF2FF] text-[#60337C] rounded-none" : "text-gray-600 hover:bg-slate-50"
                       )}
                     >
                       {day}
@@ -135,15 +135,15 @@ const IncentiveDateFilter = () => {
 
             {/* Footer */}
             <div className="p-4 bg-slate-50 border-t border-gray-100 flex gap-2">
-              <Button 
-                variant="outline" 
+              <Button
+                variant="outline"
                 onClick={() => setShowCalendar(false)}
                 className="flex-1 h-9 rounded-xl text-[10px] font-black uppercase tracking-widest border-gray-200 hover:bg-white text-gray-400"
               >
                 Back
               </Button>
-              <Button 
-                className="flex-1 h-9 rounded-xl text-[10px] font-black uppercase tracking-widest bg-[#4A1D59] hover:bg-[#371D45] text-white shadow-lg shadow-purple-50"
+              <Button
+                className="flex-1 h-9 rounded-xl text-[10px] font-black uppercase tracking-widest bg-[#60337C] hover:bg-[#60337C] text-white shadow-lg shadow-purple-50"
               >
                 Apply
               </Button>

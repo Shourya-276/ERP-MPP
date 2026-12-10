@@ -33,11 +33,11 @@ const ProjectFinancialsSection = ({
       schemes: state.schemes.map((scheme) =>
         scheme.id === schemeId
           ? {
-              ...scheme,
-              milestones: scheme.milestones.map((m) =>
-                m.id === milestoneId ? { ...m, [key]: value } : m
-              ),
-            }
+            ...scheme,
+            milestones: scheme.milestones.map((m) =>
+              m.id === milestoneId ? { ...m, [key]: value } : m
+            ),
+          }
           : scheme
       ),
     });
@@ -49,17 +49,17 @@ const ProjectFinancialsSection = ({
       schemes: state.schemes.map((scheme) =>
         scheme.id === schemeId
           ? {
-              ...scheme,
-              milestones: [
-                ...scheme.milestones,
-                {
-                  id: `milestone-${Date.now()}`,
-                  name: 'New Milestone',
-                  percentage: '0.00',
-                  linkedStage: '',
-                },
-              ],
-            }
+            ...scheme,
+            milestones: [
+              ...scheme.milestones,
+              {
+                id: `milestone-${Date.now()}`,
+                name: 'New Milestone',
+                percentage: '0.00',
+                linkedStage: '',
+              },
+            ],
+          }
           : scheme
       ),
     });
@@ -71,9 +71,9 @@ const ProjectFinancialsSection = ({
       schemes: state.schemes.map((scheme) =>
         scheme.id === schemeId
           ? {
-              ...scheme,
-              milestones: scheme.milestones.filter((m) => m.id !== milestoneId),
-            }
+            ...scheme,
+            milestones: scheme.milestones.filter((m) => m.id !== milestoneId),
+          }
           : scheme
       ),
     });
@@ -108,7 +108,7 @@ const ProjectFinancialsSection = ({
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#371D45]"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#60337C] text-white text-xs font-semibold hover:bg-[#60337C]"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Payment Scheme</span>

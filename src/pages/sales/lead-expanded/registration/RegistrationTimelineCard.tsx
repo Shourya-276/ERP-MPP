@@ -17,9 +17,9 @@ export const RegistrationTimelineCard: React.FC<RegistrationTimelineCardProps> =
     <button
       type="button"
       onClick={onToggle}
-      className="w-full px-5 py-4 flex items-center justify-between text-left font-bold text-[#371D45] select-none cursor-pointer hover:bg-purple-50/20 transition-colors"
+      className="w-full px-5 py-4 flex items-center justify-between text-left font-bold text-[#60337C] select-none cursor-pointer hover:bg-purple-50/20 transition-colors"
     >
-      <span className="text-sm font-black text-[#371D45]">Registration Timeline</span>
+      <span className="text-sm font-black text-[#60337C]">Registration Timeline</span>
       <div className="text-purple-400">
         {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
       </div>
@@ -37,7 +37,7 @@ export const RegistrationTimelineCard: React.FC<RegistrationTimelineCardProps> =
                 </div>
                 <div className="flex-1 flex flex-col sm:flex-row sm:items-center justify-between text-xs">
                   <div>
-                    <p className="font-extrabold text-[#371D45]">{item.title}</p>
+                    <p className="font-extrabold text-[#60337C]">{item.title}</p>
                     <p className="text-[10px] text-gray-400 font-bold">{item.date}</p>
                   </div>
                   <span

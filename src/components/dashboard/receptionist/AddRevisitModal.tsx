@@ -156,7 +156,7 @@ export const AddRevisitModal: React.FC<AddRevisitModalProps> = ({ open, onOpenCh
                                         className="w-full text-left p-3 hover:bg-white hover:shadow-sm border border-transparent hover:border-gray-200 rounded-lg flex items-center justify-between transition-all"
                                     >
                                         <div>
-                                            <div className="font-bold text-[#4A1D59]">{result.friendlyId}</div>
+                                            <div className="font-bold text-[#60337C]">{result.friendlyId}</div>
                                             <div className="text-gray-900 font-medium text-sm">{result.customerName}</div>
                                         </div>
                                         <div className="text-gray-500 text-xs">
@@ -183,7 +183,7 @@ export const AddRevisitModal: React.FC<AddRevisitModalProps> = ({ open, onOpenCh
                                     <h3 className="font-semibold text-gray-900 text-lg">{lead.customerName}</h3>
                                     <div className="text-gray-600">Phone: {lead.phone}</div>
                                     <div className="text-gray-600">ID: {lead.friendlyId}</div>
-                                    <div className="mt-2 text-xs text-[#4A1D59] font-medium px-2 py-1 bg-white inline-block rounded border border-[#EFECFF]">
+                                    <div className="mt-2 text-xs text-[#60337C] font-medium px-2 py-1 bg-white inline-block rounded border border-[#EFECFF]">
                                         Current Status: {lead.status}
                                     </div>
                                 </div>

@@ -51,7 +51,7 @@ const EditLeadPage: React.FC = () => {
   const [city, setCity] = useState('');
   const [pinCode, setPinCode] = useState('');
   const [workType, setWorkType] = useState('Salaried');
-  
+
   // Salaried
   const [salariedJobTitle, setSalariedJobTitle] = useState('');
   const [salariedOrgName, setSalariedOrgName] = useState('');
@@ -139,16 +139,16 @@ const EditLeadPage: React.FC = () => {
       {/* Header Bar */}
       <header className="bg-white/90 backdrop-blur-md sticky top-0 z-50 px-8 py-4 flex items-center justify-between border-b border-gray-100 shadow-xs">
         <div className="flex items-center gap-6">
-          <button 
+          <button
             type="button"
             onClick={() => navigate('/sales/leads')}
             className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center hover:bg-gray-50 transition-all active:scale-90"
           >
             <ArrowLeft className="w-5 h-5 text-gray-600" />
           </button>
-          
-        
-          <h1 className="text-xl font-black text-[#371D45] tracking-tight">{id ? 'Edit Lead' : 'Create New Lead'}</h1>
+
+
+          <h1 className="text-xl font-black text-[#60337C] tracking-tight">{id ? 'Edit Lead' : 'Create New Lead'}</h1>
 
           <div className="flex items-center bg-[#F1F5F9] p-1 rounded-full ml-4">
             {['Lead Info', 'Contact & Work Info', 'Enquiry Info'].map(tab => (
@@ -158,7 +158,7 @@ const EditLeadPage: React.FC = () => {
                 onClick={() => handleTabClick(tab)}
                 className={cn(
                   "px-6 py-2 rounded-full text-xs font-black transition-all cursor-pointer",
-                  activeTab === tab ? "bg-[#FFF6D8] text-[#371D45] shadow-xs" : "text-gray-400 hover:text-gray-600"
+                  activeTab === tab ? "bg-[#FFF6D8] text-[#60337C] shadow-xs" : "text-gray-400 hover:text-gray-600"
                 )}
               >
                 {tab}
@@ -286,16 +286,16 @@ const EditLeadPage: React.FC = () => {
 
       {/* Footer */}
       <footer className="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-gray-100 p-4 px-12 flex justify-end gap-4 z-50">
-        <Button 
-          variant="outline" 
+        <Button
+          variant="outline"
           onClick={() => navigate('/sales/leads')}
           className="h-12 px-12 rounded-xl text-gray-500 font-bold hover:bg-gray-50 border-gray-200 shadow-xs cursor-pointer"
         >
           Cancel
         </Button>
-        <Button 
+        <Button
           onClick={handleNextOrSave}
-          className="h-12 px-16 rounded-xl bg-[#371D45] hover:bg-[#25132F] text-white font-black shadow-md transition-all active:scale-95 cursor-pointer"
+          className="h-12 px-16 rounded-xl bg-[#60337C] hover:bg-[#25132F] text-white font-black shadow-md transition-all active:scale-95 cursor-pointer"
         >
           {activeTab === 'Enquiry Info' ? 'Save and Close' : 'Save and Next'}
         </Button>

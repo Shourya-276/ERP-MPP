@@ -4,8 +4,8 @@ import { useAuth } from '@/contexts/AuthContext';
 import DashboardHeader from '@/components/dashboard/DashboardHeader';
 import SalesSidebar from '@/components/dashboard/sales/SalesSidebar';
 import { Button } from '@/components/ui/button';
-import { 
-  Download, 
+import {
+  Download,
   TrendingUp,
   TrendingDown,
   Calendar,
@@ -35,7 +35,7 @@ const SiteVisitPage: React.FC = () => {
   const [isAllConfigsOpen, setIsAllConfigsOpen] = useState<boolean>(false);
 
   if (!isAuthenticated) return <Navigate to="/" replace />;
-  
+
   const visits = [
     { id: '#13123', name: 'Rahul Sharma', contact: '******2413', requirement: '1 BHK, 2 BHK', budget: '₹90L - ₹1.5 Cr', status: 'Warm', source: 'Marketing' },
     { id: '#13123', name: 'Rahul Sharma', contact: '******2413', requirement: '1 BHK, 2 BHK', budget: '₹90L - ₹1.5 Cr', status: 'Cold', source: 'Marketing' },
@@ -49,7 +49,7 @@ const SiteVisitPage: React.FC = () => {
     setIsPreviewOpen(true);
   };
 
-  const siteVisitActions = createLeadActions<{ id: string; [key: string]: unknown }>({
+  const siteVisitActions = createLeadActions<{ id: string;[key: string]: unknown }>({
     onEdit: (lead) => navigate(`/sales/leads/edit/${lead.id.replace('#', '')}`),
     onNotes: (lead) => {
       setSelectedLead(lead);
@@ -78,7 +78,7 @@ const SiteVisitPage: React.FC = () => {
     <>
       <SiteVisitColumnModifier />
       <LeadsFilterDropdown />
-      <Button className="h-11 rounded-[16px] text-xs font-black text-[#4A1D59] border border-purple-100 bg-[#FBF2FF] px-6 hover:bg-purple-100 transition-colors">
+      <Button className="h-11 rounded-[16px] text-xs font-black text-[#60337C] border border-purple-100 bg-[#FBF2FF] px-6 hover:bg-purple-100 transition-colors">
         <Download className="w-4 h-4 mr-2" /> Download Excel
       </Button>
     </>
@@ -90,20 +90,20 @@ const SiteVisitPage: React.FC = () => {
         <button
           key={tab}
           onClick={() => setActiveFilterTab(tab)}
-          className={`px-4 py-3 text-[13px] font-black whitespace-nowrap transition-all flex flex-col items-center gap-1.5 ${activeFilterTab === tab ? 'text-[#371D45]' : 'text-[#B29AC0] hover:text-[#371D45]'}`}
+          className={`px-4 py-3 text-[13px] font-black whitespace-nowrap transition-all flex flex-col items-center gap-1.5 ${activeFilterTab === tab ? 'text-[#60337C]' : 'text-[#B29AC0] hover:text-[#60337C]'}`}
         >
           <span>{tab}</span>
-          <div 
+          <div
             className={`h-1.5 rounded-full transition-all duration-300 ${activeFilterTab === tab ? 'w-full opacity-100' : 'w-0 opacity-0'}`}
-            style={{ 
-              background: tab === 'All' 
-                ? 'linear-gradient(90deg, #D00000 5.29%, #F9EF30 25%, #7ACFFA 50%, #939393 75%, #1D9825 100%)' 
+            style={{
+              background: tab === 'All'
+                ? 'linear-gradient(90deg, #D00000 5.29%, #F9EF30 25%, #7ACFFA 50%, #939393 75%, #1D9825 100%)'
                 : tab === 'Hot/Prospect' ? '#D00000'
-                : tab === 'Warm/Interested' ? '#F98030'
-                : tab === 'Cold/Followup' ? '#7ACFFA'
-                : tab === 'Lost/Dead' ? '#939393'
-                : tab === 'Ready To Revisit' ? '#1D9825'
-                : '#4A1D59'
+                  : tab === 'Warm/Interested' ? '#F98030'
+                    : tab === 'Cold/Followup' ? '#7ACFFA'
+                      : tab === 'Lost/Dead' ? '#939393'
+                        : tab === 'Ready To Revisit' ? '#1D9825'
+                          : '#60337C'
             }}
           />
         </button>
@@ -125,7 +125,7 @@ const SiteVisitPage: React.FC = () => {
             <span className="text-gray-300">/</span>
             <span>Site Visit</span>
             <span className="text-gray-300">/</span>
-            <span className="text-[#4A1D59] uppercase">{activeTab}</span>
+            <span className="text-[#60337C] uppercase">{activeTab}</span>
           </div>
 
           {/* Top Navigation Bar */}
@@ -134,9 +134,9 @@ const SiteVisitPage: React.FC = () => {
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`px-8 py-2.5 rounded-full text-sm font-black transition-all ${activeTab === tab 
-                  ? 'bg-[#371D45] text-white shadow-lg' 
-                  : 'text-[#371D45] hover:bg-white/20'}`}
+                className={`px-8 py-2.5 rounded-full text-sm font-black transition-all ${activeTab === tab
+                  ? 'bg-[#60337C] text-white shadow-lg'
+                  : 'text-[#60337C] hover:bg-white/20'}`}
               >
                 {tab}
               </button>
@@ -219,7 +219,7 @@ const SiteVisitPage: React.FC = () => {
             <div className="bg-[#FDF0F6] rounded-[20px] p-3.5 border border-[#F9D7E8] relative">
               <div className="flex items-center justify-between mb-1.5">
                 <h4 className="text-xs font-bold text-[#3E1C55]">Configuration Breakdown</h4>
-                <button 
+                <button
                   onClick={() => setIsAllConfigsOpen(!isAllConfigsOpen)}
                   className="bg-[#F9D6E7] hover:bg-[#F4C2DC] text-[#A53478] text-[9px] font-bold px-2 py-0.5 rounded-full cursor-pointer transition-colors flex items-center gap-0.5"
                 >
@@ -256,7 +256,7 @@ const SiteVisitPage: React.FC = () => {
                 <div className="absolute top-[calc(100%+8px)] right-0 z-40 bg-[#FDF0F6] rounded-[24px] p-4 border border-[#F9D7E8] shadow-2xl w-72 md:w-80 animate-in fade-in zoom-in-95 duration-150">
                   <div className="flex items-center justify-between mb-3">
                     <h3 className="text-xs font-bold text-[#3E1C55]">All Configurations</h3>
-                    <button 
+                    <button
                       onClick={() => setIsAllConfigsOpen(false)}
                       className="p-1 text-slate-400 hover:text-slate-700 transition-colors rounded-full hover:bg-black/5"
                     >
@@ -330,10 +330,10 @@ const SiteVisitPage: React.FC = () => {
           {/* Filter Pills */}
           <div className="flex flex-wrap gap-2 mb-6">
             {['Marketing', 'Chembur', 'Vikhroli', 'Ghatkopar', '90 lacs - 1 Cr'].map(filter => (
-               <div key={filter} className="flex items-center gap-2 bg-[#F1F5F9] border border-gray-100 px-4 py-2 rounded-xl text-[10px] font-black text-[#371D45] uppercase tracking-widest shadow-sm">
-                  {filter}
-                  <X className="w-3.5 h-3.5 text-gray-400 hover:text-red-400 cursor-pointer transition-colors" />
-               </div>
+              <div key={filter} className="flex items-center gap-2 bg-[#F1F5F9] border border-gray-100 px-4 py-2 rounded-xl text-[10px] font-black text-[#60337C] uppercase tracking-widest shadow-sm">
+                {filter}
+                <X className="w-3.5 h-3.5 text-gray-400 hover:text-red-400 cursor-pointer transition-colors" />
+              </div>
             ))}
           </div>
 
@@ -351,13 +351,13 @@ const SiteVisitPage: React.FC = () => {
         </main>
       </div>
 
-      <LeadPreviewPanel 
-        isOpen={isPreviewOpen} 
-        onClose={() => { 
+      <LeadPreviewPanel
+        isOpen={isPreviewOpen}
+        onClose={() => {
           setIsPreviewOpen(false);
           setPreviewTab('Overview');
           setOpenChatView(false);
-        }} 
+        }}
         lead={selectedLead}
         defaultTab={previewTab}
         openChatView={openChatView}

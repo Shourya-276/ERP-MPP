@@ -72,13 +72,13 @@ const BasicDetailsSection = ({
         onClick={onToggle}
         className="w-full px-5 py-3.5 bg-[#FAF7FD] flex items-center justify-between text-left"
       >
-        <span className="text-sm font-bold text-[#4A1D59]">
+        <span className="text-sm font-bold text-[#60337C]">
           A. Basic Developer Details
         </span>
         {isOpen ? (
-          <Minus className="w-4 h-4 text-[#4A1D59]" />
+          <Minus className="w-4 h-4 text-[#60337C]" />
         ) : (
-          <Plus className="w-4 h-4 text-[#4A1D59]" />
+          <Plus className="w-4 h-4 text-[#60337C]" />
         )}
       </button>
 
@@ -142,7 +142,7 @@ const BasicDetailsSection = ({
               <button
                 type="button"
                 onClick={() => onAddTextRow('subOrganizations')}
-                className="text-xs font-semibold text-[#4A1D59] hover:underline"
+                className="text-xs font-semibold text-[#60337C] hover:underline"
               >
                 + Add Sub Organization
               </button>
@@ -167,7 +167,7 @@ const BasicDetailsSection = ({
               <button
                 type="button"
                 onClick={() => onAddTextRow('directors')}
-                className="text-xs font-semibold text-[#4A1D59] hover:underline"
+                className="text-xs font-semibold text-[#60337C] hover:underline"
               >
                 + Add Director/Partner Name
               </button>
@@ -320,7 +320,7 @@ const BasicDetailsSection = ({
               <button
                 type="button"
                 onClick={() => onAddTextRow('alternateEmails')}
-                className="text-xs font-semibold text-[#4A1D59] hover:underline"
+                className="text-xs font-semibold text-[#60337C] hover:underline"
               >
                 + Add alternate e-mail
               </button>
@@ -364,7 +364,7 @@ const BasicDetailsSection = ({
             <button
               type="button"
               onClick={onSaveChanges}
-              className="px-4 py-1.5 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#371D45]"
+              className="px-4 py-1.5 rounded-lg bg-[#60337C] text-white text-xs font-semibold hover:bg-[#60337C]"
             >
               Save Changes
             </button>

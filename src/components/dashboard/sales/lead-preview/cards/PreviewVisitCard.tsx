@@ -22,8 +22,8 @@ export const PreviewVisitCard: React.FC<PreviewVisitCardProps> = ({
       className="px-4 py-3.5 flex items-center justify-between cursor-pointer select-none hover:bg-purple-50/40 transition-colors"
     >
       <div className="flex items-center gap-3">
-        <Calendar className="w-4 h-4 text-[#4A1D59]" />
-        <span className="text-sm font-black text-[#371D45]">Visit</span>
+        <Calendar className="w-4 h-4 text-[#60337C]" />
+        <span className="text-sm font-black text-[#60337C]">Visit</span>
       </div>
       <div className="flex items-center gap-2.5">
         <Badge className="bg-emerald-100 text-emerald-700 hover:bg-emerald-100 font-bold text-[11px] px-2.5 py-0.5 rounded-full border-none">
@@ -47,11 +47,11 @@ export const PreviewVisitCard: React.FC<PreviewVisitCardProps> = ({
       <div className="px-5 pb-5 pt-3 border-t border-purple-100/60 animate-in fade-in duration-200">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-y-4 gap-x-3">
           <div className="space-y-1">
-            <p className="text-[10px] font-black text-[#371D45]/60 uppercase tracking-widest">Visit Scheduled</p>
+            <p className="text-[10px] font-black text-[#60337C]/60 uppercase tracking-widest">Visit Scheduled</p>
             <span className="inline-block px-2.5 py-0.5 bg-emerald-100 text-emerald-700 rounded-full text-xs font-black">Yes</span>
           </div>
           <div className="space-y-1">
-            <p className="text-[10px] font-black text-[#371D45]/60 uppercase tracking-widest">Status</p>
+            <p className="text-[10px] font-black text-[#60337C]/60 uppercase tracking-widest">Status</p>
             <span className="inline-block px-2.5 py-0.5 bg-emerald-100 text-emerald-700 rounded-full text-xs font-black">Confirmed</span>
           </div>
           <FieldItem label="Scheduled Date" value="16 Jan 2026, 11:00 AM" />

@@ -53,7 +53,7 @@ const DeveloperListTable = ({
               <tr key={dev.id} className="hover:bg-slate-50/70 transition-colors">
                 <td className="py-3.5 pr-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-7 h-7 rounded-lg bg-[#EDE3F5] text-[#4A1D59] flex items-center justify-center shrink-0">
+                    <div className="w-7 h-7 rounded-lg bg-[#EDE3F5] text-[#60337C] flex items-center justify-center shrink-0">
                       <Building2 className="w-3.5 h-3.5" />
                     </div>
                     <span className="font-semibold text-gray-900">{dev.name}</span>

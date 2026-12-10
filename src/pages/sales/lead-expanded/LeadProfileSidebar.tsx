@@ -34,7 +34,7 @@ export const LeadProfileSidebar: React.FC<LeadProfileSidebarProps> = ({
           <AvatarImage src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${lead.name}`} />
           <AvatarFallback className="bg-purple-100 text-purple-900 font-black text-xl">{lead.name[0]}</AvatarFallback>
         </Avatar>
-        <h2 className="text-lg font-black text-[#371D45]">{lead.name}</h2>
+        <h2 className="text-lg font-black text-[#60337C]">{lead.name}</h2>
         <p className="text-xs font-bold text-gray-500">{lead.email}</p>
       </div>
 
@@ -54,7 +54,7 @@ export const LeadProfileSidebar: React.FC<LeadProfileSidebarProps> = ({
       </div>
 
       <div className="pt-2">
-        <span className="inline-block bg-[#FBF5FF] border border-purple-100 text-[#371D45] font-black text-[10px] px-3 py-1.5 rounded-full uppercase tracking-wider">
+        <span className="inline-block bg-[#FBF5FF] border border-purple-100 text-[#60337C] font-black text-[10px] px-3 py-1.5 rounded-full uppercase tracking-wider">
           {lead.specs}
         </span>
       </div>
@@ -84,7 +84,7 @@ export const LeadProfileSidebar: React.FC<LeadProfileSidebarProps> = ({
 
     {/* Lead Status Card */}
     <div className="bg-white rounded-2xl p-4 shadow-xs border border-purple-100/70 space-y-2.5">
-      <h3 className="text-xs font-black text-[#371D45] tracking-tight">Lead Status</h3>
+      <h3 className="text-xs font-black text-[#60337C] tracking-tight">Lead Status</h3>
       <div className="bg-[#FFF8E7] border border-[#FFE7A5] rounded-xl p-3.5 space-y-2">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-amber-900">
@@ -93,7 +93,7 @@ export const LeadProfileSidebar: React.FC<LeadProfileSidebarProps> = ({
           </div>
           <Button
             size="sm"
-            className="h-6 bg-[#4A1D59] hover:bg-[#371D45] text-white font-black text-[9px] uppercase tracking-wider px-2.5 rounded-md"
+            className="h-6 bg-[#60337C] hover:bg-[#60337C] text-white font-black text-[9px] uppercase tracking-wider px-2.5 rounded-md"
             onClick={onChangeStatus}
           >
             Change
@@ -108,14 +108,14 @@ export const LeadProfileSidebar: React.FC<LeadProfileSidebarProps> = ({
 
     {/* Tags Card */}
     <div className="bg-white rounded-2xl p-4 shadow-xs border border-purple-100/70 space-y-2.5">
-      <h3 className="text-xs font-black text-[#371D45] tracking-tight">Tags</h3>
+      <h3 className="text-xs font-black text-[#60337C] tracking-tight">Tags</h3>
       <div className="flex flex-wrap gap-1.5">
         {LEAD_TAGS.map((t) => (
           <span
             key={t}
             className={cn(
               'px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider border flex items-center gap-1',
-              t === 'Lost' ? 'bg-[#FFF6D8] border-[#FFE7A5] text-[#371D45]' : 'bg-white border-gray-100 text-gray-400'
+              t === 'Lost' ? 'bg-[#FFF6D8] border-[#FFE7A5] text-[#60337C]' : 'bg-white border-gray-100 text-gray-400'
             )}
           >
             <Tag className="w-3 h-3" />
@@ -127,14 +127,14 @@ export const LeadProfileSidebar: React.FC<LeadProfileSidebarProps> = ({
 
     {/* Assigned To Card */}
     <div className="bg-white rounded-2xl p-4 shadow-xs border border-purple-100/70 space-y-2">
-      <p className="text-[10px] font-black text-[#371D45]/60 uppercase tracking-widest">ASSIGNED TO</p>
+      <p className="text-[10px] font-black text-[#60337C]/60 uppercase tracking-widest">ASSIGNED TO</p>
       <div className="flex items-center gap-3">
         <Avatar className="w-10 h-10 border border-purple-100">
           <AvatarImage src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sanjana" />
           <AvatarFallback>SM</AvatarFallback>
         </Avatar>
         <div>
-          <p className="text-xs font-black text-[#371D45]">{lead.assignedTo}</p>
+          <p className="text-xs font-black text-[#60337C]">{lead.assignedTo}</p>
           <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">{lead.assignedRole}</p>
         </div>
       </div>
@@ -142,7 +142,7 @@ export const LeadProfileSidebar: React.FC<LeadProfileSidebarProps> = ({
 
     {/* Last Activity Card */}
     <div className="bg-white rounded-2xl p-4 shadow-xs border border-purple-100/70 space-y-3">
-      <h3 className="text-xs font-black text-[#371D45] tracking-tight">Last Activity</h3>
+      <h3 className="text-xs font-black text-[#60337C] tracking-tight">Last Activity</h3>
       <div className="space-y-2 text-xs font-bold">
         <div>
           <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">CREATED</p>

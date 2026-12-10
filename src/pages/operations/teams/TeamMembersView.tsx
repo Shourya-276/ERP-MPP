@@ -55,7 +55,7 @@ const TeamMembersView = ({
         <button
           type="button"
           onClick={onBackToDepartments}
-          className="hover:text-[#371D45] transition-colors"
+          className="hover:text-[#60337C] transition-colors"
         >
           Teams
         </button>
@@ -63,12 +63,12 @@ const TeamMembersView = ({
         <button
           type="button"
           onClick={onBackToDepartment}
-          className="hover:text-[#371D45] transition-colors"
+          className="hover:text-[#60337C] transition-colors"
         >
           {department.name}
         </button>
         <span>&gt;</span>
-        <span className="text-[#371D45] font-semibold">{team.name}</span>
+        <span className="text-[#60337C] font-semibold">{team.name}</span>
       </nav>
 
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -82,25 +82,25 @@ const TeamMembersView = ({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => setAssignProjectsOpen(true)}
-            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-gray-200 bg-white hover:bg-gray-50 text-xs font-semibold text-gray-700 transition-colors"
-          >
-            <BriefcaseBusiness className="w-3.5 h-3.5" />
-            <span>Assign Projects</span>
-          </button>
+       <div className="flex flex-wrap items-center gap-2.5">
+  <button
+    type="button"
+    onClick={() => setAssignProjectsOpen(true)}
+    className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-[#60337C] bg-white text-[#60337C] hover:bg-[#60337C]/10 text-xs font-semibold transition-colors"
+  >
+    <BriefcaseBusiness className="w-3.5 h-3.5" />
+    <span>Assign Projects</span>
+  </button>
 
-          <button
-            type="button"
-            onClick={() => setAddMemberOpen(true)}
-            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-[#4A1D59] hover:bg-[#371D45] text-white text-xs font-semibold transition-colors"
-          >
-            <Plus className="w-3.5 h-3.5" />
-            <span>Add Member</span>
-          </button>
-        </div>
+  <button
+    type="button"
+    onClick={() => setAddMemberOpen(true)}
+    className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-[#60337C] hover:bg-[#4A3066] text-white text-xs font-semibold transition-colors"
+  >
+    <Plus className="w-3.5 h-3.5" />
+    <span>Add Member</span>
+  </button>
+</div>
       </div>
 
       <TeamSummaryCard departmentName={department.name} team={team} />

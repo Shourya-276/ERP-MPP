@@ -70,7 +70,7 @@ const ProjectListTable = ({
             </button>
             <button
               type="button"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#EDE3F5] text-xs font-semibold text-[#4A1D59] hover:bg-[#E2D2F0] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#EDE3F5] text-xs font-semibold text-[#60337C] hover:bg-[#E2D2F0] transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export</span>
@@ -210,7 +210,7 @@ const ProjectListTable = ({
                     ) : (
                       <button
                         type="button"
-                        className="inline-flex items-center gap-1 text-[#7C3AED] hover:text-[#4A1D59] font-semibold"
+                        className="inline-flex items-center gap-1 text-[#7C3AED] hover:text-[#60337C] font-semibold"
                       >
                         <Pencil className="w-3.5 h-3.5" />
                         <span>Edit</span>

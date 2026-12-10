@@ -22,8 +22,8 @@ export const PreviewPaymentCard: React.FC<PreviewPaymentCardProps> = ({
       className="px-4 py-3.5 flex items-center justify-between cursor-pointer select-none hover:bg-purple-50/40 transition-colors"
     >
       <div className="flex items-center gap-3">
-        <CreditCard className="w-4 h-4 text-[#4A1D59]" />
-        <span className="text-sm font-black text-[#371D45]">Payment</span>
+        <CreditCard className="w-4 h-4 text-[#60337C]" />
+        <span className="text-sm font-black text-[#60337C]">Payment</span>
       </div>
       <div className="flex items-center gap-2.5">
         <Badge className="bg-amber-100 text-amber-700 hover:bg-amber-100 font-bold text-[11px] px-2.5 py-0.5 rounded-full border-none">

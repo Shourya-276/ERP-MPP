@@ -148,7 +148,7 @@ const UploadDocumentsSection = ({
             />
           </div>
 
-          <label className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-purple-200 bg-[#FAF7FD] text-xs font-semibold text-[#4A1D59] hover:bg-[#F3ECFB] cursor-pointer">
+          <label className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-purple-200 bg-[#FAF7FD] text-xs font-semibold text-[#60337C] hover:bg-[#F3ECFB] cursor-pointer">
             <Upload className="w-3.5 h-3.5" />
             <span className="max-w-[140px] truncate">
               {newDocFileName || 'Upload'}
@@ -166,7 +166,7 @@ const UploadDocumentsSection = ({
             type="button"
             disabled={!newDocName.trim()}
             onClick={handleSaveNewDocument}
-            className="h-9 px-4 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#371D45] disabled:opacity-40"
+            className="h-9 px-4 rounded-lg bg-[#60337C] text-white text-xs font-semibold hover:bg-[#60337C] disabled:opacity-40"
           >
             Save Changes
           </button>

@@ -109,7 +109,7 @@ export function getRegisteredColumns(handlers?: RegistrationActionHandlers): Col
       key: 'timeline',
       header: 'Reg. Timeline',
       accessor: 'timeline',
-      className: 'text-xs font-bold text-[#4A1D59]',
+      className: 'text-xs font-bold text-[#60337C]',
     },
     {
       key: 'firstVisitDate',
@@ -172,7 +172,7 @@ export function getPendingRegistrationColumns(handlers?: RegistrationActionHandl
       key: 'requirement',
       header: 'Requirement',
       accessor: 'requirement',
-      className: 'text-xs font-bold text-[#4A1D59]',
+      className: 'text-xs font-bold text-[#60337C]',
     },
     {
       key: 'budget',

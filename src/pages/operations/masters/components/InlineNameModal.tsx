@@ -90,7 +90,7 @@ const InlineNameModal = ({
             <button
               type="submit"
               disabled={!value.trim()}
-              className="h-9 px-4 rounded-lg bg-[#4A1D59] hover:bg-[#371D45] text-white text-xs font-semibold disabled:opacity-40"
+              className="h-9 px-4 rounded-lg bg-[#60337C] hover:bg-[#60337C] text-white text-xs font-semibold disabled:opacity-40"
             >
               {submitLabel}
             </button>

@@ -134,7 +134,7 @@ export const InstallmentPaymentModeFields: React.FC<InstallmentPaymentModeFields
         <div className="flex-1 min-w-[280px]">
           <label className={labelCls}>Remarks</label>
           <textarea
-            className="w-full bg-white border border-gray-200 rounded-xl px-3 py-2 text-xs font-bold text-[#371D45] placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-200 transition-all resize-none"
+            className="w-full bg-white border border-gray-200 rounded-xl px-3 py-2 text-xs font-bold text-[#60337C] placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-200 transition-all resize-none"
             rows={2}
             placeholder="Add remarks..."
             value={cashRemarks}

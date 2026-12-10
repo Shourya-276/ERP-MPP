@@ -73,7 +73,7 @@ export const CostSheetDetailsFields: React.FC<CostSheetDetailsFieldsProps> = ({
     {/* Row 1: Client & Project Info */}
     <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
       <div className="space-y-2">
-        <Label className="text-xs font-bold text-[#4A1D59]">Client Name <span className="text-red-500">*</span></Label>
+        <Label className="text-xs font-bold text-[#60337C]">Client Name <span className="text-red-500">*</span></Label>
         <Input
           value={clientName}
           onChange={(e) => onClientNameChange(e.target.value)}
@@ -81,7 +81,7 @@ export const CostSheetDetailsFields: React.FC<CostSheetDetailsFieldsProps> = ({
         />
       </div>
       <div className="space-y-2">
-        <Label className="text-xs font-bold text-[#4A1D59]">Project Name <span className="text-red-500">*</span></Label>
+        <Label className="text-xs font-bold text-[#60337C]">Project Name <span className="text-red-500">*</span></Label>
         <Input
           value={projectName}
           onChange={(e) => onProjectNameChange(e.target.value)}
@@ -89,7 +89,7 @@ export const CostSheetDetailsFields: React.FC<CostSheetDetailsFieldsProps> = ({
         />
       </div>
       <div className="space-y-2">
-        <Label className="text-xs font-bold text-[#4A1D59]">Configuration <span className="text-red-500">*</span></Label>
+        <Label className="text-xs font-bold text-[#60337C]">Configuration <span className="text-red-500">*</span></Label>
         <Input
           value={configuration}
           onChange={(e) => onConfigurationChange(e.target.value)}
@@ -97,7 +97,7 @@ export const CostSheetDetailsFields: React.FC<CostSheetDetailsFieldsProps> = ({
         />
       </div>
       <div className="space-y-2">
-        <Label className="text-xs font-bold text-[#4A1D59]">Floor <span className="text-red-500">*</span></Label>
+        <Label className="text-xs font-bold text-[#60337C]">Floor <span className="text-red-500">*</span></Label>
         <Input
           value={floor}
           onChange={(e) => onFloorChange(e.target.value)}
@@ -109,7 +109,7 @@ export const CostSheetDetailsFields: React.FC<CostSheetDetailsFieldsProps> = ({
     {/* Row 2: Carpet Area & Rate */}
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
       <div className="space-y-2">
-        <Label className="text-xs font-bold text-[#4A1D59]">Unit Number <span className="text-red-500">*</span></Label>
+        <Label className="text-xs font-bold text-[#60337C]">Unit Number <span className="text-red-500">*</span></Label>
         <Input
           value={unitNumber}
           onChange={(e) => onUnitNumberChange(e.target.value)}
@@ -117,7 +117,7 @@ export const CostSheetDetailsFields: React.FC<CostSheetDetailsFieldsProps> = ({
         />
       </div>
       <div className="space-y-2">
-        <Label className="text-xs font-bold text-[#4A1D59]">Rera Carpet Area <span className="text-red-500">*</span></Label>
+        <Label className="text-xs font-bold text-[#60337C]">Rera Carpet Area <span className="text-red-500">*</span></Label>
         <Input
           value={reraCarpetArea}
           onChange={(e) => onReraCarpetAreaChange(e.target.value)}
@@ -126,7 +126,7 @@ export const CostSheetDetailsFields: React.FC<CostSheetDetailsFieldsProps> = ({
         />
       </div>
       <div className="space-y-2">
-        <Label className="text-xs font-bold text-[#4A1D59]">Rate per square foot (psf) <span className="text-red-500">*</span></Label>
+        <Label className="text-xs font-bold text-[#60337C]">Rate per square foot (psf) <span className="text-red-500">*</span></Label>
         <Input
           value={ratePsf}
           onChange={(e) => onRatePsfChange(e.target.value)}
@@ -139,7 +139,7 @@ export const CostSheetDetailsFields: React.FC<CostSheetDetailsFieldsProps> = ({
     {/* Row 3: GST & Stamp Duty */}
     <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
       <div className="space-y-2">
-        <Label className="text-xs font-bold text-[#4A1D59]">GST % <span className="text-red-500">*</span></Label>
+        <Label className="text-xs font-bold text-[#60337C]">GST % <span className="text-red-500">*</span></Label>
         <Select value={selectedGst} onValueChange={onSelectedGstChange}>
           <SelectTrigger className="h-11 rounded-xl bg-slate-50/50 border-gray-100 font-bold text-xs focus:ring-purple-200 text-gray-500">
             <SelectValue placeholder="Select %" />
@@ -154,7 +154,7 @@ export const CostSheetDetailsFields: React.FC<CostSheetDetailsFieldsProps> = ({
         </Select>
       </div>
       <div className="space-y-2">
-        <Label className="text-xs font-bold text-[#4A1D59]">GST Amount (₹) <span className="text-red-500">*</span></Label>
+        <Label className="text-xs font-bold text-[#60337C]">GST Amount (₹) <span className="text-red-500">*</span></Label>
         <Input
           value={getGstAmount(selectedGst)}
           readOnly
@@ -162,7 +162,7 @@ export const CostSheetDetailsFields: React.FC<CostSheetDetailsFieldsProps> = ({
         />
       </div>
       <div className="space-y-2">
-        <Label className="text-xs font-bold text-[#4A1D59]">Stamp Duty % <span className="text-red-500">*</span></Label>
+        <Label className="text-xs font-bold text-[#60337C]">Stamp Duty % <span className="text-red-500">*</span></Label>
         <Select value={selectedStamp} onValueChange={onSelectedStampChange}>
           <SelectTrigger className="h-11 rounded-xl bg-slate-50/50 border-gray-100 font-bold text-xs focus:ring-purple-200 text-gray-500">
             <SelectValue placeholder="Select %" />
@@ -176,7 +176,7 @@ export const CostSheetDetailsFields: React.FC<CostSheetDetailsFieldsProps> = ({
         </Select>
       </div>
       <div className="space-y-2">
-        <Label className="text-xs font-bold text-[#4A1D59]">Stamp Duty Amount (₹) <span className="text-red-500">*</span></Label>
+        <Label className="text-xs font-bold text-[#60337C]">Stamp Duty Amount (₹) <span className="text-red-500">*</span></Label>
         <Input
           value={getStampDutyAmount(selectedStamp)}
           readOnly
@@ -188,7 +188,7 @@ export const CostSheetDetailsFields: React.FC<CostSheetDetailsFieldsProps> = ({
     {/* Row 4: Metro Cess & Registration */}
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
       <div className="space-y-2">
-        <Label className="text-xs font-bold text-[#4A1D59]">Metro Cess % <span className="text-red-500">*</span></Label>
+        <Label className="text-xs font-bold text-[#60337C]">Metro Cess % <span className="text-red-500">*</span></Label>
         <Select value={selectedMetroCess} onValueChange={onSelectedMetroCessChange}>
           <SelectTrigger className="h-11 rounded-xl bg-slate-50/50 border-gray-100 font-bold text-xs focus:ring-purple-200 text-gray-500">
             <SelectValue placeholder="Select %" />
@@ -201,7 +201,7 @@ export const CostSheetDetailsFields: React.FC<CostSheetDetailsFieldsProps> = ({
         </Select>
       </div>
       <div className="space-y-2">
-        <Label className="text-xs font-bold text-[#4A1D59]">Metro Cess Amount (₹) <span className="text-red-500">*</span></Label>
+        <Label className="text-xs font-bold text-[#60337C]">Metro Cess Amount (₹) <span className="text-red-500">*</span></Label>
         <Input
           value={getMetroCessAmount(selectedMetroCess)}
           readOnly
@@ -209,7 +209,7 @@ export const CostSheetDetailsFields: React.FC<CostSheetDetailsFieldsProps> = ({
         />
       </div>
       <div className="space-y-2">
-        <Label className="text-xs font-bold text-[#4A1D59]">Registration Charges <span className="text-red-500">*</span></Label>
+        <Label className="text-xs font-bold text-[#60337C]">Registration Charges <span className="text-red-500">*</span></Label>
         <Input
           defaultValue="30,000"
           className="h-11 rounded-xl bg-slate-50/50 border-gray-100 font-bold focus-visible:ring-purple-200"
@@ -220,7 +220,7 @@ export const CostSheetDetailsFields: React.FC<CostSheetDetailsFieldsProps> = ({
     {/* Row 5: Parking, Count, Other & Possession Charges */}
     <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
       <div className="space-y-2">
-        <Label className="text-xs font-bold text-[#4A1D59]">Parking <span className="text-red-500">*</span></Label>
+        <Label className="text-xs font-bold text-[#60337C]">Parking <span className="text-red-500">*</span></Label>
         <Button
           onClick={onOpenAgreement}
           className="w-full h-11 rounded-xl bg-[#613C74] hover:bg-[#4A2C59] text-white font-black text-xs transition-colors flex items-center justify-center gap-1 shadow-sm"
@@ -229,7 +229,7 @@ export const CostSheetDetailsFields: React.FC<CostSheetDetailsFieldsProps> = ({
         </Button>
       </div>
       <div className="space-y-2">
-        <Label className="text-xs font-bold text-[#4A1D59]">Car Parking</Label>
+        <Label className="text-xs font-bold text-[#60337C]">Car Parking</Label>
         <div className="flex gap-1.5 h-11 items-center">
           {[0, 1, 2, 3].map(num => (
             <button
@@ -249,14 +249,14 @@ export const CostSheetDetailsFields: React.FC<CostSheetDetailsFieldsProps> = ({
         </div>
       </div>
       <div className="space-y-2">
-        <Label className="text-xs font-bold text-[#4A1D59]">Other Charges <span className="text-red-500">*</span></Label>
+        <Label className="text-xs font-bold text-[#60337C]">Other Charges <span className="text-red-500">*</span></Label>
         <Input
           defaultValue="0"
           className="h-11 rounded-xl bg-slate-50/50 border-gray-100 font-bold focus-visible:ring-purple-200"
         />
       </div>
       <div className="space-y-2">
-        <Label className="text-xs font-bold text-[#4A1D59]">Possession Charges <span className="text-red-500">*</span></Label>
+        <Label className="text-xs font-bold text-[#60337C]">Possession Charges <span className="text-red-500">*</span></Label>
         <Input
           defaultValue="2,20,000"
           placeholder="eg. 396"

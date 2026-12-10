@@ -129,7 +129,7 @@ const ParkingAmenitiesSection = ({
                   className={cn(
                     'px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors',
                     isActive
-                      ? 'bg-[#4A1D59] text-white border-[#4A1D59]'
+                      ? 'bg-[#60337C] text-white border-[#60337C]'
                       : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'
                   )}
                 >

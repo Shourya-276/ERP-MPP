@@ -8,7 +8,7 @@ import {
 /** Displays the Registration Eligibility checklist and missing requirements. */
 export const RegistrationEligibilityCard: React.FC = () => (
   <div className="space-y-3">
-    <p className="text-xs font-black text-[#371D45]">Registration Eligibility</p>
+    <p className="text-xs font-black text-[#60337C]">Registration Eligibility</p>
     <div className="bg-[#FFFCE8] border border-amber-200 rounded-2xl p-4 space-y-4">
       <span className="inline-block px-3 py-1 bg-amber-100 text-amber-800 text-[10px] font-black rounded-lg border border-amber-300 uppercase tracking-wider">
         NOT READY FOR REGISTRATION

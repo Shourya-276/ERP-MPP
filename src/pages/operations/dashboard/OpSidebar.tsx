@@ -4,7 +4,6 @@ import {
   Building2,
   FolderKanban,
   Users,
-  Clock,
   Settings,
   LogOut,
   PanelLeftClose,
@@ -12,6 +11,28 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import salesTeamIllustration from '@/assets/sales-team-illustration.png';
+
+const MastersIcon = ({ className }: { className?: string }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    aria-hidden="true"
+  >
+    <path
+      d="M7.86 2h8.28L22 7.86v8.28L16.14 22H7.86L2 16.14V7.86L7.86 2Z"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M10.5 6.4a3.2 3.2 0 0 0 .1 5.2v4.8a1.4 1.4 0 0 0 2.8 0v-4.8a3.2 3.2 0 0 0 .1-5.2v2.8h-3V6.4Z"
+      fill="currentColor"
+      transform="rotate(-45 12 12)"
+    />
+  </svg>
+);
 
 interface OpSidebarProps {
   collapsed: boolean;
@@ -24,7 +45,7 @@ const MAIN_MENU_ITEMS = [
   { id: 'developers', label: 'Developers', icon: Building2, path: '/operations/developers' },
   { id: 'projects', label: 'Projects', icon: FolderKanban, path: '/operations/projects' },
   { id: 'teams', label: 'Teams', icon: Users, path: '/operations/teams' },
-  { id: 'masters', label: 'Masters', icon: Clock, path: '/operations/masters' },
+  { id: 'masters', label: 'Masters', icon: MastersIcon, path: '/operations/masters' },
 ];
 
 const OpSidebar = ({ collapsed, onToggleCollapse, onLogout }: OpSidebarProps) => {
@@ -63,7 +84,7 @@ const OpSidebar = ({ collapsed, onToggleCollapse, onLogout }: OpSidebarProps) =>
             type="button"
             onClick={onToggleCollapse}
             aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            className="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-[#371D45] transition-colors ml-auto"
+            className="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-[#60337C] transition-colors ml-auto"
           >
             {collapsed ? (
               <PanelLeftOpen className="w-4 h-4" />
@@ -85,8 +106,8 @@ const OpSidebar = ({ collapsed, onToggleCollapse, onLogout }: OpSidebarProps) =>
                 className={cn(
                   'w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors',
                   active
-                    ? 'bg-[#EDE3F5] text-[#371D45] font-bold'
-                    : 'text-gray-600 hover:bg-gray-50 hover:text-[#371D45]',
+                    ? 'bg-[#EDE3F5] text-[#60337C] font-bold'
+                    : 'text-gray-600 hover:bg-gray-50 hover:text-[#60337C]',
                   collapsed && 'justify-center px-2'
                 )}
               >
@@ -106,7 +127,7 @@ const OpSidebar = ({ collapsed, onToggleCollapse, onLogout }: OpSidebarProps) =>
           <button
             type="button"
             className={cn(
-              'w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-gray-600 hover:bg-gray-50 hover:text-[#371D45] transition-colors',
+              'w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-gray-600 hover:bg-gray-50 hover:text-[#60337C] transition-colors',
               collapsed && 'justify-center px-2'
             )}
           >

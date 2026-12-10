@@ -38,8 +38,8 @@ export const CostSheetDiscountSection: React.FC<CostSheetDiscountSectionProps> =
 }) => (
   <div className="border border-[#E9DDF4] rounded-[20px] overflow-hidden bg-white shadow-sm transition-all duration-300">
     <div className="bg-[#F8F5FB] px-5 py-3.5 flex items-center justify-between border-b border-[#E9DDF4]">
-      <div className="flex items-center gap-2.5 text-[#4A1D59]">
-        <Tag className="w-4 h-4 text-[#4A1D59]" />
+      <div className="flex items-center gap-2.5 text-[#60337C]">
+        <Tag className="w-4 h-4 text-[#60337C]" />
         <span className="text-xs font-black uppercase tracking-wider">Discount Rate</span>
       </div>
       <button
@@ -64,7 +64,7 @@ export const CostSheetDiscountSection: React.FC<CostSheetDiscountSectionProps> =
     {isDiscountVisible && (
       <div className="p-5 space-y-5 animate-in slide-in-from-top-2 duration-200">
         <div className="space-y-2">
-          <Label className="text-xs font-bold text-[#4A1D59]">Occasion Offer</Label>
+          <Label className="text-xs font-bold text-[#60337C]">Occasion Offer</Label>
           <Select value={occasionOffer} onValueChange={onOccasionOfferChange}>
             <SelectTrigger className="h-11 rounded-xl bg-white border-gray-200 font-bold text-xs focus:ring-purple-200">
               <SelectValue placeholder="Select offer" />
@@ -86,7 +86,7 @@ export const CostSheetDiscountSection: React.FC<CostSheetDiscountSectionProps> =
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="space-y-2">
-            <Label className="text-xs font-bold text-[#4A1D59]">Discount Rate (%)</Label>
+            <Label className="text-xs font-bold text-[#60337C]">Discount Rate (%)</Label>
             <div className="relative">
               <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-black text-gray-400">%</span>
               <Input
@@ -97,7 +97,7 @@ export const CostSheetDiscountSection: React.FC<CostSheetDiscountSectionProps> =
             </div>
           </div>
           <div className="space-y-2">
-            <Label className="text-xs font-bold text-[#4A1D59]">Discount Amount (₹)</Label>
+            <Label className="text-xs font-bold text-[#60337C]">Discount Amount (₹)</Label>
             <div className="relative">
               <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-black text-gray-400">₹</span>
               <Input
@@ -108,7 +108,7 @@ export const CostSheetDiscountSection: React.FC<CostSheetDiscountSectionProps> =
             </div>
           </div>
           <div className="space-y-2">
-            <Label className="text-xs font-bold text-[#4A1D59]">Original Rate (₹)</Label>
+            <Label className="text-xs font-bold text-[#60337C]">Original Rate (₹)</Label>
             <Input
               value={originalRate}
               onChange={(e) => onOriginalRateChange(e.target.value)}

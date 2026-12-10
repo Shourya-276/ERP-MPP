@@ -120,7 +120,17 @@
     border-radius: 8px;
   }
   .custom-filter-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: #4A1D59;
+    background: #60337C;
   }
 }
 
+
+
+/* Master */
+.assign_master_btn{
+  background: #60337C !important;
+  
+}
+.assign_master_btn:hover{
+  background-color: #462956 !important;
+}

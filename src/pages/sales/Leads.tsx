@@ -4,10 +4,10 @@ import { useAuth } from '@/contexts/AuthContext';
 import DashboardHeader from '@/components/dashboard/DashboardHeader';
 import SalesSidebar from '@/components/dashboard/sales/SalesSidebar';
 import { Button } from '@/components/ui/button';
-import { 
-  Plus, 
-  Download, 
-  Phone, 
+import {
+  Plus,
+  Download,
+  Phone,
   TrendingUp,
   TrendingDown,
   UserCheck,
@@ -34,12 +34,12 @@ interface LeadStatCardProps {
 }
 
 const LeadStatCard = ({ label, value, trend, icon, bgGradient, borderTopColor, iconBg }: LeadStatCardProps) => (
-  <div 
+  <div
     className="rounded-[24px] p-5 flex-1 shadow-sm flex items-center justify-between min-w-[240px] relative overflow-hidden border border-white"
     style={{ background: bgGradient, borderTop: `1px solid ${borderTopColor}` }}
   >
     <div className="relative z-10 space-y-1">
-      <p className="text-[13px] font-black text-[#371D45] tracking-tight">{label}</p>
+      <p className="text-[13px] font-black text-[#60337C] tracking-tight">{label}</p>
       <div className="flex items-center gap-3">
         <h3 className="text-3xl font-black text-[#1a1a1a]">{value}</h3>
         {trend && (
@@ -50,7 +50,7 @@ const LeadStatCard = ({ label, value, trend, icon, bgGradient, borderTopColor, i
         )}
       </div>
     </div>
-    <div 
+    <div
       className="w-14 h-14 rounded-[18px] flex items-center justify-center shadow-lg shadow-black/5"
       style={{ background: iconBg }}
     >
@@ -215,7 +215,7 @@ const SalesLeadsPage: React.FC = () => {
       setOpenChatView(false);
       window.history.replaceState({}, '');
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.state]);
 
   if (!isAuthenticated) return <Navigate to="/" replace />;
@@ -250,7 +250,7 @@ const SalesLeadsPage: React.FC = () => {
     <>
       <ColumnModifierDropdown />
       <LeadsFilterDropdown />
-      <Button className="h-11 rounded-[16px] text-xs font-black text-[#4A1D59] border border-purple-100 bg-[#FBF2FF] px-6 hover:bg-purple-100 transition-colors">
+      <Button className="h-11 rounded-[16px] text-xs font-black text-[#60337C] border border-purple-100 bg-[#FBF2FF] px-6 hover:bg-purple-100 transition-colors">
         <Download className="w-4 h-4 mr-2" /> Download Excel
       </Button>
     </>
@@ -262,20 +262,20 @@ const SalesLeadsPage: React.FC = () => {
         <button
           key={tab}
           onClick={() => setActiveFilterTab(tab)}
-          className={`px-4 py-3 text-[13px] font-black whitespace-nowrap transition-all flex flex-col items-center gap-1.5 ${activeFilterTab === tab ? 'text-[#371D45]' : 'text-[#B29AC0] hover:text-[#371D45]'}`}
+          className={`px-4 py-3 text-[13px] font-black whitespace-nowrap transition-all flex flex-col items-center gap-1.5 ${activeFilterTab === tab ? 'text-[#60337C]' : 'text-[#B29AC0] hover:text-[#60337C]'}`}
         >
           <span>{tab}</span>
-          <div 
+          <div
             className={`h-1.5 rounded-full transition-all duration-300 ${activeFilterTab === tab ? 'w-full opacity-100' : 'w-0 opacity-0'}`}
-            style={{ 
-              background: tab === 'All' 
-                ? 'linear-gradient(90deg, #D00000 5.29%, #F9EF30 25%, #7ACFFA 50%, #939393 75%, #1D9825 100%)' 
+            style={{
+              background: tab === 'All'
+                ? 'linear-gradient(90deg, #D00000 5.29%, #F9EF30 25%, #7ACFFA 50%, #939393 75%, #1D9825 100%)'
                 : tab === 'Hot/Prospect' ? '#D00000'
-                : tab === 'Warm/Interested' ? '#F98030'
-                : tab === 'Cold/Followup' ? '#7ACFFA'
-                : tab === 'Lost/Dead' ? '#939393'
-                : tab === 'Ready To Visit' ? '#1D9825'
-                : '#4A1D59'
+                  : tab === 'Warm/Interested' ? '#F98030'
+                    : tab === 'Cold/Followup' ? '#7ACFFA'
+                      : tab === 'Lost/Dead' ? '#939393'
+                        : tab === 'Ready To Visit' ? '#1D9825'
+                          : '#60337C'
             }}
           />
         </button>
@@ -297,7 +297,7 @@ const SalesLeadsPage: React.FC = () => {
             <span className="text-gray-300">/</span>
             <span>Leads</span>
             <span className="text-gray-300">/</span>
-            <span className="text-[#4A1D59]">{activeTab}</span>
+            <span className="text-[#60337C]">{activeTab}</span>
           </div>
 
           {/* Top Navigation Bar */}
@@ -306,9 +306,9 @@ const SalesLeadsPage: React.FC = () => {
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`px-8 py-2.5 rounded-full text-sm font-black transition-all ${activeTab === tab 
-                  ? 'bg-[#371D45] text-white shadow-lg' 
-                  : 'text-[#371D45] hover:bg-white/20'}`}
+                className={`px-8 py-2.5 rounded-full text-sm font-black transition-all ${activeTab === tab
+                  ? 'bg-[#60337C] text-white shadow-lg'
+                  : 'text-[#60337C] hover:bg-white/20'}`}
               >
                 {tab}
               </button>
@@ -317,27 +317,27 @@ const SalesLeadsPage: React.FC = () => {
 
           {/* Stat Cards Container */}
           <div className="flex gap-4 mb-5 overflow-x-auto no-scrollbar pb-1">
-            <LeadStatCard 
-              label="New Leads" 
-              value="145" 
+            <LeadStatCard
+              label="New Leads"
+              value="145"
               trend={{ value: '5.2%', isPositive: true }}
               icon={<UserCheck />}
               bgGradient="linear-gradient(151.16deg, rgba(43, 127, 255, 0.1) 7.98%, rgba(21, 93, 252, 0.1) 92.02%)"
               borderTopColor="#BEDBFF80"
               iconBg="#2B7FFF"
             />
-            <LeadStatCard 
-              label="Calls Done" 
-              value="102" 
+            <LeadStatCard
+              label="Calls Done"
+              value="102"
               trend={{ value: '5.2%', isPositive: true }}
               icon={<Phone />}
               bgGradient="linear-gradient(151.26deg, rgba(173, 70, 255, 0.1) 8%, rgba(152, 16, 250, 0.1) 92%)"
               borderTopColor="#E9D4FF80"
               iconBg="#AD46FF"
             />
-            <LeadStatCard 
-              label="Not Answered" 
-              value="40" 
+            <LeadStatCard
+              label="Not Answered"
+              value="40"
               trend={{ value: '5.2%', isPositive: false }}
               icon={<PhoneOff />}
               bgGradient="linear-gradient(151.26deg, rgba(246, 51, 154, 0.1) 8%, rgba(230, 0, 118, 0.1) 92%)"
@@ -348,9 +348,9 @@ const SalesLeadsPage: React.FC = () => {
 
           {/* Add Lead Action */}
           <div className="flex justify-end mb-4">
-            <Button 
+            <Button
               onClick={() => navigate("/sales/leads/edit")}
-              className="bg-[#4A1D59] hover:bg-[#351C43] rounded-2xl h-12 px-8 font-black shadow-xl shadow-purple-100 transition-all active:scale-95 group">
+              className="bg-[#60337C] hover:bg-[#351C43] rounded-2xl h-12 px-8 font-black shadow-xl shadow-purple-100 transition-all active:scale-95 group">
               <Plus className="w-5 h-5 mr-2 group-hover:rotate-90 transition-transform" /> Add Lead
             </Button>
           </div>
@@ -368,14 +368,14 @@ const SalesLeadsPage: React.FC = () => {
         </main>
       </div>
 
-      <LeadPreviewPanel 
-        isOpen={isPreviewOpen} 
-        onClose={() => { 
-          setIsPreviewOpen(false); 
-          setPreviewTab('Overview'); 
+      <LeadPreviewPanel
+        isOpen={isPreviewOpen}
+        onClose={() => {
+          setIsPreviewOpen(false);
+          setPreviewTab('Overview');
           setOpenChatView(false);
-        }} 
-        lead={selectedLead} 
+        }}
+        lead={selectedLead}
         defaultTab={previewTab}
         openChatView={openChatView}
         sourceContext="leads"

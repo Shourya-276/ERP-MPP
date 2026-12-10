@@ -41,7 +41,7 @@ const TeamMembersPagination = ({
               className={cn(
                 'w-8 h-8 rounded-lg text-xs font-semibold transition-colors',
                 page === safePage
-                  ? 'bg-[#4A1D59] text-white'
+                  ? 'bg-[#60337C] text-white'
                   : 'border border-gray-200 bg-white text-gray-700 hover:bg-gray-50'
               )}
             >

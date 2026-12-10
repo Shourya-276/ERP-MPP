@@ -144,7 +144,7 @@ const MemberActionModal = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="h-9 px-4 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#371D45]"
+                className="h-9 px-4 rounded-lg bg-[#60337C] text-white text-xs font-semibold hover:bg-[#60337C]"
               >
                 Close
               </button>
@@ -215,7 +215,7 @@ const MemberActionModal = ({
               </button>
               <button
                 type="submit"
-                className="h-9 px-4 rounded-lg bg-[#4A1D59] hover:bg-[#371D45] text-white text-xs font-semibold"
+                className="h-9 px-4 rounded-lg bg-[#60337C] hover:bg-[#60337C] text-white text-xs font-semibold"
               >
                 Save Changes
               </button>

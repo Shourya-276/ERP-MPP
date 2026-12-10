@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { 
-  ChevronLeft, 
-  ChevronRight, 
-  ChevronUp, 
-  ChevronDown 
+import {
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  ChevronDown
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -39,11 +39,11 @@ const DateTimePicker: React.FC<DateTimePickerProps> = ({ onSet, onCancel }) => {
     <div className="w-[320px] bg-white rounded-[32px] shadow-2xl border border-gray-100 overflow-hidden animate-in zoom-in-95 duration-200">
       {/* Header */}
       <div className="bg-[#EAE2F1] p-4 flex items-center justify-between">
-        <button className="p-1 hover:bg-white/20 rounded-full transition-colors text-[#371D45]">
+        <button className="p-1 hover:bg-white/20 rounded-full transition-colors text-[#60337C]">
           <ChevronLeft className="w-5 h-5" />
         </button>
-        <span className="text-base font-black text-[#371D45]">October 2025</span>
-        <button className="p-1 hover:bg-white/20 rounded-full transition-colors text-[#371D45]">
+        <span className="text-base font-black text-[#60337C]">October 2025</span>
+        <button className="p-1 hover:bg-white/20 rounded-full transition-colors text-[#60337C]">
           <ChevronRight className="w-5 h-5" />
         </button>
       </div>
@@ -63,8 +63,8 @@ const DateTimePicker: React.FC<DateTimePickerProps> = ({ onSet, onCancel }) => {
               onClick={() => setSelectedDay(day)}
               className={cn(
                 "h-9 w-9 rounded-full flex items-center justify-center text-xs font-black transition-all",
-                selectedDay === day 
-                  ? "bg-[#371D45] text-white shadow-lg" 
+                selectedDay === day
+                  ? "bg-[#60337C] text-white shadow-lg"
                   : "text-gray-600 hover:bg-purple-50"
               )}
             >
@@ -81,39 +81,39 @@ const DateTimePicker: React.FC<DateTimePickerProps> = ({ onSet, onCancel }) => {
         <div className="flex items-center justify-center gap-4">
           {/* Hours */}
           <div className="flex flex-col items-center gap-1">
-            <button 
+            <button
               onClick={() => adjustHour(1)}
-              className="text-gray-400 hover:text-[#371D45] transition-colors"
+              className="text-gray-400 hover:text-[#60337C] transition-colors"
             >
               <ChevronUp className="w-4 h-4" />
             </button>
-            <div className="bg-[#FFF9E7] border border-[#FFE7A5]/40 rounded-xl w-14 h-14 flex items-center justify-center text-xl font-black text-[#371D45]">
+            <div className="bg-[#FFF9E7] border border-[#FFE7A5]/40 rounded-xl w-14 h-14 flex items-center justify-center text-xl font-black text-[#60337C]">
               {hour}
             </div>
-            <button 
+            <button
               onClick={() => adjustHour(-1)}
-              className="text-gray-400 hover:text-[#371D45] transition-colors"
+              className="text-gray-400 hover:text-[#60337C] transition-colors"
             >
               <ChevronDown className="w-4 h-4" />
             </button>
           </div>
 
-          <span className="text-xl font-black text-[#371D45] pt-2">:</span>
+          <span className="text-xl font-black text-[#60337C] pt-2">:</span>
 
           {/* Minutes */}
           <div className="flex flex-col items-center gap-1">
-            <button 
+            <button
               onClick={() => adjustMinute(1)}
-              className="text-gray-400 hover:text-[#371D45] transition-colors"
+              className="text-gray-400 hover:text-[#60337C] transition-colors"
             >
               <ChevronUp className="w-4 h-4" />
             </button>
-            <div className="bg-[#FFF9E7] border border-[#FFE7A5]/40 rounded-xl w-14 h-14 flex items-center justify-center text-xl font-black text-[#371D45]">
+            <div className="bg-[#FFF9E7] border border-[#FFE7A5]/40 rounded-xl w-14 h-14 flex items-center justify-center text-xl font-black text-[#60337C]">
               {minute}
             </div>
-            <button 
+            <button
               onClick={() => adjustMinute(-1)}
-              className="text-gray-400 hover:text-[#371D45] transition-colors"
+              className="text-gray-400 hover:text-[#60337C] transition-colors"
             >
               <ChevronDown className="w-4 h-4" />
             </button>
@@ -121,9 +121,9 @@ const DateTimePicker: React.FC<DateTimePickerProps> = ({ onSet, onCancel }) => {
 
           {/* AM/PM */}
           <div className="flex flex-col items-center gap-1 py-5">
-            <div 
+            <div
               onClick={() => setAmpm(ampm === 'AM' ? 'PM' : 'AM')}
-              className="bg-[#FFF9E7] border border-[#FFE7A5]/40 rounded-xl w-14 h-14 flex items-center justify-center text-base font-black text-[#371D45] cursor-pointer hover:bg-[#FFF4D1] transition-all"
+              className="bg-[#FFF9E7] border border-[#FFE7A5]/40 rounded-xl w-14 h-14 flex items-center justify-center text-base font-black text-[#60337C] cursor-pointer hover:bg-[#FFF4D1] transition-all"
             >
               {ampm}
             </div>
@@ -133,15 +133,15 @@ const DateTimePicker: React.FC<DateTimePickerProps> = ({ onSet, onCancel }) => {
 
       {/* Footer */}
       <div className="p-6 pt-0 flex items-center justify-around">
-        <button 
+        <button
           onClick={onCancel}
-          className="text-lg font-black text-[#371D45] hover:opacity-70 transition-opacity"
+          className="text-lg font-black text-[#60337C] hover:opacity-70 transition-opacity"
         >
           Cancel
         </button>
-        <button 
+        <button
           onClick={() => onSet(`${selectedDay}/10/2025, ${hour}:${minute} ${ampm}`)}
-          className="text-lg font-black text-[#371D45] hover:opacity-70 transition-opacity"
+          className="text-lg font-black text-[#60337C] hover:opacity-70 transition-opacity"
         >
           Set
         </button>

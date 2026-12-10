@@ -103,7 +103,7 @@ export const CostSheetEditorView: React.FC<CostSheetEditorViewProps> = ({
     <div className="flex items-center justify-between">
       <div
         onClick={onOpenHistory}
-        className="flex items-center gap-2 px-4 py-2 bg-[#F6EEFD] border border-[#E9D9F8] rounded-full text-xs font-black text-[#4A1D59] cursor-pointer shadow-sm hover:bg-[#ebd9fc] transition-colors"
+        className="flex items-center gap-2 px-4 py-2 bg-[#F6EEFD] border border-[#E9D9F8] rounded-full text-xs font-black text-[#60337C] cursor-pointer shadow-sm hover:bg-[#ebd9fc] transition-colors"
       >
         <span>Cost Sheet 3 — Current</span>
         <span className="bg-[#FFF6D8] border border-[#FFE7A5] text-[#C45E12] text-[9px] font-black px-2 py-0.5 rounded-full uppercase">
@@ -112,7 +112,7 @@ export const CostSheetEditorView: React.FC<CostSheetEditorViewProps> = ({
         <ChevronDown className="w-3.5 h-3.5" />
       </div>
 
-      <div className="text-sm font-black text-[#4A1D59]">
+      <div className="text-sm font-black text-[#60337C]">
         Date: <span className="text-gray-500 font-bold">12-01-2026</span>
       </div>
     </div>

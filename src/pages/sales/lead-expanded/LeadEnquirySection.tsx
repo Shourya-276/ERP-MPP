@@ -12,8 +12,8 @@ export const LeadEnquirySection: React.FC = () => (
   <div className="space-y-6 animate-in fade-in duration-200">
     <div className="flex items-center justify-between border-b border-purple-50 pb-4">
       <div className="flex items-center gap-3">
-        <FileText className="w-5 h-5 text-[#4A1D59]" />
-        <h3 className="text-base font-black text-[#371D45]">Lead Enquiry Info</h3>
+        <FileText className="w-5 h-5 text-[#60337C]" />
+        <h3 className="text-base font-black text-[#60337C]">Lead Enquiry Info</h3>
       </div>
       <Badge className="bg-emerald-100 text-emerald-700 hover:bg-emerald-100 font-bold text-xs px-3 py-0.5 rounded-full border-none">
         Active
@@ -36,8 +36,8 @@ export const LeadEnquirySection: React.FC = () => (
     <SectionHeading title="DETAILS" />
     <div className="grid grid-cols-2 md:grid-cols-4 gap-y-5 gap-x-4">
       <div className="space-y-1">
-        <p className="text-[10px] font-black text-[#371D45]/60 uppercase tracking-widest">Project</p>
-        <span className="inline-block px-3 py-1 bg-purple-50 border border-purple-200 text-[#371D45] rounded-full text-xs font-black">
+        <p className="text-[10px] font-black text-[#60337C]/60 uppercase tracking-widest">Project</p>
+        <span className="inline-block px-3 py-1 bg-purple-50 border border-purple-200 text-[#60337C] rounded-full text-xs font-black">
           Swastik Legacy
         </span>
       </div>
@@ -50,7 +50,7 @@ export const LeadEnquirySection: React.FC = () => (
     </div>
 
     <SectionHeading title="LOCATION" />
-    <p className="text-xs font-bold text-[#371D45]">Chembur East, Central Mumbai, India</p>
+    <p className="text-xs font-bold text-[#60337C]">Chembur East, Central Mumbai, India</p>
 
     <SectionHeading title="OTHERS" />
     <div className="grid grid-cols-2 md:grid-cols-4 gap-y-5 gap-x-4">
@@ -92,7 +92,7 @@ export const LeadEnquirySection: React.FC = () => (
       <p className="text-[10px] font-black text-amber-900 uppercase tracking-widest">OTHER PROJECT BOOKED</p>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-y-3 gap-x-4">
         <div className="space-y-1">
-          <p className="text-[10px] font-black text-[#371D45]/60 uppercase tracking-widest">Booked With Other Project</p>
+          <p className="text-[10px] font-black text-[#60337C]/60 uppercase tracking-widest">Booked With Other Project</p>
           <span className="inline-block px-2.5 py-0.5 bg-gray-100 text-gray-700 rounded-full text-xs font-bold">No</span>
         </div>
         <FieldGroup label="Project Name" value="" />

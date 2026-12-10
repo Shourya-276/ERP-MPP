@@ -86,11 +86,11 @@ const ScaleStructureSection = ({
       towers: state.towers.map((t) =>
         t.id === targetTowerId
           ? {
-              ...t,
-              wings: t.wings.map((w) =>
-                w.id === wingId ? { ...w, [key]: value } : w
-              ),
-            }
+            ...t,
+            wings: t.wings.map((w) =>
+              w.id === wingId ? { ...w, [key]: value } : w
+            ),
+          }
           : t
       ),
     });
@@ -143,7 +143,7 @@ const ScaleStructureSection = ({
                 setTowerModalMode('add');
                 setTowerModalOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#371D45]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#60337C] text-white text-xs font-semibold hover:bg-[#60337C]"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Tower</span>
@@ -153,7 +153,7 @@ const ScaleStructureSection = ({
             <button
               type="button"
               onClick={handleAddWing}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#371D45]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#60337C] text-white text-xs font-semibold hover:bg-[#60337C]"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Wing</span>
@@ -181,7 +181,7 @@ const ScaleStructureSection = ({
                       className={cn(
                         'inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold border transition-colors',
                         isActive
-                          ? 'bg-[#4A1D59] text-white border-[#4A1D59]'
+                          ? 'bg-[#60337C] text-white border-[#60337C]'
                           : 'bg-white text-gray-800 border-gray-200 hover:bg-gray-50'
                       )}
                     >
@@ -203,7 +203,7 @@ const ScaleStructureSection = ({
               <button
                 type="button"
                 onClick={handleAddWing}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[#E2D2F0] bg-[#F5EFFB] text-[#4A1D59] text-xs font-semibold hover:bg-[#EDE3F5]"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[#E2D2F0] bg-[#F5EFFB] text-[#60337C] text-xs font-semibold hover:bg-[#EDE3F5]"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Wing</span>
@@ -307,8 +307,8 @@ const ScaleStructureSection = ({
             ...state.towers.flatMap((tower) =>
               tower.wings.length > 0
                 ? tower.wings.map(
-                    (w, wIdx) => `${tower.name} - ${w.name?.trim() || `Wing ${wIdx + 1}`}`
-                  )
+                  (w, wIdx) => `${tower.name} - ${w.name?.trim() || `Wing ${wIdx + 1}`}`
+                )
                 : [tower.name]
             ),
           ])

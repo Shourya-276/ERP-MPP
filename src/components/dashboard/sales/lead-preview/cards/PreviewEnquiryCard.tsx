@@ -22,8 +22,8 @@ export const PreviewEnquiryCard: React.FC<PreviewEnquiryCardProps> = ({
       className="px-4 py-3.5 flex items-center justify-between cursor-pointer select-none hover:bg-purple-50/40 transition-colors"
     >
       <div className="flex items-center gap-3">
-        <ClipboardList className="w-4 h-4 text-[#4A1D59]" />
-        <span className="text-sm font-black text-[#371D45]">Lead Enquiry Info</span>
+        <ClipboardList className="w-4 h-4 text-[#60337C]" />
+        <span className="text-sm font-black text-[#60337C]">Lead Enquiry Info</span>
       </div>
       <div className="flex items-center gap-2.5">
         <Badge className="bg-emerald-100 text-emerald-700 hover:bg-emerald-100 font-bold text-[11px] px-2.5 py-0.5 rounded-full border-none">
@@ -63,8 +63,8 @@ export const PreviewEnquiryCard: React.FC<PreviewEnquiryCardProps> = ({
         <SectionSubHeader title="Details" />
         <div className="grid grid-cols-2 md:grid-cols-4 gap-y-4 gap-x-3">
           <div className="space-y-1">
-            <p className="text-[10px] font-black text-[#371D45]/60 uppercase tracking-widest">Project</p>
-            <span className="inline-block px-2.5 py-0.5 bg-[#FFF6D8] border border-[#FFE7A5] text-[#371D45] rounded-full text-xs font-black">
+            <p className="text-[10px] font-black text-[#60337C]/60 uppercase tracking-widest">Project</p>
+            <span className="inline-block px-2.5 py-0.5 bg-[#FFF6D8] border border-[#FFE7A5] text-[#60337C] rounded-full text-xs font-black">
               Swastik Legacy
             </span>
           </div>
@@ -78,7 +78,7 @@ export const PreviewEnquiryCard: React.FC<PreviewEnquiryCardProps> = ({
 
         {/* Location */}
         <SectionSubHeader title="Location" />
-        <p className="text-xs font-bold text-[#371D45]">Chembur East, Central Mumbai, India</p>
+        <p className="text-xs font-bold text-[#60337C]">Chembur East, Central Mumbai, India</p>
 
         {/* Others */}
         <SectionSubHeader title="Others" />

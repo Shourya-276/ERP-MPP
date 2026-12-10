@@ -99,11 +99,11 @@ export const EditLeadContactWorkSection: React.FC<EditLeadContactWorkSectionProp
       <div className="p-8 space-y-8">
         {/* Contact & Work Information */}
         <div className="space-y-6">
-          <h3 className="text-base font-black text-[#371D45] tracking-tight">Contact &amp; Work Information</h3>
+          <h3 className="text-base font-black text-[#60337C] tracking-tight">Contact &amp; Work Information</h3>
 
           {/* Residence Type */}
           <div className="space-y-3">
-            <p className="text-sm font-black text-[#371D45]">What is your current residence type?</p>
+            <p className="text-sm font-black text-[#60337C]">What is your current residence type?</p>
             <div className="flex flex-wrap gap-3">
               {['Owned House', 'Rented House'].map(type => {
                 const isSelected = residenceType.includes(type);
@@ -121,7 +121,7 @@ export const EditLeadContactWorkSection: React.FC<EditLeadContactWorkSectionProp
                     className={cn(
                       "flex items-center gap-3 px-5 py-2.5 rounded-xl border text-sm font-bold transition-all cursor-pointer",
                       isSelected
-                        ? "bg-[#371D45] text-white border-[#371D45]"
+                        ? "bg-[#60337C] text-white border-[#60337C]"
                         : "bg-white text-gray-600 border-gray-200 hover:border-purple-200"
                     )}
                   >
@@ -129,7 +129,7 @@ export const EditLeadContactWorkSection: React.FC<EditLeadContactWorkSectionProp
                       "w-4 h-4 rounded-sm border-2 flex items-center justify-center transition-all",
                       isSelected ? "bg-white border-white" : "border-gray-400"
                     )}>
-                      {isSelected && <Check className="w-3 h-3 text-[#371D45]" />}
+                      {isSelected && <Check className="w-3 h-3 text-[#60337C]" />}
                     </div>
                     <span>{type}</span>
                   </button>
@@ -140,13 +140,13 @@ export const EditLeadContactWorkSection: React.FC<EditLeadContactWorkSectionProp
 
           {/* Current Address */}
           <div className="space-y-1.5">
-            <label className="text-sm font-black text-[#371D45]">Share Your Current Address:</label>
+            <label className="text-sm font-black text-[#60337C]">Share Your Current Address:</label>
             <textarea
               value={currentAddress}
               onChange={e => onCurrentAddressChange(e.target.value)}
               placeholder="Enter your complete address"
               rows={3}
-              className="w-full bg-[#FBF8FF] border border-gray-200/80 rounded-xl px-4 py-3 text-sm font-medium text-[#371D45] placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-200 transition-all resize-none"
+              className="w-full bg-[#FBF8FF] border border-gray-200/80 rounded-xl px-4 py-3 text-sm font-medium text-[#60337C] placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-200 transition-all resize-none"
             />
           </div>
 
@@ -185,7 +185,7 @@ export const EditLeadContactWorkSection: React.FC<EditLeadContactWorkSectionProp
 
         {/* Work Type Pills */}
         <div className="space-y-3">
-          <p className="text-xs font-black text-[#371D45] uppercase tracking-wider">
+          <p className="text-xs font-black text-[#60337C] uppercase tracking-wider">
             Describe Your Work Type <span className="text-red-500">*</span>
           </p>
           <div className="flex flex-wrap gap-3">
@@ -203,7 +203,7 @@ export const EditLeadContactWorkSection: React.FC<EditLeadContactWorkSectionProp
                 className={cn(
                   "px-6 py-2.5 rounded-full text-xs font-black transition-all cursor-pointer border",
                   workType === type
-                    ? "bg-[#371D45] text-white border-[#371D45] shadow-xs"
+                    ? "bg-[#60337C] text-white border-[#60337C] shadow-xs"
                     : "bg-white text-gray-600 border-gray-200 hover:bg-gray-50"
                 )}
               >
@@ -218,8 +218,8 @@ export const EditLeadContactWorkSection: React.FC<EditLeadContactWorkSectionProp
           {workType === 'Salaried' && (
             <>
               <div className="flex items-center gap-2">
-                <span className="w-1.5 h-4 bg-[#371D45] rounded-full inline-block"></span>
-                <h4 className="text-xs font-black text-[#371D45] uppercase tracking-wider">SALARIED DETAILS</h4>
+                <span className="w-1.5 h-4 bg-[#60337C] rounded-full inline-block"></span>
+                <h4 className="text-xs font-black text-[#60337C] uppercase tracking-wider">SALARIED DETAILS</h4>
               </div>
               <div className="flex flex-wrap gap-6">
                 <FormInput
@@ -250,8 +250,8 @@ export const EditLeadContactWorkSection: React.FC<EditLeadContactWorkSectionProp
           {workType === 'Self-employed' && (
             <>
               <div className="flex items-center gap-2">
-                <span className="w-1.5 h-4 bg-[#371D45] rounded-full inline-block"></span>
-                <h4 className="text-xs font-black text-[#371D45] uppercase tracking-wider">Self-Employment Details</h4>
+                <span className="w-1.5 h-4 bg-[#60337C] rounded-full inline-block"></span>
+                <h4 className="text-xs font-black text-[#60337C] uppercase tracking-wider">Self-Employment Details</h4>
               </div>
               <div className="flex flex-wrap gap-6">
                 <FormSelect
@@ -276,8 +276,8 @@ export const EditLeadContactWorkSection: React.FC<EditLeadContactWorkSectionProp
           {workType === 'Freelancer' && (
             <>
               <div className="flex items-center gap-2">
-                <span className="w-1.5 h-4 bg-[#371D45] rounded-full inline-block"></span>
-                <h4 className="text-xs font-black text-[#371D45] uppercase tracking-wider">Freelance Work Details</h4>
+                <span className="w-1.5 h-4 bg-[#60337C] rounded-full inline-block"></span>
+                <h4 className="text-xs font-black text-[#60337C] uppercase tracking-wider">Freelance Work Details</h4>
               </div>
               <div className="flex flex-wrap gap-6">
                 <FormInput
@@ -301,8 +301,8 @@ export const EditLeadContactWorkSection: React.FC<EditLeadContactWorkSectionProp
           {workType === 'Retired' && (
             <>
               <div className="flex items-center gap-2">
-                <span className="w-1.5 h-4 bg-[#371D45] rounded-full inline-block"></span>
-                <h4 className="text-xs font-black text-[#371D45] uppercase tracking-wider">Retirement Details</h4>
+                <span className="w-1.5 h-4 bg-[#60337C] rounded-full inline-block"></span>
+                <h4 className="text-xs font-black text-[#60337C] uppercase tracking-wider">Retirement Details</h4>
               </div>
               <div className="flex flex-wrap gap-6">
                 <FormInput
@@ -326,8 +326,8 @@ export const EditLeadContactWorkSection: React.FC<EditLeadContactWorkSectionProp
           {workType === 'Government' && (
             <>
               <div className="flex items-center gap-2">
-                <span className="w-1.5 h-4 bg-[#371D45] rounded-full inline-block"></span>
-                <h4 className="text-xs font-black text-[#371D45] uppercase tracking-wider">Government Work Details</h4>
+                <span className="w-1.5 h-4 bg-[#60337C] rounded-full inline-block"></span>
+                <h4 className="text-xs font-black text-[#60337C] uppercase tracking-wider">Government Work Details</h4>
               </div>
               <div className="flex flex-wrap gap-6">
                 <FormInput

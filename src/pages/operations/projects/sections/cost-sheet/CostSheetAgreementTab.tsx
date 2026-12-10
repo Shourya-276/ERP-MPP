@@ -14,22 +14,22 @@ const CALC_METHODS: {
   title: string;
   subtitle: string;
 }[] = [
-  {
-    id: 'rera-carpet',
-    title: 'RERA Carpet Area × Rate per sq ft',
-    subtitle: 'Standard calculation based on carpet area',
-  },
-  {
-    id: 'super-builtup',
-    title: 'Super Built-up Area × Rate per sq ft',
-    subtitle: 'Include common areas in calculation',
-  },
-  {
-    id: 'fixed',
-    title: 'Fixed Agreement Value',
-    subtitle: 'Enter a fixed base value directly',
-  },
-];
+    {
+      id: 'rera-carpet',
+      title: 'RERA Carpet Area × Rate per sq ft',
+      subtitle: 'Standard calculation based on carpet area',
+    },
+    {
+      id: 'super-builtup',
+      title: 'Super Built-up Area × Rate per sq ft',
+      subtitle: 'Include common areas in calculation',
+    },
+    {
+      id: 'fixed',
+      title: 'Fixed Agreement Value',
+      subtitle: 'Enter a fixed base value directly',
+    },
+  ];
 
 const CostSheetAgreementTab = ({
   state,
@@ -48,7 +48,7 @@ const CostSheetAgreementTab = ({
 
       <div className="rounded-xl border border-purple-100 bg-[#FAF7FD] p-4 space-y-3">
         <div>
-          <h4 className="text-xs font-bold text-[#4A1D59]">
+          <h4 className="text-xs font-bold text-[#60337C]">
             Base Value Calculation
           </h4>
           <p className="text-[11px] text-gray-500">
@@ -69,7 +69,7 @@ const CostSheetAgreementTab = ({
                 onChange={() =>
                   onChangeState({ ...state, calculationMethod: method.id })
                 }
-                className="mt-0.5 accent-[#4A1D59]"
+                className="mt-0.5 accent-[#60337C]"
               />
               <div>
                 <p className="text-xs font-semibold text-gray-800">

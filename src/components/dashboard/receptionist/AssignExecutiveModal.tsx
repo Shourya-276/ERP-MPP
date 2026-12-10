@@ -174,19 +174,17 @@ export const AssignExecutiveModal: React.FC<AssignExecutiveModalProps> = ({
                                 <button
                                     type="button"
                                     onClick={() => setIsDropdownOpen((prev) => !prev)}
-                                    className={`w-full h-11 rounded-xl border px-3.5 flex items-center justify-between text-sm font-medium text-gray-800 focus:outline-none transition-all text-left cursor-pointer ${
-                                        isDropdownOpen
-                                            ? 'border-[#4A1D59] ring-2 ring-[#4A1D59]/20 bg-white'
+                                    className={`w-full h-11 rounded-xl border px-3.5 flex items-center justify-between text-sm font-medium text-gray-800 focus:outline-none transition-all text-left cursor-pointer ${isDropdownOpen
+                                            ? 'border-[#60337C] ring-2 ring-[#60337C]/20 bg-white'
                                             : 'border-gray-200 bg-white hover:border-gray-300'
-                                    }`}
+                                        }`}
                                 >
                                     {selectedExecutive ? (
                                         <div className="flex items-center gap-2.5">
                                             {/* Red/Green dot on left corner */}
                                             <span
-                                                className={`h-2.5 w-2.5 rounded-full shrink-0 ${
-                                                    selectedExecutive.assignedLeadCount > 0 ? 'bg-red-500' : 'bg-green-500'
-                                                }`}
+                                                className={`h-2.5 w-2.5 rounded-full shrink-0 ${selectedExecutive.assignedLeadCount > 0 ? 'bg-red-500' : 'bg-green-500'
+                                                    }`}
                                             />
                                             <span className="text-gray-900">{selectedExecutive.name}</span>
                                         </div>
@@ -194,9 +192,8 @@ export const AssignExecutiveModal: React.FC<AssignExecutiveModalProps> = ({
                                         <span className="text-gray-400 font-normal">Select Sales Executive</span>
                                     )}
                                     <ChevronDown
-                                        className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${
-                                            isDropdownOpen ? 'rotate-180' : ''
-                                        }`}
+                                        className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''
+                                            }`}
                                     />
                                 </button>
 
@@ -226,18 +223,16 @@ export const AssignExecutiveModal: React.FC<AssignExecutiveModalProps> = ({
                                                             }
                                                             setIsDropdownOpen(false);
                                                         }}
-                                                        className={`w-full text-left rounded-lg px-3 py-2 flex items-center justify-between text-xs transition-colors cursor-pointer ${
-                                                            isSelected
-                                                                ? 'bg-purple-50 text-[#4A1D59] font-semibold border border-purple-200'
+                                                        className={`w-full text-left rounded-lg px-3 py-2 flex items-center justify-between text-xs transition-colors cursor-pointer ${isSelected
+                                                                ? 'bg-purple-50 text-[#60337C] font-semibold border border-purple-200'
                                                                 : 'hover:bg-purple-50/50 text-gray-800'
-                                                        }`}
+                                                            }`}
                                                     >
                                                         <div className="flex items-center gap-2">
                                                             {/* Red/Green dot on left corner */}
                                                             <span
-                                                                className={`h-2.5 w-2.5 rounded-full shrink-0 ${
-                                                                    isBusy ? 'bg-red-500' : 'bg-green-500'
-                                                                }`}
+                                                                className={`h-2.5 w-2.5 rounded-full shrink-0 ${isBusy ? 'bg-red-500' : 'bg-green-500'
+                                                                    }`}
                                                             />
                                                             <span>{exec.name}</span>
                                                         </div>

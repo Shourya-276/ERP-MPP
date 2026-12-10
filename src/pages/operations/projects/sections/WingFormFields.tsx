@@ -45,7 +45,7 @@ const WingFormFields = ({ wing, nameLabel, onChange }: WingFormFieldsProps) => {
             <Switch
               checked={wing.hasBasement}
               onCheckedChange={(checked) => onChange('hasBasement', checked)}
-              className="data-[state=checked]:bg-[#4A1D59]"
+              className="data-[state=checked]:bg-[#60337C]"
             />
           </div>
           <input
@@ -64,7 +64,7 @@ const WingFormFields = ({ wing, nameLabel, onChange }: WingFormFieldsProps) => {
             <Switch
               checked={wing.hasPodium}
               onCheckedChange={(checked) => onChange('hasPodium', checked)}
-              className="data-[state=checked]:bg-[#4A1D59]"
+              className="data-[state=checked]:bg-[#60337C]"
             />
           </div>
           <input

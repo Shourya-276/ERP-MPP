@@ -39,7 +39,7 @@ const DeveloperCardGrid = ({
           >
             <div className="space-y-3">
               <div className="flex items-start gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[#EDE3F5] text-[#4A1D59] flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-lg bg-[#EDE3F5] text-[#60337C] flex items-center justify-center shrink-0">
                   <Building2 className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">

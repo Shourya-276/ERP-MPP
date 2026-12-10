@@ -97,10 +97,10 @@ export const InstallmentScheduleSection: React.FC<InstallmentScheduleSectionProp
   onDelayRemarksChange,
 }) => (
   <div className="space-y-3">
-    <p className="text-xs font-black text-[#371D45]">Installment Schedule</p>
+    <p className="text-xs font-black text-[#60337C]">Installment Schedule</p>
     <div className="overflow-x-auto rounded-2xl border border-gray-100">
       <table className="w-full text-left text-xs">
-        <thead className="bg-purple-50/50 text-[#371D45] font-black border-b border-purple-100">
+        <thead className="bg-purple-50/50 text-[#60337C] font-black border-b border-purple-100">
           <tr>
             <th className="p-3">Installment</th>
             <th className="p-3">Due Date</th>
@@ -139,7 +139,7 @@ export const InstallmentScheduleSection: React.FC<InstallmentScheduleSectionProp
                     <Button
                       size="sm"
                       variant="outline"
-                      className="h-7 text-xs border-[#4A1D59] text-[#4A1D59]"
+                      className="h-7 text-xs border-[#60337C] text-[#60337C]"
                       onClick={() => onOpenInstallment(inst.num)}
                     >
                       Close
@@ -147,7 +147,7 @@ export const InstallmentScheduleSection: React.FC<InstallmentScheduleSectionProp
                   ) : (
                     <Button
                       size="sm"
-                      className="h-7 text-xs bg-[#4A1D59] text-white hover:bg-[#371D45]"
+                      className="h-7 text-xs bg-[#60337C] text-white hover:bg-[#60337C]"
                       onClick={() => onOpenInstallment(inst.num)}
                     >
                       Update

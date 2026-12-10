@@ -35,7 +35,7 @@ const RolesPermissionsCard = ({
         <button
           type="button"
           onClick={onAddRole}
-          className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-lg bg-[#4A1D59] hover:bg-[#371D45] text-white text-xs font-semibold transition-colors"
+          className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-lg bg-[#60337C] hover:bg-[#60337C] text-white text-xs font-semibold transition-colors"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Add New Role</span>
@@ -50,7 +50,7 @@ const RolesPermissionsCard = ({
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Users className="w-3.5 h-3.5 text-[#4A1D59]" />
+                <Users className="w-3.5 h-3.5 text-[#60337C]" />
                 <span className="text-xs font-bold text-gray-800">
                   {role.roleName}
                 </span>
@@ -60,7 +60,7 @@ const RolesPermissionsCard = ({
                 type="button"
                 aria-label={`Edit ${role.roleName}`}
                 onClick={() => onEditRole(role)}
-                className="p-1 rounded text-gray-500 hover:bg-gray-100 hover:text-[#4A1D59]"
+                className="p-1 rounded text-gray-500 hover:bg-gray-100 hover:text-[#60337C]"
               >
                 <Pencil className="w-3.5 h-3.5" />
               </button>
@@ -76,7 +76,7 @@ const RolesPermissionsCard = ({
                     type="checkbox"
                     checked={role.permissions[key]}
                     onChange={() => onTogglePermission(role.id, key)}
-                    className="w-3.5 h-3.5 rounded border-gray-300 accent-[#4A1D59]"
+                    className="w-3.5 h-3.5 rounded border-gray-300 accent-[#60337C]"
                   />
                   <span>{label}</span>
                 </label>

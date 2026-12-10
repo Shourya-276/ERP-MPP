@@ -23,10 +23,10 @@ const TOWER_NAMING_CARDS: Array<{
   title: string;
   subtitle?: string;
 }> = [
-  { mode: 'alphabetical', title: 'Alphabetical', subtitle: 'A, B, C...' },
-  { mode: 'numeric', title: 'Numeric', subtitle: 'T1, T2, T3...' },
-  { mode: 'custom', title: 'Custom' },
-];
+    { mode: 'alphabetical', title: 'Alphabetical', subtitle: 'A, B, C...' },
+    { mode: 'numeric', title: 'Numeric', subtitle: 'T1, T2, T3...' },
+    { mode: 'custom', title: 'Custom' },
+  ];
 
 const ProjectAttributesCard = ({
   viewTypes,
@@ -49,7 +49,7 @@ const ProjectAttributesCard = ({
           <button
             type="button"
             onClick={onAddViewType}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-gray-700 hover:text-[#4A1D59]"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-gray-700 hover:text-[#60337C]"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add View Type</span>
@@ -70,7 +70,7 @@ const ProjectAttributesCard = ({
                   type="button"
                   aria-label={`Edit ${viewType.label}`}
                   onClick={() => onEditViewType(viewType)}
-                  className="p-1 rounded text-gray-500 hover:bg-gray-100 hover:text-[#4A1D59]"
+                  className="p-1 rounded text-gray-500 hover:bg-gray-100 hover:text-[#60337C]"
                 >
                   <Pencil className="w-3.5 h-3.5" />
                 </button>
@@ -96,7 +96,7 @@ const ProjectAttributesCard = ({
           <button
             type="button"
             onClick={onAddStatus}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-gray-700 hover:text-[#4A1D59]"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-gray-700 hover:text-[#60337C]"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Status</span>
@@ -116,7 +116,7 @@ const ProjectAttributesCard = ({
                 type="button"
                 aria-label={`Edit ${status.label}`}
                 onClick={() => onEditStatus(status)}
-                className="p-1 rounded text-gray-500 hover:bg-gray-100 hover:text-[#4A1D59] shrink-0"
+                className="p-1 rounded text-gray-500 hover:bg-gray-100 hover:text-[#60337C] shrink-0"
               >
                 <Pencil className="w-3.5 h-3.5" />
               </button>
@@ -150,14 +150,14 @@ const ProjectAttributesCard = ({
                 className={cn(
                   'rounded-xl border p-3.5 text-left transition-colors cursor-pointer space-y-1.5',
                   selected
-                    ? 'border-[#4A1D59] bg-[#FAF7FD]'
+                    ? 'border-[#60337C] bg-[#FAF7FD]'
                     : 'border-gray-200/80 bg-white hover:border-purple-200'
                 )}
               >
                 <p
                   className={cn(
                     'text-xs font-semibold',
-                    selected ? 'text-[#4A1D59]' : 'text-gray-800'
+                    selected ? 'text-[#60337C]' : 'text-gray-800'
                   )}
                 >
                   {card.title}

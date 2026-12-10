@@ -15,9 +15,9 @@ export const RegistrationReadinessCard: React.FC<RegistrationReadinessCardProps>
     <button
       type="button"
       onClick={onToggle}
-      className="w-full px-5 py-4 flex items-center justify-between text-left font-bold text-[#371D45] select-none cursor-pointer hover:bg-purple-50/20 transition-colors"
+      className="w-full px-5 py-4 flex items-center justify-between text-left font-bold text-[#60337C] select-none cursor-pointer hover:bg-purple-50/20 transition-colors"
     >
-      <span className="text-sm font-black text-[#371D45]">Registration Readiness</span>
+      <span className="text-sm font-black text-[#60337C]">Registration Readiness</span>
       <div className="text-purple-400">
         {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
       </div>
@@ -27,7 +27,7 @@ export const RegistrationReadinessCard: React.FC<RegistrationReadinessCardProps>
       <div className="px-5 pb-5 pt-3 border-t border-gray-50 space-y-4 animate-in fade-in duration-150">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div className="space-y-2.5">
-            <div className="flex items-center gap-2.5 text-xs font-bold text-[#371D45]">
+            <div className="flex items-center gap-2.5 text-xs font-bold text-[#60337C]">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
               <span>KYC Completed</span>
             </div>
@@ -35,7 +35,7 @@ export const RegistrationReadinessCard: React.FC<RegistrationReadinessCardProps>
               <span className="w-4 h-4 rounded-full border border-gray-300 flex-shrink-0" />
               <span>Stage 2 Completed</span>
             </div>
-            <div className="flex items-center gap-2.5 text-xs font-bold text-[#371D45]">
+            <div className="flex items-center gap-2.5 text-xs font-bold text-[#60337C]">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
               <span>Registration Appointment Completed</span>
             </div>

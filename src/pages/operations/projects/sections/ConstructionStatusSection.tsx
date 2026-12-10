@@ -90,7 +90,7 @@ const ConstructionStatusSection = ({
                 className={cn(
                   'px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors',
                   isActive
-                    ? 'bg-[#4A1D59] text-white border-[#4A1D59]'
+                    ? 'bg-[#60337C] text-white border-[#60337C]'
                     : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'
                 )}
               >
@@ -110,9 +110,9 @@ const ConstructionStatusSection = ({
             wingState.rows.length === 0
               ? 0
               : Math.round(
-                  wingState.rows.reduce((sum, r) => sum + r.completion, 0) /
-                    wingState.rows.length
-                );
+                wingState.rows.reduce((sum, r) => sum + r.completion, 0) /
+                wingState.rows.length
+              );
           const latestStage =
             wingState.rows.find((r) => r.stage)?.stage || 'Excavation';
 
@@ -173,7 +173,7 @@ const ConstructionStatusSection = ({
                   </div>
                   <div className="h-2 bg-[#EDE3F5] rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-[#4A1D59] rounded-full transition-all"
+                      className="h-full bg-[#60337C] rounded-full transition-all"
                       style={{ width: `${avgProgress}%` }}
                     />
                   </div>

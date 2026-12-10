@@ -129,7 +129,7 @@ export const IpadSearch: React.FC<IpadSearchProps> = ({
 
     return (
         <div className={`relative ${containerClassName ?? 'mb-8'}`} ref={searchContainerRef}>
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[#4A1D59] w-5 h-5 pointer-events-none" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[#60337C] w-5 h-5 pointer-events-none" />
             <Input
                 className={inputClassName ?? "w-full h-14 px-12 bg-[#F3E8FF] border-none text-lg placeholder:text-muted-foreground/70 rounded-xl focus-visible:ring-0 focus-visible:ring-offset-0"}
                 placeholder="Search by Unique ID, Name or Phone"
@@ -166,12 +166,12 @@ export const IpadSearch: React.FC<IpadSearchProps> = ({
                     {results.length > 0 ? (
                         results.map((result, index) => (
                             <div key={index} className="flex items-center py-4 px-4 hover:bg-gray-50 rounded-lg transition-colors border-b last:border-0 border-gray-50">
-                                <div className="w-24 font-bold text-[#4A1D59]">{result.friendlyId}</div>
+                                <div className="w-24 font-bold text-[#60337C]">{result.friendlyId}</div>
                                 <div className="flex-1 text-gray-900 font-semibold">{result.customerName}</div>
                                 <div className="w-32 text-gray-500 font-medium tracking-wider">{maskPhone(result.phone)}</div>
                                 <div className="flex gap-6 items-center">
                                     <button
-                                        className="text-[#4A1D59] hover:text-[#2E1A47] font-semibold underline underline-offset-4 text-sm"
+                                        className="text-[#60337C] hover:text-[#2E1A47] font-semibold underline underline-offset-4 text-sm"
                                         onClick={() => handleViewDetails(result.friendlyId)}
                                     >
                                         View Details
@@ -185,7 +185,7 @@ export const IpadSearch: React.FC<IpadSearchProps> = ({
                                         </button>
                                     ) : (
                                         <button
-                                            className="px-4 py-2 bg-[#4A1D59] text-white rounded-lg hover:bg-[#32103E] transition-colors text-sm font-semibold"
+                                            className="px-4 py-2 bg-[#60337C] text-white rounded-lg hover:bg-[#32103E] transition-colors text-sm font-semibold"
                                             onClick={() => {
                                                 if (onGiveFeedback) {
                                                     onGiveFeedback(result);

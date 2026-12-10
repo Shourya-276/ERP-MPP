@@ -107,13 +107,13 @@ export const PerformanceDateFilter: React.FC<PerformanceDateFilterProps> = ({ on
     }}>
       <PopoverTrigger asChild>
         <button
-          className="p-1.5 px-2 hover:bg-purple-50 rounded-full text-[#371D45] transition cursor-pointer flex items-center justify-center"
+          className="p-1.5 px-2 hover:bg-purple-50 rounded-full text-[#60337C] transition cursor-pointer flex items-center justify-center"
           title={activePreset}
         >
-          <CalendarIcon className="w-4 h-4 text-[#371D45]" />
+          <CalendarIcon className="w-4 h-4 text-[#60337C]" />
         </button>
       </PopoverTrigger>
-      
+
       <PopoverContent align="end" className="w-auto p-0 rounded-2xl border border-purple-100 shadow-xl bg-white overflow-hidden z-50">
         {!showCustomCalendar ? (
           <div className="w-48 p-2 space-y-1">
@@ -132,7 +132,7 @@ export const PerformanceDateFilter: React.FC<PerformanceDateFilterProps> = ({ on
                 className={cn(
                   "w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer",
                   activePreset === item.id || (item.id === 'Custom Range' && activePreset.includes('-'))
-                    ? "bg-[#4A1D59] text-white shadow-xs"
+                    ? "bg-[#60337C] text-white shadow-xs"
                     : "text-gray-700 hover:bg-purple-50"
                 )}
               >
@@ -160,14 +160,14 @@ export const PerformanceDateFilter: React.FC<PerformanceDateFilterProps> = ({ on
             <div className="flex items-center justify-around bg-white py-0.5">
               <div className="text-center flex-1">
                 <p className="text-[10px] font-semibold text-gray-500 mb-0.5">From</p>
-                <p className="text-xs font-extrabold text-[#4A1D59]">
+                <p className="text-xs font-extrabold text-[#60337C]">
                   {formatDisplayDate(startDate, month, year)}
                 </p>
               </div>
               <div className="w-px bg-purple-200 self-stretch my-0.5" />
               <div className="text-center flex-1">
                 <p className="text-[10px] font-semibold text-gray-500 mb-0.5">To</p>
-                <p className="text-xs font-extrabold text-[#4A1D59]">
+                <p className="text-xs font-extrabold text-[#60337C]">
                   {formatDisplayDate(endDate ?? startDate, month, year)}
                 </p>
               </div>
@@ -175,7 +175,7 @@ export const PerformanceDateFilter: React.FC<PerformanceDateFilterProps> = ({ on
 
             {/* Month & Year Selection Bar */}
             <div className="flex items-center justify-between px-0.5">
-              <button 
+              <button
                 onClick={prevMonth}
                 className="p-1 hover:bg-gray-100 rounded-lg text-gray-700 transition cursor-pointer"
               >
@@ -212,7 +212,7 @@ export const PerformanceDateFilter: React.FC<PerformanceDateFilterProps> = ({ on
                 </div>
               </div>
 
-              <button 
+              <button
                 onClick={nextMonth}
                 className="p-1 hover:bg-gray-100 rounded-lg text-gray-700 transition cursor-pointer"
               >
@@ -249,7 +249,7 @@ export const PerformanceDateFilter: React.FC<PerformanceDateFilterProps> = ({ on
                       onClick={() => handleDateClick(day)}
                       className={cn(
                         "h-7 w-7 text-xs font-extrabold transition-all cursor-pointer flex items-center justify-center",
-                        (isStart || isEnd) && "bg-[#4A1D59] text-white rounded-lg shadow-xs z-10",
+                        (isStart || isEnd) && "bg-[#60337C] text-white rounded-lg shadow-xs z-10",
                         isInRange && "bg-gray-100 text-gray-900 rounded-xs w-full h-7",
                         !isStart && !isEnd && !isInRange && "text-gray-900 hover:bg-purple-50 rounded-lg"
                       )}
@@ -283,7 +283,7 @@ export const PerformanceDateFilter: React.FC<PerformanceDateFilterProps> = ({ on
               </button>
               <button
                 onClick={applyCustomRange}
-                className="px-4 py-1.5 rounded-lg bg-[#4A1D59] hover:bg-[#381544] text-white text-xs font-black shadow-xs transition cursor-pointer"
+                className="px-4 py-1.5 rounded-lg bg-[#60337C] hover:bg-[#381544] text-white text-xs font-black shadow-xs transition cursor-pointer"
               >
                 Apply Range
               </button>

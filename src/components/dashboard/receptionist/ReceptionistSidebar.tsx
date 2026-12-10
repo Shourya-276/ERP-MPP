@@ -34,7 +34,7 @@ const SidebarItem: React.FC<SidebarItemProps> = ({ icon, label, to, onClick }) =
             className={({ isActive }) => cn(
                 "flex items-center gap-3 px-4 py-3 rounded-lg w-full transition-all",
                 isActive
-                    ? "bg-[#F3E8FF] text-[#4A1D59] font-semibold"
+                    ? "bg-[#F3E8FF] text-[#60337C] font-semibold"
                     : "text-gray-500 hover:bg-gray-50 hover:text-gray-900"
             )}
         >

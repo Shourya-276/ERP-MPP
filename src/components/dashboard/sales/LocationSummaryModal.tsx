@@ -74,9 +74,9 @@ const LocationSummaryModal: React.FC<LocationSummaryModalProps> = ({ isOpen, onC
                 axisLine={false}
                 tickLine={false}
                 tick={{ fontSize: 11, fontWeight: 700, fill: '#64748b' }}
-                label={{ 
-                  value: 'Lead Count', 
-                  angle: -90, 
+                label={{
+                  value: 'Lead Count',
+                  angle: -90,
                   position: 'insideLeft',
                   style: { fontSize: '12px', fontWeight: 900, fill: '#1a1a1a' },
                   offset: -10
@@ -90,7 +90,7 @@ const LocationSummaryModal: React.FC<LocationSummaryModalProps> = ({ isOpen, onC
                   boxShadow: '0 10px 25px -5px rgba(0,0,0,0.1)',
                   padding: '12px 16px'
                 }}
-                itemStyle={{ fontSize: '12px', fontWeight: 900, color: '#4A1D59' }}
+                itemStyle={{ fontSize: '12px', fontWeight: 900, color: '#60337C' }}
                 labelStyle={{ fontSize: '10px', fontWeight: 700, color: '#94a3b8', marginBottom: '4px' }}
               />
               <Bar
@@ -99,10 +99,10 @@ const LocationSummaryModal: React.FC<LocationSummaryModalProps> = ({ isOpen, onC
                 barSize={30}
               >
                 {locationData.map((entry, index) => (
-                  <Cell 
-                    key={`cell-${index}`} 
-                    fill="#93C5FD" 
-                    className="hover:fill-[#4A1D59] transition-colors duration-300" 
+                  <Cell
+                    key={`cell-${index}`}
+                    fill="#93C5FD"
+                    className="hover:fill-[#60337C] transition-colors duration-300"
                   />
                 ))}
               </Bar>

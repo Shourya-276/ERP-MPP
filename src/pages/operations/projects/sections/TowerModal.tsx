@@ -105,7 +105,7 @@ const TowerModal = ({
               type="button"
               disabled={!name.trim()}
               onClick={handleSubmit}
-              className="px-3 py-1.5 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#371D45] disabled:opacity-40"
+              className="px-3 py-1.5 rounded-lg bg-[#60337C] text-white text-xs font-semibold hover:bg-[#60337C] disabled:opacity-40"
             >
               {mode === 'add' ? 'Add Tower' : 'Update Tower'}
             </button>

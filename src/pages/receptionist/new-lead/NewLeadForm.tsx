@@ -41,62 +41,62 @@ const NewLeadForm: React.FC = () => {
     // Centralized form data — maps all DB fields so every step pre-fills correctly
     const [formData, setFormData] = useState<LeadFormData>({
         // ── Step 1: Personal Info ──────────────────────────────────────────────
-        title:          preFilledData?.title        || '',
-        firstName:      preFilledData?.firstName    || '',
-        middleName:     preFilledData?.middleName   || '',
-        lastName:       preFilledData?.lastName     || '',
-        email:          preFilledData?.email        || '',
-        phone:          preFilledData?.phone        || '',
-        gender:         preFilledData?.gender       || '',
-        age:            preFilledData?.age          || '',
-        nationality:    preFilledData?.nationality  || '',
-        aadhar:         preFilledData?.aadhar       || '',
-        maritalStatus:  preFilledData?.maritalStatus || '',
-        dob:            preFilledData?.dob          || getTodayDateString(),
-        spouseName:     preFilledData?.spouseName   || '',
-        spousePhone:    preFilledData?.spousePhone  || '',
+        title: preFilledData?.title || '',
+        firstName: preFilledData?.firstName || '',
+        middleName: preFilledData?.middleName || '',
+        lastName: preFilledData?.lastName || '',
+        email: preFilledData?.email || '',
+        phone: preFilledData?.phone || '',
+        gender: preFilledData?.gender || '',
+        age: preFilledData?.age || '',
+        nationality: preFilledData?.nationality || '',
+        aadhar: preFilledData?.aadhar || '',
+        maritalStatus: preFilledData?.maritalStatus || '',
+        dob: preFilledData?.dob || getTodayDateString(),
+        spouseName: preFilledData?.spouseName || '',
+        spousePhone: preFilledData?.spousePhone || '',
 
         // ── Step 2: Contact & Work Info ────────────────────────────────────────
-        residenceType:       preFilledData?.residenceType       || 'Owned',
-        address:             preFilledData?.address             || '',
-        location:            preFilledData?.location            || '',
-        city:                preFilledData?.city                || '',
-        subLocation:         preFilledData?.subLocation         || '',
-        pinCode:             preFilledData?.pinCode             || '',
-        workType:            preFilledData?.workType            || 'Salaried',
-        jobTitle:            preFilledData?.jobTitle            || '',
-        orgName:             preFilledData?.orgName             || '',
-        companyType:         preFilledData?.companyType         || '',
-        businessType:        preFilledData?.businessType        || '',
-        yearsInBusiness:     preFilledData?.yearsInBusiness     || '',
-        fieldOfWork:         preFilledData?.fieldOfWork         || '',
-        yearsOfExperience:   preFilledData?.yearsOfExperience   || '',
-        prevOccupation:      preFilledData?.prevOccupation      || '',
+        residenceType: preFilledData?.residenceType || 'Owned',
+        address: preFilledData?.address || '',
+        location: preFilledData?.location || '',
+        city: preFilledData?.city || '',
+        subLocation: preFilledData?.subLocation || '',
+        pinCode: preFilledData?.pinCode || '',
+        workType: preFilledData?.workType || 'Salaried',
+        jobTitle: preFilledData?.jobTitle || '',
+        orgName: preFilledData?.orgName || '',
+        companyType: preFilledData?.companyType || '',
+        businessType: preFilledData?.businessType || '',
+        yearsInBusiness: preFilledData?.yearsInBusiness || '',
+        fieldOfWork: preFilledData?.fieldOfWork || '',
+        yearsOfExperience: preFilledData?.yearsOfExperience || '',
+        prevOccupation: preFilledData?.prevOccupation || '',
         yearsSinceRetirement: preFilledData?.yearsSinceRetirement || '',
-        department:          preFilledData?.department          || '',
-        designation:         preFilledData?.designation         || '',
-        yearsOfService:      preFilledData?.yearsOfService      || '',
+        department: preFilledData?.department || '',
+        designation: preFilledData?.designation || '',
+        yearsOfService: preFilledData?.yearsOfService || '',
 
         // ── Step 3: Property Details ───────────────────────────────────────────
-        purpose:    preFilledData?.purpose    || '',
-        config:     preFilledData?.config     || '',
-        budget:     preFilledData?.budget     || '',
+        purpose: preFilledData?.purpose || '',
+        config: preFilledData?.config || '',
+        budget: preFilledData?.budget || '',
         possession: preFilledData?.possession || '',
-        floor:      preFilledData?.floor      || '',
-        view:       preFilledData?.view       || '',
+        floor: preFilledData?.floor || '',
+        view: preFilledData?.view || '',
 
         // ── Step 4: Feedback & Sources ─────────────────────────────────────────
-        source:             preFilledData?.source             || 'WALK_IN',
+        source: preFilledData?.source || 'WALK_IN',
         // selectedSources is reconstructed by IpadSearch from sourcesList before navigation
-        selectedSources:    preFilledData?.selectedSources   || [],
+        selectedSources: preFilledData?.selectedSources || [],
         showChannelPartner: preFilledData?.showChannelPartner || false,
-        refName:            preFilledData?.refName            || '',
-        refContact:         preFilledData?.refContact         || '',
-        cpFirm:             preFilledData?.cpFirm             || '',
-        cpExec:             preFilledData?.cpExec             || '',
-        cpPhone:            preFilledData?.cpPhone            || '',
-        signature:          preFilledData?.signature          || null,
-        consent:            preFilledData?.consent            ?? true,
+        refName: preFilledData?.refName || '',
+        refContact: preFilledData?.refContact || '',
+        cpFirm: preFilledData?.cpFirm || '',
+        cpExec: preFilledData?.cpExec || '',
+        cpPhone: preFilledData?.cpPhone || '',
+        signature: preFilledData?.signature || null,
+        consent: preFilledData?.consent ?? true,
 
         // ── Internal ───────────────────────────────────────────────────────────
         friendlyId: preFilledData?.friendlyId || ''
@@ -234,19 +234,19 @@ const NewLeadForm: React.FC = () => {
     return (
         <div className="min-h-screen bg-white flex flex-col">
             <OfflineStatusBanner />
-            <header className="bg-[#4A1D59] py-6 px-8 text-white relative overflow-hidden">
+            <header className="bg-gradient-to-r from-[#2D1B4E] to-[#4A3066] py-6 px-8 text-white relative overflow-hidden">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.1),transparent)]"></div>
                 <div className="w-full flex justify-between items-center relative z-10">
                     <div className="flex items-center gap-4">
                         <div className="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center backdrop-blur-md border border-white/20">
-                             <div className="w-5 h-5 border-2 border-white rounded-sm rotate-45"></div>
+                            <div className="w-5 h-5 border-2 border-white rounded-sm rotate-45"></div>
                         </div>
                         <div className="flex flex-col">
                             <h1 className="text-xl font-bold tracking-tight">{t.common.customerEnquiryForm}</h1>
                             <p className="text-[10px] text-purple-200 uppercase tracking-widest font-bold">Megaplex Prime ERP</p>
                         </div>
                     </div>
-                    
+
                     <button
                         onClick={() => {
                             if (user?.role === 'RECEPTIONIST_2') {
@@ -273,7 +273,7 @@ const NewLeadForm: React.FC = () => {
                                 className={cn(
                                     "flex items-center gap-1.5 text-sm font-semibold transition-all px-3 py-1.5 rounded-xl border border-transparent",
                                     currentStep > 1
-                                        ? "text-[#4A1D59] hover:bg-purple-50 hover:border-purple-200 active:scale-95 cursor-pointer"
+                                        ? "text-[#60337C] hover:bg-purple-50 hover:border-purple-200 active:scale-95 cursor-pointer"
                                         : "text-gray-300 cursor-not-allowed opacity-40"
                                 )}
                             >
@@ -286,7 +286,7 @@ const NewLeadForm: React.FC = () => {
                                     className={cn(
                                         "px-6 py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all relative z-40",
                                         language === 'en'
-                                            ? "bg-white text-[#4A1D59] shadow-sm"
+                                            ? "bg-white text-[#60337C] shadow-sm"
                                             : "text-gray-400 hover:text-gray-600"
                                     )}
                                 >
@@ -297,7 +297,7 @@ const NewLeadForm: React.FC = () => {
                                     className={cn(
                                         "px-6 py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all relative z-40",
                                         language === 'mr'
-                                            ? "bg-white text-[#4A1D59] shadow-sm"
+                                            ? "bg-white text-[#60337C] shadow-sm"
                                             : "text-gray-400 hover:text-gray-600"
                                     )}
                                 >
@@ -310,7 +310,7 @@ const NewLeadForm: React.FC = () => {
                             <div className="absolute top-[20px] left-0 right-0 h-[3px] mx-8 z-0">
                                 <div className="w-full h-full bg-gray-100 rounded-full"></div>
                                 <div
-                                    className="absolute top-0 left-0 h-full bg-[#4A1D59] transition-all duration-700 ease-in-out rounded-full shadow-[0_0_10px_rgba(74,29,89,0.3)]"
+                                    className="absolute top-0 left-0 h-full bg-[#60337C] transition-all duration-700 ease-in-out rounded-full shadow-[0_0_10px_rgba(74,29,89,0.3)]"
                                     style={{ width: `${((currentStep - 1) / (steps.length - 1)) * 100}%` }}
                                 ></div>
                             </div>
@@ -322,7 +322,7 @@ const NewLeadForm: React.FC = () => {
                                             className={cn(
                                                 "w-11 h-11 rounded-2xl flex items-center justify-center font-bold text-sm transition-all duration-500 border-2",
                                                 currentStep >= step.number
-                                                    ? "bg-[#4A1D59] border-[#4A1D59] text-white shadow-lg shadow-purple-200 scale-110"
+                                                    ? "bg-[#60337C] border-[#60337C] text-white shadow-lg shadow-purple-200 scale-110"
                                                     : "bg-white border-gray-100 text-gray-300"
                                             )}
                                         >
@@ -330,7 +330,7 @@ const NewLeadForm: React.FC = () => {
                                         </div>
                                         <span className={cn(
                                             "text-[10px] font-bold uppercase tracking-wider transition-colors duration-500",
-                                            currentStep >= step.number ? "text-[#4A1D59] scale-105" : "text-gray-300"
+                                            currentStep >= step.number ? "text-[#60337C] scale-105" : "text-gray-300"
                                         )}>
                                             {step.label}
                                         </span>

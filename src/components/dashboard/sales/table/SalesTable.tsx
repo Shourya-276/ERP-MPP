@@ -46,11 +46,11 @@ export function SalesTable<T = Record<string, unknown>>({
       <div className="overflow-x-auto rounded-[24px]">
         <table className="w-full border-separate border-spacing-0">
           <thead>
-            <tr className={cn("bg-[#FBF2FF]/80 text-[#4A1D59] text-[11px] font-black uppercase tracking-widest border-b border-purple-100", tableHeaderClassName)}>
+            <tr className={cn("bg-[#FBF2FF]/80 text-[#60337C] text-[11px] font-black uppercase tracking-widest border-b border-purple-100", tableHeaderClassName)}>
               {columns.map((col) => {
-                const alignClass = 
+                const alignClass =
                   col.align === 'center' ? 'text-center' :
-                  col.align === 'right' ? 'text-right' : 'text-left';
+                    col.align === 'right' ? 'text-right' : 'text-left';
 
                 return (
                   <th
@@ -98,9 +98,9 @@ export function SalesTable<T = Record<string, unknown>>({
                       cellContent = null;
                     }
 
-                    const alignClass = 
+                    const alignClass =
                       col.align === 'center' ? 'text-center' :
-                      col.align === 'right' ? 'text-right' : 'text-left';
+                        col.align === 'right' ? 'text-right' : 'text-left';
 
                     return (
                       <td

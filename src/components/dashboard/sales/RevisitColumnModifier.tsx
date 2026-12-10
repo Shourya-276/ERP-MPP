@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { 
-  Settings, 
+import {
+  Settings,
   Columns,
   Check
 } from 'lucide-react';
@@ -35,7 +35,7 @@ const RevisitColumnModifier = () => {
   ]);
 
   const toggleColumn = (col: string) => {
-    setSelectedColumns(prev => 
+    setSelectedColumns(prev =>
       prev.includes(col) ? prev.filter(c => c !== col) : [...prev, col]
     );
   };
@@ -51,20 +51,20 @@ const RevisitColumnModifier = () => {
         <div className="space-y-4">
           {/* Header */}
           <div className="flex items-center gap-2">
-            <Settings className="w-4 h-4 text-[#371D45]" />
-            <h2 className="text-sm font-black text-[#371D45] tracking-tight uppercase">Column Modifier</h2>
+            <Settings className="w-4 h-4 text-[#60337C]" />
+            <h2 className="text-sm font-black text-[#60337C] tracking-tight uppercase">Column Modifier</h2>
           </div>
 
           {/* Action Buttons */}
           <div className="flex gap-2">
-            <Button 
-              variant="outline" 
+            <Button
+              variant="outline"
               onClick={() => setSelectedColumns([])}
               className="flex-1 h-8 rounded-lg border-gray-100 text-[10px] font-black text-gray-400 hover:bg-gray-50 transition-all uppercase tracking-widest"
             >
               Clear
             </Button>
-            <Button 
+            <Button
               onClick={() => setSelectedColumns([...revisitColumns])}
               className="flex-1 h-8 rounded-lg bg-[#5C3471] hover:bg-[#4A295C] text-white text-[10px] font-black shadow-md shadow-purple-50 transition-all uppercase tracking-widest"
             >
@@ -77,16 +77,14 @@ const RevisitColumnModifier = () => {
             <div className="space-y-3">
               {revisitColumns.map((col) => (
                 <div key={col} className="flex items-center space-x-3 group cursor-pointer" onClick={() => toggleColumn(col)}>
-                  <div className={`w-4 h-4 rounded-md border-2 transition-all flex items-center justify-center ${
-                    selectedColumns.includes(col) 
-                      ? "bg-[#371D45] border-[#371D45]" 
+                  <div className={`w-4 h-4 rounded-md border-2 transition-all flex items-center justify-center ${selectedColumns.includes(col)
+                      ? "bg-[#60337C] border-[#60337C]"
                       : "border-gray-200 group-hover:border-purple-200"
-                  }`}>
+                    }`}>
                     {selectedColumns.includes(col) && <Check className="w-3 h-3 text-white stroke-[3]" />}
                   </div>
-                  <span className={`text-[11px] font-bold transition-colors ${
-                    selectedColumns.includes(col) ? "text-[#371D45]" : "text-gray-400 group-hover:text-gray-600"
-                  }`}>
+                  <span className={`text-[11px] font-bold transition-colors ${selectedColumns.includes(col) ? "text-[#60337C]" : "text-gray-400 group-hover:text-gray-600"
+                    }`}>
                     {col}
                   </span>
                 </div>
