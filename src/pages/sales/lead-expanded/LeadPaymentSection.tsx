@@ -112,14 +112,14 @@ export const LeadPaymentSection: React.FC<LeadPaymentSectionProps> = ({
     {/* Header */}
     <div className="flex items-center justify-between border-b border-purple-50 pb-4">
       <div className="flex items-center gap-3">
-        <CreditCard className="w-5 h-5 text-[#4A1D59]" />
+        <CreditCard className="w-5 h-5 text-[#60337C]" />
         <h3 className="text-base font-black text-[#60337C]">Payment</h3>
       </div>
       <div className="flex items-center gap-3">
         <Badge className="bg-amber-100 text-amber-700 font-bold text-xs px-3 py-0.5 rounded-full border-none">
           Pending
         </Badge>
-        <Button size="sm" className="bg-[#4A1D59] hover:bg-[#60337C] text-white font-bold text-xs rounded-xl px-4">
+        <Button size="sm" className="bg-[#60337C] hover:bg-[#60337C] text-white font-bold text-xs rounded-xl px-4">
           Update Payment
         </Button>
       </div>
@@ -203,13 +203,13 @@ export const LeadPaymentSection: React.FC<LeadPaymentSectionProps> = ({
         Cancel
       </Button>
       <div className="flex flex-wrap items-center gap-2">
-        <Button variant="outline" size="sm" className="border-purple-200 text-[#4A1D59] font-bold text-xs rounded-xl hover:bg-purple-50">
+        <Button variant="outline" size="sm" className="border-purple-200 text-[#60337C] font-bold text-xs rounded-xl hover:bg-purple-50">
           Generate Receipt
         </Button>
-        <Button variant="outline" size="sm" className="border-purple-200 text-[#4A1D59] font-bold text-xs rounded-xl hover:bg-purple-50">
+        <Button variant="outline" size="sm" className="border-purple-200 text-[#60337C] font-bold text-xs rounded-xl hover:bg-purple-50">
           Download Statement
         </Button>
-        <Button size="sm" className="bg-[#4A1D59] hover:bg-[#60337C] text-white font-black text-xs rounded-xl px-5">
+        <Button size="sm" className="bg-[#60337C] hover:bg-[#60337C] text-white font-black text-xs rounded-xl px-5">
           Save Changes
         </Button>
       </div>

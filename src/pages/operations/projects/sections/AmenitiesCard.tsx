@@ -51,7 +51,7 @@ const AmenitiesCard = ({
         <button
           type="button"
           onClick={() => toast.info('Preview only — amenities were not saved.')}
-          className="px-3 py-1.5 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#60337C]"
+          className="px-3 py-1.5 rounded-lg bg-[#60337C] text-white text-xs font-semibold hover:bg-[#60337C]"
         >
           Save
         </button>
@@ -68,7 +68,7 @@ const AmenitiesCard = ({
               className={cn(
                 'px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors',
                 isSelected
-                  ? 'bg-[#EDE3F5] border-[#D8C5E8] text-[#4A1D59]'
+                  ? 'bg-[#EDE3F5] border-[#D8C5E8] text-[#60337C]'
                   : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50'
               )}
             >

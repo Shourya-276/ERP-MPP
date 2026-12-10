@@ -24,7 +24,7 @@ const MyIncentivesTab: React.FC = () => {
       {/* Top Header & Download Action */}
       <div className="flex items-center justify-between">
         <h2 className="text-xl font-black text-[#1a1a1a]">My Incentives</h2>
-        <button className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-4 py-2 text-xs font-black text-[#4A1D59] shadow-sm hover:bg-purple-50/50 transition">
+        <button className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-4 py-2 text-xs font-black text-[#60337C] shadow-sm hover:bg-purple-50/50 transition">
           <Download className="w-3.5 h-3.5" />
           Download as PDF
         </button>
@@ -53,7 +53,7 @@ const MyIncentivesTab: React.FC = () => {
             <p className="text-[10px] font-bold text-purple-700">Registrations complete • Payout pending</p>
             <p className="text-[10px] text-gray-400 font-medium">Next payout: Mar 15, 2026</p>
           </div>
-          <div className="w-11 h-11 rounded-2xl bg-[#4A1D59] text-white flex items-center justify-center shadow-md shadow-purple-200">
+          <div className="w-11 h-11 rounded-2xl bg-[#60337C] text-white flex items-center justify-center shadow-md shadow-purple-200">
             <Lock className="w-5 h-5" />
           </div>
         </div>
@@ -89,7 +89,7 @@ const MyIncentivesTab: React.FC = () => {
           <div className="space-y-1.5">
             <p className="text-[11px] font-bold text-gray-600">Booking Target: 6 units</p>
             <div className="h-3 bg-purple-100 rounded-full overflow-hidden">
-              <div className="h-3 bg-[#4A1D59] rounded-full" style={{ width: '66%' }} />
+              <div className="h-3 bg-[#60337C] rounded-full" style={{ width: '66%' }} />
             </div>
             <div className="flex items-center justify-between text-[11px] font-bold">
               <span className="text-purple-700">Registered: 4</span>
@@ -152,7 +152,7 @@ const MyIncentivesTab: React.FC = () => {
 
           <div className="pt-2 flex justify-between items-center text-xs">
             <span className="text-[10px] text-red-500 font-medium italic">* Final amount may vary until all registrations are complete.</span>
-            <span className="font-black text-[#4A1D59]">Total Incentive for this cycle: ₹92,500</span>
+            <span className="font-black text-[#60337C]">Total Incentive for this cycle: ₹92,500</span>
           </div>
         </div>
       </div>
@@ -166,7 +166,7 @@ const MyIncentivesTab: React.FC = () => {
               <h3 className="text-sm font-black text-[#1a1a1a]">Received Incentives</h3>
               <p className="text-[10px] text-gray-400">Unlocked • Paid</p>
             </div>
-            <button className="text-[11px] font-black text-[#4A1D59] hover:underline">See All</button>
+            <button className="text-[11px] font-black text-[#60337C] hover:underline">See All</button>
           </div>
 
           <div className="space-y-4">
@@ -201,14 +201,14 @@ const MyIncentivesTab: React.FC = () => {
                     onClick={() => setUpcomingFilter(f)}
                     className={cn(
                       'px-2.5 py-1 rounded-md transition-all',
-                      upcomingFilter === f ? 'bg-[#4A1D59] text-white shadow-sm' : 'text-gray-500 hover:text-gray-800'
+                      upcomingFilter === f ? 'bg-[#60337C] text-white shadow-sm' : 'text-gray-500 hover:text-gray-800'
                     )}
                   >
                     {f}
                   </button>
                 ))}
               </div>
-              <button className="text-[11px] font-black text-[#4A1D59] hover:underline">See All</button>
+              <button className="text-[11px] font-black text-[#60337C] hover:underline">See All</button>
             </div>
           </div>
 

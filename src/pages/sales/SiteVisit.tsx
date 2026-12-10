@@ -78,7 +78,7 @@ const SiteVisitPage: React.FC = () => {
     <>
       <SiteVisitColumnModifier />
       <LeadsFilterDropdown />
-      <Button className="h-11 rounded-[16px] text-xs font-black text-[#4A1D59] border border-purple-100 bg-[#FBF2FF] px-6 hover:bg-purple-100 transition-colors">
+      <Button className="h-11 rounded-[16px] text-xs font-black text-[#60337C] border border-purple-100 bg-[#FBF2FF] px-6 hover:bg-purple-100 transition-colors">
         <Download className="w-4 h-4 mr-2" /> Download Excel
       </Button>
     </>
@@ -103,7 +103,7 @@ const SiteVisitPage: React.FC = () => {
                     : tab === 'Cold/Followup' ? '#7ACFFA'
                       : tab === 'Lost/Dead' ? '#939393'
                         : tab === 'Ready To Revisit' ? '#1D9825'
-                          : '#4A1D59'
+                          : '#60337C'
             }}
           />
         </button>
@@ -125,7 +125,7 @@ const SiteVisitPage: React.FC = () => {
             <span className="text-gray-300">/</span>
             <span>Site Visit</span>
             <span className="text-gray-300">/</span>
-            <span className="text-[#4A1D59] uppercase">{activeTab}</span>
+            <span className="text-[#60337C] uppercase">{activeTab}</span>
           </div>
 
           {/* Top Navigation Bar */}

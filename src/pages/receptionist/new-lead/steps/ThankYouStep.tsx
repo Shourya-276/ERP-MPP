@@ -67,7 +67,7 @@ const ThankYouStep: React.FC<ThankYouStepProps> = ({
     const getFormattedName = () => {
         const tPersonal = translations[language]?.personalInfo;
         const titleTrans = title && tPersonal?.options?.title?.[title as keyof typeof tPersonal.options.title];
-        
+
         let prefix = '';
         if (titleTrans) {
             prefix = titleTrans;
@@ -80,7 +80,7 @@ const ThankYouStep: React.FC<ThankYouStepProps> = ({
                 prefix += '.';
             }
         }
-        
+
         const parts = [prefix, firstName, lastName].filter(Boolean);
         return parts.join(' ');
     };
@@ -113,7 +113,7 @@ const ThankYouStep: React.FC<ThankYouStepProps> = ({
                     <h2 className="text-3xl font-bold text-foreground mb-4 text-center">
                         {fullName ? (
                             <>
-                                {t.title} <span className="text-[#4A1D59]">{fullName}!</span>
+                                {t.title} <span className="text-[#60337C]">{fullName}!</span>
                             </>
                         ) : (
                             `${t.title}!`
@@ -136,14 +136,14 @@ const ThankYouStep: React.FC<ThankYouStepProps> = ({
                 </>
             ) : (
                 <>
-                    <div className="bg-[#4A1D59] text-white px-6 py-2 rounded-full mb-6 font-bold shadow-lg animate-bounce">
+                    <div className="bg-[#60337C] text-white px-6 py-2 rounded-full mb-6 font-bold shadow-lg animate-bounce">
                         Lead ID: {leadId || 'GEN-0001'}
                     </div>
 
                     <h2 className="text-3xl font-bold text-foreground mb-4 text-center">
                         {fullName ? (
                             <>
-                                {t.title} <span className="text-[#4A1D59]">{fullName}!</span>
+                                {t.title} <span className="text-[#60337C]">{fullName}!</span>
                             </>
                         ) : (
                             `${t.title}!`
@@ -164,7 +164,7 @@ const ThankYouStep: React.FC<ThankYouStepProps> = ({
                 {onNewForm && (
                     <Button
                         onClick={onNewForm}
-                        className="bg-[#4A1D59] hover:bg-[#3d184a] text-white rounded-xl px-10 py-6 text-sm font-bold transition-all shadow-lg active:scale-95 flex items-center gap-2"
+                        className="bg-[#60337C] hover:bg-[#3d184a] text-white rounded-xl px-10 py-6 text-sm font-bold transition-all shadow-lg active:scale-95 flex items-center gap-2"
                     >
                         <PlusCircle className="w-5 h-5" />
                         {language === 'mr' ? 'नवीन चौकशी' : 'New Enquiry'}
@@ -175,7 +175,7 @@ const ThankYouStep: React.FC<ThankYouStepProps> = ({
                     <Button
                         onClick={onBackToDashboard}
                         variant="outline"
-                        className="border-[#4A1D59] text-[#4A1D59] hover:bg-[#4A1D59]/5 rounded-xl px-10 py-6 text-sm font-bold transition-all active:scale-95"
+                        className="border-[#60337C] text-[#60337C] hover:bg-[#60337C]/5 rounded-xl px-10 py-6 text-sm font-bold transition-all active:scale-95"
                     >
                         {t.backToDashboard || 'Back to Dashboard'}
                     </Button>

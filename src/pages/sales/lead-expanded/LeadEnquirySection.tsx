@@ -12,7 +12,7 @@ export const LeadEnquirySection: React.FC = () => (
   <div className="space-y-6 animate-in fade-in duration-200">
     <div className="flex items-center justify-between border-b border-purple-50 pb-4">
       <div className="flex items-center gap-3">
-        <FileText className="w-5 h-5 text-[#4A1D59]" />
+        <FileText className="w-5 h-5 text-[#60337C]" />
         <h3 className="text-base font-black text-[#60337C]">Lead Enquiry Info</h3>
       </div>
       <Badge className="bg-emerald-100 text-emerald-700 hover:bg-emerald-100 font-bold text-xs px-3 py-0.5 rounded-full border-none">

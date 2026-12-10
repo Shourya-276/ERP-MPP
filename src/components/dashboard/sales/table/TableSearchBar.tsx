@@ -21,16 +21,16 @@ export const TableSearchBar: React.FC<TableSearchBarProps> = ({
 }) => {
   return (
     <div className={cn("flex flex-1 max-w-2xl relative group", className)}>
-      <img 
-        src={catImage} 
-        alt="Cat" 
+      <img
+        src={catImage}
+        alt="Cat"
         className={cn(
           "absolute w-32 h-32 object-contain drop-shadow-xl select-none pointer-events-none z-10",
           catClassName || "-left-28 -top-14"
-        )} 
+        )}
       />
-      <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-[#4A1D59] transition-colors" />
-      <Input 
+      <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-[#60337C] transition-colors" />
+      <Input
         placeholder={placeholder}
         value={value}
         onChange={(e) => onChange?.(e.target.value)}

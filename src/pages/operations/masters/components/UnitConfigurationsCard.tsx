@@ -30,7 +30,7 @@ const UnitConfigurationsCard = ({
         <button
           type="button"
           onClick={onAddClick}
-          className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-lg bg-[#4A1D59] hover:bg-[#60337C] text-white text-xs font-semibold transition-colors"
+          className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-lg bg-[#60337C] hover:bg-[#60337C] text-white text-xs font-semibold transition-colors"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Add New Configuration</span>
@@ -57,7 +57,7 @@ const UnitConfigurationsCard = ({
                 type="button"
                 aria-label={`Edit ${item.label}`}
                 onClick={() => onEditClick(item)}
-                className="p-1 rounded text-gray-500 hover:bg-gray-100 hover:text-[#4A1D59]"
+                className="p-1 rounded text-gray-500 hover:bg-gray-100 hover:text-[#60337C]"
               >
                 <Pencil className="w-3.5 h-3.5" />
               </button>

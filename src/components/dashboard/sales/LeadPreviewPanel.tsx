@@ -292,7 +292,7 @@ const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, le
             <Button variant="outline" onClick={() => { setActiveMiniTab('Overview'); setSelectedStatus(null); setSelectedSubStatus(null); }} className="flex-1 h-12 rounded-xl text-gray-500 font-bold border-gray-100">
               Cancel
             </Button>
-            <Button className="flex-1 h-12 rounded-xl bg-[#4A1D59] hover:bg-[#351C43] text-white font-black text-xs uppercase tracking-widest shadow-lg shadow-purple-100">
+            <Button className="flex-1 h-12 rounded-xl bg-[#60337C] hover:bg-[#351C43] text-white font-black text-xs uppercase tracking-widest shadow-lg shadow-purple-100">
               Save and Next
             </Button>
             <Button className="flex-1 h-12 rounded-xl bg-[#60337C] hover:bg-[#25132F] text-white font-black text-xs uppercase tracking-widest shadow-lg shadow-purple-100">

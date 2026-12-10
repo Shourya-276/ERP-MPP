@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 export const LockedStageView: React.FC = () => (
   <div className="space-y-4 py-2">
     <div className="flex items-center gap-3">
-      <div className="w-9 h-5 rounded-full bg-[#4A1D59] flex items-center p-0.5">
+      <div className="w-9 h-5 rounded-full bg-[#60337C] flex items-center p-0.5">
         <div className="w-4 h-4 rounded-full bg-white ml-auto shadow-sm" />
       </div>
       <span className="text-xs font-bold text-[#60337C]">Mark Stage Complete</span>
@@ -16,12 +16,12 @@ export const LockedStageView: React.FC = () => (
     </div>
     <div className="bg-[#FBF5FF] border border-[#F3E8FF] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-full bg-[#4A1D59] text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+        <div className="w-10 h-10 rounded-full bg-[#60337C] text-white flex items-center justify-center flex-shrink-0 shadow-sm">
           <Lock className="w-4 h-4" />
         </div>
         <div>
           <p className="text-xs font-black text-[#60337C]">
-            Stage locked by <span className="text-[#4A1D59]">@rajesh.kumar</span>
+            Stage locked by <span className="text-[#60337C]">@rajesh.kumar</span>
           </p>
           <p className="text-[11px] font-bold text-gray-500">Rajesh Kumar · Sales Manager</p>
           <p className="text-[10px] text-gray-400 font-bold">10 Jul 2026, 01:16 pm</p>
@@ -43,7 +43,7 @@ interface LockStageModalProps {
 export const LockStageModal: React.FC<LockStageModalProps> = ({ onCancel, onConfirm }) => (
   <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-in fade-in duration-150">
     <div className="bg-white rounded-3xl p-8 max-w-sm w-full shadow-2xl space-y-5 text-center border border-gray-100 animate-in zoom-in-95 duration-200">
-      <div className="w-14 h-14 rounded-full bg-purple-100 text-[#4A1D59] flex items-center justify-center mx-auto">
+      <div className="w-14 h-14 rounded-full bg-purple-100 text-[#60337C] flex items-center justify-center mx-auto">
         <Lock className="w-6 h-6" />
       </div>
       <div className="space-y-2">
@@ -62,7 +62,7 @@ export const LockStageModal: React.FC<LockStageModalProps> = ({ onCancel, onConf
         </Button>
         <Button
           onClick={onConfirm}
-          className="flex-1 h-11 bg-[#4A1D59] hover:bg-[#60337C] text-white font-black text-sm rounded-2xl shadow-sm"
+          className="flex-1 h-11 bg-[#60337C] hover:bg-[#60337C] text-white font-black text-sm rounded-2xl shadow-sm"
         >
           Yes, Lock Stage
         </Button>

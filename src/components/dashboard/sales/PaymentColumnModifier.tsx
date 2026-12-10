@@ -56,7 +56,7 @@ export default function PaymentColumnModifier() {
           variant="outline"
           className="h-11 rounded-[16px] text-xs font-black text-gray-600 border-gray-100 px-5 bg-white hover:bg-slate-50 shadow-sm transition-all flex items-center gap-2"
         >
-          <Settings className="w-4 h-4 text-[#4A1D59]" />
+          <Settings className="w-4 h-4 text-[#60337C]" />
           Column Modifier
         </Button>
       </PopoverTrigger>
@@ -77,7 +77,7 @@ export default function PaymentColumnModifier() {
             </Button>
             <Button
               onClick={selectAll}
-              className="flex-1 h-8 rounded-lg text-[10px] font-black uppercase tracking-widest bg-[#4A1D59] hover:bg-[#60337C] text-white"
+              className="flex-1 h-8 rounded-lg text-[10px] font-black uppercase tracking-widest bg-[#60337C] hover:bg-[#60337C] text-white"
             >
               Select All
             </Button>
@@ -94,7 +94,7 @@ export default function PaymentColumnModifier() {
                   <div className={cn(
                     "w-5 h-5 rounded-md border-2 transition-all flex items-center justify-center",
                     selectedColumns.includes(column)
-                      ? "bg-[#4A1D59] border-[#4A1D59]"
+                      ? "bg-[#60337C] border-[#60337C]"
                       : "border-slate-200 group-hover:border-purple-200"
                   )}>
                     {selectedColumns.includes(column) && <Check className="w-3.5 h-3.5 text-white stroke-[3]" />}

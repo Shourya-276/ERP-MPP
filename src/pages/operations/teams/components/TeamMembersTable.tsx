@@ -154,7 +154,7 @@ const TeamMembersTable = ({
                     </td>
 
                     <td className="py-3.5 px-3">
-                      <span className="inline-flex px-2.5 py-0.5 rounded-full bg-[#F3ECFB] text-[#4A1D59] text-[11px] font-medium">
+                      <span className="inline-flex px-2.5 py-0.5 rounded-full bg-[#F0E8FF] text-[#6B54A8] text-[11px] font-medium">
                         {departmentName}
                       </span>
                     </td>
@@ -165,7 +165,7 @@ const TeamMembersTable = ({
                           {member.assignedProjects.map((project) => (
                             <span
                               key={project}
-                              className="inline-flex px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 text-[11px] font-medium"
+                              className="inline-flex px-2.5 py-0.5 rounded-full bg-[#E8F7FF] text-[#2D7A9F] text-[11px] font-medium"
                             >
                               {project}
                             </span>
@@ -212,7 +212,7 @@ const TeamMembersTable = ({
                           type="button"
                           aria-label={`Edit ${member.name}`}
                           onClick={() => onEditMember(member)}
-                          className="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-[#4A1D59] transition-colors"
+                          className="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-[#60337C] transition-colors"
                         >
                           <SquarePen className="w-3.5 h-3.5" />
                         </button>

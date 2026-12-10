@@ -144,7 +144,7 @@ const PaymentPage: React.FC = () => {
     <>
       <PaymentColumnModifier />
       <LeadsFilterDropdown />
-      <Button className="h-11 rounded-[16px] text-xs font-black text-[#4A1D59] border border-purple-100 bg-[#FBF2FF] px-6 hover:bg-purple-100 transition-colors">
+      <Button className="h-11 rounded-[16px] text-xs font-black text-[#60337C] border border-purple-100 bg-[#FBF2FF] px-6 hover:bg-purple-100 transition-colors">
         <Download className="w-4 h-4 mr-2" /> Download Excel
       </Button>
     </>
@@ -162,7 +162,7 @@ const PaymentPage: React.FC = () => {
           <div className="flex items-center gap-2 text-[10px] text-gray-400 mb-6 uppercase tracking-widest font-black">
             <span>Projects</span>
             <span className="text-gray-300">/</span>
-            <span className="text-[#4A1D59]">Payment</span>
+            <span className="text-[#60337C]">Payment</span>
           </div>
 
           {/* Stat Cards Container */}

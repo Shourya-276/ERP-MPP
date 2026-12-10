@@ -46,7 +46,7 @@ const TeamSummaryCard = ({ departmentName, team }: TeamSummaryCardProps) => {
               team.assignedProjects.map((project) => (
                 <span
                   key={project}
-                  className="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-medium"
+                  className="px-2.5 py-0.5 rounded-full bg-[#EBE8F5] text-[#6B54A8] text-[11px] font-medium"
                 >
                   {project}
                 </span>

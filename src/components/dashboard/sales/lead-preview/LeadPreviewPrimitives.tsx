@@ -10,7 +10,7 @@ export const FieldItem = ({ label, value }: { label: string; value: React.ReactN
 
 export const SectionSubHeader = ({ title }: { title: string }) => (
   <div className="pt-3 pb-1 border-t border-purple-100/60">
-    <p className="text-[10px] font-black text-[#4A1D59] uppercase tracking-widest">{title}</p>
+    <p className="text-[10px] font-black text-[#60337C] uppercase tracking-widest">{title}</p>
   </div>
 );
 

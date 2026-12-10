@@ -91,7 +91,7 @@ const LocationHierarchyCard = ({
               className={cn(
                 'px-2.5 py-1 rounded-full text-[11px] font-medium border transition-colors',
                 item === selectedValue
-                  ? 'bg-[#4A1D59] text-white border-[#4A1D59]'
+                  ? 'bg-[#60337C] text-white border-[#60337C]'
                   : 'bg-white text-gray-700 border-gray-200 hover:border-purple-200'
               )}
             >
@@ -112,7 +112,7 @@ const LocationHierarchyCard = ({
         <button
           type="button"
           onClick={() => handleAddEntry(level)}
-          className="inline-flex items-center gap-1 h-8 px-3 rounded-lg bg-[#4A1D59] text-white text-[11px] font-semibold hover:bg-[#60337C]"
+          className="inline-flex items-center gap-1 h-8 px-3 rounded-lg bg-[#60337C] text-white text-[11px] font-semibold hover:bg-[#60337C]"
         >
           <Plus className="w-3 h-3" />
           <span>Add</span>
@@ -128,7 +128,7 @@ const LocationHierarchyCard = ({
           <h2 className="text-sm font-bold text-gray-900">
             Location Hierarchy
           </h2>
-          <span className="px-2 py-0.5 rounded-md bg-purple-50 text-[#4A1D59] text-[10px] font-semibold">
+          <span className="px-2 py-0.5 rounded-md bg-purple-50 text-[#60337C] text-[10px] font-semibold">
             Hierarchy Controlled
           </span>
         </div>

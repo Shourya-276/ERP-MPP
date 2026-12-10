@@ -23,7 +23,7 @@ const DepartmentCard = ({
       <div className="space-y-4">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-[#F3ECFB] text-[#4A1D59] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#F3ECFB] text-[#60337C] flex items-center justify-center shrink-0">
               <Users className="w-5 h-5" />
             </div>
             <div className="min-w-0">

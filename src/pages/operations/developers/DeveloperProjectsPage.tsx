@@ -88,7 +88,7 @@ const DeveloperProjectsPage = () => {
           <button
             type="button"
             onClick={() => navigate('/operations/developers')}
-            className="px-4 py-2 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#60337C] transition-colors"
+            className="px-4 py-2 rounded-lg bg-[#60337C] text-white text-xs font-semibold hover:bg-[#60337C] transition-colors"
           >
             Back to Developers
           </button>
@@ -156,7 +156,7 @@ const DeveloperProjectsPage = () => {
 
           <button
             type="button"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#60337C] transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#60337C] text-white text-xs font-semibold hover:bg-[#60337C] transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Project</span>
@@ -308,7 +308,7 @@ const DeveloperProjectsPage = () => {
             >
               <ChevronLeft className="w-3.5 h-3.5" />
             </button>
-            <span className="w-7 h-7 rounded-md bg-[#4A1D59] text-white font-bold flex items-center justify-center">
+            <span className="w-7 h-7 rounded-md bg-[#60337C] text-white font-bold flex items-center justify-center">
               {pagination.safePage}
             </span>
             <button

@@ -15,7 +15,7 @@ const PurpleSwitch = ({ checked, onChange, ariaLabel }: PurpleSwitchProps) => (
     onClick={onChange}
     className={cn(
       'w-9 h-5 rounded-full p-0.5 transition-colors flex items-center shrink-0',
-      checked ? 'bg-[#4A1D59] justify-end' : 'bg-gray-300 justify-start'
+      checked ? 'bg-[#60337C] justify-end' : 'bg-gray-300 justify-start'
     )}
   >
     <span className="w-4 h-4 rounded-full bg-white shadow-2xs" />

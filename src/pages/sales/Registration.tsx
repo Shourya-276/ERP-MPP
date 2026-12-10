@@ -150,7 +150,7 @@ const RegistrationPage: React.FC = () => {
     <>
       <RegistrationColumnModifier />
       <RegistrationFilterPanel />
-      <Button className="h-11 rounded-[16px] text-xs font-black text-[#4A1D59] border border-purple-100 bg-[#FBF2FF] px-6 hover:bg-purple-100 transition-colors shadow-sm">
+      <Button className="h-11 rounded-[16px] text-xs font-black text-[#60337C] border border-purple-100 bg-[#FBF2FF] px-6 hover:bg-purple-100 transition-colors shadow-sm">
         <Download className="w-4 h-4 mr-2" /> Download Excel
       </Button>
     </>
@@ -168,7 +168,7 @@ const RegistrationPage: React.FC = () => {
           <div className="flex items-center gap-2 text-[10px] text-gray-400 mb-6 uppercase tracking-widest font-black">
             <span>Projects</span>
             <span className="text-gray-300">/</span>
-            <span className="text-[#4A1D59]">Registration</span>
+            <span className="text-[#60337C]">Registration</span>
           </div>
 
           {/* Stat Cards Container */}
@@ -243,7 +243,7 @@ const RegistrationPage: React.FC = () => {
             data={tableData as unknown as Record<string, unknown>[]}
             onRowClick={(item) => handleRowClick(item as unknown as RegisteredLeadItem)}
             headerActions={headerActions}
-            tableHeaderClassName={isReviewMode ? "bg-orange-50/80 text-orange-700" : "bg-[#FBF2FF]/80 text-[#4A1D59]"}
+            tableHeaderClassName={isReviewMode ? "bg-orange-50/80 text-orange-700" : "bg-[#FBF2FF]/80 text-[#60337C]"}
           />
         </main>
       </div>

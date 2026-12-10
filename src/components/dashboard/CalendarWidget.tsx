@@ -56,11 +56,10 @@ const CalendarWidget: React.FC<CalendarWidgetProps> = ({ variant = 'default' }) 
       days.push(
         <div key={day} className="flex items-center justify-center relative">
           <button
-            className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-medium transition-all ${
-              isSelected
+            className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-medium transition-all ${isSelected
                 ? 'bg-[#6B21A8] text-white font-bold shadow-2xs'
                 : 'text-gray-700 hover:bg-purple-50'
-            }`}
+              }`}
           >
             {day}
           </button>
@@ -81,19 +80,19 @@ const CalendarWidget: React.FC<CalendarWidgetProps> = ({ variant = 'default' }) 
         className="px-3.5 py-2 flex items-center justify-between shrink-0"
         style={{ background: 'linear-gradient(90deg, #E9D4FF 0%, #DAB2FF 100%)' }}
       >
-        <button 
-          onClick={prevMonth} 
-          className="text-[#4A1D59] hover:bg-black/5 rounded-full p-0.5 transition-colors"
+        <button
+          onClick={prevMonth}
+          className="text-[#60337C] hover:bg-black/5 rounded-full p-0.5 transition-colors"
           aria-label="Previous Month"
         >
           <ChevronLeft className="h-4 w-4" />
         </button>
-        <span className="font-bold text-[#4A1D59] text-sm tracking-tight">
+        <span className="font-bold text-[#60337C] text-sm tracking-tight">
           {monthNames[currentDate.getMonth()]} {currentDate.getFullYear()}
         </span>
-        <button 
-          onClick={nextMonth} 
-          className="text-[#4A1D59] hover:bg-black/5 rounded-full p-0.5 transition-colors"
+        <button
+          onClick={nextMonth}
+          className="text-[#60337C] hover:bg-black/5 rounded-full p-0.5 transition-colors"
           aria-label="Next Month"
         >
           <ChevronRight className="h-4 w-4" />
@@ -151,11 +150,10 @@ const CalendarWidget: React.FC<CalendarWidgetProps> = ({ variant = 'default' }) 
             <div key={item.date} className="flex flex-col items-center gap-1">
               <span className="text-[10px] text-gray-400 font-medium">{item.day}</span>
               <div
-                className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all relative ${
-                  item.active
-                    ? 'bg-[#4A1D59] text-white shadow-xs'
+                className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all relative ${item.active
+                    ? 'bg-[#60337C] text-white shadow-xs'
                     : 'text-gray-700 hover:bg-purple-50'
-                }`}
+                  }`}
               >
                 {item.date}
                 {item.hasDot && !item.active && (
@@ -185,7 +183,7 @@ const CalendarWidget: React.FC<CalendarWidgetProps> = ({ variant = 'default' }) 
             </div>
           </div>
           <div className="w-8 h-8 rounded-xl bg-purple-100/80 flex items-center justify-center shrink-0">
-            <ChevronRight className="w-4 h-4 text-[#4A1D59]" />
+            <ChevronRight className="w-4 h-4 text-[#60337C]" />
           </div>
         </div>
       </div>

@@ -64,7 +64,7 @@ const ProjectStepLayout = ({
               className={cn(
                 'px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors',
                 index === activeIndex
-                  ? 'bg-[#4A1D59] text-white shadow-2xs'
+                  ? 'bg-[#60337C] text-white shadow-2xs'
                   : 'text-[#60337C] hover:bg-white/60'
               )}
             >

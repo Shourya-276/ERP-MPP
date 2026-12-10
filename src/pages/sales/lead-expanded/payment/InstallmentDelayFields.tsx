@@ -42,7 +42,7 @@ export const InstallmentDelayFields: React.FC<InstallmentDelayFieldsProps> = ({
             onDelayRemarksChange('');
           }
         }}
-        className="w-4 h-4 rounded border-gray-300 accent-[#4A1D59] cursor-pointer"
+        className="w-4 h-4 rounded border-gray-300 accent-[#60337C] cursor-pointer"
       />
       <span className="text-xs font-bold text-[#60337C]">Payment Delayed</span>
     </label>
@@ -61,7 +61,7 @@ export const InstallmentDelayFields: React.FC<InstallmentDelayFieldsProps> = ({
                   value={opt}
                   checked={delayType === opt}
                   onChange={() => onDelayTypeChange(opt)}
-                  className="accent-[#4A1D59] cursor-pointer"
+                  className="accent-[#60337C] cursor-pointer"
                 />
                 <span className="text-xs font-bold text-gray-700">{opt}</span>
               </label>

@@ -112,7 +112,7 @@ const DevelopersPage = () => {
             <button
               type="button"
               onClick={() => navigate('/operations/developers/add')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#60337C] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#60337C] text-white text-xs font-semibold hover:bg-[#60337C] transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Developer</span>

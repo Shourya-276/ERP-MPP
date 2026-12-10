@@ -10,11 +10,11 @@ const GreetingCard: React.FC = () => {
       }}
     >
       <div className="relative z-10 w-full pr-24 md:pr-0 md:w-[70%]">
-        <span className="inline-flex items-center gap-1.5 bg-white/60 backdrop-blur-md text-[10px] md:text-xs px-3 py-1.5 rounded-full mb-4 font-bold text-[#4A1D59] border border-white/40 shadow-sm uppercase tracking-wider">
+        <span className="inline-flex items-center gap-1.5 bg-white/60 backdrop-blur-md text-[10px] md:text-xs px-3 py-1.5 rounded-full mb-4 font-bold text-[#60337C] border border-white/40 shadow-sm uppercase tracking-wider">
           ✨ Welcome Back
         </span>
         <h2 className="text-2xl md:text-3xl font-extrabold text-[#1a1a1a] mb-4 tracking-tight leading-tight">Good Morning, Sara!</h2>
-        
+
         <div className="flex flex-wrap items-center gap-y-2 gap-x-2 mb-4">
           <span className="text-sm font-semibold text-gray-600">You have</span>
           <span className="bg-[#AD46FF] text-white text-[10px] md:text-xs px-3 py-1.5 rounded-full font-bold shadow-lg shadow-purple-200 whitespace-nowrap">
@@ -25,7 +25,7 @@ const GreetingCard: React.FC = () => {
             5 NOTIFICATIONS
           </span>
         </div>
-        
+
         <p className="text-sm md:text-base text-gray-500 font-medium italic">Let's get started on your daily goals!</p>
       </div>
 

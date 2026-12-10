@@ -2,12 +2,12 @@ import React, { useState } from 'react';
 import { Bell, Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { 
-  Sheet, 
-  SheetContent, 
-  SheetTrigger, 
-  SheetHeader, 
-  SheetTitle 
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+  SheetHeader,
+  SheetTitle
 } from '@/components/ui/sheet';
 import { ReceptionistSidebarContent } from './receptionist/ReceptionistSidebar';
 import SalesSidebar from './sales/SalesSidebar';
@@ -37,9 +37,9 @@ const DashboardHeader: React.FC<DashboardHeaderProps> = ({ onNotificationClick }
   };
 
   const [isSheetOpen, setIsSheetOpen] = useState(false);
-  const isSalesRoute = window.location.pathname.startsWith('/sales') || 
-                       window.location.pathname.startsWith('/projects') || 
-                       window.location.pathname === '/dashboard';
+  const isSalesRoute = window.location.pathname.startsWith('/sales') ||
+    window.location.pathname.startsWith('/projects') ||
+    window.location.pathname === '/dashboard';
 
   return (
     <header className="h-16 bg-gradient-to-r from-[#2D1B4E] to-[#4A3066] flex items-center justify-between px-4 sm:px-6 shrink-0 border-b border-white/10 relative z-40">
@@ -70,23 +70,23 @@ const DashboardHeader: React.FC<DashboardHeaderProps> = ({ onNotificationClick }
           MEGAPLEX PRIME
         </span>
       </div>
-      
+
       {/* Search - Hidden on mobile */}
       <div className="flex-1 hidden min-[481px]:flex justify-center mx-8">
-        <IpadSearch 
+        <IpadSearch
           containerClassName="w-full max-w-2xl mb-0"
-          inputClassName="w-full pl-12 pr-10 h-10 bg-[#E2E8F0] border-none text-[#4A1D59] placeholder:text-[#4A1D59]/60 rounded-full focus-visible:ring-0 text-sm font-medium"
+          inputClassName="w-full pl-12 pr-10 h-10 bg-[#E2E8F0] border-none text-[#60337C] placeholder:text-[#60337C]/60 rounded-full focus-visible:ring-0 text-sm font-medium"
           onGiveFeedback={handleGiveFeedback}
         />
       </div>
 
       {/* Right side */}
       <div className="flex items-center gap-2 md:gap-3">
-        <Button 
-          variant="ghost" 
-          size="icon" 
+        <Button
+          variant="ghost"
+          size="icon"
           onClick={handleBellClick}
-          className="bg-[#F3E8FF] hover:bg-white text-[#4A1D59] rounded-lg w-9 h-9 md:w-10 md:h-10 relative cursor-pointer"
+          className="bg-[#F3E8FF] hover:bg-white text-[#60337C] rounded-lg w-9 h-9 md:w-10 md:h-10 relative cursor-pointer"
           title="Notifications"
         >
           <Bell className="w-5 h-5" />
@@ -109,7 +109,7 @@ const DashboardHeader: React.FC<DashboardHeaderProps> = ({ onNotificationClick }
       />
 
       {/* Notification Drawer */}
-      <NotificationDrawer 
+      <NotificationDrawer
         isOpen={isNotificationOpen}
         onClose={() => setIsNotificationOpen(false)}
       />

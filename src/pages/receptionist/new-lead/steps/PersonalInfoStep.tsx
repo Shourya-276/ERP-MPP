@@ -192,31 +192,31 @@ const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, i
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
                 {/* Row 1: Date & Photo */}
                 <div className="space-y-2">
-                    <label className="text-xs font-bold text-[#4A1D59] uppercase racking-wider">{t.dob}</label>
+                    <label className="text-xs font-bold text-[#60337C] uppercase racking-wider">{t.dob}</label>
                     <div className="relative group">
                         <Input
                             type="date"
                             value={formData.dob}
                             onChange={(e) => setFormData(prev => ({ ...prev, dob: e.target.value }))}
-                            className="bg-[#FDFCFD] border-gray-200 h-12 w-full pr-10 appearance-none relative z-10 focus:ring-[#4A1D59]/20 focus:border-[#4A1D59] rounded-xl"
+                            className="bg-[#FDFCFD] border-gray-200 h-12 w-full pr-10 appearance-none relative z-10 focus:ring-[#60337C]/20 focus:border-[#60337C] rounded-xl"
                             disabled={isReadOnly}
                         />
-                        <Calendar className="absolute right-3 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-gray-400 pointer-events-none z-0 group-hover:text-[#4A1D59] transition-colors" />
+                        <Calendar className="absolute right-3 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-gray-400 pointer-events-none z-0 group-hover:text-[#60337C] transition-colors" />
                     </div>
                 </div>
-                
+
                 <div className="space-y-2">
-                    <label className="text-xs font-bold text-[#4A1D59] uppercase tracking-wider">{t.photo}</label>
+                    <label className="text-xs font-bold text-[#60337C] uppercase tracking-wider">{t.photo}</label>
 
                     {!photo ? (
                         <div
                             onClick={() => !isReadOnly && setIsCameraOpen(true)}
                             className={cn(
                                 "border-2 border-dashed border-gray-200 rounded-xl h-12 flex items-center justify-center gap-2 text-sm text-gray-500 font-medium",
-                                !isReadOnly && "hover:border-[#4A1D59] hover:bg-purple-50/30 cursor-pointer transition-all"
+                                !isReadOnly && "hover:border-[#60337C] hover:bg-purple-50/30 cursor-pointer transition-all"
                             )}
                         >
-                            <Camera className="w-5 h-5 text-[#4A1D59]/60" />
+                            <Camera className="w-5 h-5 text-[#60337C]/60" />
                             {t.takePhoto}
                         </div>
                     ) : (
@@ -242,13 +242,13 @@ const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, i
                 {/* Row 2: Name Alignment Fix */}
                 <div className="md:col-span-2 grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
                     <div className="md:col-span-2 space-y-2">
-                        <label className="text-xs font-bold text-[#4A1D59] uppercase tracking-wider">{t.title}<span className="text-red-500">*</span></label>
+                        <label className="text-xs font-bold text-[#60337C] uppercase tracking-wider">{t.title}<span className="text-red-500">*</span></label>
                         <Select
                             value={formData.title}
                             onValueChange={(val) => setFormData(prev => ({ ...prev, title: val }))}
                             disabled={isReadOnly}
                         >
-                            <SelectTrigger className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20">
+                            <SelectTrigger className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#60337C]/20">
                                 <SelectValue placeholder="Mr" />
                             </SelectTrigger>
                             <SelectContent className="rounded-xl">
@@ -260,30 +260,30 @@ const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, i
                         </Select>
                     </div>
                     <div className="md:col-span-4 space-y-2">
-                        <label className="text-xs font-bold text-[#4A1D59] uppercase tracking-wider">{t.firstName}<span className="text-red-500">*</span></label>
+                        <label className="text-xs font-bold text-[#60337C] uppercase tracking-wider">{t.firstName}<span className="text-red-500">*</span></label>
                         <Input
                             placeholder="e.g. John"
-                            className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20"
+                            className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#60337C]/20"
                             value={formData.firstName}
                             onChange={(e) => handleNameChange('firstName', e.target.value)}
                             disabled={isReadOnly}
                         />
                     </div>
                     <div className="md:col-span-2 space-y-2">
-                        <label className="text-xs font-bold text-[#4A1D59] uppercase tracking-wider">{t.middle}</label>
+                        <label className="text-xs font-bold text-[#60337C] uppercase tracking-wider">{t.middle}</label>
                         <Input
                             placeholder="Middle"
-                            className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20"
+                            className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#60337C]/20"
                             value={formData.middleName}
                             onChange={(e) => handleNameChange('middleName', e.target.value)}
                             disabled={isReadOnly}
                         />
                     </div>
                     <div className="md:col-span-4 space-y-2">
-                        <label className="text-xs font-bold text-[#4A1D59] uppercase tracking-wider">{t.lastName}<span className="text-red-500">*</span></label>
+                        <label className="text-xs font-bold text-[#60337C] uppercase tracking-wider">{t.lastName}<span className="text-red-500">*</span></label>
                         <Input
                             placeholder="e.g. Doe"
-                            className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20"
+                            className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#60337C]/20"
                             value={formData.lastName}
                             onChange={(e) => handleNameChange('lastName', e.target.value)}
                             disabled={isReadOnly}
@@ -294,13 +294,13 @@ const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, i
                 {/* Row 3: Gender, Age, Nationality */}
                 <div className="md:col-span-2 grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div className="space-y-2">
-                        <label className="text-xs font-bold text-[#4A1D59] uppercase tracking-wider">{t.gender}<span className="text-red-500">*</span></label>
+                        <label className="text-xs font-bold text-[#60337C] uppercase tracking-wider">{t.gender}<span className="text-red-500">*</span></label>
                         <Select
                             value={formData.gender}
                             onValueChange={(val) => setFormData(prev => ({ ...prev, gender: val }))}
                             disabled={isReadOnly}
                         >
-                            <SelectTrigger className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20">
+                            <SelectTrigger className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#60337C]/20">
                                 <SelectValue placeholder={t.select} />
                             </SelectTrigger>
                             <SelectContent className="rounded-xl">
@@ -311,23 +311,23 @@ const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, i
                         </Select>
                     </div>
                     <div className="space-y-2">
-                        <label className="text-xs font-bold text-[#4A1D59] uppercase tracking-wider">{t.age}<span className="text-red-500">*</span></label>
+                        <label className="text-xs font-bold text-[#60337C] uppercase tracking-wider">{t.age}<span className="text-red-500">*</span></label>
                         <Input
                             placeholder="Enter Age"
-                            className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20"
+                            className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#60337C]/20"
                             value={formData.age}
                             onChange={(e) => handleAgeChange(e.target.value)}
                             disabled={isReadOnly}
                         />
                     </div>
                     <div className="space-y-2">
-                        <label className="text-xs font-bold text-[#4A1D59] uppercase tracking-wider">{t.nationality}<span className="text-red-500">*</span></label>
+                        <label className="text-xs font-bold text-[#60337C] uppercase tracking-wider">{t.nationality}<span className="text-red-500">*</span></label>
                         <Select
                             value={formData.nationality}
                             onValueChange={(val) => setFormData(prev => ({ ...prev, nationality: val }))}
                             disabled={isReadOnly}
                         >
-                            <SelectTrigger className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20">
+                            <SelectTrigger className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#60337C]/20">
                                 <SelectValue placeholder={t.select} />
                             </SelectTrigger>
                             <SelectContent className="rounded-xl">
@@ -343,10 +343,10 @@ const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, i
 
                 {/* Row 3.5: Aadhar Card */}
                 <div className="md:col-span-2 space-y-2">
-                    <label className="text-xs font-bold text-[#4A1D59] uppercase tracking-wider">{t.aadhar}</label>
+                    <label className="text-xs font-bold text-[#60337C] uppercase tracking-wider">{t.aadhar}</label>
                     <Input
                         placeholder="Enter 12 digit Aadhar number"
-                        className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20"
+                        className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#60337C]/20"
                         value={formData.aadhar}
                         onChange={(e) => handleAadharChange(e.target.value)}
                         disabled={isReadOnly}
@@ -358,10 +358,10 @@ const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, i
 
                 {/* Row 4: Email */}
                 <div className="md:col-span-2 space-y-2">
-                    <label className="text-xs font-bold text-[#4A1D59] uppercase tracking-wider">{t.email}<span className="text-red-500">*</span></label>
+                    <label className="text-xs font-bold text-[#60337C] uppercase tracking-wider">{t.email}<span className="text-red-500">*</span></label>
                     <Input
                         placeholder="your@email.com"
-                        className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20"
+                        className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#60337C]/20"
                         value={formData.email}
                         onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
                         disabled={isReadOnly}
@@ -370,14 +370,14 @@ const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, i
 
                 {/* Row 5: Phone */}
                 <div className="md:col-span-2 space-y-2">
-                    <label className="text-xs font-bold text-[#4A1D59] uppercase tracking-wider">{t.phone}<span className="text-red-500">*</span></label>
+                    <label className="text-xs font-bold text-[#60337C] uppercase tracking-wider">{t.phone}<span className="text-red-500">*</span></label>
                     <div className="flex gap-4">
                         <div className="w-24 bg-[#FDFCFD] border border-gray-200 rounded-xl flex items-center justify-center gap-2 text-sm font-medium">
                             <span className="text-lg">🇮🇳</span> +91
                         </div>
                         <Input
                             placeholder="Enter 10 digit number"
-                            className="flex-1 bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20"
+                            className="flex-1 bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#60337C]/20"
                             value={formData.phone.startsWith('000000') && formData.phone.length === 10 ? `******${formData.phone.slice(6)}` : formData.phone}
                             onChange={(e) => handlePhoneChange('phone', e.target.value)}
                             disabled={isReadOnly}
@@ -389,13 +389,13 @@ const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, i
                 {/* Row 6: Marital Status */}
                 <div className="md:col-span-2 grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div className="space-y-2">
-                        <label className="text-xs font-bold text-[#4A1D59] uppercase tracking-wider">{t.maritalStatus}<span className="text-red-500">*</span></label>
+                        <label className="text-xs font-bold text-[#60337C] uppercase tracking-wider">{t.maritalStatus}<span className="text-red-500">*</span></label>
                         <Select
                             value={formData.maritalStatus}
                             onValueChange={(val) => setFormData(prev => ({ ...prev, maritalStatus: val }))}
                             disabled={isReadOnly}
                         >
-                            <SelectTrigger className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20">
+                            <SelectTrigger className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#60337C]/20">
                                 <SelectValue placeholder={t.selectStatus} />
                             </SelectTrigger>
                             <SelectContent className="rounded-xl">
@@ -407,24 +407,24 @@ const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, i
                         </Select>
                     </div>
                     <div className="space-y-2">
-                        <label className="text-xs font-bold text-[#4A1D59] uppercase tracking-wider">{t.spouseName}</label>
+                        <label className="text-xs font-bold text-[#60337C] uppercase tracking-wider">{t.spouseName}</label>
                         <Input
                             placeholder={t.ifApplicable}
-                            className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20"
+                            className="bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#60337C]/20"
                             value={formData.spouseName}
                             onChange={(e) => handleNameChange('spouseName', e.target.value)}
                             disabled={isReadOnly || formData.maritalStatus !== 'married'}
                         />
                     </div>
                     <div className="space-y-2">
-                        <label className="text-xs font-bold text-[#4A1D59] uppercase tracking-wider">{t.phone}</label>
+                        <label className="text-xs font-bold text-[#60337C] uppercase tracking-wider">{t.phone}</label>
                         <div className="flex gap-2">
                             <div className="w-20 bg-[#FDFCFD] border border-gray-200 rounded-xl flex items-center justify-center gap-1 text-xs px-1 font-medium">
                                 <span>🇮🇳</span> +91
                             </div>
                             <Input
                                 placeholder="Phone"
-                                className="flex-1 bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#4A1D59]/20"
+                                className="flex-1 bg-[#FDFCFD] border-gray-200 h-12 rounded-xl focus:ring-[#60337C]/20"
                                 value={formData.spousePhone}
                                 onChange={(e) => handlePhoneChange('spousePhone', e.target.value)}
                                 disabled={isReadOnly || formData.maritalStatus !== 'married'}
@@ -446,7 +446,7 @@ const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({ onNext, language, i
                         onClick={() => onNext(formData)}
                         disabled={!isReadOnly && !isStepValid()}
                         className={cn(
-                            "bg-[#4A1D59] hover:bg-[#3d184a] text-white rounded-xl px-12 py-6 text-sm font-bold transition-all shadow-lg active:scale-95",
+                            "bg-[#60337C] hover:bg-[#3d184a] text-white rounded-xl px-12 py-6 text-sm font-bold transition-all shadow-lg active:scale-95",
                             (!isReadOnly && !isStepValid()) && "opacity-50 cursor-not-allowed bg-gray-400 grayscale shadow-none"
                         )}
                     >

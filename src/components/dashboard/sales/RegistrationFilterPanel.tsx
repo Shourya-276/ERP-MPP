@@ -432,7 +432,7 @@ const RegistrationFilterPanel: React.FC<FilterDropdownProps> = ({ onApply, onCle
               <Button
                 type="button"
                 onClick={handleApplyFilters}
-                className="bg-[#4A1D59] hover:bg-[#60337C] text-white font-bold text-xs px-5 py-2 h-8 rounded-xl shadow-md transition-all active:scale-[0.98]"
+                className="bg-[#60337C] hover:bg-[#60337C] text-white font-bold text-xs px-5 py-2 h-8 rounded-xl shadow-md transition-all active:scale-[0.98]"
               >
                 Apply Filters
               </Button>

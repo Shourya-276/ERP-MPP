@@ -96,7 +96,7 @@ export const EmployeeStackPicker = ({
             {selectedEmployees.map((emp) => (
               <span
                 key={emp.id}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-purple-50 border border-purple-100 text-[11px] font-medium text-[#4A1D59]"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-purple-50 border border-purple-100 text-[11px] font-medium text-[#60337C]"
               >
                 <span>{emp.name}</span>
                 <button

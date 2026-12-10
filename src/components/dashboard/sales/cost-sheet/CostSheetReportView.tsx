@@ -44,15 +44,15 @@ export const CostSheetReportView: React.FC<CostSheetReportViewProps> = ({
       <div className="flex items-center justify-between">
         <div
           onClick={onOpenHistory}
-          className="flex items-center gap-2 px-4 py-2 bg-[#F6EEFD] border border-[#E9DDF4] rounded-full text-xs font-black text-[#4A1D59] cursor-pointer hover:bg-[#F2EAF7] transition-all"
+          className="flex items-center gap-2 px-4 py-2 bg-[#F6EEFD] border border-[#E9DDF4] rounded-full text-xs font-black text-[#60337C] cursor-pointer hover:bg-[#F2EAF7] transition-all"
         >
           <span>Cost Sheet 3 — Current</span>
           <span className="bg-[#FFF6D8] border border-[#FFE7A5] text-[#C45E12] text-[9px] font-black px-2 py-0.5 rounded-full uppercase">
             Pending
           </span>
-          <ChevronDown className="w-3.5 h-3.5 text-[#4A1D59] ml-1" />
+          <ChevronDown className="w-3.5 h-3.5 text-[#60337C] ml-1" />
         </div>
-        <div className="text-sm font-black text-[#4A1D59]">
+        <div className="text-sm font-black text-[#60337C]">
           Date: <span className="text-gray-500 font-bold">12-01-2026</span>
         </div>
       </div>
@@ -95,11 +95,11 @@ export const CostSheetReportView: React.FC<CostSheetReportViewProps> = ({
 
       {/* SECTION: Sale Value */}
       <div className="space-y-2.5">
-        <h4 className="text-xs font-black text-[#4A1D59] uppercase tracking-wider">Sale Value *</h4>
+        <h4 className="text-xs font-black text-[#60337C] uppercase tracking-wider">Sale Value *</h4>
         <div className="overflow-hidden rounded-2xl border border-gray-150">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#FBF2FF] text-[#4A1D59] text-[10px] font-black uppercase tracking-wider border-b border-[#E9DDF4]">
+              <tr className="bg-[#FBF2FF] text-[#60337C] text-[10px] font-black uppercase tracking-wider border-b border-[#E9DDF4]">
                 <th className="p-4">DESCRIPTION</th>
                 <th className="p-4 text-right">AMOUNT (₹)</th>
               </tr>
@@ -126,7 +126,7 @@ export const CostSheetReportView: React.FC<CostSheetReportViewProps> = ({
                 <td className="p-4 text-right">30,000</td>
               </tr>
               <tr className="bg-[#FFF9E7] font-black text-gray-900">
-                <td className="p-4 text-[#4A1D59]">TOTAL (A)</td>
+                <td className="p-4 text-[#60337C]">TOTAL (A)</td>
                 <td className="p-4 text-right text-gray-900">92,28,199</td>
               </tr>
             </tbody>
@@ -138,7 +138,7 @@ export const CostSheetReportView: React.FC<CostSheetReportViewProps> = ({
       <div className="overflow-hidden rounded-2xl border border-gray-150">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="bg-[#FBF2FF] text-[#4A1D59] text-[10px] font-black uppercase tracking-wider border-b border-[#E9DDF4]">
+            <tr className="bg-[#FBF2FF] text-[#60337C] text-[10px] font-black uppercase tracking-wider border-b border-[#E9DDF4]">
               <th className="p-4 w-24">SR. NO.</th>
               <th className="p-4">OTHER CHARGES</th>
               <th className="p-4 text-right">AMOUNT (IN RS.)</th>
@@ -148,14 +148,14 @@ export const CostSheetReportView: React.FC<CostSheetReportViewProps> = ({
             <tr>
               <td className="p-4 text-gray-400">1</td>
               <td className="p-4 leading-relaxed">
-                Possession Charges<br/>
+                Possession Charges<br />
                 <span className="text-gray-400">Maintenance Charges</span>
               </td>
               <td className="p-4 text-right">2,20,000</td>
             </tr>
             <tr className="bg-[#FFF9E7] font-black text-gray-900">
               <td className="p-4"></td>
-              <td className="p-4 text-[#4A1D59]">TOTAL (B)</td>
+              <td className="p-4 text-[#60337C]">TOTAL (B)</td>
               <td className="p-4 text-right">2,20,000</td>
             </tr>
           </tbody>
@@ -164,18 +164,18 @@ export const CostSheetReportView: React.FC<CostSheetReportViewProps> = ({
 
       {/* Yellow Banner: Grand Total */}
       <div className="bg-[#FFF9E7] border border-yellow-200 rounded-2xl px-5 py-4 flex items-center justify-between">
-        <span className="text-xs font-black text-[#4A1D59] uppercase tracking-wider">GRAND TOTAL (A+B)</span>
+        <span className="text-xs font-black text-[#60337C] uppercase tracking-wider">GRAND TOTAL (A+B)</span>
         <span className="text-lg font-black text-gray-900">94,48,199/-</span>
       </div>
 
       {/* SECTION: Payment Structure */}
       <div className="border border-[#E9DDF4] rounded-[20px] overflow-hidden bg-white shadow-sm">
         <div className="bg-[#F8F5FB] px-5 py-3.5 border-b border-[#E9DDF4] text-center">
-          <span className="text-xs font-black text-[#4A1D59] uppercase tracking-widest">PAYMENT STRUCTURE</span>
+          <span className="text-xs font-black text-[#60337C] uppercase tracking-widest">PAYMENT STRUCTURE</span>
         </div>
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="bg-[#FBF2FF] text-[#4A1D59] text-[10px] font-black uppercase tracking-wider border-b border-[#E9DDF4]">
+            <tr className="bg-[#FBF2FF] text-[#60337C] text-[10px] font-black uppercase tracking-wider border-b border-[#E9DDF4]">
               <th className="p-4 w-24">SR. NO.</th>
               <th className="p-4">MILESTONE / STAGE</th>
               <th className="p-4 text-center">% OF TOTAL</th>
@@ -197,7 +197,7 @@ export const CostSheetReportView: React.FC<CostSheetReportViewProps> = ({
             </tr>
             <tr className="bg-[#FFF9E7] font-black text-gray-900">
               <td className="p-4"></td>
-              <td className="p-4 text-[#4A1D59]">TOTAL</td>
+              <td className="p-4 text-[#60337C]">TOTAL</td>
               <td className="p-4 text-center">100%</td>
               <td className="p-4 text-right">₹94,48,199</td>
             </tr>
@@ -213,11 +213,11 @@ export const CostSheetReportView: React.FC<CostSheetReportViewProps> = ({
       {/* Signature Blocks */}
       <div className="grid grid-cols-2 gap-8 pt-4">
         <div className="space-y-2">
-          <p className="text-[10px] font-black text-[#4A1D59] uppercase tracking-wider text-center">Client Signature</p>
+          <p className="text-[10px] font-black text-[#60337C] uppercase tracking-wider text-center">Client Signature</p>
           <div className="h-20 bg-slate-50/50 border border-dashed border-gray-300 rounded-2xl"></div>
         </div>
         <div className="space-y-2">
-          <p className="text-[10px] font-black text-[#4A1D59] uppercase tracking-wider text-center">SR. Manager Signature</p>
+          <p className="text-[10px] font-black text-[#60337C] uppercase tracking-wider text-center">SR. Manager Signature</p>
           <div className="h-20 bg-slate-50/50 border border-dashed border-gray-300 rounded-2xl"></div>
         </div>
       </div>
@@ -276,7 +276,7 @@ export const CostSheetReportView: React.FC<CostSheetReportViewProps> = ({
               className="w-full flex items-center gap-3 py-3 px-3.5 hover:bg-[#EADBFF] rounded-xl transition-colors text-left"
             >
               <svg className="w-4 h-4 text-[#25D366] shrink-0 fill-current" viewBox="0 0 24 24">
-                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.205 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-1.157 4.228 4.301-1.141z"/>
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.205 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-1.157 4.228 4.301-1.141z" />
               </svg>
               <span className="font-extrabold text-[#5A2968] text-xs">Share on WhatsApp</span>
             </button>

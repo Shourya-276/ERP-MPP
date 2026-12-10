@@ -110,7 +110,7 @@ const SalesReportPage: React.FC = () => {
       >
         {viewMode === 'table' ? 'View Unit Wise' : 'View Table Wise'}
       </Button>
-      <Button className="h-11 rounded-[16px] text-xs font-black text-[#4A1D59] border border-purple-100 bg-[#FBF2FF] px-6 hover:bg-purple-100 transition-colors">
+      <Button className="h-11 rounded-[16px] text-xs font-black text-[#60337C] border border-purple-100 bg-[#FBF2FF] px-6 hover:bg-purple-100 transition-colors">
         <Download className="w-4 h-4 mr-2" /> Download Excel
       </Button>
     </>
@@ -136,7 +136,7 @@ const SalesReportPage: React.FC = () => {
           <div className="flex items-center gap-2 text-[10px] text-gray-400 mb-6 uppercase tracking-widest font-black">
             <span>Dashboard</span>
             <span className="text-gray-300">/</span>
-            <span className="text-[#4A1D59]">Sales Report</span>
+            <span className="text-[#60337C]">Sales Report</span>
           </div>
 
           {/* Stat Cards Container */}
@@ -332,7 +332,7 @@ const SalesReportPage: React.FC = () => {
                 {floors.map(floor => (
                   <div key={floor} className="flex gap-4 items-stretch">
                     <div className="w-24 bg-[#FBF2FF] rounded-2xl flex items-center justify-center border border-purple-100">
-                      <span className="text-[10px] font-black text-[#4A1D59] uppercase tracking-widest whitespace-nowrap">Floor {floor}</span>
+                      <span className="text-[10px] font-black text-[#60337C] uppercase tracking-widest whitespace-nowrap">Floor {floor}</span>
                     </div>
                     <div className="flex-1 grid grid-cols-2 md:grid-cols-5 gap-3">
                       {[1, 2, 3, 4, 5].map(unit => {

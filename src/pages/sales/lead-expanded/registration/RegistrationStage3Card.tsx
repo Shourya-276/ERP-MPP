@@ -70,7 +70,7 @@ export const RegistrationStage3Card: React.FC<RegistrationStage3CardProps> = ({
                           name="customerSigningMode"
                           checked={customerSigningMode === sm}
                           onChange={() => onCustomerSigningModeChange(sm)}
-                          className="accent-[#4A1D59] cursor-pointer"
+                          className="accent-[#60337C] cursor-pointer"
                         />
                         <span>{sm}</span>
                       </label>
@@ -143,9 +143,9 @@ export const RegistrationStage3Card: React.FC<RegistrationStage3CardProps> = ({
                   type="checkbox"
                   checked={isCompleted}
                   onChange={(e) => onCompletedChange(e.target.checked)}
-                  className="w-4 h-4 rounded border-gray-300 accent-[#4A1D59] cursor-pointer"
+                  className="w-4 h-4 rounded border-gray-300 accent-[#60337C] cursor-pointer"
                 />
-                <span className="text-xs font-bold text-[#4A1D59]">Mark Stage Complete</span>
+                <span className="text-xs font-bold text-[#60337C]">Mark Stage Complete</span>
               </label>
               <Button
                 size="sm"
@@ -153,7 +153,7 @@ export const RegistrationStage3Card: React.FC<RegistrationStage3CardProps> = ({
                 onClick={onRequestLock}
                 className={cn(
                   'h-9 text-xs font-bold text-white rounded-xl px-5 flex items-center gap-2 transition-all',
-                  isCompleted ? 'bg-[#4A1D59] hover:bg-[#60337C]' : 'bg-[#4A1D59]/40 cursor-not-allowed'
+                  isCompleted ? 'bg-[#60337C] hover:bg-[#60337C]' : 'bg-[#60337C]/40 cursor-not-allowed'
                 )}
               >
                 <Lock className="w-3.5 h-3.5" /> Lock Stage

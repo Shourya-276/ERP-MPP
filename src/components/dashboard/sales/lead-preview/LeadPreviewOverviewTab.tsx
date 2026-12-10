@@ -29,7 +29,7 @@ export const LeadPreviewOverviewTab: React.FC<LeadPreviewOverviewTabProps> = ({
         <Button
           onClick={onChangeStatusClick}
           size="sm"
-          className="bg-[#4A1D59] hover:bg-[#60337C] text-white rounded-xl font-black text-[10px] uppercase tracking-wider px-3.5 h-8 cursor-pointer"
+          className="bg-[#60337C] hover:bg-[#60337C] text-white rounded-xl font-black text-[10px] uppercase tracking-wider px-3.5 h-8 cursor-pointer"
         >
           Change Status
         </Button>

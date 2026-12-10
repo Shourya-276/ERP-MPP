@@ -139,7 +139,7 @@ export const InstallmentScheduleSection: React.FC<InstallmentScheduleSectionProp
                     <Button
                       size="sm"
                       variant="outline"
-                      className="h-7 text-xs border-[#4A1D59] text-[#4A1D59]"
+                      className="h-7 text-xs border-[#60337C] text-[#60337C]"
                       onClick={() => onOpenInstallment(inst.num)}
                     >
                       Close
@@ -147,7 +147,7 @@ export const InstallmentScheduleSection: React.FC<InstallmentScheduleSectionProp
                   ) : (
                     <Button
                       size="sm"
-                      className="h-7 text-xs bg-[#4A1D59] text-white hover:bg-[#60337C]"
+                      className="h-7 text-xs bg-[#60337C] text-white hover:bg-[#60337C]"
                       onClick={() => onOpenInstallment(inst.num)}
                     >
                       Update

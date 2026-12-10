@@ -173,7 +173,7 @@ export const ReceptionistVisitsTable: React.FC<ReceptionistVisitsTableProps> = (
                     <style>
                         body { font-family: 'Inter', sans-serif; padding: 40px; color: #333; }
                         .pass-container { 
-                            border: 2px solid #4A1D59; 
+                            border: 2px solid #60337C; 
                             padding: 30px; 
                             max-width: 500px; 
                             margin: 0 auto;
@@ -181,13 +181,13 @@ export const ReceptionistVisitsTable: React.FC<ReceptionistVisitsTableProps> = (
                             position: relative;
                         }
                         .header { text-align: center; border-bottom: 2px solid #F3E8FF; padding-bottom: 15px; margin-bottom: 20px; }
-                        .header h1 { color: #4A1D59; margin: 0; font-size: 24px; }
+                        .header h1 { color: #60337C; margin: 0; font-size: 24px; }
                         .field { margin: 15px 0; }
                         .label { font-weight: bold; color: #666; font-size: 12px; text-transform: uppercase; }
                         .value { font-size: 18px; color: #1a1a1a; margin-top: 4px; }
                         .footer { text-align: center; margin-top: 30px; font-size: 12px; color: #999; }
                         .id-badge { 
-                            background: #4A1D59; 
+                            background: #60337C; 
                             color: white; 
                             padding: 5px 15px; 
                             border-radius: 4px; 
@@ -287,7 +287,7 @@ export const ReceptionistVisitsTable: React.FC<ReceptionistVisitsTableProps> = (
                                         <span className="font-bold text-sm text-gray-900">Purpose</span>
                                         {purposeOpen
                                             ? <Minus className="w-4 h-4 text-gray-500" />
-                                            : <Plus  className="w-4 h-4 text-gray-500" />}
+                                            : <Plus className="w-4 h-4 text-gray-500" />}
                                     </div>
                                     {purposeOpen && (
                                         <div className="space-y-2 px-2">
@@ -297,10 +297,10 @@ export const ReceptionistVisitsTable: React.FC<ReceptionistVisitsTableProps> = (
                                                     className="flex items-center gap-2 cursor-pointer py-1"
                                                     onClick={() => setStatusFilter(option)}
                                                 >
-                                                    <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${statusFilter === option ? 'border-[#4A1D59]' : 'border-gray-400'}`}>
-                                                        {statusFilter === option && <div className="w-2.5 h-2.5 rounded-full bg-[#4A1D59]" />}
+                                                    <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${statusFilter === option ? 'border-[#60337C]' : 'border-gray-400'}`}>
+                                                        {statusFilter === option && <div className="w-2.5 h-2.5 rounded-full bg-[#60337C]" />}
                                                     </div>
-                                                    <span className={`text-sm ${statusFilter === option ? 'text-[#4A1D59] font-medium' : 'text-gray-600'}`}>{option}</span>
+                                                    <span className={`text-sm ${statusFilter === option ? 'text-[#60337C] font-medium' : 'text-gray-600'}`}>{option}</span>
                                                 </div>
                                             ))}
                                         </div>
@@ -319,7 +319,7 @@ export const ReceptionistVisitsTable: React.FC<ReceptionistVisitsTableProps> = (
                                         <span className="font-bold text-sm text-gray-900">Assignment Status</span>
                                         {assignmentOpen
                                             ? <Minus className="w-4 h-4 text-gray-500" />
-                                            : <Plus  className="w-4 h-4 text-gray-500" />}
+                                            : <Plus className="w-4 h-4 text-gray-500" />}
                                     </div>
                                     {assignmentOpen && (
                                         <div className="space-y-2 px-2">
@@ -329,14 +329,14 @@ export const ReceptionistVisitsTable: React.FC<ReceptionistVisitsTableProps> = (
                                                     className="flex items-center gap-2 cursor-pointer py-1"
                                                     onClick={() => setAssignmentFilter(option)}
                                                 >
-                                                    <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${assignmentFilter === option ? 'border-[#4A1D59]' : 'border-gray-400'}`}>
-                                                        {assignmentFilter === option && <div className="w-2.5 h-2.5 rounded-full bg-[#4A1D59]" />}
+                                                    <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${assignmentFilter === option ? 'border-[#60337C]' : 'border-gray-400'}`}>
+                                                        {assignmentFilter === option && <div className="w-2.5 h-2.5 rounded-full bg-[#60337C]" />}
                                                     </div>
                                                     <div className="flex items-center gap-2">
                                                         {option === 'Assigned' && <span className="h-2 w-2 rounded-full bg-green-500 inline-block" />}
-                                                        {option === 'Pending'  && <span className="h-2 w-2 rounded-full bg-amber-400 inline-block" />}
+                                                        {option === 'Pending' && <span className="h-2 w-2 rounded-full bg-amber-400 inline-block" />}
                                                         {option === 'Waitlist' && <span className="h-2 w-2 rounded-full bg-red-500 inline-block" />}
-                                                        <span className={`text-sm ${assignmentFilter === option ? 'text-[#4A1D59] font-medium' : 'text-gray-600'}`}>{option}</span>
+                                                        <span className={`text-sm ${assignmentFilter === option ? 'text-[#60337C] font-medium' : 'text-gray-600'}`}>{option}</span>
                                                     </div>
                                                 </div>
                                             ))}
@@ -348,7 +348,7 @@ export const ReceptionistVisitsTable: React.FC<ReceptionistVisitsTableProps> = (
                                 {(statusFilter !== 'All' || assignmentFilter !== 'All') && (
                                     <button
                                         onClick={() => { setStatusFilter('All'); setAssignmentFilter('All'); }}
-                                        className="w-full text-xs text-gray-400 hover:text-[#4A1D59] py-1 transition-colors"
+                                        className="w-full text-xs text-gray-400 hover:text-[#60337C] py-1 transition-colors"
                                     >
                                         Reset all filters
                                     </button>
@@ -358,7 +358,7 @@ export const ReceptionistVisitsTable: React.FC<ReceptionistVisitsTableProps> = (
                     </Popover>
 
                     <Button
-                        className="bg-[#4A1D59] hover:bg-[#3d184a] h-10 md:h-9 gap-2 shrink-0 px-4"
+                        className="bg-[#60337C] hover:bg-[#3d184a] h-10 md:h-9 gap-2 shrink-0 px-4"
                         onClick={handleDownloadExcel}
                     >
                         <Download className="w-4 h-4" />
@@ -381,7 +381,7 @@ export const ReceptionistVisitsTable: React.FC<ReceptionistVisitsTableProps> = (
             <div className="overflow-x-auto no-scrollbar min-h-[300px] relative rounded-lg border border-gray-100">
                 {isLoading ? (
                     <div className="absolute inset-0 flex items-center justify-center bg-white/50 z-10">
-                        <Loader2 className="w-8 h-8 animate-spin text-[#4A1D59]" />
+                        <Loader2 className="w-8 h-8 animate-spin text-[#60337C]" />
                     </div>
                 ) : null}
 
@@ -395,9 +395,9 @@ export const ReceptionistVisitsTable: React.FC<ReceptionistVisitsTableProps> = (
                             <th className="p-3 font-medium">Purpose</th>
                             <th className="p-3 font-medium">Scheduled Date</th>
                             {/* Restored Columns */}
-                            <th className="p-3 font-medium text-[#4A1D59]">Status</th>
-                            <th className="p-3 font-medium text-[#4A1D59]">Print</th>
-                            <th className="p-3 font-medium rounded-r-lg text-[#4A1D59]">Action</th>
+                            <th className="p-3 font-medium text-[#60337C]">Status</th>
+                            <th className="p-3 font-medium text-[#60337C]">Print</th>
+                            <th className="p-3 font-medium rounded-r-lg text-[#60337C]">Action</th>
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-100">
@@ -434,7 +434,7 @@ export const ReceptionistVisitsTable: React.FC<ReceptionistVisitsTableProps> = (
                                     <Button
                                         variant="ghost"
                                         size="icon"
-                                        className="h-8 w-8 text-gray-400 hover:text-[#4A1D59] hover:bg-purple-50 transition-colors"
+                                        className="h-8 w-8 text-gray-400 hover:text-[#60337C] hover:bg-purple-50 transition-colors"
                                         onClick={() => handlePrintLead(lead)}
                                     >
                                         <Printer className="w-4 h-4" />
@@ -450,7 +450,7 @@ export const ReceptionistVisitsTable: React.FC<ReceptionistVisitsTableProps> = (
                                     ) : (
                                         <Button
                                             size="sm"
-                                            className="bg-[#4A1D59] hover:bg-[#3d184a] text-xs h-8 px-4"
+                                            className="bg-[#60337C] hover:bg-[#3d184a] text-xs h-8 px-4"
                                             onClick={() => handleAssignClick(lead)}
                                         >
                                             Assign

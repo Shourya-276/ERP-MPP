@@ -185,7 +185,7 @@ const AddDepartmentModal = ({
               <button
                 type="button"
                 onClick={handleAddTeamDraft}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#4A1D59] hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#60337C] hover:underline"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Team</span>
@@ -223,7 +223,7 @@ const AddDepartmentModal = ({
               onClick={() => setIsActive((prev) => !prev)}
               className={cn(
                 'w-10 h-5 rounded-full p-0.5 transition-colors flex items-center',
-                isActive ? 'bg-[#4A1D59] justify-end' : 'bg-gray-300 justify-start'
+                isActive ? 'bg-[#60337C] justify-end' : 'bg-gray-300 justify-start'
               )}
             >
               <span className="w-4 h-4 rounded-full bg-white shadow-xs" />
@@ -233,7 +233,7 @@ const AddDepartmentModal = ({
           <button
             type="submit"
             disabled={!canSave}
-            className="w-full h-10 rounded-xl bg-[#4A1D59] hover:bg-[#60337C] text-white text-xs font-semibold transition-colors disabled:opacity-40"
+            className="w-full h-10 rounded-xl bg-[#60337C] hover:bg-[#60337C] text-white text-xs font-semibold transition-colors disabled:opacity-40"
           >
             Save
           </button>

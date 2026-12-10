@@ -30,7 +30,7 @@ const NavItem: React.FC<NavItemProps> = ({ icon, label, isActive, hasSubmenu, on
   <button
     onClick={onClick}
     className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors ${isActive
-      ? 'bg-[#4A1D59] text-white'
+      ? 'bg-[#60337C] text-white'
       : 'text-muted-foreground hover:bg-muted/50'
       }`}
   >
@@ -53,8 +53,8 @@ const SalesSidebar: React.FC<SalesSidebarProps> = ({ isMobileDrawer, onClose, cl
 
   // Initialize state based on current path
   const [expandedSection, setExpandedSection] = React.useState<'dashboard' | 'projects' | null>(
-    currentPath.startsWith('/sales') ? 'dashboard' : 
-    currentPath.startsWith('/projects') ? 'projects' : 'dashboard'
+    currentPath.startsWith('/sales') ? 'dashboard' :
+      currentPath.startsWith('/projects') ? 'projects' : 'dashboard'
   );
 
   const handleLogout = async () => {
@@ -95,57 +95,57 @@ const SalesSidebar: React.FC<SalesSidebarProps> = ({ isMobileDrawer, onClose, cl
 
           {expandedSection === 'dashboard' && (
             <div className="pl-3 space-y-1 animate-in slide-in-from-top-2 duration-200">
-              <button 
+              <button
                 onClick={() => handleNavClick('/sales')}
-                className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales' ? 'text-[#4A1D59] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
+                className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales' ? 'text-[#60337C] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
               >
                 Sales Dashboard
               </button>
-              <button 
+              <button
                 onClick={() => handleNavClick('/sales/leads')}
-                className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales/leads' ? 'text-[#4A1D59] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
+                className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales/leads' ? 'text-[#60337C] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
               >
                 Leads
               </button>
-              <button 
+              <button
                 onClick={() => handleNavClick('/sales/site-visit')}
-                className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales/site-visit' ? 'text-[#4A1D59] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
+                className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales/site-visit' ? 'text-[#60337C] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
               >
                 Site Visit
               </button>
-              <button 
+              <button
                 onClick={() => handleNavClick('/sales/revisit')}
-                className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales/revisit' ? 'text-[#4A1D59] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
+                className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales/revisit' ? 'text-[#60337C] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
               >
                 Revisit
               </button>
-              <button 
+              <button
                 onClick={() => handleNavClick('/sales/report')}
-                className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales/report' ? 'text-[#4A1D59] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
+                className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales/report' ? 'text-[#60337C] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
               >
                 Sales Report
               </button>
-              <button 
+              <button
                 onClick={() => handleNavClick('/sales/payment')}
-                className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales/payment' ? 'text-[#4A1D59] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
+                className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales/payment' ? 'text-[#60337C] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
               >
                 Payment
               </button>
-              <button 
+              <button
                 onClick={() => handleNavClick('/sales/registration')}
-                className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales/registration' ? 'text-[#4A1D59] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
+                className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales/registration' ? 'text-[#60337C] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
               >
                 Registration
               </button>
-              <button 
+              <button
                 onClick={() => handleNavClick('/sales/cancellation')}
-                className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales/cancellation' ? 'text-[#4A1D59] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
+                className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales/cancellation' ? 'text-[#60337C] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
               >
                 Cancellation
               </button>
-              <button 
+              <button
                 onClick={() => handleNavClick('/sales/incentive')}
-                className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales/incentive' ? 'text-[#4A1D59] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
+                className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/sales/incentive' ? 'text-[#60337C] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
               >
                 My Performance
               </button>
@@ -162,15 +162,15 @@ const SalesSidebar: React.FC<SalesSidebarProps> = ({ isMobileDrawer, onClose, cl
 
           {expandedSection === 'projects' && (
             <div className="pl-3 space-y-1 animate-in slide-in-from-top-2 duration-200">
-              <button 
+              <button
                 onClick={() => handleNavClick('/projects/dashboard')}
-                className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/projects/dashboard' ? 'text-[#4A1D59] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
+                className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/projects/dashboard' ? 'text-[#60337C] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
               >
                 — Project Dashboard
               </button>
-              <button 
+              <button
                 onClick={() => handleNavClick('/projects/market-value')}
-                className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/projects/market-value' ? 'text-[#4A1D59] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
+                className={`w-full text-left py-1.5 px-3 rounded-lg text-xs transition-all ${currentPath === '/projects/market-value' ? 'text-[#60337C] font-bold bg-white/50 shadow-sm' : 'text-gray-500 hover:text-gray-900 hover:bg-white/30'}`}
               >
                 {currentPath === '/projects/market-value' ? '— Market Value' : 'Market Value'}
               </button>

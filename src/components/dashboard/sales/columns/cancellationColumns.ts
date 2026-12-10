@@ -52,7 +52,7 @@ export const cancellationColumns: ColumnDef<CancellationItem>[] = [
     header: 'Unit No',
     accessor: 'unit',
     align: 'center',
-    className: 'text-xs font-black text-[#4A1D59]',
+    className: 'text-xs font-black text-[#60337C]',
   },
   {
     key: 'agreementValue',

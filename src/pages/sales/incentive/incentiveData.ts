@@ -26,7 +26,7 @@ export const bookingSourceData = [
 ];
 
 export const projectData = [
-  { name: 'Vighnaharta Aaradhya', value: 28, pct: 60, color: '#4A1D59' },
+  { name: 'Vighnaharta Aaradhya', value: 28, pct: 60, color: '#60337C' },
   { name: 'Vighnaharta Enclave', value: 12, pct: 26, color: '#7C3AED' },
   { name: 'Swastik Platinum', value: 7, pct: 15, color: '#A78BFA' },
 ];

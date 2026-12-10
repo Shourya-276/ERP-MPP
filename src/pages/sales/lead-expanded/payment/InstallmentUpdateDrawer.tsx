@@ -212,7 +212,7 @@ export const InstallmentUpdateDrawer: React.FC<InstallmentUpdateDrawerProps> = (
       </Button>
       <Button
         size="sm"
-        className="px-5 text-xs font-black bg-[#4A1D59] hover:bg-[#60337C] text-white"
+        className="px-5 text-xs font-black bg-[#60337C] hover:bg-[#60337C] text-white"
         onClick={() => onSaveChanges(installment)}
       >
         Save Changes

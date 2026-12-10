@@ -250,7 +250,7 @@ const SalesLeadsPage: React.FC = () => {
     <>
       <ColumnModifierDropdown />
       <LeadsFilterDropdown />
-      <Button className="h-11 rounded-[16px] text-xs font-black text-[#4A1D59] border border-purple-100 bg-[#FBF2FF] px-6 hover:bg-purple-100 transition-colors">
+      <Button className="h-11 rounded-[16px] text-xs font-black text-[#60337C] border border-purple-100 bg-[#FBF2FF] px-6 hover:bg-purple-100 transition-colors">
         <Download className="w-4 h-4 mr-2" /> Download Excel
       </Button>
     </>
@@ -275,7 +275,7 @@ const SalesLeadsPage: React.FC = () => {
                     : tab === 'Cold/Followup' ? '#7ACFFA'
                       : tab === 'Lost/Dead' ? '#939393'
                         : tab === 'Ready To Visit' ? '#1D9825'
-                          : '#4A1D59'
+                          : '#60337C'
             }}
           />
         </button>
@@ -297,7 +297,7 @@ const SalesLeadsPage: React.FC = () => {
             <span className="text-gray-300">/</span>
             <span>Leads</span>
             <span className="text-gray-300">/</span>
-            <span className="text-[#4A1D59]">{activeTab}</span>
+            <span className="text-[#60337C]">{activeTab}</span>
           </div>
 
           {/* Top Navigation Bar */}
@@ -350,7 +350,7 @@ const SalesLeadsPage: React.FC = () => {
           <div className="flex justify-end mb-4">
             <Button
               onClick={() => navigate("/sales/leads/edit")}
-              className="bg-[#4A1D59] hover:bg-[#351C43] rounded-2xl h-12 px-8 font-black shadow-xl shadow-purple-100 transition-all active:scale-95 group">
+              className="bg-[#60337C] hover:bg-[#351C43] rounded-2xl h-12 px-8 font-black shadow-xl shadow-purple-100 transition-all active:scale-95 group">
               <Plus className="w-5 h-5 mr-2 group-hover:rotate-90 transition-transform" /> Add Lead
             </Button>
           </div>

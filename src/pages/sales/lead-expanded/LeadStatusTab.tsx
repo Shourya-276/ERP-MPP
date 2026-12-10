@@ -91,8 +91,8 @@ export const LeadStatusTab: React.FC<LeadStatusTabProps> = ({
                 className={cn(
                   'px-4 py-3.5 rounded-2xl text-xs font-black border transition-all flex items-center gap-2.5 shadow-2xs active:scale-95 cursor-pointer',
                   selectedStatus === name
-                    ? 'bg-[#4A1D59] text-white border-[#4A1D59]'
-                    : 'border-gray-200 text-[#60337C] hover:border-[#4A1D59] hover:bg-purple-50/50 bg-white'
+                    ? 'bg-[#60337C] text-white border-[#60337C]'
+                    : 'border-gray-200 text-[#60337C] hover:border-[#60337C] hover:bg-purple-50/50 bg-white'
                 )}
               >
                 <Icon className={cn('w-4 h-4 shrink-0', selectedStatus === name ? 'text-white' : 'text-purple-600')} />
@@ -246,7 +246,7 @@ export const LeadStatusTab: React.FC<LeadStatusTabProps> = ({
       >
         Cancel
       </Button>
-      <Button className="h-11 rounded-xl bg-[#4A1D59] hover:bg-[#351C43] text-white font-black text-xs uppercase tracking-widest px-6 shadow-md">
+      <Button className="h-11 rounded-xl bg-[#60337C] hover:bg-[#351C43] text-white font-black text-xs uppercase tracking-widest px-6 shadow-md">
         Save and Next
       </Button>
       <Button className="h-11 rounded-xl bg-[#60337C] hover:bg-[#25132F] text-white font-black text-xs uppercase tracking-widest px-6 shadow-md">

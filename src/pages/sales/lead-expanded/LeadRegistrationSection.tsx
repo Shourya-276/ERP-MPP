@@ -74,7 +74,7 @@ export const LeadRegistrationSection: React.FC<LeadRegistrationSectionProps> = (
     {/* Header Section */}
     <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-purple-50 pb-4 gap-3">
       <div className="flex items-center gap-3">
-        <Landmark className="w-5 h-5 text-[#4A1D59]" />
+        <Landmark className="w-5 h-5 text-[#60337C]" />
         <h3 className="text-base font-black text-[#60337C]">Registration</h3>
       </div>
       <div className="flex items-center gap-3">
@@ -84,7 +84,7 @@ export const LeadRegistrationSection: React.FC<LeadRegistrationSectionProps> = (
         <Button
           variant="outline"
           size="sm"
-          className="border-[#4A1D59] text-[#4A1D59] font-bold text-xs rounded-xl hover:bg-purple-50"
+          className="border-[#60337C] text-[#60337C] font-bold text-xs rounded-xl hover:bg-purple-50"
         >
           <FileText className="w-3.5 h-3.5 mr-1.5" />
           Update Registration
@@ -202,19 +202,19 @@ export const LeadRegistrationSection: React.FC<LeadRegistrationSectionProps> = (
         Cancel
       </Button>
       <div className="flex flex-wrap items-center gap-2">
-        <Button variant="outline" size="sm" className="border-purple-200 text-[#4A1D59] font-bold text-xs rounded-xl hover:bg-purple-50">
+        <Button variant="outline" size="sm" className="border-purple-200 text-[#60337C] font-bold text-xs rounded-xl hover:bg-purple-50">
           Generate Registration Pack
         </Button>
-        <Button variant="outline" size="sm" className="border-purple-200 text-[#4A1D59] font-bold text-xs rounded-xl hover:bg-purple-50">
+        <Button variant="outline" size="sm" className="border-purple-200 text-[#60337C] font-bold text-xs rounded-xl hover:bg-purple-50">
           Download Documents
         </Button>
-        <Button variant="outline" size="sm" className="border-purple-200 text-[#4A1D59] font-bold text-xs rounded-xl hover:bg-purple-50">
+        <Button variant="outline" size="sm" className="border-purple-200 text-[#60337C] font-bold text-xs rounded-xl hover:bg-purple-50">
           Schedule Registration
         </Button>
-        <Button variant="outline" size="sm" className="border-purple-200 text-[#4A1D59] font-bold text-xs rounded-xl hover:bg-purple-50">
+        <Button variant="outline" size="sm" className="border-purple-200 text-[#60337C] font-bold text-xs rounded-xl hover:bg-purple-50">
           Move To Next Stage
         </Button>
-        <Button size="sm" className="bg-[#4A1D59] hover:bg-[#60337C] text-white font-black text-xs rounded-xl px-5">
+        <Button size="sm" className="bg-[#60337C] hover:bg-[#60337C] text-white font-black text-xs rounded-xl px-5">
           Save Changes
         </Button>
       </div>

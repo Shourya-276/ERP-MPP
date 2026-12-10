@@ -54,7 +54,7 @@ const PerformanceAnalyticsTab: React.FC<{ activeQ: string; setActiveQ: (q: strin
         {/* Total Bookings */}
         <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm flex items-start justify-between">
           <div className="space-y-2">
-            <div className="w-9 h-9 rounded-xl bg-purple-50 text-[#4A1D59] flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-purple-50 text-[#60337C] flex items-center justify-center">
               <Target className="w-5 h-5" />
             </div>
             <div>
@@ -162,7 +162,7 @@ const PerformanceAnalyticsTab: React.FC<{ activeQ: string; setActiveQ: (q: strin
             </div>
             {/* Q1 FY26 */}
             <div className="flex flex-col items-center gap-2">
-              <div className="w-12 bg-[#4A1D59] rounded-t-md h-36" />
+              <div className="w-12 bg-[#60337C] rounded-t-md h-36" />
               <span className="text-[10px] font-bold text-gray-800">Q1 FY26</span>
             </div>
           </div>
@@ -261,7 +261,7 @@ const PerformanceAnalyticsTab: React.FC<{ activeQ: string; setActiveQ: (q: strin
               { cfg: '4 BHK', bkg: 30 },
             ].map((item, i) => (
               <div key={i} className="flex flex-col items-center gap-1.5">
-                <div className="w-8 bg-[#4A1D59] rounded-t-md" style={{ height: `${(item.bkg / 32) * 110}px` }} />
+                <div className="w-8 bg-[#60337C] rounded-t-md" style={{ height: `${(item.bkg / 32) * 110}px` }} />
                 <span className="text-[10px] font-bold text-gray-500">{item.cfg}</span>
               </div>
             ))}
@@ -272,7 +272,7 @@ const PerformanceAnalyticsTab: React.FC<{ activeQ: string; setActiveQ: (q: strin
               <span>Registration TAT</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#4A1D59]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#60337C]" />
               <span>Booking TAT</span>
             </div>
           </div>

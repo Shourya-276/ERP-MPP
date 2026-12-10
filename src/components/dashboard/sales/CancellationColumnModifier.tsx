@@ -82,14 +82,14 @@ export default function CancellationColumnModifier() {
           variant="outline"
           className="h-11 rounded-[16px] text-xs font-black text-gray-600 border-gray-100 px-5 bg-white hover:bg-slate-50 shadow-sm transition-all flex items-center gap-2"
         >
-          <Settings className="w-4 h-4 text-[#4A1D59]" />
+          <Settings className="w-4 h-4 text-[#60337C]" />
           Column Modifier
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-[240px] p-3 bg-white border border-gray-100 shadow-2xl rounded-[20px]" align="end" sideOffset={8}>
         <div className="space-y-3">
           <div className="flex items-center gap-2 pb-1 border-b border-gray-50">
-            <Settings className="w-3.5 h-3.5 text-[#4A1D59]" />
+            <Settings className="w-3.5 h-3.5 text-[#60337C]" />
             <h4 className="font-black text-[#1a1a1a] text-[11px] uppercase tracking-tight">Column Modifier</h4>
           </div>
 
@@ -103,7 +103,7 @@ export default function CancellationColumnModifier() {
             </Button>
             <Button
               onClick={selectAll}
-              className="flex-1 h-7 rounded-lg text-[9px] font-black uppercase tracking-widest bg-[#4A1D59] hover:bg-[#60337C] text-white"
+              className="flex-1 h-7 rounded-lg text-[9px] font-black uppercase tracking-widest bg-[#60337C] hover:bg-[#60337C] text-white"
             >
               All
             </Button>
@@ -120,7 +120,7 @@ export default function CancellationColumnModifier() {
                   <div className={cn(
                     "w-5 h-5 rounded-md border-2 transition-all flex items-center justify-center",
                     selectedColumns.includes(column)
-                      ? "bg-[#4A1D59] border-[#4A1D59]"
+                      ? "bg-[#60337C] border-[#60337C]"
                       : "border-slate-200 group-hover:border-purple-200"
                   )}>
                     {selectedColumns.includes(column) && <Check className="w-3.5 h-3.5 text-white stroke-[3]" />}

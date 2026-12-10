@@ -81,7 +81,7 @@ const AddParkingTypeModal = ({
             type="button"
             disabled={!name.trim()}
             onClick={handleSubmit}
-            className="px-3 py-1.5 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#60337C] disabled:opacity-40"
+            className="px-3 py-1.5 rounded-lg bg-[#60337C] text-white text-xs font-semibold hover:bg-[#60337C] disabled:opacity-40"
           >
             Add Type
           </button>

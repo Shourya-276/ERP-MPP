@@ -116,7 +116,7 @@ const AddMemberModal = ({
           <button
             type="submit"
             disabled={selectedIds.length === 0}
-            className="w-full h-10 rounded-xl bg-[#4A1D59] hover:bg-[#60337C] text-white text-xs font-semibold transition-colors disabled:opacity-40"
+            className="w-full h-10 rounded-xl bg-[#60337C] hover:bg-[#60337C] text-white text-xs font-semibold transition-colors disabled:opacity-40"
           >
             Save
           </button>

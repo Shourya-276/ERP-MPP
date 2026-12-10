@@ -34,7 +34,7 @@ const CostSheetSection = ({ state, onChangeState }: CostSheetSectionProps) => {
             className={cn(
               'pb-2.5 text-xs font-semibold border-b-2 -mb-[1px] transition-colors',
               activeTab === tab.id
-                ? 'border-[#4A1D59] text-[#4A1D59]'
+                ? 'border-[#60337C] text-[#60337C]'
                 : 'border-transparent text-gray-500 hover:text-gray-800'
             )}
           >

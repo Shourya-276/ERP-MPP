@@ -113,7 +113,7 @@ const LeadsTableCard = ({
                                                     <span className="text-[11px] text-muted-foreground">{lead.createdBy.email || lead.createdByEmail}</span>
                                                 </div>
                                             ) : lead.createdByEmail ? (
-                                                <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-purple-50 text-[#4A1D59] border border-purple-200">
+                                                <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-purple-50 text-[#60337C] border border-purple-200">
                                                     {lead.createdByEmail}
                                                 </span>
                                             ) : (

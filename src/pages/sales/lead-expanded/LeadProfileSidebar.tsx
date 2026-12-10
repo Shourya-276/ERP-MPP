@@ -93,7 +93,7 @@ export const LeadProfileSidebar: React.FC<LeadProfileSidebarProps> = ({
           </div>
           <Button
             size="sm"
-            className="h-6 bg-[#4A1D59] hover:bg-[#60337C] text-white font-black text-[9px] uppercase tracking-wider px-2.5 rounded-md"
+            className="h-6 bg-[#60337C] hover:bg-[#60337C] text-white font-black text-[9px] uppercase tracking-wider px-2.5 rounded-md"
             onClick={onChangeStatus}
           >
             Change

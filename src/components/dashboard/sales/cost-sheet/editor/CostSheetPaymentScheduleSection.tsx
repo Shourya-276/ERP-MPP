@@ -36,14 +36,14 @@ export const CostSheetPaymentScheduleSection: React.FC<CostSheetPaymentScheduleS
   totalCustomPercentage,
 }) => (
   <div className="border border-[#E9DDF4] rounded-[20px] overflow-hidden bg-white shadow-sm">
-    <div className="bg-[#F8F5FB] px-5 py-3.5 border-b border-[#E9DDF4] flex items-center gap-2.5 text-[#4A1D59]">
-      <Calendar className="w-4 h-4 text-[#4A1D59]" />
+    <div className="bg-[#F8F5FB] px-5 py-3.5 border-b border-[#E9DDF4] flex items-center gap-2.5 text-[#60337C]">
+      <Calendar className="w-4 h-4 text-[#60337C]" />
       <span className="text-xs font-black uppercase tracking-wider">Payment Schedule</span>
     </div>
 
     <div className="p-5 space-y-4">
       <div className="space-y-2">
-        <Label className="text-xs font-bold text-[#4A1D59]">Select Payment Plan</Label>
+        <Label className="text-xs font-bold text-[#60337C]">Select Payment Plan</Label>
         <Select value={paymentPlan} onValueChange={onPaymentPlanChange}>
           <SelectTrigger className="h-11 rounded-xl bg-white border-gray-200 font-bold text-xs focus:ring-purple-200 text-gray-500">
             <SelectValue placeholder="Select Payment Plan" />
@@ -64,7 +64,7 @@ export const CostSheetPaymentScheduleSection: React.FC<CostSheetPaymentScheduleS
         <div className="border border-[#E9DDF4] rounded-2xl overflow-hidden mt-4 animate-in fade-in duration-200">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#FBF2FF] text-[#4A1D59] text-[10px] font-black uppercase tracking-wider border-b border-[#E9DDF4]">
+              <tr className="bg-[#FBF2FF] text-[#60337C] text-[10px] font-black uppercase tracking-wider border-b border-[#E9DDF4]">
                 <th className="p-4 w-24">SR. NO.</th>
                 <th className="p-4">MILESTONE / STAGE</th>
                 <th className="p-4 w-32 text-right">% OF TOTAL</th>
@@ -88,7 +88,7 @@ export const CostSheetPaymentScheduleSection: React.FC<CostSheetPaymentScheduleS
         <div className="border border-[#E9DDF4] rounded-2xl overflow-hidden mt-4 animate-in fade-in duration-200">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#FBF2FF] text-[#4A1D59] text-[10px] font-black uppercase tracking-wider border-b border-[#E9DDF4]">
+              <tr className="bg-[#FBF2FF] text-[#60337C] text-[10px] font-black uppercase tracking-wider border-b border-[#E9DDF4]">
                 <th className="p-4 w-24">SR. NO.</th>
                 <th className="p-4">MILESTONE / STAGE</th>
                 <th className="p-4 w-32 text-right">% OF TOTAL</th>
@@ -130,7 +130,7 @@ export const CostSheetPaymentScheduleSection: React.FC<CostSheetPaymentScheduleS
             >
               <Plus className="w-3.5 h-3.5" /> Add Row
             </button>
-            <span className="text-xs font-black text-[#4A1D59]">
+            <span className="text-xs font-black text-[#60337C]">
               Total: <span className={cn(totalCustomPercentage === 100 ? "text-green-600" : "text-orange-600")}>{totalCustomPercentage}%</span>
             </span>
           </div>

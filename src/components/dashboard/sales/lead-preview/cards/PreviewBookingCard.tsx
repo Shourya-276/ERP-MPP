@@ -22,7 +22,7 @@ export const PreviewBookingCard: React.FC<PreviewBookingCardProps> = ({
       className="px-4 py-3.5 flex items-center justify-between cursor-pointer select-none hover:bg-purple-50/40 transition-colors"
     >
       <div className="flex items-center gap-3">
-        <Bookmark className="w-4 h-4 text-[#4A1D59]" />
+        <Bookmark className="w-4 h-4 text-[#60337C]" />
         <span className="text-sm font-black text-[#60337C]">Booking</span>
       </div>
       <div className="flex items-center gap-2.5">

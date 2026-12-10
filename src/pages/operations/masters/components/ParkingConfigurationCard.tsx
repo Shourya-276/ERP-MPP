@@ -32,11 +32,11 @@ const ParkingConfigurationCard = ({
             <h3 className="text-xs font-semibold text-gray-700">
               A. Parking Categories
             </h3>
-            <button
-              type="button"
-              onClick={onAddCategory}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-gray-700 hover:text-[#4A1D59]"
-            >
+               <button
+        type="button"
+        onClick={onAddCategory}
+        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-700 border border-[#E5E7EB] hover:text-[#60337C] hover:border-[#60337C] transition-colors cursor-pointer"
+      >
               <Plus className="w-3.5 h-3.5" />
               <span>Add</span>
             </button>
@@ -56,7 +56,7 @@ const ParkingConfigurationCard = ({
                     type="button"
                     aria-label={`Edit ${item.label}`}
                     onClick={() => onEditCategory(item)}
-                    className="p-1 rounded text-gray-500 hover:bg-gray-100 hover:text-[#4A1D59]"
+                    className="p-1 rounded text-gray-500 hover:bg-gray-100 hover:text-[#60337C]"
                   >
                     <Pencil className="w-3.5 h-3.5" />
                   </button>
@@ -82,7 +82,7 @@ const ParkingConfigurationCard = ({
             <button
               type="button"
               onClick={onAddParkingType}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-gray-700 hover:text-[#4A1D59]"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-gray-700 hover:text-[#60337C]"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add</span>
@@ -103,7 +103,7 @@ const ParkingConfigurationCard = ({
                     type="button"
                     aria-label={`Edit ${item.label}`}
                     onClick={() => onEditParkingType(item)}
-                    className="p-1 rounded text-gray-500 hover:bg-gray-100 hover:text-[#4A1D59]"
+                    className="p-1 rounded text-gray-500 hover:bg-gray-100 hover:text-[#60337C]"
                   >
                     <Pencil className="w-3.5 h-3.5" />
                   </button>

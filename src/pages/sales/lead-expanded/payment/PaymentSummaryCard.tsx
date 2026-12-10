@@ -44,7 +44,7 @@ export const PaymentSummaryCard: React.FC = () => (
           <span>17% Collected</span>
         </div>
         <div className="w-full bg-gray-100 rounded-full h-2">
-          <div className="bg-[#4A1D59] h-2 rounded-full" style={{ width: '17%' }} />
+          <div className="bg-[#60337C] h-2 rounded-full" style={{ width: '17%' }} />
         </div>
       </div>
     </div>

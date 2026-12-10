@@ -35,12 +35,12 @@ const FeedbackRating = ({
     };
 
     const getLabelColor = (val: number, currentVal: number) => {
-        return val === currentVal ? "bg-[#E6D9F2] text-[#4A1D59] font-bold px-2 py-0.5 rounded" : "text-gray-500";
+        return val === currentVal ? "bg-[#E6D9F2] text-[#60337C] font-bold px-2 py-0.5 rounded" : "text-gray-500";
     };
 
     return (
         <div className="bg-white rounded-xl p-6 shadow-[0_2px_10px_rgba(0,0,0,0.05)] border border-gray-100">
-            <h3 className="text-[#4A1D59] font-medium text-center mb-6">{question}</h3>
+            <h3 className="text-[#60337C] font-medium text-center mb-6">{question}</h3>
 
             <div className="relative pt-8 pb-2">
                 {/* Emoji Float */}
@@ -59,7 +59,7 @@ const FeedbackRating = ({
                     step="1"
                     value={value}
                     onChange={(e) => onChange(parseInt(e.target.value))}
-                    className="w-full h-1.5 bg-gradient-to-r from-red-300 via-yellow-300 to-green-300 rounded-lg appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#4A1D59] [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:shadow-lg"
+                    className="w-full h-1.5 bg-gradient-to-r from-red-300 via-yellow-300 to-green-300 rounded-lg appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#60337C] [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:shadow-lg"
                 />
 
                 {/* Labels */}
@@ -148,7 +148,7 @@ export const FeedbackFormModal: React.FC<FeedbackFormModalProps> = ({
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="max-w-2xl p-0 gap-0 bg-[#F5F5F7] overflow-hidden max-h-[90vh] flex flex-col">
                 {/* Header */}
-                <div className="bg-[#4A1D59] p-4 flex justify-between items-center shrink-0">
+                <div className="bg-[#60337C] p-4 flex justify-between items-center shrink-0">
                     <div className="flex items-center gap-4">
                         <span className="text-white font-medium text-lg ml-2">Feedback Form</span>
                     </div>
@@ -164,7 +164,7 @@ export const FeedbackFormModal: React.FC<FeedbackFormModalProps> = ({
 
                 <div className="overflow-y-auto flex-1 p-6 space-y-4">
                     {/* Info Banner */}
-                    <div className="bg-[#E6D9F2] rounded-xl p-4 flex flex-wrap justify-between items-center text-[#4A1D59] text-sm gap-4">
+                    <div className="bg-[#E6D9F2] rounded-xl p-4 flex flex-wrap justify-between items-center text-[#60337C] text-sm gap-4">
                         <div>
                             <div className="font-semibold opacity-70 mb-1">Customer Name</div>
                             <div className="font-bold text-base">{customerName}</div>
@@ -210,10 +210,10 @@ export const FeedbackFormModal: React.FC<FeedbackFormModalProps> = ({
 
                     {/* Comment Section */}
                     <div className="space-y-2">
-                        <h3 className="text-[#4A1D59] font-medium pl-1">Would you like to share anything else?</h3>
+                        <h3 className="text-[#60337C] font-medium pl-1">Would you like to share anything else?</h3>
                         <Textarea
                             placeholder="Your comments"
-                            className="bg-white border-0 resize-none h-24 rounded-xl focus-visible:ring-1 focus-visible:ring-[#4A1D59]"
+                            className="bg-white border-0 resize-none h-24 rounded-xl focus-visible:ring-1 focus-visible:ring-[#60337C]"
                             value={comment}
                             onChange={(e) => setComment(e.target.value)}
                         />
@@ -223,7 +223,7 @@ export const FeedbackFormModal: React.FC<FeedbackFormModalProps> = ({
                 {/* Footer Submit */}
                 <div className="p-4 bg-white border-t border-gray-100 shrink-0">
                     <Button
-                        className="w-full bg-[#4A1D59] hover:bg-[#32103E] text-white h-12 rounded-xl text-base font-semibold"
+                        className="w-full bg-[#60337C] hover:bg-[#32103E] text-white h-12 rounded-xl text-base font-semibold"
                         onClick={handleSubmit}
                         disabled={isSubmitting || !friendlyId}
                     >

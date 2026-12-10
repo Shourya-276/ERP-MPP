@@ -35,11 +35,11 @@ const WelcomeBanner = ({ userName }: WelcomeBannerProps) => {
 
         <p className="text-xs sm:text-sm text-gray-700 font-medium flex flex-wrap items-center gap-1.5">
           <span>You have</span>
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#4A1D59] text-white text-xs font-semibold">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#60337C] text-white text-xs font-semibold">
             7 new leads
           </span>
           <span>and</span>
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#4A1D59] text-white text-xs font-semibold">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#60337C] text-white text-xs font-semibold">
             5 notifications
           </span>
         </p>

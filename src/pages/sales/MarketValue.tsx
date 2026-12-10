@@ -98,7 +98,7 @@ const MarketValuePage: React.FC = () => {
     <>
       <SalesReportColumnModifier />
       <LeadsFilterDropdown />
-      <Button className="h-11 rounded-[16px] text-xs font-black text-[#4A1D59] border border-purple-100 bg-[#FBF2FF] px-6 hover:bg-purple-100 transition-colors">
+      <Button className="h-11 rounded-[16px] text-xs font-black text-[#60337C] border border-purple-100 bg-[#FBF2FF] px-6 hover:bg-purple-100 transition-colors">
         <Download className="w-4 h-4 mr-2" /> Download Excel
       </Button>
     </>
@@ -116,7 +116,7 @@ const MarketValuePage: React.FC = () => {
           <div className="flex items-center gap-2 text-[10px] text-gray-400 mb-6 uppercase tracking-widest font-black">
             <span>Projects</span>
             <span className="text-gray-300">/</span>
-            <span className="text-[#4A1D59]">Market Value</span>
+            <span className="text-[#60337C]">Market Value</span>
           </div>
 
           {/* Stat Cards Container */}

@@ -308,7 +308,7 @@ const AddDeveloperPage = () => {
         <button
           type="button"
           onClick={handleSendForApproval}
-          className="px-4 py-2 rounded-lg bg-[#4A1D59] text-white text-xs font-semibold hover:bg-[#60337C]"
+          className="px-4 py-2 rounded-lg bg-[#60337C] text-white text-xs font-semibold hover:bg-[#60337C]"
         >
           Send For Approval
         </button>

@@ -11,7 +11,7 @@ const PeriodPills = () => {
     <div className="flex flex-wrap items-center gap-2">
       <button
         type="button"
-        className="px-4 py-1.5 rounded-full bg-[#4A1D59] text-white text-xs font-bold shadow-xs"
+        className="px-4 py-1.5 rounded-full bg-[#60337C] text-white text-xs font-bold shadow-xs"
       >
         Today
       </button>
@@ -33,7 +33,7 @@ const PeriodPills = () => {
       <button
         type="button"
         aria-label="Select date range"
-        className="w-8 h-8 rounded-full bg-white border border-gray-200 text-[#4A1D59] flex items-center justify-center hover:bg-gray-50 transition-colors"
+        className="w-8 h-8 rounded-full bg-white border border-gray-200 text-[#60337C] flex items-center justify-center hover:bg-gray-50 transition-colors"
       >
         <Calendar className="w-4 h-4" />
       </button>
