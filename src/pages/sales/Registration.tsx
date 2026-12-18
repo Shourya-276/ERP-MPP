@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
-import DashboardHeader from '@/components/dashboard/DashboardHeader';
-import SalesSidebar from '@/components/dashboard/sales/SalesSidebar';
+import DashboardHeader from '@/components/layout/DashboardHeader';
+import SalesSidebar from '@/features/sales/components/SalesSidebar';
 import { Button } from '@/components/ui/button';
 import {
   Download,
@@ -14,12 +14,12 @@ import {
   XCircle,
   ChevronUp
 } from 'lucide-react';
-import RegistrationColumnModifier from '@/components/dashboard/sales/RegistrationColumnModifier';
-import RegistrationFilterPanel from '@/components/dashboard/sales/RegistrationFilterPanel';
-import SalesTable from '@/components/dashboard/sales/table/SalesTable';
-import { getRegistrationColumns, RegisteredLeadItem } from '@/components/dashboard/sales/columns/registrationColumns.tsx';
-import createPaymentActions from '@/components/dashboard/sales/actions/paymentActions';
-import LeadPreviewPanel from '@/components/dashboard/sales/LeadPreviewPanel';
+import RegistrationColumnModifier from '@/features/sales/components/RegistrationColumnModifier';
+import RegistrationFilterPanel from '@/features/sales/components/RegistrationFilterPanel';
+import SalesTable from '@/features/sales/table/SalesTable';
+import { getRegistrationColumns, RegisteredLeadItem } from '@/features/sales/columns/registrationColumns.tsx';
+import createPaymentActions from '@/features/sales/actions/paymentActions';
+import LeadPreviewPanel from '@/features/sales/components/LeadPreviewPanel';
 import { cn } from '@/lib/utils';
 
 interface StatCardProps {

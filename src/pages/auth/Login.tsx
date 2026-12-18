@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import AuthLayout from '@/components/auth/AuthLayout';
-import LoginForm from '@/components/auth/LoginForm';
-import SignupForm from '@/components/auth/SignupForm';
+import AuthLayout from '@/components/layout/AuthLayout';
+import LoginForm from '@/features/auth/components/LoginForm';
+import SignupForm from '@/features/auth/components/SignupForm';
 
 const AuthPage: React.FC = () => {
   const [isLogin, setIsLogin] = useState(true);

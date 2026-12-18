@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
-import DashboardHeader from '@/components/dashboard/DashboardHeader';
-import SalesSidebar from '@/components/dashboard/sales/SalesSidebar';
+import DashboardHeader from '@/components/layout/DashboardHeader';
+import SalesSidebar from '@/features/sales/components/SalesSidebar';
 import { Button } from '@/components/ui/button';
 import {
   Plus,
@@ -14,14 +14,14 @@ import {
   PhoneOff,
   Link as LinkIcon
 } from 'lucide-react';
-import LeadPreviewPanel from '@/components/dashboard/sales/LeadPreviewPanel';
-import LeadsFilterDropdown from '@/components/dashboard/sales/LeadsFilterPanel';
-import ColumnModifierDropdown from '@/components/dashboard/sales/ColumnModifierDropdown';
-import SalesTable from '@/components/dashboard/sales/table/SalesTable';
-import leadColumns from '@/components/dashboard/sales/columns/leadColumns.tsx';
-import createLeadActions from '@/components/dashboard/sales/actions/leadActions';
-import StatusBadge from '@/components/dashboard/sales/table/StatusBadge';
-import { ColumnDef } from '@/types/salesTable';
+import LeadPreviewPanel from '@/features/sales/components/LeadPreviewPanel';
+import LeadsFilterDropdown from '@/features/sales/components/LeadsFilterPanel';
+import ColumnModifierDropdown from '@/features/sales/components/ColumnModifierDropdown';
+import SalesTable from '@/features/sales/table/SalesTable';
+import leadColumns from '@/features/sales/columns/leadColumns.tsx';
+import createLeadActions from '@/features/sales/actions/leadActions';
+import StatusBadge from '@/features/sales/table/StatusBadge';
+import { ColumnDef } from '@/features/sales/types/salesTable';
 
 interface LeadStatCardProps {
   label: string;

@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
-import DashboardHeader from '@/components/dashboard/DashboardHeader';
-import SalesSidebar from '@/components/dashboard/sales/SalesSidebar';
+import DashboardHeader from '@/components/layout/DashboardHeader';
+import SalesSidebar from '@/features/sales/components/SalesSidebar';
 import { Button } from '@/components/ui/button';
 import {
   Download,
@@ -14,14 +14,14 @@ import {
   ChevronUp,
   FileText
 } from 'lucide-react';
-import LeadsFilterDropdown from '@/components/dashboard/sales/LeadsFilterPanel';
-import LeadPreviewPanel from '@/components/dashboard/sales/LeadPreviewPanel';
-import PaymentColumnModifier from '@/components/dashboard/sales/PaymentColumnModifier';
-import PaymentCommentsModal from '@/components/dashboard/sales/PaymentCommentsModal';
-import PaymentHistoryModal from '@/components/dashboard/sales/PaymentHistoryModal';
-import SalesTable from '@/components/dashboard/sales/table/SalesTable';
-import { getPaymentColumns } from '@/components/dashboard/sales/columns/paymentColumns.tsx';
-import createPaymentActions from '@/components/dashboard/sales/actions/paymentActions';
+import LeadsFilterDropdown from '@/features/sales/components/LeadsFilterPanel';
+import LeadPreviewPanel from '@/features/sales/components/LeadPreviewPanel';
+import PaymentColumnModifier from '@/features/sales/components/PaymentColumnModifier';
+import PaymentCommentsModal from '@/features/sales/components/PaymentCommentsModal';
+import PaymentHistoryModal from '@/features/sales/components/PaymentHistoryModal';
+import SalesTable from '@/features/sales/table/SalesTable';
+import { getPaymentColumns } from '@/features/sales/columns/paymentColumns.tsx';
+import createPaymentActions from '@/features/sales/actions/paymentActions';
 import { cn } from '@/lib/utils';
 
 interface PaymentStatCardProps {

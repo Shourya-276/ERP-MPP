@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
-import DashboardHeader from '@/components/dashboard/DashboardHeader';
-import SalesSidebar from '@/components/dashboard/sales/SalesSidebar';
+import DashboardHeader from '@/components/layout/DashboardHeader';
+import SalesSidebar from '@/features/sales/components/SalesSidebar';
 import { cn } from '@/lib/utils';
-import PerformanceAnalyticsTab from './incentive/PerformanceAnalyticsTab';
-import MyIncentivesTab from './incentive/MyIncentivesTab';
+import PerformanceAnalyticsTab from '@/features/sales/incentive/PerformanceAnalyticsTab';
+import MyIncentivesTab from '@/features/sales/incentive/MyIncentivesTab';
 
 // ─── Main Incentive Page Component ───────────────────────────────────────────
 

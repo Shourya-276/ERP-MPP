@@ -1,17 +1,17 @@
 import React from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
-import DashboardHeader from '@/components/dashboard/DashboardHeader';
-import SalesSidebar from '@/components/dashboard/sales/SalesSidebar';
-import SalesGreetingCard from '@/components/dashboard/sales/SalesGreetingCard';
-import SalesStatCards from '@/components/dashboard/sales/SalesStatCards';
-import AchievedTargetCard from '@/components/dashboard/sales/AchievedTargetCard';
-import AlertsCard from '@/components/dashboard/sales/AlertsCard';
-import FollowUpsCard from '@/components/dashboard/sales/FollowUpsCard';
-import SiteVisitsCard from '@/components/dashboard/sales/SiteVisitsCard';
-import LeadEngagementCard from '@/components/dashboard/sales/LeadEngagementCard';
-import OutcomeTrackingChart from '@/components/dashboard/sales/OutcomeTrackingChart';
-import CalendarWidget from '@/components/dashboard/CalendarWidget';
+import DashboardHeader from '@/components/layout/DashboardHeader';
+import SalesSidebar from '@/features/sales/components/SalesSidebar';
+import SalesGreetingCard from '@/features/sales/components/SalesGreetingCard';
+import SalesStatCards from '@/features/sales/components/SalesStatCards';
+import AchievedTargetCard from '@/features/sales/components/AchievedTargetCard';
+import AlertsCard from '@/features/sales/components/AlertsCard';
+import FollowUpsCard from '@/features/sales/components/FollowUpsCard';
+import SiteVisitsCard from '@/features/sales/components/SiteVisitsCard';
+import LeadEngagementCard from '@/features/sales/components/LeadEngagementCard';
+import OutcomeTrackingChart from '@/features/sales/components/OutcomeTrackingChart';
+import CalendarWidget from '@/components/common/CalendarWidget';
 
 const SalesDashboard: React.FC = () => {
   const { isAuthenticated, user } = useAuth();
@@ -23,6 +23,10 @@ const SalesDashboard: React.FC = () => {
   // If user is receptionist, redirect to receptionist dashboard
   if (user?.role === 'Receptionist') {
     return <Navigate to="/receptionist" replace />;
+  }
+
+  if (user?.role === 'PRESALES') {
+    return <Navigate to="/presales/dashboard" replace />;
   }
 
   return (

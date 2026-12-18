@@ -2,12 +2,12 @@ import React, { useState } from 'react';
 import { Calendar as CalendarIcon, Eye, EyeOff } from 'lucide-react';
 
 // Components
-import DashboardHeader from '@/components/dashboard/DashboardHeader';
-import GreetingCard from '@/components/dashboard/GreetingCard';
-import CalendarWidget from '@/components/dashboard/CalendarWidget';
-import { ReceptionistSidebar } from '@/components/dashboard/receptionist/ReceptionistSidebar';
-import { ReceptionistStats } from '@/components/dashboard/receptionist/ReceptionistStats';
-import { ReceptionistVisitsTable } from '@/components/dashboard/receptionist/ReceptionistVisitsTable';
+import DashboardHeader from '@/components/layout/DashboardHeader';
+import GreetingCard from '@/components/layout/GreetingCard';
+import CalendarWidget from '@/components/common/CalendarWidget';
+import { ReceptionistSidebar } from '@/features/receptionist/components/ReceptionistSidebar';
+import { ReceptionistStats } from '@/features/receptionist/components/ReceptionistStats';
+import { ReceptionistVisitsTable } from '@/features/receptionist/components/ReceptionistVisitsTable';
 
 /**
  * ReceptionistDashboard Component

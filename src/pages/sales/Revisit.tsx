@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
-import DashboardHeader from '@/components/dashboard/DashboardHeader';
-import SalesSidebar from '@/components/dashboard/sales/SalesSidebar';
+import DashboardHeader from '@/components/layout/DashboardHeader';
+import SalesSidebar from '@/features/sales/components/SalesSidebar';
 import { Button } from '@/components/ui/button';
 import {
   Download,
@@ -13,13 +13,13 @@ import {
   XCircle,
   RotateCcw
 } from 'lucide-react';
-import LeadPreviewPanel from '@/components/dashboard/sales/LeadPreviewPanel';
-import CostSheetForm from '@/components/dashboard/sales/CostSheetForm';
-import LeadsFilterDropdown from '@/components/dashboard/sales/LeadsFilterPanel';
-import RevisitColumnModifier from '@/components/dashboard/sales/RevisitColumnModifier';
-import SalesTable from '@/components/dashboard/sales/table/SalesTable';
-import getRevisitColumns from '@/components/dashboard/sales/columns/revisitColumns.tsx';
-import createLeadActions from '@/components/dashboard/sales/actions/leadActions';
+import LeadPreviewPanel from '@/features/sales/components/LeadPreviewPanel';
+import CostSheetForm from '@/features/sales/components/CostSheetForm';
+import LeadsFilterDropdown from '@/features/sales/components/LeadsFilterPanel';
+import RevisitColumnModifier from '@/features/sales/components/RevisitColumnModifier';
+import SalesTable from '@/features/sales/table/SalesTable';
+import getRevisitColumns from '@/features/sales/columns/revisitColumns.tsx';
+import createLeadActions from '@/features/sales/actions/leadActions';
 
 interface RevisitStatCardProps {
   label: string;

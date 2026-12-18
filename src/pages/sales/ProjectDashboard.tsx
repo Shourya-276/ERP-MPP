@@ -1,8 +1,8 @@
 import React from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
-import DashboardHeader from '@/components/dashboard/DashboardHeader';
-import SalesSidebar from '@/components/dashboard/sales/SalesSidebar';
+import DashboardHeader from '@/components/layout/DashboardHeader';
+import SalesSidebar from '@/features/sales/components/SalesSidebar';
 import {
   Hourglass,
   ClipboardCheck,
@@ -32,7 +32,7 @@ import { cn } from '@/lib/utils';
 import welcomeIllustration from '@/assets/project-dashboard-illustration.png';
 import manImage from '@/assets/man-project.png';
 import buildingImage from '@/assets/building-behind-man.png';
-import LocationSummaryModal from '@/components/dashboard/sales/LocationSummaryModal';
+import LocationSummaryModal from '@/features/sales/components/LocationSummaryModal';
 
 interface StatCardProps {
   label: string;

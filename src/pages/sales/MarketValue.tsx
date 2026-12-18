@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
-import DashboardHeader from '@/components/dashboard/DashboardHeader';
-import SalesSidebar from '@/components/dashboard/sales/SalesSidebar';
+import DashboardHeader from '@/components/layout/DashboardHeader';
+import SalesSidebar from '@/features/sales/components/SalesSidebar';
 import { Button } from '@/components/ui/button';
 import {
   Download,
@@ -13,11 +13,11 @@ import {
   Tag,
   ShieldCheck
 } from 'lucide-react';
-import LeadsFilterDropdown from '@/components/dashboard/sales/LeadsFilterPanel';
-import SalesReportColumnModifier from '@/components/dashboard/sales/SalesReportColumnModifier';
-import LeadPreviewPanel from '@/components/dashboard/sales/LeadPreviewPanel';
-import SalesTable from '@/components/dashboard/sales/table/SalesTable';
-import marketValueColumns, { MarketValueItem } from '@/components/dashboard/sales/columns/marketValueColumns';
+import LeadsFilterDropdown from '@/features/sales/components/LeadsFilterPanel';
+import SalesReportColumnModifier from '@/features/sales/components/SalesReportColumnModifier';
+import LeadPreviewPanel from '@/features/sales/components/LeadPreviewPanel';
+import SalesTable from '@/features/sales/table/SalesTable';
+import marketValueColumns, { MarketValueItem } from '@/features/sales/columns/marketValueColumns';
 
 interface StatCardProps {
   label: string;

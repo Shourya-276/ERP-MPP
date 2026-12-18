@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
-import DashboardHeader from '@/components/dashboard/DashboardHeader';
-import SalesSidebar from '@/components/dashboard/sales/SalesSidebar';
+import DashboardHeader from '@/components/layout/DashboardHeader';
+import SalesSidebar from '@/features/sales/components/SalesSidebar';
 import { Button } from '@/components/ui/button';
 import {
   Download,
@@ -13,11 +13,11 @@ import {
   RefreshCcw,
   XCircle
 } from 'lucide-react';
-import CancellationColumnModifier from '@/components/dashboard/sales/CancellationColumnModifier';
-import RegistrationFilterPanel from '@/components/dashboard/sales/RegistrationFilterPanel';
-import LeadPreviewPanel from '@/components/dashboard/sales/LeadPreviewPanel';
-import SalesTable from '@/components/dashboard/sales/table/SalesTable';
-import cancellationColumns, { CancellationItem } from '@/components/dashboard/sales/columns/cancellationColumns';
+import CancellationColumnModifier from '@/features/sales/components/CancellationColumnModifier';
+import RegistrationFilterPanel from '@/features/sales/components/RegistrationFilterPanel';
+import LeadPreviewPanel from '@/features/sales/components/LeadPreviewPanel';
+import SalesTable from '@/features/sales/table/SalesTable';
+import cancellationColumns, { CancellationItem } from '@/features/sales/columns/cancellationColumns';
 
 interface StatCardProps {
   label: string;

@@ -43,14 +43,14 @@ import {
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import api from '@/lib/api';
-import type { Lead, ChannelPartner } from './dashboard/types';
-import DetailItem from './dashboard/DetailItem';
-import DashboardHeader from './dashboard/DashboardHeader';
-import DashboardStats from './dashboard/DashboardStats';
-import LeadsTableCard from './dashboard/LeadsTableCard';
-import ChannelPartnersTableCard from './dashboard/ChannelPartnersTableCard';
-import LeadDetailsSheet from './dashboard/LeadDetailsSheet';
-import DeleteConfirmDialogs from './dashboard/DeleteConfirmDialogs';
+import type { Lead, ChannelPartner } from '@/features/admin/dashboard/types';
+import DetailItem from '@/features/admin/dashboard/DetailItem';
+import DashboardHeader from '@/features/admin/dashboard/DashboardHeader';
+import DashboardStats from '@/features/admin/dashboard/DashboardStats';
+import LeadsTableCard from '@/features/admin/dashboard/LeadsTableCard';
+import ChannelPartnersTableCard from '@/features/admin/dashboard/ChannelPartnersTableCard';
+import LeadDetailsSheet from '@/features/admin/dashboard/LeadDetailsSheet';
+import DeleteConfirmDialogs from '@/features/admin/dashboard/DeleteConfirmDialogs';
 
 const AdminDashboard: React.FC = () => {
     const [activeTab, setActiveTab] = useState<'leads' | 'cps'>('leads');

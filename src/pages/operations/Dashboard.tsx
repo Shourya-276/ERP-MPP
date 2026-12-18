@@ -3,21 +3,21 @@ import { useAuth } from '@/contexts/AuthContext';
 import {
   buildSummaryCards,
   getProjectsWithDevelopers,
-} from './shared/operationsSampleData';
+} from '@/features/operations/shared/operationsSampleData';
 import {
   filterProjects,
   getDeveloperOptions,
   getStatusOptions,
   paginateProjects,
-} from './dashboard/filterProjects';
-import type { ProjectStatus } from './shared/types';
-import OperationsLayout from './components/OperationsLayout';
-import WelcomeBanner from './dashboard/WelcomeBanner';
-import MonthCalendar from './dashboard/MonthCalendar';
-import PeriodPills from './dashboard/PeriodPills';
-import SummaryCards from './dashboard/SummaryCards';
-import ProjectListTable from './shared/ProjectListTable';
-import ProjectTablePagination from './shared/ProjectTablePagination';
+} from '@/features/operations/dashboard/filterProjects';
+import type { ProjectStatus } from '@/features/operations/shared/types';
+import OperationsLayout from '@/features/operations/components/OperationsLayout';
+import WelcomeBanner from '@/features/operations/dashboard/WelcomeBanner';
+import MonthCalendar from '@/features/operations/dashboard/MonthCalendar';
+import PeriodPills from '@/features/operations/dashboard/PeriodPills';
+import SummaryCards from '@/features/operations/dashboard/SummaryCards';
+import ProjectListTable from '@/features/operations/shared/ProjectListTable';
+import ProjectTablePagination from '@/features/operations/shared/ProjectTablePagination';
 
 const OperationsDashboard = () => {
   const { user } = useAuth();

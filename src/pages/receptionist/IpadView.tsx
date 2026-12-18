@@ -2,12 +2,12 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { UserPlus, Building2, Handshake, RefreshCw, Tag, ArrowLeft, LogOut } from 'lucide-react';
 import megaplexLogo from '@/assets/megaplex-logo.png';
-import { ReceptionistActionCard } from '@/components/dashboard/receptionist/ReceptionistActionCard';
-import { PreTagCustomerModal } from '@/components/dashboard/receptionist/PreTagCustomerModal';
-import { AddChannelPartnerModal } from '@/components/dashboard/receptionist/AddChannelPartnerModal';
-import { AddRevisitModal } from '@/components/dashboard/receptionist/AddRevisitModal';
-import { FeedbackFormModal } from '@/components/dashboard/receptionist/FeedbackFormModal';
-import { IpadSearch } from '@/components/dashboard/receptionist/IpadSearch';
+import { ReceptionistActionCard } from '@/features/receptionist/components/ReceptionistActionCard';
+import { PreTagCustomerModal } from '@/features/receptionist/components/PreTagCustomerModal';
+import { AddChannelPartnerModal } from '@/features/receptionist/components/AddChannelPartnerModal';
+import { AddRevisitModal } from '@/features/receptionist/components/AddRevisitModal';
+import { FeedbackFormModal } from '@/features/receptionist/components/FeedbackFormModal';
+import { IpadSearch } from '@/features/receptionist/components/IpadSearch';
 import OfflineStatusBanner from '@/components/OfflineStatusBanner';
 import { useAuth } from '@/contexts/AuthContext';
 

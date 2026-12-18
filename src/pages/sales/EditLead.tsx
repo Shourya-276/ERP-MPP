@@ -3,9 +3,9 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { EditLeadInfoSection } from './edit-lead/EditLeadInfoSection';
-import { EditLeadContactWorkSection } from './edit-lead/EditLeadContactWorkSection';
-import { EditLeadEnquirySection } from './edit-lead/EditLeadEnquirySection';
+import { EditLeadInfoSection } from '@/features/sales/edit-lead/EditLeadInfoSection';
+import { EditLeadContactWorkSection } from '@/features/sales/edit-lead/EditLeadContactWorkSection';
+import { EditLeadEnquirySection } from '@/features/sales/edit-lead/EditLeadEnquirySection';
 
 const EditLeadPage: React.FC = () => {
   const { id } = useParams();

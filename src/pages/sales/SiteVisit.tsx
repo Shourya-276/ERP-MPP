@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
-import DashboardHeader from '@/components/dashboard/DashboardHeader';
-import SalesSidebar from '@/components/dashboard/sales/SalesSidebar';
+import DashboardHeader from '@/components/layout/DashboardHeader';
+import SalesSidebar from '@/features/sales/components/SalesSidebar';
 import { Button } from '@/components/ui/button';
 import {
   Download,
@@ -15,13 +15,13 @@ import {
   FileText,
   X
 } from 'lucide-react';
-import LeadPreviewPanel from '@/components/dashboard/sales/LeadPreviewPanel';
-import SiteVisitColumnModifier from '@/components/dashboard/sales/SiteVisitColumnModifier';
-import LeadsFilterDropdown from '@/components/dashboard/sales/LeadsFilterPanel';
+import LeadPreviewPanel from '@/features/sales/components/LeadPreviewPanel';
+import SiteVisitColumnModifier from '@/features/sales/components/SiteVisitColumnModifier';
+import LeadsFilterDropdown from '@/features/sales/components/LeadsFilterPanel';
 
-import SalesTable from '@/components/dashboard/sales/table/SalesTable';
-import siteVisitColumns from '@/components/dashboard/sales/columns/siteVisitColumns.tsx';
-import createLeadActions from '@/components/dashboard/sales/actions/leadActions';
+import SalesTable from '@/features/sales/table/SalesTable';
+import siteVisitColumns from '@/features/sales/columns/siteVisitColumns.tsx';
+import createLeadActions from '@/features/sales/actions/leadActions';
 
 const SiteVisitPage: React.FC = () => {
   const { isAuthenticated } = useAuth();
