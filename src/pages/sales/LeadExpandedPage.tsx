@@ -6,28 +6,28 @@
 import React, { useState } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
-import BookingForm from '@/components/dashboard/sales/BookingForm';
-import { type LeadSourceContext, getDefaultOpenSection } from '@/components/dashboard/sales/LeadPreviewPanel';
+import BookingForm from '@/features/sales/components/BookingForm';
+import { type LeadSourceContext, getDefaultOpenSection } from '@/features/sales/components/LeadPreviewPanel';
 import {
   SECTION_ORDER_EXPANDED,
   EXPANDED_CONTEXT_DEPTH,
   ALL_SECTIONS_LIST,
   SAMPLE_INSTALLMENTS,
   type InstallmentItem,
-} from './lead-expanded/leadExpandedConfig';
-import { LeadExpandedHeader } from './lead-expanded/LeadExpandedHeader';
-import { LeadProfileSidebar } from './lead-expanded/LeadProfileSidebar';
-import { LeadChatView } from './lead-expanded/LeadChatView';
-import { LeadStatusTab } from './lead-expanded/LeadStatusTab';
-import { LeadHistoryTab } from './lead-expanded/LeadHistoryTab';
-import { LeadNotesTab } from './lead-expanded/LeadNotesTab';
-import { LeadEnquirySection } from './lead-expanded/LeadEnquirySection';
-import { LeadVisitSection } from './lead-expanded/LeadVisitSection';
-import { LeadRevisitSection } from './lead-expanded/LeadRevisitSection';
-import { LeadBookingSection } from './lead-expanded/LeadBookingSection';
-import { LeadPaymentSection } from './lead-expanded/LeadPaymentSection';
-import { LeadRegistrationSection } from './lead-expanded/LeadRegistrationSection';
-import { LeadCancellationSection } from './lead-expanded/LeadCancellationSection';
+} from '@/features/sales/lead-expanded/leadExpandedConfig';
+import { LeadExpandedHeader } from '@/features/sales/lead-expanded/LeadExpandedHeader';
+import { LeadProfileSidebar } from '@/features/sales/lead-expanded/LeadProfileSidebar';
+import { LeadChatView } from '@/features/sales/lead-expanded/LeadChatView';
+import { LeadStatusTab } from '@/features/sales/lead-expanded/LeadStatusTab';
+import { LeadHistoryTab } from '@/features/sales/lead-expanded/LeadHistoryTab';
+import { LeadNotesTab } from '@/features/sales/lead-expanded/LeadNotesTab';
+import { LeadEnquirySection } from '@/features/sales/lead-expanded/LeadEnquirySection';
+import { LeadVisitSection } from '@/features/sales/lead-expanded/LeadVisitSection';
+import { LeadRevisitSection } from '@/features/sales/lead-expanded/LeadRevisitSection';
+import { LeadBookingSection } from '@/features/sales/lead-expanded/LeadBookingSection';
+import { LeadPaymentSection } from '@/features/sales/lead-expanded/LeadPaymentSection';
+import { LeadRegistrationSection } from '@/features/sales/lead-expanded/LeadRegistrationSection';
+import { LeadCancellationSection } from '@/features/sales/lead-expanded/LeadCancellationSection';
 
 interface LeadExpandedPageProps {
   section?: string;
@@ -337,8 +337,8 @@ const LeadExpandedPage: React.FC<LeadExpandedPageProps> = ({ section: propSectio
                     className={cn(
                       "px-5 py-2 rounded-full text-xs font-black transition-all border cursor-pointer shrink-0",
                       activeSection === sec.key
-                        ? "bg-[#371D45] text-white border-[#371D45] shadow-md"
-                        : "bg-white/80 text-[#371D45] border-transparent hover:bg-white hover:border-purple-100"
+                        ? "bg-[#60337C] text-white border-[#60337C] shadow-md"
+                        : "bg-white/80 text-[#60337C] border-transparent hover:bg-white hover:border-purple-100"
                     )}
                   >
                     {sec.label}

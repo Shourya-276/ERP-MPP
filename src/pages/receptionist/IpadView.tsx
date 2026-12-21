@@ -2,12 +2,12 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { UserPlus, Building2, Handshake, RefreshCw, Tag, ArrowLeft, LogOut } from 'lucide-react';
 import megaplexLogo from '@/assets/megaplex-logo.png';
-import { ReceptionistActionCard } from '@/components/dashboard/receptionist/ReceptionistActionCard';
-import { PreTagCustomerModal } from '@/components/dashboard/receptionist/PreTagCustomerModal';
-import { AddChannelPartnerModal } from '@/components/dashboard/receptionist/AddChannelPartnerModal';
-import { AddRevisitModal } from '@/components/dashboard/receptionist/AddRevisitModal';
-import { FeedbackFormModal } from '@/components/dashboard/receptionist/FeedbackFormModal';
-import { IpadSearch } from '@/components/dashboard/receptionist/IpadSearch';
+import { ReceptionistActionCard } from '@/features/receptionist/components/ReceptionistActionCard';
+import { PreTagCustomerModal } from '@/features/receptionist/components/PreTagCustomerModal';
+import { AddChannelPartnerModal } from '@/features/receptionist/components/AddChannelPartnerModal';
+import { AddRevisitModal } from '@/features/receptionist/components/AddRevisitModal';
+import { FeedbackFormModal } from '@/features/receptionist/components/FeedbackFormModal';
+import { IpadSearch } from '@/features/receptionist/components/IpadSearch';
 import OfflineStatusBanner from '@/components/OfflineStatusBanner';
 import { useAuth } from '@/contexts/AuthContext';
 
@@ -55,7 +55,7 @@ const IpadView: React.FC = () => {
         <div className="min-h-screen bg-white flex flex-col">
             <OfflineStatusBanner />
             {/* Header */}
-            <header className="bg-[#4A1D59] py-4 px-4 sm:px-8 text-white relative shadow-md shrink-0">
+            <header className="bg-gradient-to-r from-[#2D1B4E] to-[#4A3066] py-4 px-4 sm:px-8 text-white relative shadow-md shrink-0">
                 <div className="w-full flex justify-between items-center relative z-10">
                     <div className="flex items-center gap-3">
                         <div className="w-9 h-9 bg-white/10 rounded-xl flex items-center justify-center backdrop-blur-md border border-white/20">

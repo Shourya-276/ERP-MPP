@@ -1,0 +1,102 @@
+import { cn } from '@/lib/utils';
+import type {
+  LeadStatusValue,
+  PreSalesLeadRecord,
+} from '@/features/presales/types/presalesLeads.types';
+import PreSalesLeadActionButtons from './PreSalesLeadActionButtons';
+
+interface PreSalesLeadMobileCardsProps {
+  leads: PreSalesLeadRecord[];
+  onLeadAction: (action: string, lead: PreSalesLeadRecord) => void;
+}
+
+const MOBILE_STATUS_BADGE: Record<LeadStatusValue, string> = {
+  Hot: 'bg-red-50 text-red-500',
+  Warm: 'bg-orange-50 text-orange-500',
+  Cold: 'bg-sky-50 text-sky-600',
+  Lost: 'bg-gray-100 text-gray-500',
+  'Ready To Visit': 'bg-emerald-50 text-emerald-600',
+};
+
+const MOBILE_STATUS_LABEL: Record<LeadStatusValue, string> = {
+  Hot: 'Hot',
+  Warm: 'Warm',
+  Cold: 'Cold',
+  Lost: 'Lost',
+  'Ready To Visit': 'Ready to visit',
+};
+
+const PreSalesLeadMobileCards = ({
+  leads,
+  onLeadAction,
+}: PreSalesLeadMobileCardsProps) => {
+  if (leads.length === 0) {
+    return (
+      <div className="md:hidden bg-white rounded-2xl p-6 text-center text-xs text-gray-400 border border-gray-100">
+        No leads match the selected filters.
+      </div>
+    );
+  }
+
+  return (
+    <div className="md:hidden space-y-3">
+      {leads.map((lead) => (
+        <article
+          key={lead.id}
+          className="bg-white rounded-2xl p-3.5 border border-gray-100 shadow-2xs space-y-2.5"
+        >
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <p className="text-[11px] font-medium text-gray-400">{lead.id}</p>
+              <h3 className="text-sm font-bold text-[#1E142D]">
+                {lead.leadName}
+              </h3>
+              <p className="text-[11px] text-gray-400">
+                {lead.mobileMaskedContact} • {lead.date}
+              </p>
+            </div>
+            <span
+              className={cn(
+                'px-2.5 py-0.5 rounded-full text-[10px] font-semibold shrink-0',
+                MOBILE_STATUS_BADGE[lead.status]
+              )}
+            >
+              {MOBILE_STATUS_LABEL[lead.status]}
+            </span>
+          </div>
+
+          <div className="space-y-1 text-[11px]">
+            <div className="grid grid-cols-[74px_1fr] gap-2">
+              <span className="text-gray-400">Remarks:</span>
+              <span className="font-semibold text-red-500 truncate">
+                {lead.remarksTitle}
+              </span>
+            </div>
+            <div className="grid grid-cols-[74px_1fr] gap-2">
+              <span className="text-gray-400">Source:</span>
+              <span className="font-medium text-gray-700 truncate">
+                {lead.source}
+              </span>
+            </div>
+            <div className="grid grid-cols-[74px_1fr] gap-2">
+              <span className="text-gray-400">Sub Source:</span>
+              <span className="font-medium text-gray-700 truncate">
+                {lead.subSource}
+              </span>
+            </div>
+          </div>
+
+          <div className="pt-2 border-t border-gray-100">
+            <PreSalesLeadActionButtons
+              lead={lead}
+              onAction={onLeadAction}
+              variant="mobile"
+            />
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+};
+
+export default PreSalesLeadMobileCards;

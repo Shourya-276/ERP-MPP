@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
-import DashboardHeader from '@/components/dashboard/DashboardHeader';
-import SalesSidebar from '@/components/dashboard/sales/SalesSidebar';
+import DashboardHeader from '@/components/layout/DashboardHeader';
+import SalesSidebar from '@/features/sales/components/SalesSidebar';
 import { cn } from '@/lib/utils';
-import PerformanceAnalyticsTab from './incentive/PerformanceAnalyticsTab';
-import MyIncentivesTab from './incentive/MyIncentivesTab';
+import PerformanceAnalyticsTab from '@/features/sales/incentive/PerformanceAnalyticsTab';
+import MyIncentivesTab from '@/features/sales/incentive/MyIncentivesTab';
 
 // ─── Main Incentive Page Component ───────────────────────────────────────────
 
@@ -32,7 +32,7 @@ const IncentivePage: React.FC = () => {
               <span className="text-gray-300 font-bold">&gt;</span>
               <span>My Performance</span>
               <span className="text-gray-300 font-bold">&gt;</span>
-              <span className="text-[#371D45] font-extrabold">
+              <span className="text-[#60337C] font-extrabold">
                 {activeTab === 'analytics' ? 'Performance Analytics' : 'My Incentives'}
               </span>
             </div>
@@ -44,8 +44,8 @@ const IncentivePage: React.FC = () => {
                 className={cn(
                   'px-6 py-2.5 rounded-full text-xs sm:text-sm font-extrabold transition-all cursor-pointer',
                   activeTab === 'analytics'
-                    ? 'bg-[#371D45] text-white shadow-xs'
-                    : 'text-[#371D45] hover:text-purple-950 font-extrabold'
+                    ? 'bg-[#60337C] text-white shadow-xs'
+                    : 'text-[#60337C] hover:text-purple-950 font-extrabold'
                 )}
               >
                 Performance Analytics
@@ -55,8 +55,8 @@ const IncentivePage: React.FC = () => {
                 className={cn(
                   'px-6 py-2.5 rounded-full text-xs sm:text-sm font-extrabold transition-all cursor-pointer',
                   activeTab === 'incentives'
-                    ? 'bg-[#371D45] text-white shadow-xs'
-                    : 'text-[#371D45] hover:text-purple-950 font-extrabold'
+                    ? 'bg-[#60337C] text-white shadow-xs'
+                    : 'text-[#60337C] hover:text-purple-950 font-extrabold'
                 )}
               >
                 My Incentives

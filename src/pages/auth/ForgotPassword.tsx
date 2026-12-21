@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { Mail, ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import AuthLayout from '@/components/auth/AuthLayout';
+import AuthLayout from '@/components/layout/AuthLayout';
 
 const ForgotPassword: React.FC = () => {
     const navigate = useNavigate();
