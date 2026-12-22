@@ -10,6 +10,7 @@ interface PreSalesLeadsTableProps {
   leads: PreSalesLeadRecord[];
   visibleColumns: PreSalesLeadColumnId[];
   onLeadAction: (action: string, lead: PreSalesLeadRecord) => void;
+  onRowClick?: (lead: PreSalesLeadRecord) => void;
 }
 
 const STATUS_BADGE_MAP: Record<LeadStatusValue, string> = {
@@ -63,6 +64,7 @@ const PreSalesLeadsTable = ({
   leads,
   visibleColumns,
   onLeadAction,
+  onRowClick,
 }: PreSalesLeadsTableProps) => {
   const orderedColumns = COLUMN_ORDER.filter((id) =>
     visibleColumns.includes(id)
@@ -120,7 +122,11 @@ const PreSalesLeadsTable = ({
             leads.map((lead) => (
               <tr
                 key={lead.id}
-                className="border-b border-dashed border-[#CBD5E1] hover:bg-[#FAF7FD]/60 transition-colors"
+                onClick={onRowClick ? () => onRowClick(lead) : undefined}
+                className={cn(
+                  'border-b border-dashed border-[#CBD5E1] hover:bg-[#FAF7FD]/60 transition-colors',
+                  onRowClick && 'cursor-pointer'
+                )}
               >
                 {beforeRemarks.map((colId) => (
                   <td

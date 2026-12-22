@@ -12,6 +12,10 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from '@/contexts/AuthContext';
+import {
+  getRoleHomeRoute,
+  isRoleAllowed,
+} from '@/features/auth/utils/roleRouting';
 import OpHeader from '@/components/layout/OpHeader';
 import OpSidebar, {
   type OpSidebarNavItem,
@@ -56,6 +60,9 @@ const PreSalesLayout = ({
 
   if (isLoading) return null;
   if (!isAuthenticated) return <Navigate to="/" replace />;
+  if (!isRoleAllowed(user?.role, ['PRESALES', 'ADMIN'])) {
+    return <Navigate to={getRoleHomeRoute(user?.role)} replace />;
+  }
 
   const handleOpenSettings = () =>
     toast.info('Settings panel is coming soon in Pre-Sales.');
@@ -154,7 +161,7 @@ const PreSalesLayout = ({
           hideOnMobile
         />
 
-        <main className="flex-1 min-w-0 p-3 sm:p-5 lg:p-6 space-y-4 overflow-y-auto">
+        <main className="flex-1 min-w-0 p-3 sm:p-4 space-y-3 overflow-y-auto">
           {children}
         </main>
       </div>

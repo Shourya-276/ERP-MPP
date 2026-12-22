@@ -3,11 +3,16 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import type { PortalBasePath } from '@/features/auth/utils/roleRouting';
 import { EditLeadInfoSection } from '@/features/sales/edit-lead/EditLeadInfoSection';
 import { EditLeadContactWorkSection } from '@/features/sales/edit-lead/EditLeadContactWorkSection';
 import { EditLeadEnquirySection } from '@/features/sales/edit-lead/EditLeadEnquirySection';
 
-const EditLeadPage: React.FC = () => {
+interface EditLeadPageProps {
+  basePath?: PortalBasePath;
+}
+
+const EditLeadPage: React.FC<EditLeadPageProps> = ({ basePath = '/sales' }) => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('Lead Info');
@@ -130,7 +135,7 @@ const EditLeadPage: React.FC = () => {
     } else if (activeTab === 'Contact & Work Info') {
       handleTabClick('Enquiry Info');
     } else {
-      navigate('/sales/leads');
+      navigate(`${basePath}/leads`);
     }
   };
 
@@ -141,7 +146,7 @@ const EditLeadPage: React.FC = () => {
         <div className="flex items-center gap-6">
           <button
             type="button"
-            onClick={() => navigate('/sales/leads')}
+            onClick={() => navigate(`${basePath}/leads`)}
             className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center hover:bg-gray-50 transition-all active:scale-90"
           >
             <ArrowLeft className="w-5 h-5 text-gray-600" />
@@ -288,7 +293,7 @@ const EditLeadPage: React.FC = () => {
       <footer className="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-gray-100 p-4 px-12 flex justify-end gap-4 z-50">
         <Button
           variant="outline"
-          onClick={() => navigate('/sales/leads')}
+          onClick={() => navigate(`${basePath}/leads`)}
           className="h-12 px-12 rounded-xl text-gray-500 font-bold hover:bg-gray-50 border-gray-200 shadow-xs cursor-pointer"
         >
           Cancel

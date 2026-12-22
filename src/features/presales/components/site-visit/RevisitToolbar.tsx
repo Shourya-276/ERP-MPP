@@ -1,6 +1,6 @@
 import { Download, Search } from 'lucide-react';
-import catIllustration from '@/assets/cat.png';
 import { cn } from '@/lib/utils';
+import PreSalesTableSearch from '../PreSalesTableSearch';
 import { REVISIT_COLUMN_OPTIONS, REVISIT_TABS } from '../../constants/presalesRevisit.constants';
 import type {
   LeadFilterSectionKey,
@@ -42,28 +42,16 @@ const RevisitToolbar = ({
   return (
     <div className="space-y-3">
       <div className="hidden md:block relative pt-4 px-5">
-            <img
-          src={catIllustration}
-          alt="Pre-Sales cat mascot"
-          className="w-12 h-40 cat-illustration object-contain absolute -top-16 left-[120px] lg:left-[660px] pointer-events-none select-none z-10"
-        />
-
         <div className="flex items-center justify-between gap-4">
           <h2 className="text-base font-bold text-[#1E142D] shrink-0">
             Revisit Table
           </h2>
 
-          <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 text-gray-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              aria-label="Search Revisit Table by Lead Name, Lead ID"
-              placeholder="Search by Lead Name, Lead ID"
-              value={searchQuery}
-              onChange={(e) => onSearchChange(e.target.value)}
-              className="w-full h-9 pl-4 pr-10 rounded-full border border-gray-200 bg-[#F8FAFC] text-xs text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-200"
-            />
-          </div>
+          <PreSalesTableSearch
+            value={searchQuery}
+            onChange={onSearchChange}
+            ariaLabel="Search Revisit Table by Lead Name, Lead ID"
+          />
         </div>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">

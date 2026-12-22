@@ -74,7 +74,7 @@ const CalendarWidget: React.FC<CalendarWidgetProps> = ({ variant = 'default' }) 
   };
 
   const monthCalendarUI = (
-    <div className="bg-white rounded-3xl shadow-2xs border border-purple-100/80 h-full flex flex-col overflow-hidden min-h-[235px]">
+    <div className="bg-white  rounded-3xl shadow-2xs border border-purple-100/80 h-full flex flex-col overflow-hidden min-h-[235px]">
       {/* Header */}
       <div
         className="px-3.5 py-2 flex items-center justify-between shrink-0"

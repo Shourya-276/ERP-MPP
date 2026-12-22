@@ -6,6 +6,7 @@
 import React, { useState } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
+import type { PortalBasePath } from '@/features/auth/utils/roleRouting';
 import BookingForm from '@/features/sales/components/BookingForm';
 import { type LeadSourceContext, getDefaultOpenSection } from '@/features/sales/components/LeadPreviewPanel';
 import {
@@ -31,9 +32,10 @@ import { LeadCancellationSection } from '@/features/sales/lead-expanded/LeadCanc
 
 interface LeadExpandedPageProps {
   section?: string;
+  basePath?: PortalBasePath;
 }
 
-const LeadExpandedPage: React.FC<LeadExpandedPageProps> = ({ section: propSection }) => {
+const LeadExpandedPage: React.FC<LeadExpandedPageProps> = ({ section: propSection, basePath = '/sales' }) => {
   const { id, section: urlSection } = useParams<{ id: string; section?: string }>();
   const navigate = useNavigate();
   const location = useLocation();
@@ -228,7 +230,7 @@ const LeadExpandedPage: React.FC<LeadExpandedPageProps> = ({ section: propSectio
   const handleSectionChange = (key: string) => {
     setActiveSection(key);
     setActiveTab('Overview');
-    navigate(`/sales/leads/${leadRawId}/${key}`, { replace: true, state: { sourceContext } });
+    navigate(`${basePath}/leads/${leadRawId}/${key}`, { replace: true, state: { sourceContext } });
   };
 
 
@@ -260,13 +262,13 @@ const LeadExpandedPage: React.FC<LeadExpandedPageProps> = ({ section: propSectio
       {/* Top Header Navigation Bar & Secondary Mini-Tabs */}
       <LeadExpandedHeader
         activeTab={activeTab}
-        onBack={() => navigate('/sales/leads')}
-        onEditLead={() => navigate(`/sales/leads/edit/${leadRawId}`)}
+        onBack={() => navigate(`${basePath}/leads`)}
+        onEditLead={() => navigate(`${basePath}/leads/edit/${leadRawId}`)}
         onSelectTab={setActiveTab}
         onOpenNotes={() => { setIsChatView(false); setActiveTab('Notes'); }}
         onOpenHistory={() => { setIsChatView(false); setActiveTab('History'); }}
         onOpenWhatsApp={() => { setActiveTab('Overview'); setIsChatView(true); }}
-        onMinimize={() => navigate('/sales/leads', { state: { openPreviewId: leadRawId } })}
+        onMinimize={() => navigate(`${basePath}/leads`, { state: { openPreviewId: leadRawId } })}
       />
 
       {/* Main Full Page Content Container: 2 Columns */}

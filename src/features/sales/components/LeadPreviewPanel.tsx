@@ -17,6 +17,7 @@ import BookingForm from './BookingForm';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
+import type { PortalBasePath } from '@/features/auth/utils/roleRouting';
 import {
   type LeadSourceContext,
   SECTION_ORDER,
@@ -42,9 +43,10 @@ interface LeadPreviewPanelProps {
   defaultTab?: string;
   openChatView?: boolean;
   sourceContext?: LeadSourceContext;
+  basePath?: PortalBasePath;
 }
 
-const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, lead, defaultTab, openChatView = false, sourceContext = 'leads' }) => {
+const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, lead, defaultTab, openChatView = false, sourceContext = 'leads', basePath = '/sales' }) => {
   const navigate = useNavigate();
   const [activeMiniTab, setActiveMiniTab] = useState('Overview');
   const [historyFilter, setHistoryFilter] = useState('All');
@@ -191,10 +193,10 @@ const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, le
 
           <div className="flex items-center gap-1.5">
             {[
-              { icon: Edit2, color: 'text-blue-500 hover:bg-blue-50', title: 'Edit Lead', onClick: () => navigate(`/sales/leads/edit/${leadRawId}`) },
+              { icon: Edit2, color: 'text-blue-500 hover:bg-blue-50', title: 'Edit Lead', onClick: () => navigate(`${basePath}/leads/edit/${leadRawId}`) },
               { icon: FaWhatsapp, color: 'text-emerald-600 hover:bg-emerald-50', title: 'WhatsApp', onClick: () => setIsChatView(true) },
               { icon: Phone, color: 'text-blue-600 hover:bg-blue-50', title: 'Call', onClick: () => { } },
-              { icon: Maximize2, color: 'text-purple-600 hover:bg-purple-50', title: 'Expand Full Page', onClick: () => navigate(`/sales/leads/${leadRawId}/overview`, { state: { sourceContext } }) },
+              { icon: Maximize2, color: 'text-purple-600 hover:bg-purple-50', title: 'Expand Full Page', onClick: () => navigate(`${basePath}/leads/${leadRawId}/overview`, { state: { sourceContext } }) },
             ].map((action, i) => (
               <button
                 key={i}
@@ -245,7 +247,7 @@ const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, le
                     onToggleSection={toggleSection}
                     onChangeStatusClick={() => setActiveMiniTab('Status')}
                     onNavigateToSection={(sectionPath) =>
-                      navigate(`/sales/leads/${leadRawId}/${sectionPath}`, { state: { sourceContext } })
+                      navigate(`${basePath}/leads/${leadRawId}/${sectionPath}`, { state: { sourceContext } })
                     }
                   />
                 ) : activeMiniTab === 'Status' ? (

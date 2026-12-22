@@ -1,9 +1,26 @@
+import type { PreviewLead } from '@/features/sales/lead-preview/leadPreviewConfig';
 import type {
   LeadStatusTabId,
   LeadStatusValue,
   PreSalesLeadFilterState,
   PreSalesLeadRecord,
 } from '@/features/presales/types/presalesLeads.types';
+
+export function toPreSalesPreviewLead(lead: PreSalesLeadRecord): PreviewLead {
+  return {
+    id: lead.srNo || lead.id,
+    name: lead.leadName,
+    phone: lead.contactNo,
+    location: lead.location,
+    source: lead.source,
+    subSource: lead.subSource,
+    status: lead.status,
+    budget: lead.budget,
+    configuration: lead.configuration,
+    remarks: `${lead.remarksTitle}\n${lead.remarksSubtitle}`,
+    notes: lead.notes,
+  };
+}
 
 const TAB_TO_STATUS: Record<Exclude<LeadStatusTabId, 'all'>, LeadStatusValue> = {
   hot: 'Hot',
@@ -115,4 +132,28 @@ export function parseCsvToLeads(
       notes: 'Imported from Excel/CSV',
     };
   });
+}
+
+export function importLeadsFromFile(
+  file: File,
+  existingCount: number,
+  onImported: (imported: PreSalesLeadRecord[]) => void,
+  onFeedback: (level: 'success' | 'info', message: string) => void
+): void {
+  if (!file.name.toLowerCase().endsWith('.csv')) {
+    onFeedback('success', `Selected ${file.name} for Excel upload.`);
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const text = typeof reader.result === 'string' ? reader.result : '';
+    const imported = parseCsvToLeads(text, existingCount);
+    if (imported.length > 0) {
+      onImported(imported);
+      onFeedback('success', `Imported ${imported.length} leads from ${file.name}.`);
+    } else {
+      onFeedback('info', `No rows found in ${file.name}.`);
+    }
+  };
+  reader.readAsText(file);
 }

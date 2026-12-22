@@ -42,8 +42,12 @@ const PreSalesLeadActionButtons = <T extends LeadActionTarget>({
         <button
           key={key}
           type="button"
+          title={key}
           aria-label={`${key} ${lead.leadName}`}
-          onClick={() => onAction(key, lead)}
+          onClick={(e) => {
+            e.stopPropagation();
+            onAction(key, lead);
+          }}
           className={cn(
             'rounded-lg transition-colors',
             variant === 'mobile' ? 'p-1.5' : 'p-1',

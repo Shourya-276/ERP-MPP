@@ -9,7 +9,7 @@ interface PreSalesAlertsCardProps {
 const PreSalesAlertsCard = ({ alerts }: PreSalesAlertsCardProps) => {
   return (
     <div
-      className="rounded-2xl p-4 border border-red-200/60 shadow-2xs flex flex-col justify-between"
+      className="flex-1 rounded-2xl p-3.5 border border-red-200/60 shadow-2xs flex flex-col justify-between"
       style={{
         background: 'linear-gradient(135deg, #FCD5D3 0%, #FFEFEF 100%)',
       }}
