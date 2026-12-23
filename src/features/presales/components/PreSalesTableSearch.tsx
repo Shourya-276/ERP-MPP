@@ -28,7 +28,7 @@ const PreSalesTableSearch = ({
         placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full h-9 pl-4 pr-10 rounded-full border border-gray-200 bg-[#F8FAFC] text-xs text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-200"
+        className="w-full h-10 pl-4 pr-10 rounded-full border border-gray-200 bg-[#F8FAFC] text-sm text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-200"
       />
     </div>
   );

@@ -1,8 +1,31 @@
+import type { PreviewLead } from '@/features/sales/lead-preview/leadPreviewConfig';
 import type { PreSalesLeadFilterState } from '../types/presalesLeads.types';
 import type {
   PreSalesRevisitRecord,
   RevisitTabId,
 } from '../types/presalesRevisit.types';
+
+export function toRevisitPreviewLead(
+  record: PreSalesRevisitRecord
+): PreviewLead {
+  return {
+    id: record.srNo || record.id,
+    name: record.clientName,
+    phone: record.contactNumber,
+    location: record.location,
+    source: record.source,
+    subSource: record.subSource,
+    status: record.status,
+    budget: record.budget,
+    configuration: record.requirement,
+    assignedTo: record.assignedTo,
+    revisitDate: record.revisitDate,
+    lastVisitDate: record.lastVisitDate,
+    revisitCount: String(record.revisitCount),
+    salesManager: record.salesManager,
+    remarks: record.remarks,
+  };
+}
 
 export function filterRevisits(
   records: PreSalesRevisitRecord[],

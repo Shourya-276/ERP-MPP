@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils';
+import PreSalesLeadActionButtons from '@/features/presales/components/leads/PreSalesLeadActionButtons';
 import type {
   PreSalesRevisitRecord,
   RevisitColumnId,
@@ -7,6 +8,8 @@ import type {
 interface RevisitTableProps {
   records: PreSalesRevisitRecord[];
   visibleColumns: RevisitColumnId[];
+  onRevisitAction: (action: string, record: PreSalesRevisitRecord) => void;
+  onRowClick?: (record: PreSalesRevisitRecord) => void;
 }
 
 const COLUMN_RENDERERS: Record<
@@ -38,7 +41,12 @@ const BETWEEN_BUDGET_AND_STATUS_ORDER: RevisitColumnId[] = [
   'subSource',
 ];
 
-const RevisitTable = ({ records, visibleColumns }: RevisitTableProps) => {
+const RevisitTable = ({
+  records,
+  visibleColumns,
+  onRevisitAction,
+  onRowClick,
+}: RevisitTableProps) => {
   const beforeAssigned = BEFORE_ASSIGNED_ORDER.filter((id) =>
     visibleColumns.includes(id)
   );
@@ -54,30 +62,33 @@ const RevisitTable = ({ records, visibleColumns }: RevisitTableProps) => {
             {beforeAssigned.map((colId) => (
               <th
                 key={colId}
-                className="py-2.5 px-3 text-[11px] font-bold text-[#4A1D59] whitespace-nowrap"
+                className="py-3 px-3 text-[13px] font-bold text-[#4A1D59] whitespace-nowrap"
               >
                 {COLUMN_RENDERERS[colId].header}
               </th>
             ))}
-            <th className="py-2.5 px-3 text-[11px] font-bold text-[#4A1D59] whitespace-nowrap">
+            <th className="py-3 px-3 text-[13px] font-bold text-[#4A1D59] whitespace-nowrap">
               Assigned To
             </th>
-            <th className="py-2.5 px-3 text-[11px] font-bold text-[#4A1D59] whitespace-nowrap">
+            <th className="py-3 px-3 text-[13px] font-bold text-[#4A1D59] whitespace-nowrap">
               Budget
             </th>
             {middleCols.map((colId) => (
               <th
                 key={colId}
-                className="py-2.5 px-3 text-[11px] font-bold text-[#4A1D59] whitespace-nowrap"
+                className="py-3 px-3 text-[13px] font-bold text-[#4A1D59] whitespace-nowrap"
               >
                 {COLUMN_RENDERERS[colId].header}
               </th>
             ))}
-            <th className="py-2.5 px-3 text-[11px] font-bold text-[#4A1D59] whitespace-nowrap text-center">
+            <th className="py-3 px-3 text-[13px] font-bold text-[#4A1D59] whitespace-nowrap text-center">
               Status
             </th>
-            <th className="py-2.5 px-3 text-[11px] font-bold text-[#4A1D59] whitespace-nowrap text-center">
+            <th className="py-3 px-3 text-[13px] font-bold text-[#4A1D59] whitespace-nowrap text-center">
               Requirement
+            </th>
+            <th className="py-3 px-3 text-[13px] font-bold text-[#4A1D59] whitespace-nowrap text-center">
+              Action
             </th>
           </tr>
         </thead>
@@ -86,8 +97,8 @@ const RevisitTable = ({ records, visibleColumns }: RevisitTableProps) => {
           {records.length === 0 ? (
             <tr>
               <td
-                colSpan={beforeAssigned.length + middleCols.length + 4}
-                className="py-10 text-center text-xs text-gray-400"
+                colSpan={beforeAssigned.length + middleCols.length + 5}
+                className="py-10 text-center text-sm text-gray-400"
               >
                 No revisit records match the selected filters.
               </td>
@@ -96,31 +107,32 @@ const RevisitTable = ({ records, visibleColumns }: RevisitTableProps) => {
             records.map((record) => (
               <tr
                 key={record.id}
-                className="border-b border-dashed border-[#CBD5E1] hover:bg-[#FAF7FD]/60 transition-colors"
+                onClick={() => onRowClick?.(record)}
+                className="border-b border-dashed border-[#CBD5E1] hover:bg-[#FAF7FD]/60 transition-colors cursor-pointer"
               >
                 {beforeAssigned.map((colId) => (
                   <td
                     key={colId}
-                    className="py-2.5 px-3 text-xs font-medium text-gray-700 whitespace-nowrap"
+                    className="py-3 px-3 text-sm font-medium text-gray-700 whitespace-nowrap"
                   >
                     {COLUMN_RENDERERS[colId].render(record)}
                   </td>
                 ))}
-                <td className="py-2.5 px-3 text-xs font-semibold text-[#60337C] whitespace-nowrap">
+                <td className="py-3 px-3 text-sm font-semibold text-[#60337C] whitespace-nowrap">
                   {record.assignedTo}
                 </td>
-                <td className="py-2.5 px-3 text-xs font-medium text-gray-700 whitespace-nowrap">
+                <td className="py-3 px-3 text-sm font-medium text-gray-700 whitespace-nowrap">
                   {record.budget}
                 </td>
                 {middleCols.map((colId) => (
                   <td
                     key={colId}
-                    className="py-2.5 px-3 text-xs font-medium text-gray-700 whitespace-nowrap"
+                    className="py-3 px-3 text-sm font-medium text-gray-700 whitespace-nowrap"
                   >
                     {COLUMN_RENDERERS[colId].render(record)}
                   </td>
                 ))}
-                <td className="py-2.5 px-3 text-xs font-bold whitespace-nowrap text-center">
+                <td className="py-3 px-3 text-sm font-bold whitespace-nowrap text-center">
                   <span
                     className={cn(
                       record.status === 'Booked'
@@ -131,8 +143,15 @@ const RevisitTable = ({ records, visibleColumns }: RevisitTableProps) => {
                     {record.status}
                   </span>
                 </td>
-                <td className="py-2.5 px-3 text-xs font-medium text-gray-700 whitespace-nowrap text-center">
+                <td className="py-3 px-3 text-sm font-medium text-gray-700 whitespace-nowrap text-center">
                   {record.requirement}
+                </td>
+                <td className="py-2 px-3 whitespace-nowrap">
+                  <PreSalesLeadActionButtons
+                    lead={{ id: record.id, leadName: record.clientName }}
+                    onAction={(action) => onRevisitAction(action, record)}
+                    variant="table"
+                  />
                 </td>
               </tr>
             ))

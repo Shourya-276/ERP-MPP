@@ -83,26 +83,26 @@ const PreSalesLeadsTable = ({
             {beforeRemarks.map((colId) => (
               <th
                 key={colId}
-                className="py-2.5 px-3 text-[11px] font-bold text-[#4A1D59] whitespace-nowrap"
+                className="py-3 px-3 text-[13px] font-bold text-[#4A1D59] whitespace-nowrap"
               >
                 {OPTIONAL_COLUMN_RENDERERS[colId].header}
               </th>
             ))}
-            <th className="py-2.5 px-3 text-[11px] font-bold text-[#4A1D59] whitespace-nowrap">
+            <th className="py-3 px-3 text-[13px] font-bold text-[#4A1D59] whitespace-nowrap">
               Remarks
             </th>
             {afterRemarks.map((colId) => (
               <th
                 key={colId}
-                className="py-2.5 px-3 text-[11px] font-bold text-[#4A1D59] whitespace-nowrap"
+                className="py-3 px-3 text-[13px] font-bold text-[#4A1D59] whitespace-nowrap"
               >
                 {OPTIONAL_COLUMN_RENDERERS[colId].header}
               </th>
             ))}
-            <th className="py-2.5 px-3 text-[11px] font-bold text-[#4A1D59] text-center whitespace-nowrap">
+            <th className="py-3 px-3 text-[13px] font-bold text-[#4A1D59] text-center whitespace-nowrap">
               Status
             </th>
-            <th className="py-2.5 px-3 text-[11px] font-bold text-[#4A1D59] text-center whitespace-nowrap">
+            <th className="py-3 px-3 text-[13px] font-bold text-[#4A1D59] text-center whitespace-nowrap">
               Action
             </th>
           </tr>
@@ -113,7 +113,7 @@ const PreSalesLeadsTable = ({
             <tr>
               <td
                 colSpan={orderedColumns.length + 3}
-                className="py-10 text-center text-xs text-gray-400"
+                className="py-10 text-center text-sm text-gray-400"
               >
                 No leads match the selected filters.
               </td>
@@ -131,18 +131,18 @@ const PreSalesLeadsTable = ({
                 {beforeRemarks.map((colId) => (
                   <td
                     key={colId}
-                    className="py-2.5 px-3 text-xs font-medium text-gray-700 whitespace-nowrap"
+                    className="py-3 px-3 text-sm font-medium text-gray-700 whitespace-nowrap"
                   >
                     {OPTIONAL_COLUMN_RENDERERS[colId].render(lead)}
                   </td>
                 ))}
 
-                <td className="py-2 px-3 whitespace-nowrap">
+                <td className="py-2.5 px-3 whitespace-nowrap">
                   <div className="leading-tight">
-                    <span className="block text-[11px] font-bold text-red-500">
+                    <span className="block text-[13px] font-bold text-red-500">
                       {lead.remarksTitle}
                     </span>
-                    <span className="block text-[11px] font-medium text-gray-700">
+                    <span className="block text-[13px] font-medium text-gray-700">
                       {lead.remarksSubtitle}
                     </span>
                   </div>
@@ -151,16 +151,16 @@ const PreSalesLeadsTable = ({
                 {afterRemarks.map((colId) => (
                   <td
                     key={colId}
-                    className="py-2.5 px-3 text-xs font-medium text-gray-700 whitespace-nowrap"
+                    className="py-3 px-3 text-sm font-medium text-gray-700 whitespace-nowrap"
                   >
                     {OPTIONAL_COLUMN_RENDERERS[colId].render(lead)}
                   </td>
                 ))}
 
-                <td className="py-2 px-3 text-center whitespace-nowrap">
+                <td className="py-2.5 px-3 text-center whitespace-nowrap">
                   <span
                     className={cn(
-                      'inline-flex items-center justify-center min-w-[96px] px-3 py-1 rounded-md text-[11px] font-semibold',
+                      'inline-flex items-center justify-center min-w-[104px] px-3 py-1 rounded-md text-[13px] font-semibold',
                       STATUS_BADGE_MAP[lead.status]
                     )}
                   >

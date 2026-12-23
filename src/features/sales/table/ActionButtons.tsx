@@ -37,7 +37,11 @@ export function ActionButtons<T = Record<string, unknown>>({
               e.stopPropagation();
               action.onClick(item, e);
             }}
-            className={cn(defaultClass, action.colorClass)}
+            className={cn(
+              defaultClass,
+              action.colorClass,
+              action.key === 'call' && 'lg:hidden'
+            )}
             title={action.label}
             type="button"
           >

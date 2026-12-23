@@ -202,7 +202,11 @@ const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, le
                 key={i}
                 onClick={action.onClick}
                 title={action.title}
-                className={cn("p-2 rounded-xl transition-all active:scale-95 cursor-pointer", action.color)}
+                className={cn(
+                  "p-2 rounded-xl transition-all active:scale-95 cursor-pointer",
+                  action.color,
+                  action.title === 'Call' && 'lg:hidden'
+                )}
               >
                 <action.icon className="w-4 h-4" />
               </button>

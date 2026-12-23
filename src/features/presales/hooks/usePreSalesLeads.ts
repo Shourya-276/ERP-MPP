@@ -1,13 +1,12 @@
-import { useEffect, useMemo, useState, type ChangeEvent } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useMemo, useState, type ChangeEvent } from 'react';
 import { toast } from 'sonner';
-import type { PreviewLead } from '@/features/sales/lead-preview/leadPreviewConfig';
 import {
   COLUMN_MODIFIER_OPTIONS,
   DEFAULT_VISIBLE_LEAD_COLUMNS,
   EMPTY_LEAD_FILTERS,
   INITIAL_PRESALES_LEADS,
 } from '@/features/presales/constants/presalesLeads.constants';
+import { usePreSalesPreviewActions } from '@/features/presales/hooks/usePreSalesPreviewActions';
 import type {
   LeadFilterSectionKey,
   LeadStatusTabId,
@@ -23,10 +22,13 @@ import {
 } from '@/features/presales/utils/presalesLeads.utils';
 import { downloadCsvFile } from '@/features/presales/utils/presales.utils';
 
-export function usePreSalesLeads() {
-  const navigate = useNavigate();
-  const location = useLocation();
+const getLeadPreviewMeta = (lead: PreSalesLeadRecord) => ({
+  editId: lead.srNo.replace('#', ''),
+  displayName: lead.leadName,
+  phone: lead.contactNo,
+});
 
+export function usePreSalesLeads() {
   const [leads, setLeads] = useState<PreSalesLeadRecord[]>(INITIAL_PRESALES_LEADS);
   const [activeTab, setActiveTab] = useState<LeadStatusTabId>('all');
   const [headerSearch, setHeaderSearch] = useState('');
@@ -35,29 +37,18 @@ export function usePreSalesLeads() {
     DEFAULT_VISIBLE_LEAD_COLUMNS
   );
   const [filters, setFilters] = useState<PreSalesLeadFilterState>(EMPTY_LEAD_FILTERS);
-  const [selectedLead, setSelectedLead] = useState<PreviewLead | null>(null);
-  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
-  const [previewTab, setPreviewTab] = useState('Overview');
-  const [openChatView, setOpenChatView] = useState(false);
 
   const filteredLeads = useMemo(
     () => filterPreSalesLeads(leads, activeTab, tableSearch || headerSearch, filters),
     [leads, activeTab, tableSearch, headerSearch, filters]
   );
 
-  useEffect(() => {
-    const state = location.state as { openPreviewId?: string } | null;
-    if (!state?.openPreviewId) return;
-    const match =
-      leads.find((l) => l.srNo.replace('#', '') === state.openPreviewId) ?? leads[0];
-    if (match) {
-      setSelectedLead(toPreSalesPreviewLead(match));
-      setPreviewTab('Overview');
-      setOpenChatView(false);
-      setIsPreviewOpen(true);
-    }
-    window.history.replaceState({}, '');
-  }, [location.state, leads]);
+  const preview = usePreSalesPreviewActions({
+    records: leads,
+    toPreview: toPreSalesPreviewLead,
+    getMeta: getLeadPreviewMeta,
+    restoreFromLocationState: true,
+  });
 
   const toggleColumn = (colId: PreSalesLeadColumnId) => {
     setVisibleColumns((prev) =>
@@ -86,34 +77,6 @@ export function usePreSalesLeads() {
     e.target.value = '';
   };
 
-  const openLeadOverview = (lead: PreSalesLeadRecord) => {
-    setSelectedLead(toPreSalesPreviewLead(lead));
-    setPreviewTab('Overview');
-    setOpenChatView(false);
-    setIsPreviewOpen(true);
-  };
-
-  const handleLeadAction = (action: string, lead: PreSalesLeadRecord) => {
-    if (action === 'Edit') {
-      navigate(`/presales/leads/edit/${lead.srNo.replace('#', '')}`);
-      return;
-    }
-    setSelectedLead(toPreSalesPreviewLead(lead));
-    if (action === 'Call') {
-      toast.info(`Calling ${lead.leadName} (${lead.contactNo})`);
-      return;
-    }
-    setPreviewTab(action === 'Notes' || action === 'History' ? action : 'Overview');
-    setOpenChatView(action === 'WhatsApp');
-    setIsPreviewOpen(true);
-  };
-
-  const closePreview = () => {
-    setIsPreviewOpen(false);
-    setPreviewTab('Overview');
-    setOpenChatView(false);
-  };
-
   return {
     activeTab,
     setActiveTab,
@@ -129,14 +92,14 @@ export function usePreSalesLeads() {
     changeFilter,
     resetFilters: () => setFilters(EMPTY_LEAD_FILTERS),
     filteredLeads,
-    selectedLead,
-    isPreviewOpen,
-    previewTab,
-    openChatView,
-    closePreview,
+    selectedLead: preview.selectedLead,
+    isPreviewOpen: preview.isPreviewOpen,
+    previewTab: preview.previewTab,
+    openChatView: preview.openChatView,
+    closePreview: preview.closePreview,
     downloadExcel,
     uploadFile,
-    openLeadOverview,
-    handleLeadAction,
+    openLeadOverview: preview.openOverview,
+    handleLeadAction: preview.handleAction,
   };
 }

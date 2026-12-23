@@ -60,7 +60,11 @@ export const LeadExpandedHeader: React.FC<LeadExpandedHeaderProps> = ({
               key={index}
               onClick={action.onClick}
               title={action.title}
-              className={cn('p-2 rounded-xl transition-all cursor-pointer active:scale-95', action.color)}
+              className={cn(
+                'p-2 rounded-xl transition-all cursor-pointer active:scale-95',
+                action.color,
+                action.title === 'Call' && 'lg:hidden'
+              )}
             >
               <action.icon className="w-4 h-4" />
             </button>

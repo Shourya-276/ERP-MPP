@@ -51,10 +51,11 @@ const PreSalesLeadActionButtons = <T extends LeadActionTarget>({
           className={cn(
             'rounded-lg transition-colors',
             variant === 'mobile' ? 'p-1.5' : 'p-1',
+            key === 'Call' && 'lg:hidden',
             color
           )}
         >
-          <Icon className={variant === 'mobile' ? 'w-4 h-4' : 'w-3.5 h-3.5'} />
+          <Icon className={variant === 'mobile' ? 'w-[18px] h-[18px]' : 'w-4 h-4'} />
         </button>
       ))}
     </div>

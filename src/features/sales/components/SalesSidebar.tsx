@@ -79,7 +79,7 @@ const SalesSidebar: React.FC<SalesSidebarProps> = ({ isMobileDrawer, onClose, cl
   return (
     <aside className={sidebarClasses}>
       <div className="p-3 flex-1 overflow-y-auto no-scrollbar">
-        <p className="text-[10px] font-black text-gray-400 px-3 mb-3 uppercase tracking-widest">Main Menu</p>
+    <span className="text-[13px] font-semibold text-gray-500">Main Menu</span>
 
         <nav className="space-y-1">
           <NavItem

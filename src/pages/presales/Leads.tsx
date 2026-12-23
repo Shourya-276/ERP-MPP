@@ -32,7 +32,7 @@ const PreSalesLeadsPage = () => {
       onSearchChange={state.setHeaderSearch}
     >
       <div className="space-y-4">
-        <h1 className="text-lg sm:text-xl font-bold text-[#1E142D]">Leads</h1>
+        <h1 className="text-xl sm:text-[22px] font-bold text-[#1E142D]">Leads</h1>
 
         <PreSalesLeadsStats items={PRESALES_LEADS_STATS} />
 
@@ -47,7 +47,7 @@ const PreSalesLeadsPage = () => {
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="h-9 px-3.5 rounded-lg border border-[#E2D4F0] bg-white hover:bg-[#FAF7FD] text-xs font-semibold text-[#60337C] inline-flex items-center gap-1.5 shadow-2xs transition-colors"
+            className="h-9 px-3.5 rounded-lg border border-[#E2D4F0] bg-white hover:bg-[#FAF7FD] text-sm font-semibold text-[#60337C] inline-flex items-center gap-1.5 shadow-2xs transition-colors"
           >
             <Upload className="w-3.5 h-3.5" />
             <span>Upload Excel Data</span>

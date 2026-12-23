@@ -1,16 +1,19 @@
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
+import LeadPreviewPanel from '@/features/sales/components/LeadPreviewPanel';
 import { EMPTY_LEAD_FILTERS } from '../../constants/presalesLeads.constants';
 import {
   DEFAULT_VISIBLE_REVISIT_COLUMNS,
   INITIAL_PRESALES_REVISITS,
   REVISIT_COLUMN_OPTIONS,
 } from '../../constants/presalesRevisit.constants';
+import { usePreSalesPreviewActions } from '../../hooks/usePreSalesPreviewActions';
 import type {
   LeadFilterSectionKey,
   PreSalesLeadFilterState,
 } from '../../types/presalesLeads.types';
 import type {
+  PreSalesRevisitRecord,
   RevisitColumnId,
   RevisitTabId,
 } from '../../types/presalesRevisit.types';
@@ -18,6 +21,7 @@ import { downloadCsvFile } from '../../utils/presales.utils';
 import {
   buildRevisitsCsv,
   filterRevisits,
+  toRevisitPreviewLead,
 } from '../../utils/presalesRevisit.utils';
 import RevisitMobileCards from './RevisitMobileCards';
 import RevisitTable from './RevisitTable';
@@ -26,6 +30,12 @@ import RevisitToolbar from './RevisitToolbar';
 interface RevisitSectionProps {
   headerSearch?: string;
 }
+
+const getRevisitPreviewMeta = (record: PreSalesRevisitRecord) => ({
+  editId: record.srNo.replace('#', ''),
+  displayName: record.clientName,
+  phone: record.contactNumber,
+});
 
 const RevisitSection = ({ headerSearch = '' }: RevisitSectionProps) => {
   const [activeTab, setActiveTab] = useState<RevisitTabId>('all');
@@ -48,6 +58,12 @@ const RevisitSection = ({ headerSearch = '' }: RevisitSectionProps) => {
       ),
     [activeTab, combinedSearch, filters]
   );
+
+  const preview = usePreSalesPreviewActions({
+    records: INITIAL_PRESALES_REVISITS,
+    toPreview: toRevisitPreviewLead,
+    getMeta: getRevisitPreviewMeta,
+  });
 
   const handleToggleColumn = (colId: RevisitColumnId) => {
     setVisibleColumns((prev) =>
@@ -85,9 +101,28 @@ const RevisitSection = ({ headerSearch = '' }: RevisitSectionProps) => {
         onDownloadExcel={handleDownloadExcel}
       />
 
-      <RevisitTable records={filteredRecords} visibleColumns={visibleColumns} />
+      <RevisitTable
+        records={filteredRecords}
+        visibleColumns={visibleColumns}
+        onRevisitAction={preview.handleAction}
+        onRowClick={preview.openOverview}
+      />
 
-      <RevisitMobileCards records={filteredRecords} />
+      <RevisitMobileCards
+        records={filteredRecords}
+        onRevisitAction={preview.handleAction}
+        onCardClick={preview.openOverview}
+      />
+
+      <LeadPreviewPanel
+        isOpen={preview.isPreviewOpen}
+        onClose={preview.closePreview}
+        lead={preview.selectedLead}
+        defaultTab={preview.previewTab}
+        openChatView={preview.openChatView}
+        sourceContext="revisit"
+        basePath="/presales"
+      />
     </section>
   );
 };

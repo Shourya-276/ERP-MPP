@@ -4,6 +4,7 @@ import { INITIAL_PRESALES_REVISITS } from '../constants/presalesRevisit.constant
 import {
   buildRevisitsCsv,
   filterRevisits,
+  toRevisitPreviewLead,
 } from '../utils/presalesRevisit.utils';
 
 describe('Pre-Sales Revisit Table utilities', () => {
@@ -42,5 +43,14 @@ describe('Pre-Sales Revisit Table utilities', () => {
     expect(csv.split('\n')).toHaveLength(3);
     expect(csv).toContain('Revisit Date');
     expect(csv).toContain('Not Booked');
+  });
+
+  it('maps a revisit record to PreviewLead payload', () => {
+    const sample = INITIAL_PRESALES_REVISITS[0];
+    const preview = toRevisitPreviewLead(sample);
+    expect(preview.id).toBe(sample.srNo);
+    expect(preview.name).toBe(sample.clientName);
+    expect(preview.phone).toBe(sample.contactNumber);
+    expect(preview.status).toBe(sample.status);
   });
 });

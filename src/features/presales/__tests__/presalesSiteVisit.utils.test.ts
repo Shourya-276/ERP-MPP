@@ -6,6 +6,7 @@ import {
 import {
   buildSiteVisitsCsv,
   filterSiteVisits,
+  toSiteVisitPreviewLead,
 } from '@/features/presales/utils/presalesSiteVisit.utils';
 
 describe('Pre-Sales Site Visit utilities', () => {
@@ -48,5 +49,14 @@ describe('Pre-Sales Site Visit utilities', () => {
     expect(csv.split('\n')).toHaveLength(3);
     expect(csv).toContain('Sch. Visit');
     expect(csv).toContain('Requirements');
+  });
+
+  it('maps a site visit record to PreviewLead payload', () => {
+    const sample = INITIAL_PRESALES_SITE_VISITS[0];
+    const preview = toSiteVisitPreviewLead(sample);
+    expect(preview.id).toBe(sample.srNo);
+    expect(preview.name).toBe(sample.leadName);
+    expect(preview.phone).toBe(sample.contactNo);
+    expect(preview.status).toBe(sample.status);
   });
 });

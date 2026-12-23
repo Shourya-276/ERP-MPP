@@ -32,7 +32,7 @@ const PreSalesLeadMobileCards = ({
 }: PreSalesLeadMobileCardsProps) => {
   if (leads.length === 0) {
     return (
-      <div className="md:hidden bg-white rounded-2xl p-6 text-center text-xs text-gray-400 border border-gray-100">
+      <div className="md:hidden bg-white rounded-2xl p-6 text-center text-sm text-gray-400 border border-gray-100">
         No leads match the selected filters.
       </div>
     );
@@ -47,17 +47,17 @@ const PreSalesLeadMobileCards = ({
         >
           <div className="flex items-start justify-between gap-2">
             <div>
-              <p className="text-[11px] font-medium text-gray-400">{lead.id}</p>
-              <h3 className="text-sm font-bold text-[#1E142D]">
+              <p className="text-[13px] font-medium text-gray-400">{lead.id}</p>
+              <h3 className="text-base font-bold text-[#1E142D]">
                 {lead.leadName}
               </h3>
-              <p className="text-[11px] text-gray-400">
+              <p className="text-[13px] text-gray-400">
                 {lead.mobileMaskedContact} • {lead.date}
               </p>
             </div>
             <span
               className={cn(
-                'px-2.5 py-0.5 rounded-full text-[10px] font-semibold shrink-0',
+                'px-2.5 py-0.5 rounded-full text-xs font-semibold shrink-0',
                 MOBILE_STATUS_BADGE[lead.status]
               )}
             >
@@ -65,20 +65,20 @@ const PreSalesLeadMobileCards = ({
             </span>
           </div>
 
-          <div className="space-y-1 text-[11px]">
-            <div className="grid grid-cols-[74px_1fr] gap-2">
+          <div className="space-y-1 text-[13px]">
+            <div className="grid grid-cols-[84px_1fr] gap-2">
               <span className="text-gray-400">Remarks:</span>
               <span className="font-semibold text-red-500 truncate">
                 {lead.remarksTitle}
               </span>
             </div>
-            <div className="grid grid-cols-[74px_1fr] gap-2">
+            <div className="grid grid-cols-[84px_1fr] gap-2">
               <span className="text-gray-400">Source:</span>
               <span className="font-medium text-gray-700 truncate">
                 {lead.source}
               </span>
             </div>
-            <div className="grid grid-cols-[74px_1fr] gap-2">
+            <div className="grid grid-cols-[84px_1fr] gap-2">
               <span className="text-gray-400">Sub Source:</span>
               <span className="font-medium text-gray-700 truncate">
                 {lead.subSource}
