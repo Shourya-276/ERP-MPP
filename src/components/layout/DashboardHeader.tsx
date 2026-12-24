@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Bell, Menu } from 'lucide-react';
+import megaplexLogo from '@/assets/megaplex-logo.png';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
@@ -44,7 +45,7 @@ const DashboardHeader: React.FC<DashboardHeaderProps> = ({ onNotificationClick }
   return (
     <header className="h-16 bg-gradient-to-r from-[#2D1B4E] to-[#4A3066] flex items-center justify-between px-4 sm:px-6 shrink-0 border-b border-white/10 relative z-40">
       {/* Mobile Menu & Logo */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 shrink-0">
         <div className="md:hidden">
           <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
             <SheetTrigger asChild>
@@ -66,9 +67,11 @@ const DashboardHeader: React.FC<DashboardHeaderProps> = ({ onNotificationClick }
             </SheetContent>
           </Sheet>
         </div>
-        <span className="md:hidden text-white font-bold text-lg gold-text tracking-wider">
-          MEGAPLEX PRIME
-        </span>
+        <img
+          src={megaplexLogo}
+          alt="Megaplex Prime"
+          className="h-9 w-auto object-contain"
+        />
       </div>
 
       {/* Search - Hidden on mobile */}

@@ -81,7 +81,7 @@ const SalesSidebar: React.FC<SalesSidebarProps> = ({ isMobileDrawer, onClose, cl
       <div className="p-3 flex-1 overflow-y-auto no-scrollbar">
     <span className="text-[13px] font-semibold text-gray-500">Main Menu</span>
 
-        <nav className="space-y-1">
+        <nav className="space-y-2 mt-4">
           <NavItem
             icon={<LayoutDashboard className="w-4 h-4" />}
             label="Dashboard"
