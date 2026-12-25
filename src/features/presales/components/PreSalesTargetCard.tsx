@@ -14,7 +14,7 @@ const PreSalesTargetCard = ({ metrics }: PreSalesTargetCardProps) => {
 
   return (
     <div
-      className="rounded-2xl p-4 border border-emerald-200/70 shadow-2xs flex flex-col justify-between"
+      className="flex-1 rounded-2xl p-3.5 border border-emerald-200/70 shadow-2xs flex flex-col justify-between"
       style={{
         background: 'linear-gradient(135deg, #D8F5DC 0%, #EFFBF0 100%)',
       }}

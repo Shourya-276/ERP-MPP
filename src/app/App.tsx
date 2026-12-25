@@ -10,6 +10,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { NetworkStatusProvider } from "@/contexts/NetworkStatusContext";
+import RoleRoute from "@/components/common/RoleRoute";
 import AuthPage from "@/pages/auth/Login";
 import SalesDashboard from "@/pages/sales/Dashboard";
 import SalesLeadsPage from "@/pages/sales/Leads";
@@ -60,27 +61,27 @@ const App = () => (
             <Route path="/" element={<AuthPage />} />
             <Route path="/login" element={<AuthPage />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
-            <Route path="/dashboard" element={<SalesDashboard />} />
-            <Route path="/sales" element={<SalesDashboard />} />
-            <Route path="/sales/leads/edit/:id?" element={<EditLeadPage />} />
-            <Route path="/sales/leads/:id/overview" element={<LeadExpandedPage section="overview" />} />
-            <Route path="/sales/leads/:id/enquiry" element={<LeadExpandedPage section="enquiry" />} />
-            <Route path="/sales/leads/:id/visit" element={<LeadExpandedPage section="visit" />} />
-            <Route path="/sales/leads/:id/revisit" element={<LeadExpandedPage section="revisit" />} />
-            <Route path="/sales/leads/:id/booking" element={<LeadExpandedPage section="booking" />} />
-            <Route path="/sales/leads/:id/payment" element={<LeadExpandedPage section="payment" />} />
-            <Route path="/sales/leads/:id/registration" element={<LeadExpandedPage section="registration" />} />
-            <Route path="/sales/leads/:id/cancellation" element={<LeadExpandedPage section="cancellation" />} />
-            <Route path="/sales/leads" element={<SalesLeadsPage />} />
-            <Route path="/sales/site-visit" element={<SiteVisitPage />} />
-            <Route path="/sales/revisit" element={<RevisitPage />} />
-            <Route path="/sales/report" element={<SalesReportPage />} />
-            <Route path="/sales/payment" element={<PaymentPage />} />
-            <Route path="/sales/cancellation" element={<CancellationPage />} />
-            <Route path="/sales/registration" element={<RegistrationPage />} />
-            <Route path="/sales/incentive" element={<IncentivePage />} />
-            <Route path="/projects/dashboard" element={<ProjectDashboard />} />
-            <Route path="/projects/market-value" element={<MarketValuePage />} />
+            <Route path="/dashboard" element={<RoleRoute allowedRoles={['SALES_EXECUTIVE', 'ADMIN']}><SalesDashboard /></RoleRoute>} />
+            <Route path="/sales" element={<RoleRoute allowedRoles={['SALES_EXECUTIVE', 'ADMIN']}><SalesDashboard /></RoleRoute>} />
+            <Route path="/sales/leads/edit/:id?" element={<RoleRoute allowedRoles={['SALES_EXECUTIVE', 'ADMIN']}><EditLeadPage basePath="/sales" /></RoleRoute>} />
+            <Route path="/sales/leads/:id/overview" element={<RoleRoute allowedRoles={['SALES_EXECUTIVE', 'ADMIN']}><LeadExpandedPage basePath="/sales" section="overview" /></RoleRoute>} />
+            <Route path="/sales/leads/:id/enquiry" element={<RoleRoute allowedRoles={['SALES_EXECUTIVE', 'ADMIN']}><LeadExpandedPage basePath="/sales" section="enquiry" /></RoleRoute>} />
+            <Route path="/sales/leads/:id/visit" element={<RoleRoute allowedRoles={['SALES_EXECUTIVE', 'ADMIN']}><LeadExpandedPage basePath="/sales" section="visit" /></RoleRoute>} />
+            <Route path="/sales/leads/:id/revisit" element={<RoleRoute allowedRoles={['SALES_EXECUTIVE', 'ADMIN']}><LeadExpandedPage basePath="/sales" section="revisit" /></RoleRoute>} />
+            <Route path="/sales/leads/:id/booking" element={<RoleRoute allowedRoles={['SALES_EXECUTIVE', 'ADMIN']}><LeadExpandedPage basePath="/sales" section="booking" /></RoleRoute>} />
+            <Route path="/sales/leads/:id/payment" element={<RoleRoute allowedRoles={['SALES_EXECUTIVE', 'ADMIN']}><LeadExpandedPage basePath="/sales" section="payment" /></RoleRoute>} />
+            <Route path="/sales/leads/:id/registration" element={<RoleRoute allowedRoles={['SALES_EXECUTIVE', 'ADMIN']}><LeadExpandedPage basePath="/sales" section="registration" /></RoleRoute>} />
+            <Route path="/sales/leads/:id/cancellation" element={<RoleRoute allowedRoles={['SALES_EXECUTIVE', 'ADMIN']}><LeadExpandedPage basePath="/sales" section="cancellation" /></RoleRoute>} />
+            <Route path="/sales/leads" element={<RoleRoute allowedRoles={['SALES_EXECUTIVE', 'ADMIN']}><SalesLeadsPage /></RoleRoute>} />
+            <Route path="/sales/site-visit" element={<RoleRoute allowedRoles={['SALES_EXECUTIVE', 'ADMIN']}><SiteVisitPage /></RoleRoute>} />
+            <Route path="/sales/revisit" element={<RoleRoute allowedRoles={['SALES_EXECUTIVE', 'ADMIN']}><RevisitPage /></RoleRoute>} />
+            <Route path="/sales/report" element={<RoleRoute allowedRoles={['SALES_EXECUTIVE', 'ADMIN']}><SalesReportPage /></RoleRoute>} />
+            <Route path="/sales/payment" element={<RoleRoute allowedRoles={['SALES_EXECUTIVE', 'ADMIN']}><PaymentPage /></RoleRoute>} />
+            <Route path="/sales/cancellation" element={<RoleRoute allowedRoles={['SALES_EXECUTIVE', 'ADMIN']}><CancellationPage /></RoleRoute>} />
+            <Route path="/sales/registration" element={<RoleRoute allowedRoles={['SALES_EXECUTIVE', 'ADMIN']}><RegistrationPage /></RoleRoute>} />
+            <Route path="/sales/incentive" element={<RoleRoute allowedRoles={['SALES_EXECUTIVE', 'ADMIN']}><IncentivePage /></RoleRoute>} />
+            <Route path="/projects/dashboard" element={<RoleRoute allowedRoles={['SALES_EXECUTIVE', 'ADMIN']}><ProjectDashboard /></RoleRoute>} />
+            <Route path="/projects/market-value" element={<RoleRoute allowedRoles={['SALES_EXECUTIVE', 'ADMIN']}><MarketValuePage /></RoleRoute>} />
             <Route path="/receptionist" element={<ReceptionistDashboard />} />
             <Route path="/receptionist/ipad-view" element={<IpadView />} />
             <Route path="/receptionist/new-lead" element={<NewLeadForm />} />
@@ -94,11 +95,13 @@ const App = () => (
             <Route path="/operations/projects/add" element={<AddProjectPage />} />
             <Route path="/operations/teams/*" element={<TeamsPage />} />
             <Route path="/operations/masters" element={<MastersPage />} />
-            <Route path="/presales" element={<PreSalesDashboard />} />
-            <Route path="/presales/dashboard" element={<PreSalesDashboard />} />
-            <Route path="/presales/leads" element={<PreSalesLeadsPage />} />
-            <Route path="/presales/site-visit" element={<PreSalesSiteVisitPage />} />
-            <Route path="/presales/reports" element={<PreSalesReportsPage />} />
+            <Route path="/presales" element={<RoleRoute allowedRoles={['PRESALES', 'ADMIN']}><PreSalesDashboard /></RoleRoute>} />
+            <Route path="/presales/dashboard" element={<RoleRoute allowedRoles={['PRESALES', 'ADMIN']}><PreSalesDashboard /></RoleRoute>} />
+            <Route path="/presales/leads" element={<RoleRoute allowedRoles={['PRESALES', 'ADMIN']}><PreSalesLeadsPage /></RoleRoute>} />
+            <Route path="/presales/leads/edit/:id?" element={<RoleRoute allowedRoles={['PRESALES', 'ADMIN']}><EditLeadPage basePath="/presales" /></RoleRoute>} />
+            <Route path="/presales/leads/:id/:section?" element={<RoleRoute allowedRoles={['PRESALES', 'ADMIN']}><LeadExpandedPage basePath="/presales" /></RoleRoute>} />
+            <Route path="/presales/site-visit" element={<RoleRoute allowedRoles={['PRESALES', 'ADMIN']}><PreSalesSiteVisitPage /></RoleRoute>} />
+            <Route path="/presales/reports" element={<RoleRoute allowedRoles={['PRESALES', 'ADMIN']}><PreSalesReportsPage /></RoleRoute>} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

@@ -99,7 +99,7 @@ const OpSidebar = ({
       <div className="p-3 space-y-5">
         <div className="flex items-center justify-between px-2 pt-1">
           {!collapsed && (
-            <span className="text-[11px] font-semibold text-gray-400">Main Menu</span>
+            <span className="text-[13px] font-semibold text-gray-500">Main Menu</span>
           )}
           {!isDrawer && (
             <button

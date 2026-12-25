@@ -57,7 +57,7 @@ const PreSalesLeadsStats = ({ items }: PreSalesLeadsStatsProps) => {
           >
             {/* Mobile compact header matching App Figma */}
             <div className="flex sm:hidden items-center justify-between gap-2">
-              <span className="text-lg font-extrabold text-gray-900">
+              <span className="text-xl font-extrabold text-gray-900">
                 {item.mobileValue ?? item.value}
               </span>
               <div
@@ -70,12 +70,12 @@ const PreSalesLeadsStats = ({ items }: PreSalesLeadsStatsProps) => {
               </div>
             </div>
             <div className="sm:hidden">
-              <p className="text-[11px] font-semibold text-gray-600 truncate">
+              <p className="text-[13px] font-semibold text-gray-600 truncate">
                 {item.label}
               </p>
               <span
                 className={cn(
-                  'text-[10px] font-bold',
+                  'text-xs font-bold',
                   item.isPositive ? 'text-emerald-600' : 'text-red-500'
                 )}
               >
@@ -86,16 +86,16 @@ const PreSalesLeadsStats = ({ items }: PreSalesLeadsStatsProps) => {
             {/* Desktop layout matching Desktop Figma */}
             <div className="hidden sm:flex items-center justify-between gap-3">
               <div className="space-y-1 min-w-0">
-                <p className="text-xs font-semibold text-gray-700 truncate">
+                <p className="text-sm font-semibold text-gray-700 truncate">
                   {item.label}
                 </p>
                 <div className="flex items-center gap-2">
-                  <span className="text-2xl font-extrabold text-gray-900 leading-none">
+                  <span className="text-[26px] font-extrabold text-gray-900 leading-none">
                     {item.value}
                   </span>
                   <span
                     className={cn(
-                      'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold',
+                      'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold',
                       item.isPositive
                         ? 'bg-emerald-100/80 text-emerald-700'
                         : 'bg-red-100/80 text-red-600'

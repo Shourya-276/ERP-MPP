@@ -20,6 +20,7 @@ export function getErrorMessage(error: unknown, fallback = 'An unexpected error 
     }
     if (typeof error === 'string' && error.length > 0) {
         return error;
+         
     }
     return fallback;
 }

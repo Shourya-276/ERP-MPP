@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Calendar as CalendarIcon, Eye, EyeOff } from 'lucide-react';
+import { useAuth } from '@/contexts/AuthContext';
 
 // Components
 import DashboardHeader from '@/components/layout/DashboardHeader';
-import GreetingCard from '@/components/layout/GreetingCard';
+import DashboardWelcomeRow from '@/components/common/DashboardWelcomeRow';
 import CalendarWidget from '@/components/common/CalendarWidget';
 import { ReceptionistSidebar } from '@/features/receptionist/components/ReceptionistSidebar';
 import { ReceptionistStats } from '@/features/receptionist/components/ReceptionistStats';
@@ -22,6 +23,7 @@ import { ReceptionistVisitsTable } from '@/features/receptionist/components/Rece
  *   - Recent Visits Table
  */
 const ReceptionistDashboard: React.FC = () => {
+    const { user } = useAuth();
     // State to manage the active time filter for statistics
     const [activeFilter, setActiveFilter] = useState('Today');
     // State for filtering the leads table from stat card clicks
@@ -42,18 +44,16 @@ const ReceptionistDashboard: React.FC = () => {
                 <div className="flex-1 p-4 md:p-6 overflow-y-auto">
                     <div className="space-y-4 md:space-y-6 max-w-7xl mx-auto">
 
-                        {/* Top Section: Welcome Card & Calendar Widget */}
-                        <div className="flex flex-col md:flex-row gap-4 md:gap-6 items-stretch">
-                            <GreetingCard />
-                            <div className="w-full md:w-[350px] shrink-0 min-h-[280px]">
-                                <CalendarWidget />
-                            </div>
-                        </div>
+                        {/* Top Section: Shared Welcome Banner & Calendar Widget */}
+                        <DashboardWelcomeRow
+                            userName={user?.name}
+                            fallbackName="Sara"
+                            calendar={<CalendarWidget />}
+                        />
 
                         {/* Middle Section: Lead Overview Stats with Filters */}
-                        {/* Negative margin used to visually pull this section closer to the cards above */}
                         <div className="relative z-10 px-1">
-                            <div className="flex flex-col gap-4 mb-6 md:-mt-10">
+                            <div className="flex flex-col gap-4 mb-6">
                                 <div className="flex flex-col gap-1">
                                     <div className="flex items-center gap-3">
                                         <h2 className="text-xl md:text-2xl font-bold text-[#1a1a1a]">Your Lead Overview</h2>

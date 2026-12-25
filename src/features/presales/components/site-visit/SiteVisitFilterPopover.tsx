@@ -37,16 +37,16 @@ const SiteVisitFilterPopover = ({
         <button
           type="button"
           className={cn(
-            'h-9 px-3 rounded-lg border text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors bg-white hover:bg-gray-50',
+            'h-9 px-3 rounded-lg border text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors bg-white hover:bg-gray-50',
             activeCount > 0
               ? 'border-[#60337C] text-[#60337C]'
               : 'border-gray-200 text-gray-700'
           )}
         >
-          <SlidersHorizontal className="w-3.5 h-3.5" />
+          <SlidersHorizontal className="w-4 h-4" />
           <span>Filter</span>
           {activeCount > 0 && (
-            <span className="w-4 h-4 rounded-full bg-[#60337C] text-white text-[10px] font-bold flex items-center justify-center">
+            <span className="w-4 h-4 rounded-full bg-[#60337C] text-white text-xs font-bold flex items-center justify-center">
               {activeCount}
             </span>
           )}
@@ -61,8 +61,8 @@ const SiteVisitFilterPopover = ({
         className="w-60 max-h-[min(440px,65vh)] overflow-y-auto p-3 rounded-2xl bg-white shadow-xl border border-gray-100"
       >
         <div className="flex items-center justify-between pb-2.5 border-b border-gray-100">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-gray-900">
-            <SlidersHorizontal className="w-3.5 h-3.5" />
+          <div className="flex items-center gap-1.5 text-sm font-bold text-gray-900">
+            <SlidersHorizontal className="w-4 h-4" />
             <span>Filter</span>
           </div>
           <div className="flex items-center gap-2">
@@ -70,7 +70,7 @@ const SiteVisitFilterPopover = ({
               <button
                 type="button"
                 onClick={onResetFilters}
-                className="text-[11px] font-semibold text-[#60337C] hover:underline"
+                className="text-[13px] font-semibold text-[#60337C] hover:underline"
               >
                 Clear
               </button>
@@ -100,7 +100,7 @@ const SiteVisitFilterPopover = ({
                       prev === section.key ? null : section.key
                     )
                   }
-                  className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg bg-[#F1F3F5] text-xs font-bold text-gray-900 hover:bg-gray-200/70 transition-colors"
+                  className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg bg-[#F1F3F5] text-sm font-bold text-gray-900 hover:bg-gray-200/70 transition-colors"
                 >
                   <span>{section.label}</span>
                   {isOpen ? (
@@ -121,7 +121,7 @@ const SiteVisitFilterPopover = ({
                           onClick={() =>
                             onToggleFilterOption(section.key, option)
                           }
-                          className="w-full flex items-center gap-2.5 text-left text-[11px] font-medium py-0.5 group"
+                          className="w-full flex items-center gap-2.5 text-left text-[13px] font-medium py-0.5 group"
                         >
                           <span
                             className={cn(

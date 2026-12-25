@@ -1,6 +1,6 @@
 import { Download, Search } from 'lucide-react';
-import catIllustration from '@/assets/cat.png';
 import { cn } from '@/lib/utils';
+import PreSalesTableSearch from '../PreSalesTableSearch';
 import { LEAD_STATUS_TABS } from '@/features/presales/constants/presalesLeads.constants';
 import type {
   LeadFilterSectionKey,
@@ -44,28 +44,15 @@ const PreSalesLeadsToolbar = ({
     <div className="space-y-3">
       {/* Desktop card header + search + cat illustration */}
       <div className="hidden md:block relative pt-4 px-5">
-        <img
-          src={catIllustration}
-          alt="Pre-Sales cat mascot"
-          className="w-12 h-50 cat-illustration object-contain absolute -top-20 left-[120px] lg:left-[660px] pointer-events-none select-none z-10"
-        />
-
         <div className="flex items-center justify-between gap-4">
-          <h2 className="text-base font-bold text-[#1E142D] shrink-0">
+          <h2 className="text-lg font-bold text-[#1E142D] shrink-0">
             Recent Leads
           </h2>
 
-          <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 text-gray-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              aria-label="Search by Lead Name, Lead ID"
-              placeholder="Search by Lead Name, Lead ID"
-              value={searchQuery}
-              onChange={(e) => onSearchChange(e.target.value)}
-              className="w-full search-input h-9 pl-4 pr-10   rounded-full border border-gray-200 bg-[#F8FAFC] text-xs text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-200"
-            />
-          </div>
+          <PreSalesTableSearch
+            value={searchQuery}
+            onChange={onSearchChange}
+          />
         </div>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
@@ -78,7 +65,7 @@ const PreSalesLeadsToolbar = ({
                   type="button"
                   onClick={() => onSelectTab(tab.id)}
                   className={cn(
-                    'pb-2 text-xs font-semibold relative transition-colors whitespace-nowrap',
+                    'pb-2 text-sm font-semibold relative transition-colors whitespace-nowrap',
                     isSelected
                       ? 'text-[#1E142D] font-bold'
                       : 'text-gray-400 hover:text-gray-700'
@@ -112,7 +99,7 @@ const PreSalesLeadsToolbar = ({
             <button
               type="button"
               onClick={onDownloadExcel}
-              className="h-9 px-3.5 rounded-lg border border-[#E2D4F0] bg-[#FAF7FD] hover:bg-[#F3EBF9] text-xs font-semibold text-[#60337C] inline-flex items-center gap-1.5 transition-colors"
+              className="h-9 px-3.5 rounded-lg border border-[#E2D4F0] bg-[#FAF7FD] hover:bg-[#F3EBF9] text-sm font-semibold text-[#60337C] inline-flex items-center gap-1.5 transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download Excel</span>
@@ -131,7 +118,7 @@ const PreSalesLeadsToolbar = ({
             placeholder="Search by Lead Name or Lead ID"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full h-10 pl-9 pr-3 rounded-xl border border-gray-200 bg-white text-xs text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-200"
+            className="w-full h-10 pl-9 pr-3 rounded-xl border border-gray-200 bg-white text-sm text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-200"
           />
         </div>
 
@@ -152,7 +139,7 @@ const PreSalesLeadsToolbar = ({
         <button
           type="button"
           onClick={onDownloadExcel}
-          className="w-full h-10 rounded-xl bg-[#60337C] hover:bg-[#4E2866] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 shadow-xs transition-colors"
+          className="w-full h-10 rounded-xl bg-[#60337C] hover:bg-[#4E2866] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 shadow-xs transition-colors"
         >
           <Download className="w-4 h-4" />
           <span>Download Excel</span>
@@ -167,7 +154,7 @@ const PreSalesLeadsToolbar = ({
                 type="button"
                 onClick={() => onSelectTab(tab.id)}
                 className={cn(
-                  'pb-1.5 text-[11px] font-semibold relative whitespace-nowrap shrink-0',
+                  'pb-1.5 text-[13px] font-semibold relative whitespace-nowrap shrink-0',
                   isSelected ? 'text-[#1E142D] font-bold' : 'text-gray-400'
                 )}
               >

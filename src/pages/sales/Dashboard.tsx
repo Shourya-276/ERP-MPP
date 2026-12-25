@@ -12,6 +12,7 @@ import SiteVisitsCard from '@/features/sales/components/SiteVisitsCard';
 import LeadEngagementCard from '@/features/sales/components/LeadEngagementCard';
 import OutcomeTrackingChart from '@/features/sales/components/OutcomeTrackingChart';
 import CalendarWidget from '@/components/common/CalendarWidget';
+import DashboardWelcomeRow from '@/components/common/DashboardWelcomeRow';
 
 const SalesDashboard: React.FC = () => {
   const { isAuthenticated, user } = useAuth();
@@ -37,16 +38,15 @@ const SalesDashboard: React.FC = () => {
         <SalesSidebar />
 
         <main className="flex-1 p-2.5 sm:p-3 md:p-4 overflow-x-hidden overflow-y-auto space-y-3 md:space-y-4">
-          {/* Top section: Welcome Section (Greeting + Sales Hero + Immediate Updates) + Calendar */}
-          <div className="flex flex-col md:flex-row gap-3 md:gap-3.5">
-            <div className="flex-1 min-w-0">
-              <SalesGreetingCard />
-            </div>
-            {/* Calendar Widget wrapper */}
-            <div className="w-full md:w-[310px] shrink-0">
-              <CalendarWidget variant="sales" />
-            </div>
-          </div>
+          {/* Top Section: Shared Welcome Banner + Calendar */}
+          <DashboardWelcomeRow
+            userName={user?.name}
+            fallbackName="Sara"
+            calendar={<CalendarWidget variant="sales" />}
+          />
+
+          {/* Sales Hero + Immediate Updates Row */}
+          <SalesGreetingCard />
 
           {/* Stats + Target & Alerts column */}
           <div className="flex flex-col md:flex-row gap-3 md:gap-3.5">

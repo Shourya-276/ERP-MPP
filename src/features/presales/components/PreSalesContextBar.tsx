@@ -32,7 +32,8 @@ const PreSalesContextBar = ({
   kpis,
 }: PreSalesContextBarProps) => {
   return (
-    <div className="bg-[#FDF0F0]/80 rounded-2xl p-3 border border-[#F8DCDC] space-y-3">
+    <div className="bg-[#FDF0F0]/80 rounded-2xl p-3 border border-[#F8DCDC] space-y-10
+     ">
       <div className="bg-white rounded-xl p-3 shadow-2xs border border-gray-100 flex items-center justify-between gap-2">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>

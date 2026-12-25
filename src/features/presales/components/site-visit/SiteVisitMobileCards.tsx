@@ -8,6 +8,7 @@ import PreSalesLeadActionButtons from '@/features/presales/components/leads/PreS
 interface SiteVisitMobileCardsProps {
   records: PreSalesSiteVisitRecord[];
   onVisitAction: (action: string, record: PreSalesSiteVisitRecord) => void;
+  onCardClick?: (record: PreSalesSiteVisitRecord) => void;
 }
 
 const MOBILE_STATUS_BADGE: Record<SiteVisitStatusValue, string> = {
@@ -31,10 +32,11 @@ const MOBILE_STATUS_LABEL: Record<SiteVisitStatusValue, string> = {
 const SiteVisitMobileCards = ({
   records,
   onVisitAction,
+  onCardClick,
 }: SiteVisitMobileCardsProps) => {
   if (records.length === 0) {
     return (
-      <div className="md:hidden bg-white rounded-2xl p-6 text-center text-xs text-gray-400 border border-gray-100">
+      <div className="md:hidden bg-white rounded-2xl p-6 text-center text-sm text-gray-400 border border-gray-100">
         No site visits match the selected filters.
       </div>
     );
@@ -45,21 +47,22 @@ const SiteVisitMobileCards = ({
       {records.map((record) => (
         <article
           key={record.id}
-          className="bg-white rounded-2xl p-3.5 border border-gray-100 shadow-2xs space-y-2.5"
+          onClick={() => onCardClick?.(record)}
+          className="bg-white rounded-2xl p-3.5 border border-gray-100 shadow-2xs space-y-2.5 cursor-pointer"
         >
           <div className="flex items-start justify-between gap-2">
             <div>
-              <p className="text-[11px] font-medium text-gray-400">{record.id}</p>
-              <h3 className="text-sm font-bold text-[#1E142D]">
+              <p className="text-[13px] font-medium text-gray-400">{record.id}</p>
+              <h3 className="text-base font-bold text-[#1E142D]">
                 {record.leadName}
               </h3>
-              <p className="text-[11px] text-gray-400">
+              <p className="text-[13px] text-gray-400">
                 {record.mobileMaskedContact} • {record.schVisit}
               </p>
             </div>
             <span
               className={cn(
-                'px-2.5 py-0.5 rounded-full text-[10px] font-semibold shrink-0',
+                'px-2.5 py-0.5 rounded-full text-xs font-semibold shrink-0',
                 MOBILE_STATUS_BADGE[record.status]
               )}
             >
@@ -67,20 +70,20 @@ const SiteVisitMobileCards = ({
             </span>
           </div>
 
-          <div className="space-y-1 text-[11px]">
-            <div className="grid grid-cols-[84px_1fr] gap-2">
+          <div className="space-y-1 text-[13px]">
+            <div className="grid grid-cols-[96px_1fr] gap-2">
               <span className="text-gray-400">Requirements:</span>
               <span className="font-semibold text-gray-800 truncate">
                 {record.requirements}
               </span>
             </div>
-            <div className="grid grid-cols-[84px_1fr] gap-2">
+            <div className="grid grid-cols-[96px_1fr] gap-2">
               <span className="text-gray-400">Source:</span>
               <span className="font-medium text-gray-700 truncate">
                 {record.source}
               </span>
             </div>
-            <div className="grid grid-cols-[84px_1fr] gap-2">
+            <div className="grid grid-cols-[96px_1fr] gap-2">
               <span className="text-gray-400">Sub Source:</span>
               <span className="font-medium text-gray-700 truncate">
                 {record.subSource}

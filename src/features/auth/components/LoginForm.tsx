@@ -4,6 +4,7 @@ import { Mail, Lock, Eye, EyeOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useAuth } from '@/contexts/AuthContext';
+import { getRoleHomeRoute } from '@/features/auth/utils/roleRouting';
 import { toast } from 'sonner';
 
 interface LoginFormProps {
@@ -38,25 +39,9 @@ const LoginForm: React.FC<LoginFormProps> = ({ onToggle }) => {
 
   // Handle navigation in a separate useEffect to ensure user state is updated
   useEffect(() => {
-    if (user) {
-      if (user.role === 'RECEPTIONIST_2') {
-        navigate('/receptionist/ipad-view');
-      } else if (user.role === 'RECEPTIONIST') {
-        navigate('/receptionist');
-      } else if (user.role === 'SALES_EXECUTIVE') {
-        navigate('/dashboard');
-      } else if (user.role === 'ADMIN') {
-        if (localStorage.getItem('adminUser')) {
-          navigate('/admin/dashboard');
-        }
-      } else if (user.role === 'OPERATIONS') {
-        navigate('/operations/dashboard');
-      } else if (user.role === 'PRESALES') {
-        navigate('/presales/dashboard');
-      } else {
-        navigate('/dashboard');
-      }
-    }
+    if (!user) return;
+    if (user.role === 'ADMIN' && !localStorage.getItem('adminUser')) return;
+    navigate(getRoleHomeRoute(user.role));
   }, [user, navigate]);
 
   return (

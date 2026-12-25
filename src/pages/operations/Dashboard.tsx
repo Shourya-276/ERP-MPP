@@ -11,8 +11,8 @@ import {
   paginateProjects,
 } from '@/features/operations/dashboard/filterProjects';
 import type { ProjectStatus } from '@/features/operations/shared/types';
+import DashboardWelcomeRow from '@/components/common/DashboardWelcomeRow';
 import OperationsLayout from '@/features/operations/components/OperationsLayout';
-import WelcomeBanner from '@/features/operations/dashboard/WelcomeBanner';
 import MonthCalendar from '@/features/operations/dashboard/MonthCalendar';
 import PeriodPills from '@/features/operations/dashboard/PeriodPills';
 import SummaryCards from '@/features/operations/dashboard/SummaryCards';
@@ -90,15 +90,13 @@ const OperationsDashboard = () => {
 
   return (
     <OperationsLayout>
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-        <div className="xl:col-span-8 space-y-4">
-          <WelcomeBanner userName={user?.name} />
-          <PeriodPills />
-        </div>
-        <div className="xl:col-span-4">
-          <MonthCalendar />
-        </div>
-      </div>
+      <DashboardWelcomeRow
+        userName={user?.name}
+        fallbackName="Operations"
+        calendar={<MonthCalendar />}
+      />
+
+      <PeriodPills />
 
       <SummaryCards cards={summaryCards} />
 

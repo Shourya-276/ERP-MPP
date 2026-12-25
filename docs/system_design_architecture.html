@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Megaplex Prime ERP (ERP-MPP) — System Design &amp; Hostinger VPS Architecture</title>
+  <link rel="stylesheet" href="./index.css">
+</head>
+<body>
+  <header id="mobile-topbar">
+    <span style="font-weight: 700; font-size: 15px;">ERP-MPP Architecture</span>
+    <button id="menu-toggle" type="button" aria-label="Toggle navigation">Menu</button>
+  </header>
+
+  <nav id="sidebar" aria-label="Architecture sections">
+    <div class="brand">
+      <div class="brand-icon">MP</div>
+      <div>
+        <div class="brand-title">Megaplex Prime ERP</div>
+        <div class="brand-sub">System Design &amp; VPS Blueprint</div>
+      </div>
+    </div>
+
+    <div class="nav-group-title">Overview &amp; Topology</div>
+    <ul class="nav-list">
+      <li class="nav-item"><a href="#overview" class="active">1. Executive Summary</a></li>
+      <li class="nav-item"><a href="#hld-topology">2. High-Level Architecture</a></li>
+      <li class="nav-item"><a href="#tech-stack">3. Technology Stack</a></li>
+    </ul>
+
+    <div class="nav-group-title">Multi-Dashboard Extensibility</div>
+    <ul class="nav-list">
+      <li class="nav-item"><a href="#portal-matrix">4. Role &amp; Portal Matrix</a></li>
+      <li class="nav-item"><a href="#frontend-architecture">5. Modular Frontend Architecture</a></li>
+      <li class="nav-item"><a href="#add-dashboard-blueprint">6. Adding Future Dashboards</a></li>
+    </ul>
+
+    <div class="nav-group-title">Backend, Data &amp; Security</div>
+    <ul class="nav-list">
+      <li class="nav-item"><a href="#backend-architecture">7. Express API &amp; Service Layer</a></li>
+      <li class="nav-item"><a href="#database-design">8. PostgreSQL &amp; Prisma Schema</a></li>
+      <li class="nav-item"><a href="#offline-sync">9. Auth, RBAC &amp; Offline Sync</a></li>
+    </ul>
+
+    <div class="nav-group-title">Hostinger VPS &amp; Scaling</div>
+    <ul class="nav-list">
+      <li class="nav-item"><a href="#hostinger-vps">10. Hostinger VPS Deployment</a></li>
+      <li class="nav-item"><a href="#nginx-pm2">11. Nginx, PM2 &amp; TLS Config</a></li>
+      <li class="nav-item"><a href="#prod-hardening">12. Go-Live Hardening Checklist</a></li>
+      <li class="nav-item"><a href="#scaling-roadmap">13. Performance &amp; Scale Path</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <div class="top-meta">
+      <span class="badge badge-purple">System Design Document</span>
+      <span class="badge badge-blue">Multi-Portal SaaS / ERP</span>
+      <span class="badge badge-green">Hostinger VPS Target</span>
+      <span class="badge badge-amber">React 18 + Express 5 + PostgreSQL</span>
+    </div>
+
+    <h1 class="doc-title">Megaplex Prime ERP — System Design &amp; Production Architecture</h1>
+    <p class="lead-summary">
+      End-to-end technical blueprint for <strong>ERP-MPP</strong> covering the multi-dashboard React frontend,
+      role-isolated API gateway, PostgreSQL + Prisma data model, plugin-style onboarding for future portals
+      (Finance, CRM, HR, Legal, Channel Partners), and production deployment on a <strong>Hostinger VPS</strong>.
+    </p>
+
+    <div class="kpi-strip">
+      <div class="kpi-tile">
+        <div class="kpi-label">Active Role Portals</div>
+        <div class="kpi-value">6 Portals</div>
+        <div class="kpi-sub">Admin, Operations, Receptionist, iPad, Sales, Pre-Sales</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Frontend Bundle</div>
+        <div class="kpi-value">Vite SPA</div>
+        <div class="kpi-sub">React 18.3, TypeScript 5.8, Tailwind, Radix/shadcn</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Backend Runtime</div>
+        <div class="kpi-value">Express 5</div>
+        <div class="kpi-sub">Node.js API on :5001 behind Nginx + PM2</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Primary Datastore</div>
+        <div class="kpi-value">PostgreSQL</div>
+        <div class="kpi-sub">Prisma ORM + IndexedDB offline queue on clients</div>
+      </div>
+    </div>
+
+    <!-- 1. EXECUTIVE SUMMARY -->
+    <section id="overview">
+      <h2>
+        <span>1. Architectural Goals &amp; Design Principles</span>
+        <span class="badge badge-purple">Core Foundation</span>
+      </h2>
+      <p>
+        Megaplex Prime ERP (<code>ERP-MPP</code>) coordinates the complete real-estate sales and project operations lifecycle —
+        from front-desk visitor capture and pre-sales qualification through site visits, bookings, payments, registrations,
+        and developer inventory management.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <h4>Portal Isolation <span class="badge badge-purple">RBAC</span></h4>
+          <p>Each business unit runs inside its own feature slice (<code>src/features/&lt;module&gt;/</code>) and route prefix guarded by <code>RoleRoute</code>. Pre-Sales users cannot cross into Sales or Admin URLs.</p>
+        </div>
+        <div class="card">
+          <h4>Zero-Friction Extensibility <span class="badge badge-blue">Modular</span></h4>
+          <p>Shared layout shells (<code>OpHeader</code>, <code>OpSidebar</code>, <code>WelcomeBanner</code>) and reusable preview drawers allow new dashboards (e.g., Finance, Legal, HR) to plug in without editing existing portals.</p>
+        </div>
+        <div class="card">
+          <h4>Single-VPS Simplicity <span class="badge badge-green">Hostinger</span></h4>
+          <p>One Hostinger KVM VPS runs Nginx (SSL + static SPA + reverse proxy), PM2-managed Express workers, and PostgreSQL, with clear seams to offload DB and object storage later.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HIGH LEVEL TOPOLOGY -->
+    <section id="hld-topology">
+      <h2>
+        <span>2. Full System Design Whiteboard (VPS + Multi-Portal + Queues)</span>
+        <span class="badge badge-blue">Interactive Canvas</span>
+      </h2>
+      <p>
+        Complete end-to-end architecture matching high-scale distributed design:
+        <strong>Left</strong> shows Hostinger VPS ingress, Cloudflare CDN caching, Nginx rate-limiting, PM2 workers, Redis cache, and PostgreSQL primary/replica scaling;
+        <strong>Center</strong> shows the API Gateway, JWT/RBAC shield, active ERP portals, and pluggable future dashboards;
+        <strong>Right</strong> shows the async Fan-Out Event Queue (WhatsApp, Email, SMS/Retries &amp; Excel/PDF workers). Click any component on the canvas to inspect it.
+      </p>
+
+      <div class="wb-shell">
+        <div class="wb-toolbar">
+          <div class="wb-tabs" role="tablist" aria-label="Architecture Focus">
+            <button type="button" class="wb-btn active" data-wb-focus="all">Full Architecture</button>
+            <button type="button" class="wb-btn" data-wb-focus="infra">Hostinger VPS &amp; DB</button>
+            <button type="button" class="wb-btn" data-wb-focus="portals">Multi-Dashboard Gateway</button>
+            <button type="button" class="wb-btn" data-wb-focus="queues">Async Queue &amp; Fan-Out</button>
+          </div>
+          <div class="wb-controls">
+            <button type="button" class="wb-btn" id="wb-zoom-out" title="Zoom Out">-</button>
+            <span id="wb-zoom-label" style="color:#94a3b8;font-size:12px;min-width:44px;text-align:center;">100%</span>
+            <button type="button" class="wb-btn" id="wb-zoom-in" title="Zoom In">+</button>
+            <button type="button" class="wb-btn" id="wb-zoom-reset">Fit / Reset</button>
+          </div>
+        </div>
+
+        <div class="wb-viewport" id="wb-viewport">
+          <div class="wb-stage" id="wb-stage">
+            <svg class="wb-svg" viewBox="0 0 1460 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ERP-MPP Full System Design Architecture Whiteboard">
+              <defs>
+                <marker id="arr-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#cbd5e1"/>
+                </marker>
+                <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ade80"/>
+                </marker>
+                <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171"/>
+                </marker>
+                <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#c084fc"/>
+                </marker>
+                <marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+                </marker>
+              </defs>
+
+              <!-- ==================== ZONE 1: HOSTINGER VPS FULL ARCHITECTURE ==================== -->
+              <text x="215" y="34" fill="#f8fafc" font-size="16" font-weight="700" text-anchor="middle">Hostinger VPS Architecture</text>
+
+              <!-- PostgreSQL Primary Node -->
+              <g class="wb-node" data-group="infra" data-title="PostgreSQL Primary Node (localhost:5432)" data-desc="Primary read/write relational database managed via Prisma ORM (User, Lead, Project, ChannelPartner, Interaction, Feedback). Automated daily pg_dump backups to off-site storage.">
+                <path class="wb-shape" d="M180,66 A40,11 0 0,1 260,66 L260,118 A40,11 0 0,1 180,118 Z" fill="#2a1618" stroke="#f87171" stroke-width="2"/>
+                <ellipse cx="220" cy="66" rx="40" ry="11" fill="#3b1d21" stroke="#f87171" stroke-width="2"/>
+                <path d="M180,92 A40,10 0 0,0 260,92" fill="none" stroke="#f87171" stroke-width="1.5" opacity="0.7"/>
+                <text x="220" y="50" fill="#fca5a5" font-size="11" text-anchor="middle" font-weight="600">Primary DB</text>
+                <text x="220" y="83" fill="#fee2e2" font-size="10.5" text-anchor="middle" font-weight="700">Postgres 16</text>
+              </g>
+
+              <!-- Horizontal Scaling Read Replicas -->
+              <text x="335" y="75" fill="#94a3b8" font-size="11" font-style="italic">Horizontal Scaling</text>
+              <g class="wb-node" data-group="infra" data-title="PostgreSQL Read Replicas (Phase 3 Analytics)" data-desc="Dedicated read replicas for heavy Reports, Pre-Sales call analytics, and Admin exports without slowing live reception/sales writes.">
+                <path class="wb-shape" d="M148,162 A26,8 0 0,1 200,162 L200,198 A26,8 0 0,1 148,198 Z" fill="#231618" stroke="#fb7185" stroke-width="1.8"/>
+                <ellipse cx="174" cy="162" rx="26" ry="8" fill="#331c20" stroke="#fb7185" stroke-width="1.8"/>
+                <path class="wb-shape" d="M214,174 A26,8 0 0,1 266,174 L266,210 A26,8 0 0,1 214,210 Z" fill="#231618" stroke="#fb7185" stroke-width="1.8"/>
+                <ellipse cx="240" cy="174" rx="26" ry="8" fill="#331c20" stroke="#fb7185" stroke-width="1.8"/>
+                <path class="wb-shape" d="M280,162 A26,8 0 0,1 332,162 L332,198 A26,8 0 0,1 280,198 Z" fill="#231618" stroke="#fb7185" stroke-width="1.8"/>
+                <ellipse cx="306" cy="162" rx="26" ry="8" fill="#331c20" stroke="#fb7185" stroke-width="1.8"/>
+                <text x="240" y="226" fill="#fda4af" font-size="10.5" text-anchor="middle">Read Replicas (Prisma Reports)</text>
+              </g>
+              <path d="M260,84 L306,84 L306,151" fill="none" stroke="#f87171" stroke-width="1.5" marker-end="url(#arr-r)"/>
+              <path d="M180,96 L174,96 L174,151" fill="none" stroke="#f87171" stroke-width="1.5" marker-end="url(#arr-r)"/>
+
+              <!-- Redis Cache -->
+              <g class="wb-node" data-group="infra" data-title="Redis Cache (Phase 2 Speedup)" data-desc="In-memory cache for KPI dashboard aggregates, rate-limit token buckets, and BullMQ job queues.">
+                <polygon class="wb-shape" points="48,150 82,135 116,150 82,165" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.8"/>
+                <polygon class="wb-shape" points="48,164 82,179 116,164 82,149" fill="#991b1b" stroke="#ef4444" stroke-width="1.5" opacity="0.85"/>
+                <polygon class="wb-shape" points="48,178 82,193 116,178 82,163" fill="#b91c1c" stroke="#ef4444" stroke-width="1.5" opacity="0.7"/>
+                <text x="82" y="126" fill="#f87171" font-size="12" font-weight="700" text-anchor="middle">Redis</text>
+                <text x="132" y="114" fill="#94a3b8" font-size="10">Cache</text>
+              </g>
+              <path d="M180,76 L82,76 L82,115" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-w)"/>
+
+              <!-- PM2 Worker Machines -->
+              <g class="wb-node" data-group="infra" data-title="Hostinger VPS App Nodes (PM2 Cluster :5001)" data-desc="Express 5 + TypeScript runtime (server/dist/index.js). Runs 2 cluster workers on Hostinger KVM 2; scale horizontally behind load balancer under high traffic.">
+                <text x="150" y="256" fill="#94a3b8" font-size="9.5" text-anchor="middle">127.0.0.1:5001</text>
+                <rect x="118" y="264" width="64" height="40" rx="8" fill="#1e152a" stroke="#d946ef" stroke-width="2"/>
+                <circle cx="164" cy="292" r="2.5" fill="#d946ef"/><circle cx="172" cy="292" r="2.5" fill="#d946ef"/>
+                <text x="150" y="286" fill="#f5d0fe" font-size="10.5" font-weight="700" text-anchor="middle">PM2 #1</text>
+
+                <rect x="194" y="264" width="64" height="40" rx="8" fill="#1e152a" stroke="#d946ef" stroke-width="2"/>
+                <circle cx="240" cy="292" r="2.5" fill="#d946ef"/><circle cx="248" cy="292" r="2.5" fill="#d946ef"/>
+                <text x="226" y="286" fill="#f5d0fe" font-size="10.5" font-weight="700" text-anchor="middle">PM2 #2</text>
+
+                <rect x="270" y="264" width="64" height="40" rx="8" fill="#181920" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 3"/>
+                <text x="302" y="286" fill="#cbd5e1" font-size="10" font-weight="600" text-anchor="middle">Scale +N</text>
+                <text x="302" y="255" fill="#fbbf24" font-size="9.5" text-anchor="middle">Add by traffic</text>
+              </g>
+              <path d="M82,196 L82,284 L114,284" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-w)"/>
+              <path d="M150,264 L150,238 L220,238 L220,213" fill="none" stroke="#f87171" stroke-width="1.4" marker-end="url(#arr-r)"/>
+              <path d="M226,264 L226,238" fill="none" stroke="#f87171" stroke-width="1.4"/>
+
+              <!-- Nginx Reverse Proxy & Rate Limiter -->
+              <g class="wb-node" data-group="infra" data-title="Nginx Reverse Proxy + TLS + Token Bucket Rate Limiter" data-desc="Serves static Vite dist/ SPA cleanly via try_files and proxies /api/* to localhost:5001. Enforces SSL (Certbot), gzip compression, Permissions-Policy, and rate limiting (5 req/s on auth).">
+                <rect x="176" y="392" width="76" height="44" rx="9" fill="#10251c" stroke="#4ade80" stroke-width="2.2"/>
+                <circle cx="234" cy="422" r="3" fill="#4ade80"/><circle cx="242" cy="422" r="3" fill="#4ade80"/>
+                <text x="214" y="414" fill="#dcfce7" font-size="11.5" font-weight="700" text-anchor="middle">Nginx</text>
+                <text x="214" y="452" fill="#e2e8f0" font-size="11" font-weight="600" text-anchor="middle">Reverse Proxy / LB</text>
+                <text x="274" y="382" fill="#f87171" font-size="10.5" font-weight="600">TLS 443 + SPA Router</text>
+                <text x="274" y="428" fill="#4ade80" font-size="10.5" font-weight="600">Rate Limit 5 req/sec</text>
+                <text x="342" y="396" fill="#cbd5e1" font-size="9.5">Token / Leaky Bucket</text>
+              </g>
+              <path d="M214,392 L214,344 L150,344 L150,308" fill="none" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#arr-w)"/>
+              <path d="M214,344 L226,344 L226,308" fill="none" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#arr-w)"/>
+              <path d="M226,344 L302,344 L302,308" fill="none" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr-w)"/>
+
+              <!-- Cloudflare Edge / Static Assets -->
+              <g class="wb-node" data-group="infra" data-title="Cloudflare Edge / Anycast CDN" data-desc="Caches static Vite JS/CSS chunks (assets/*) and property/avatar images closest to users across Mumbai, Pune, Thane, and global NRI buyers.">
+                <rect x="38" y="432" width="110" height="32" rx="7" fill="#1e1736" stroke="#a78bfa" stroke-width="1.8"/>
+                <text x="93" y="452" fill="#ede9fe" font-size="11" font-weight="700" text-anchor="middle">Cloudflare / CDN</text>
+              </g>
+              <path d="M148,448 L174,424" fill="none" stroke="#c084fc" stroke-width="1.5" marker-end="url(#arr-p)"/>
+
+              <!-- Regional User Clusters & Offline Note -->
+              <g class="wb-node" data-group="infra" data-title="Edge Pop Nodes (Sales Teams, Offices &amp; NRI Buyers)" data-desc="Requests hit nearest edge node (Mumbai/India, UAE, Global) serving cached static bundle &amp; routing API traffic to Hostinger VPS.">
+                <rect x="132" y="518" width="38" height="34" rx="7" fill="#23163b" stroke="#a855f7" stroke-width="1.8"/>
+                <text x="151" y="539" fill="#e9d5ff" font-size="10.5" font-weight="700" text-anchor="middle">BOM</text>
+                <rect x="210" y="518" width="38" height="34" rx="7" fill="#23163b" stroke="#a855f7" stroke-width="1.8"/>
+                <text x="229" y="539" fill="#e9d5ff" font-size="10.5" font-weight="700" text-anchor="middle">IND</text>
+                <rect x="292" y="518" width="38" height="34" rx="7" fill="#23163b" stroke="#a855f7" stroke-width="1.8"/>
+                <text x="311" y="539" fill="#e9d5ff" font-size="10.5" font-weight="700" text-anchor="middle">UAE</text>
+
+                <!-- User Groups -->
+                <rect x="44" y="576" width="94" height="52" rx="8" fill="#182216" stroke="#84cc16" stroke-width="1.4" opacity="0.9"/>
+                <text x="91" y="598" fill="#ecfccb" font-size="10.5" font-weight="700" text-anchor="middle">Site Offices</text>
+                <text x="91" y="614" fill="#bef264" font-size="9.5" text-anchor="middle">iPad + Reception</text>
+
+                <rect x="158" y="608" width="112" height="54" rx="8" fill="#162925" stroke="#34d399" stroke-width="1.4" opacity="0.9"/>
+                <text x="214" y="630" fill="#d1fae5" font-size="10.5" font-weight="700" text-anchor="middle">Mobile &amp; Tablet</text>
+                <text x="214" y="646" fill="#6ee7b7" font-size="9.5" text-anchor="middle">Call Icon Enabled</text>
+
+                <rect x="290" y="576" width="100" height="52" rx="8" fill="#2b1b2d" stroke="#f472b6" stroke-width="1.4" opacity="0.9"/>
+                <text x="340" y="598" fill="#fce7f3" font-size="10.5" font-weight="700" text-anchor="middle">HQ Laptops</text>
+                <text x="340" y="614" fill="#f9a8d4" font-size="9.5" text-anchor="middle">Admin / Ops / Sales</text>
+              </g>
+              <path d="M151,518 L194,462" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-w)"/>
+              <path d="M229,518 L216,462" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-w)"/>
+              <path d="M311,518 L238,462" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-w)"/>
+              <path d="M91,576 L134,548" fill="none" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#arr-w)"/>
+              <path d="M214,608 L228,556" fill="none" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#arr-w)"/>
+              <path d="M340,576 L326,554" fill="none" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#arr-w)"/>
+
+              <!-- Cyan Offline Note -->
+              <g class="wb-node" data-group="infra" data-title="IndexedDB Offline Queue (erp-mpp-offline)" data-desc="If reception/site Wi-Fi drops, NewLeadForm saves complete leads + base64 signatures locally and auto-syncs once connectivity returns.">
+                <rect x="26" y="482" width="96" height="68" rx="8" fill="#0e7490" stroke="#22d3ee" stroke-width="1.8"/>
+                <text x="74" y="502" fill="#ecfeff" font-size="10" font-weight="700" text-anchor="middle">Offline Queue</text>
+                <text x="74" y="517" fill="#cffafe" font-size="9" text-anchor="middle">IndexedDB stores</text>
+                <text x="74" y="530" fill="#cffafe" font-size="9" text-anchor="middle">leads + signs when</text>
+                <text x="74" y="542" fill="#cffafe" font-size="9" text-anchor="middle">site Wi-Fi drops</text>
+              </g>
+
+              <!-- ==================== ZONE 2: MULTI-PORTAL GATEWAY & SERVICES ==================== -->
+              <!-- Bridge arrow from PM2 Workers to API Gateway -->
+              <path d="M252,414 L520,414 L520,478 L620,478" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr-c)"/>
+
+              <!-- Active Frontend Portals Grid (Left-Middle) -->
+              <g class="wb-node" data-group="portals" data-title="Modular Frontend Dashboards (src/features/*)" data-desc="Role-isolated portals sharing OpHeader, OpSidebar, WelcomeBanner, and LeadPreviewPanel. Each portal uses React Router RoleRoute + basePath isolation.">
+                <text x="530" y="138" fill="#e2e8f0" font-size="12.5" font-weight="700" text-anchor="middle">Sales &amp; Pre-Sales Portals</text>
+                <rect x="466" y="148" width="128" height="46" rx="7" fill="#181920" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="530" y="168" fill="#f8fafc" font-size="10.5" font-weight="700" text-anchor="middle">/sales/* &amp; /presales/*</text>
+                <text x="530" y="184" fill="#a78bfa" font-size="9.5" text-anchor="middle">Leads, Visits, Revisits</text>
+
+                <text x="515" y="458" fill="#e2e8f0" font-size="12.5" font-weight="700" text-anchor="middle">Reception &amp; Operations</text>
+                <rect x="454" y="468" width="122" height="58" rx="7" fill="#181920" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="515" y="490" fill="#f8fafc" font-size="10.5" font-weight="700" text-anchor="middle">/receptionist &amp; /ipad</text>
+                <text x="515" y="505" fill="#94a3b8" font-size="9.5" text-anchor="middle">/operations/projects</text>
+                <text x="515" y="518" fill="#94a3b8" font-size="9.5" text-anchor="middle">Developers, Teams, Masters</text>
+              </g>
+
+              <!-- Pluggable Future Dashboards (Orange Squares like uploaded image) -->
+              <g class="wb-node" data-group="portals" data-title="Future Extensible Dashboards (Plugin Pattern)" data-desc="Drop new portals into src/features/&lt;module&gt;/ + RoleRoute in App.tsx with zero impact on existing portals: Finance/Billing, HR/Payroll, Legal/RERA, Channel Partner Portal.">
+                <rect x="450" y="316" width="32" height="32" rx="5" fill="#2a1c11" stroke="#f97316" stroke-width="1.8"/>
+                <text x="466" y="336" fill="#fed7aa" font-size="9" font-weight="700" text-anchor="middle">FIN</text>
+                <rect x="490" y="316" width="32" height="32" rx="5" fill="#2a1c11" stroke="#f97316" stroke-width="1.8"/>
+                <text x="506" y="336" fill="#fed7aa" font-size="9" font-weight="700" text-anchor="middle">HR</text>
+                <rect x="530" y="316" width="32" height="32" rx="5" fill="#2a1c11" stroke="#f97316" stroke-width="1.8"/>
+                <text x="546" y="336" fill="#fed7aa" font-size="9" font-weight="700" text-anchor="middle">LEG</text>
+                <rect x="570" y="316" width="32" height="32" rx="5" fill="#2a1c11" stroke="#f97316" stroke-width="1.8"/>
+                <text x="586" y="336" fill="#fed7aa" font-size="9" font-weight="700" text-anchor="middle">+CP</text>
+                <text x="526" y="306" fill="#fdba74" font-size="10.5" font-weight="700" text-anchor="middle">Future Plugin Dashboards</text>
+              </g>
+              <path d="M466,348 L466,374 L586,374 L586,348" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+              <path d="M526,374 L526,396" fill="none" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#arr-w)"/>
+
+              <!-- Purple Vertical Service Bus / Express Router Stack -->
+              <g class="wb-node" data-group="portals" data-title="Express 5 API Router Stack (server/src/app.ts)" data-desc="Central mount point routing /api/auth, /api/leads, /api/cps, /api/admin, plus planned /api/operations, /api/presales, /api/finance.">
+                <rect x="692" y="106" width="26" height="122" rx="7" fill="#4c1d95" stroke="#c084fc" stroke-width="2"/>
+                <circle cx="705" cy="124" r="5" fill="#e9d5ff"/><circle cx="705" cy="146" r="5" fill="#e9d5ff"/>
+                <circle cx="705" cy="168" r="5" fill="#e9d5ff"/><circle cx="705" cy="190" r="5" fill="#e9d5ff"/>
+                <circle cx="705" cy="212" r="5" fill="#e9d5ff"/>
+                <text x="705" y="96" fill="#d8b4fe" font-size="10.5" font-weight="700" text-anchor="middle">API Router</text>
+              </g>
+              <path d="M594,170 L688,170" fill="none" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#arr-w)"/>
+
+              <!-- API Gateway & Auth Shield -->
+              <g class="wb-node" data-group="portals" data-title="API Gateway + Auth Middleware (JWT HttpOnly Cookie)" data-desc="Verifies JWT token on every protected endpoint, attaches req.user (id, email, role), and enforces Role-Based Access Control (ADMIN, SALES_EXECUTIVE, PRESALES, OPERATIONS, RECEPTIONIST).">
+                <text x="668" y="420" fill="#e2e8f0" font-size="12" font-weight="700" text-anchor="middle">API Gateway</text>
+                <rect x="646" y="428" width="44" height="32" rx="7" fill="#2c1623" stroke="#ec4899" stroke-width="1.8"/>
+                <text x="668" y="448" fill="#fbcfe8" font-size="10" font-weight="700" text-anchor="middle">:5001</text>
+
+                <!-- Auth Shield -->
+                <path class="wb-shape" d="M742,482 L764,490 L764,512 C764,526 742,536 742,536 C742,536 720,526 720,512 L720,490 Z" fill="#172554" stroke="#60a5fa" stroke-width="2"/>
+                <text x="742" y="514" fill="#93c5fd" font-size="12" font-weight="800" text-anchor="middle">★</text>
+                <text x="742" y="474" fill="#93c5fd" font-size="10" font-weight="700" text-anchor="middle">JWT + RBAC</text>
+              </g>
+              <path d="M576,496 L632,496 L632,444 L644,444" fill="none" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#arr-w)"/>
+              <path d="M690,444 L742,444 L742,478" fill="none" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#arr-w)"/>
+              <path d="M705,230 L705,428" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-w)"/>
+
+              <!-- Domain Services Cluster (Bookings, Leads, Operations) -->
+              <g class="wb-node" data-group="portals" data-title="Core Domain Services (Leads, Operations &amp; Bookings)" data-desc="Business logic services in server/src/services/ handling Lead CRUD, Channel Partners, Pre-Sales Visit/Revisit state, Operations Project/Tower/Wing inventory, and Sales Bookings/Payments.">
+                <text x="820" y="142" fill="#e2e8f0" font-size="12.5" font-weight="700" text-anchor="middle">Domain Services</text>
+                <rect x="758" y="152" width="124" height="58" rx="8" fill="#181920" stroke="#94a3b8" stroke-width="1.6"/>
+                <text x="820" y="172" fill="#f8fafc" font-size="10.5" font-weight="700" text-anchor="middle">Leads / Visits / CP</text>
+                <text x="820" y="187" fill="#cbd5e1" font-size="9.5" text-anchor="middle">Bookings &amp; Cost Sheet</text>
+                <text x="820" y="200" fill="#cbd5e1" font-size="9.5" text-anchor="middle">Ops Inventory &amp; Admin</text>
+              </g>
+              <path d="M718,166 L754,166" fill="none" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#arr-w)"/>
+
+              <!-- ==================== ZONE 3: EVENT BUS & FAN-OUT QUEUES ==================== -->
+              <!-- Internal Event Bus / Pink Dispatcher Node -->
+              <g class="wb-node" data-group="queues" data-title="Domain Event Publisher (Lead / Visit / Booking Events)" data-desc="When a visitor registers at Reception, schedules a Site Visit, or confirms a Booking, the service publishes an event to the async fan-out queue without blocking UI response times.">
+                <rect x="768" y="348" width="44" height="44" rx="10" fill="#4c1d3d" stroke="#f472b6" stroke-width="2"/>
+                <text x="790" y="374" fill="#fbcfe8" font-size="10" font-weight="700" text-anchor="middle">Event</text>
+                <text x="790" y="407" fill="#f9a8d4" font-size="9.5" text-anchor="middle">Publish Lead /</text>
+                <text x="790" y="419" fill="#f9a8d4" font-size="9.5" text-anchor="middle">Booking Event</text>
+              </g>
+              <path d="M820,210 L820,370 L814,370" fill="none" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#arr-w)"/>
+
+              <!-- Vertical Queue Broker + Bulk Worker -->
+              <g class="wb-node" data-group="queues" data-title="Async Queue Broker &amp; Background Workers (Phase 2)" data-desc="Decouples Excel CSV bulk imports, PDF brochure/cost-sheet rendering, WhatsApp messaging, and transactional emails from API request latency.">
+                <rect x="896" y="246" width="26" height="106" rx="7" fill="#581c87" stroke="#e879f9" stroke-width="2"/>
+                <circle cx="909" cy="264" r="5" fill="#fae8ff"/><circle cx="909" cy="284" r="5" fill="#fae8ff"/>
+                <circle cx="909" cy="304" r="5" fill="#fae8ff"/><circle cx="909" cy="324" r="5" fill="#fae8ff"/>
+                <text x="909" y="366" fill="#f0abfc" font-size="10" font-weight="700" text-anchor="middle">Job Queue</text>
+
+                <rect x="960" y="346" width="66" height="38" rx="8" fill="#1e1b26" stroke="#cbd5e1" stroke-width="1.6"/>
+                <text x="993" y="369" fill="#f8fafc" font-size="10" font-weight="700" text-anchor="middle">Email/PDF</text>
+                <text x="993" y="400" fill="#d946ef" font-size="9.5" font-weight="600" text-anchor="middle">Max 10/sec Rate Limit</text>
+              </g>
+              <path d="M812,370 L862,370 L862,300 L892,300" fill="none" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#arr-w)"/>
+              <path d="M922,318 L942,318 L942,365 L956,365" fill="none" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#arr-w)"/>
+
+              <!-- Fan-out Topic Router -->
+              <g class="wb-node" data-group="queues" data-title="Fan-Out Notification Dispatcher" data-desc="Fans out lead &amp; visit notifications concurrently to WhatsApp, Email, and SMS/Audit consumers.">
+                <rect x="1084" y="256" width="46" height="46" rx="10" fill="#501b36" stroke="#f43f5e" stroke-width="2"/>
+                <text x="1107" y="283" fill="#ffe4e6" font-size="10" font-weight="700" text-anchor="middle">Fan-Out</text>
+              </g>
+              <path d="M882,182 L1107,182 L1107,252" fill="none" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#arr-w)"/>
+              <text x="995" y="174" fill="#f8fafc" font-size="11" font-weight="600" text-anchor="middle">Publish Lead / Payment Event</text>
+
+              <!-- QUEUE SYSTEM: 3 Horizontal Channel Queues -->
+              <text x="1310" y="102" fill="#e2e8f0" font-size="12" font-weight="700" text-anchor="middle">QUEUE SYSTEM</text>
+
+              <!-- WhatsApp Queue -->
+              <g class="wb-node" data-group="queues" data-title="WhatsApp Notification Queue" data-desc="Delivers instant site-visit confirmations, pre-tag receipts, and Pre-Sales / Sales quick follow-up templates via WhatsApp.">
+                <rect x="1186" y="132" width="166" height="44" rx="7" fill="#14171c" stroke="#94a3b8" stroke-width="1.6"/>
+                <circle cx="1210" cy="154" r="11" fill="#166534" stroke="#22c55e" stroke-width="1.6"/>
+                <text x="1210" y="158" fill="#dcfce7" font-size="10" font-weight="800" text-anchor="middle">WA</text>
+                <text x="1282" y="158" fill="#e2e8f0" font-size="10.5" font-weight="600" text-anchor="middle">WhatsApp Queue</text>
+
+                <rect x="1390" y="124" width="32" height="28" rx="5" fill="#2a1c11" stroke="#f97316" stroke-width="1.6"/>
+                <text x="1406" y="142" fill="#fed7aa" font-size="9" font-weight="700" text-anchor="middle">W1</text>
+                <rect x="1390" y="160" width="32" height="28" rx="5" fill="#2a1c11" stroke="#f97316" stroke-width="1.6"/>
+                <text x="1406" y="178" fill="#fed7aa" font-size="9" font-weight="700" text-anchor="middle">W2</text>
+              </g>
+
+              <!-- Email Queue -->
+              <g class="wb-node" data-group="queues" data-title="Transactional Email Queue (Cost Sheets &amp; Brochures)" data-desc="Sends RERA project brochures, cost sheets, booking confirmations, and daily Admin/Pre-Sales digests.">
+                <rect x="1186" y="256" width="166" height="44" rx="7" fill="#14171c" stroke="#94a3b8" stroke-width="1.6"/>
+                <circle cx="1210" cy="278" r="11" fill="#7f1d1d" stroke="#f87171" stroke-width="1.6"/>
+                <text x="1210" y="282" fill="#fee2e2" font-size="10" font-weight="800" text-anchor="middle">M</text>
+                <text x="1282" y="282" fill="#e2e8f0" font-size="10.5" font-weight="600" text-anchor="middle">Email Queue</text>
+
+                <rect x="1390" y="264" width="32" height="28" rx="5" fill="#2a1c11" stroke="#f97316" stroke-width="1.6"/>
+                <text x="1406" y="282" fill="#fed7aa" font-size="9" font-weight="700" text-anchor="middle">W1</text>
+              </g>
+
+              <!-- SMS / Retry & DLQ -->
+              <g class="wb-node" data-group="queues" data-title="SMS / Retry &amp; Dead-Letter Queue" data-desc="Handles OTP/visit alerts and Excel/Audit retries. Failed deliveries retry with exponential backoff before alerting Operations.">
+                <rect x="1186" y="384" width="166" height="48" rx="7" fill="#14171c" stroke="#94a3b8" stroke-width="1.6"/>
+                <circle cx="1210" cy="408" r="11" fill="#172554" stroke="#60a5fa" stroke-width="1.6"/>
+                <text x="1210" y="412" fill="#dbeafe" font-size="9" font-weight="800" text-anchor="middle">SMS</text>
+                <text x="1288" y="403" fill="#e2e8f0" font-size="10" font-weight="600" text-anchor="middle">SMS &amp; Retry Queue</text>
+                <text x="1288" y="419" fill="#94a3b8" font-size="9" text-anchor="middle">Exponential Backoff</text>
+
+                <rect x="1390" y="378" width="32" height="28" rx="5" fill="#2a1c11" stroke="#f97316" stroke-width="1.6"/>
+                <text x="1406" y="396" fill="#fed7aa" font-size="9" font-weight="700" text-anchor="middle">W1</text>
+                <rect x="1390" y="414" width="32" height="28" rx="5" fill="#2a1c11" stroke="#f97316" stroke-width="1.6"/>
+                <text x="1406" y="432" fill="#fed7aa" font-size="9" font-weight="700" text-anchor="middle">DLQ</text>
+              </g>
+
+              <text x="1268" y="462" fill="#cbd5e1" font-size="11.5" font-weight="700" text-anchor="middle">Fan-out Architecture</text>
+
+              <!-- Fan-out connectors -->
+              <path d="M1130,270 L1182,158" fill="none" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#arr-w)"/>
+              <path d="M1130,279 L1182,279" fill="none" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#arr-w)"/>
+              <path d="M1130,288 L1182,404" fill="none" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#arr-w)"/>
+
+              <path d="M1388,138 L1356,148" fill="none" stroke="#cbd5e1" stroke-width="1.3" marker-end="url(#arr-w)"/>
+              <path d="M1388,174 L1356,160" fill="none" stroke="#cbd5e1" stroke-width="1.3" marker-end="url(#arr-w)"/>
+              <path d="M1388,278 L1356,278" fill="none" stroke="#cbd5e1" stroke-width="1.3" marker-end="url(#arr-w)"/>
+              <path d="M1388,392 L1356,404" fill="none" stroke="#cbd5e1" stroke-width="1.3" marker-end="url(#arr-w)"/>
+              <path d="M1388,428 L1356,416" fill="none" stroke="#cbd5e1" stroke-width="1.3" marker-end="url(#arr-w)"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="wb-inspector">
+          <div>
+            <div class="wb-inspector-title" id="wb-detail-title">Tip: Click any node in the whiteboard to inspect its role</div>
+            <div id="wb-detail-desc">Use the focus tabs above to highlight Hostinger VPS infrastructure, Multi-Dashboard routing, or the Async Event Queue pipeline.</div>
+          </div>
+          <div class="wb-legend">
+            <span><i class="wb-dot" style="background:#4ade80"></i>Ingress / Nginx</span>
+            <span><i class="wb-dot" style="background:#d946ef"></i>PM2 App / Queues</span>
+            <span><i class="wb-dot" style="background:#f87171"></i>DB / Redis</span>
+            <span><i class="wb-dot" style="background:#f97316"></i>Future Portals / Workers</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Same-Origin Cookie Advantage on Hostinger VPS</div>
+        Because Nginx serves both the Vite bundle at <code>https://erp.yourdomain.com/</code> and proxies
+        <code>https://erp.yourdomain.com/api/*</code> to port <code>5001</code>, the frontend Axios client
+        (<code>baseURL: '/api'</code>, <code>withCredentials: true</code>) avoids cross-origin third-party cookie restrictions on Safari/iPadOS.
+      </div>
+    </section>
+
+    <!-- 3. TECHNOLOGY STACK -->
+    <section id="tech-stack">
+      <h2>
+        <span>3. Verified Technology Stack</span>
+        <span class="badge badge-gray">Dependencies</span>
+      </h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Layer</th>
+              <th>Technology &amp; Version</th>
+              <th>Responsibility in ERP-MPP</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>UI Framework</strong></td>
+              <td>React 18.3 + TypeScript 5.8 + Vite 5.4 (SWC)</td>
+              <td>Fast SPA build, path alias <code>@/*</code>, responsive multi-portal UI.</td>
+            </tr>
+            <tr>
+              <td><strong>Styling &amp; Components</strong></td>
+              <td>Tailwind CSS 3.4 + Radix UI + shadcn/ui + Lucide Icons</td>
+              <td>Accessible drawers, dialogs, popovers, tables, and responsive cards across phone, tablet, laptop, desktop.</td>
+            </tr>
+            <tr>
+              <td><strong>Client State &amp; Network</strong></td>
+              <td>TanStack Query 5 + Axios 1.13 + React Router 6.30</td>
+              <td>Server state caching, cookie-authenticated REST calls, role-based route protection.</td>
+            </tr>
+            <tr>
+              <td><strong>Domain Utilities</strong></td>
+              <td>Recharts, XLSX, React Hook Form + Zod, Signature Canvas</td>
+              <td>Analytics charts, Excel/CSV import-export, validated intake forms, iPad signature capture.</td>
+            </tr>
+            <tr>
+              <td><strong>Backend API</strong></td>
+              <td>Node.js + Express 5.2 + TypeScript 5.9</td>
+              <td>Modular route/controller/service REST endpoints, JWT cookie middleware, CORS handling.</td>
+            </tr>
+            <tr>
+              <td><strong>Database &amp; ORM</strong></td>
+              <td>PostgreSQL + Prisma 5.22</td>
+              <td>Type-safe database client, schema migrations, indexed lead/phone lookup, relational logs.</td>
+            </tr>
+            <tr>
+              <td><strong>Testing &amp; Quality</strong></td>
+              <td>Vitest 3.2 + Testing Library + ESLint 9</td>
+              <td>Unit verification across role routing, filters, CSV utilities, and portal workflows.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. PORTAL MATRIX -->
+    <section id="portal-matrix">
+      <h2>
+        <span>4. Current Multi-Portal &amp; Dashboard Matrix</span>
+        <span class="badge badge-purple">6 Active Roles</span>
+      </h2>
+      <p>
+        Every user account carries a single <code>Role</code> enum in PostgreSQL and is routed automatically via
+        <code>src/features/auth/utils/roleRouting.ts</code>. Operations and Pre-Sales currently run UI-complete modular workflows with mock/static datasets ready to swap to REST endpoints.
+      </p>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Portal / Role</th>
+              <th>Role Enum</th>
+              <th>Home &amp; Scope Routes</th>
+              <th>Feature Module Path</th>
+              <th>Backend Persistence Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Admin</strong></td>
+              <td><code>ADMIN</code></td>
+              <td><code>/admin/dashboard</code> + cross-portal access</td>
+              <td><code>src/features/admin/dashboard/</code></td>
+              <td><span class="badge badge-green">Live DB API</span> (<code>/api/admin/*</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Receptionist</strong></td>
+              <td><code>RECEPTIONIST</code></td>
+              <td><code>/receptionist</code>, <code>/receptionist/new-lead</code></td>
+              <td><code>src/features/receptionist/</code></td>
+              <td><span class="badge badge-green">Live DB + Offline Sync</span> (<code>/api/leads</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Receptionist iPad</strong></td>
+              <td><code>RECEPTIONIST_2</code></td>
+              <td><code>/receptionist/ipad-view</code></td>
+              <td><code>src/features/receptionist/components/IpadSearch.tsx</code></td>
+              <td><span class="badge badge-green">Live DB API</span> (Masked phone lookup)</td>
+            </tr>
+            <tr>
+              <td><strong>Sales Executive</strong></td>
+              <td><code>SALES_EXECUTIVE</code></td>
+              <td><code>/dashboard</code>, <code>/sales/*</code>, <code>/projects/*</code></td>
+              <td><code>src/features/sales/</code></td>
+              <td><span class="badge badge-amber">Hybrid</span> (Lead API + static finance/report views)</td>
+            </tr>
+            <tr>
+              <td><strong>Operations</strong></td>
+              <td><code>OPERATIONS</code></td>
+              <td><code>/operations/dashboard</code>, <code>developers</code>, <code>projects</code>, <code>teams</code>, <code>masters</code></td>
+              <td><code>src/features/operations/*</code></td>
+              <td><span class="badge badge-blue">Frontend Complete</span> (Needs <code>/api/operations/*</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Pre-Sales</strong></td>
+              <td><code>PRESALES</code></td>
+              <td><code>/presales/dashboard</code>, <code>leads</code>, <code>site-visit</code>, <code>reports</code></td>
+              <td><code>src/features/presales/</code></td>
+              <td><span class="badge badge-blue">Frontend Complete</span> (Needs <code>/api/presales/*</code>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. FRONTEND ARCHITECTURE -->
+    <section id="frontend-architecture">
+      <h2>
+        <span>5. Modular Feature-Based Frontend Architecture</span>
+        <span class="badge badge-blue">Folder Boundaries</span>
+      </h2>
+      <p>
+        The repository follows a clean <strong>Feature-Sliced Monorepo SPA</strong> organization separating shared UI primitives from portal-specific domain logic so new dashboards remain decoupled and maintainable (with Pre-Sales enforcing a strict <code>&lt;= 200</code> lines/file limit).
+      </p>
+
+      <pre><code>src/
+├── app/                      # Root router &amp; providers (App.tsx, App.css)
+├── assets/                   # Brand assets &amp; illustrations (sara, cat, megaplex logo)
+├── components/
+│   ├── common/               # RoleRoute, WelcomeBanner, CalendarWidget, NotificationDrawer
+│   ├── layout/               # OpHeader, OpSidebar (shared modern shell), DashboardHeader, AuthLayout
+│   └── ui/                   # Reusable shadcn/ui + Radix primitives
+├── contexts/                 # AuthContext (session/login/logout), NetworkStatusContext (online/offline)
+├── lib/                      # Axios api.ts, IndexedDB offlineLeadQueue.ts, cn/error helpers
+├── pages/                    # Thin route entry components grouped by portal (admin, auth, operations, presales, receptionist, sales)
+└── features/                 # Isolated business domains
+    ├── auth/                 # LoginForm, SignupForm, roleRouting.ts, tests
+    ├── admin/                # Admin overview cards, tables, LeadDetailsSheet
+    ├── receptionist/         # Pre-tag modals, 4-step NewLeadForm, iPad search, visits table
+    ├── operations/           # dashboard, developers, projects (towers/wings/docs), teams, masters
+    ├── presales/             # Dashboard, Leads, SiteVisit, RevisitSection, Reports, shared hooks
+    └── sales/                # Shared LeadPreviewPanel, LeadExpandedPage, EditLead sections, CostSheet, Actions</code></pre>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4>Shared Shell &amp; Cross-Portal Reuse</h4>
+          <ul>
+            <li><strong>Shell:</strong> <code>OpHeader</code> + <code>OpSidebar</code> power Operations and Pre-Sales with role-filtered navigation items.</li>
+            <li><strong>Welcome Banner:</strong> Unified <code>WelcomeBanner.tsx</code> + <code>CalendarWidget.tsx</code> shared across dashboards.</li>
+            <li><strong>Contextual Preview:</strong> <code>LeadPreviewPanel</code> accepts <code>basePath</code> (<code>"/sales"</code> vs <code>"/presales"</code>) and <code>sourceContext</code> to keep edit/expand URLs strictly within the active role boundary.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Responsive Interaction Rules</h4>
+          <ul>
+            <li><strong>Breakpoints:</strong> Mobile (<code>&lt; 768px</code> cards), Tablet (<code>768px–1023px</code> compact table/drawer), Laptop/Desktop (<code>&gt;= 1024px</code> full workspace).</li>
+            <li><strong>Contextual Call Action:</strong> Interactive Call buttons render on mobile and tablet (<code>lg:hidden</code>) across Lead Preview, Expanded Preview, Sales tables, and Pre-Sales tables/cards, staying hidden on laptop/desktop.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ADDING FUTURE DASHBOARDS -->
+    <section id="add-dashboard-blueprint">
+      <h2>
+        <span>6. Blueprint: Adding Future Dashboards &amp; Modules</span>
+        <span class="badge badge-teal">Extensibility Guide</span>
+      </h2>
+      <p>
+        As the company grows (e.g., adding <strong>Finance &amp; Billing</strong>, <strong>Post-Sales / Possession CRM</strong>,
+        <strong>Legal &amp; RERA</strong>, <strong>HR / Attendance</strong>, or an external <strong>Channel Partner Portal</strong>),
+        every new dashboard must follow this 5-step contract so zero existing modules break.
+      </p>
+
+      <ol class="step-list">
+        <li>
+          <strong>Register Role Enum &amp; Home Route (DB + Auth Routing)</strong>
+          Add the role (e.g., <code>FINANCE</code>, <code>HR</code>, <code>CP_PARTNER</code>) to <code>enum Role</code> in
+          <code>server/prisma/schema.prisma</code>, add it to <code>getRoleHomeRoute()</code> and <code>PortalBasePath</code> in
+          <code>src/features/auth/utils/roleRouting.ts</code>, and map its sidebar nav config.
+        </li>
+        <li>
+          <strong>Scaffold Isolated Feature Slice (<code>src/features/&lt;module&gt;/</code>)</strong>
+          Create subdirectories <code>components/</code>, <code>hooks/</code>, <code>services/</code>, <code>types/</code>,
+          <code>constants/</code>, <code>utils/</code>, and <code>__tests__/</code>. Never import private state directly from sibling feature folders — share only via <code>src/components/</code> or <code>src/lib/</code>.
+        </li>
+        <li>
+          <strong>Mount Code-Split Guarded Routes (<code>src/app/App.tsx</code>)</strong>
+          Wrap every new page inside <code>&lt;RoleRoute allowedRoles={['NEW_ROLE', 'ADMIN']}&gt;</code> and load heavy portals with
+          <code>React.lazy(() =&gt; import(...))</code> + <code>Suspense</code> so the Vite bundle stays split per portal.
+        </li>
+        <li>
+          <strong>Compose Shared Shell &amp; Design Tokens</strong>
+          Wrap pages in a thin module layout built over <code>OpHeader</code>, <code>OpSidebar</code>, and <code>WelcomeBanner</code> (exact pattern used by <code>PreSalesLayout.tsx</code>) rather than duplicating headers/sidebars.
+        </li>
+        <li>
+          <strong>Add Backend Domain Slice (<code>server/src/</code>)</strong>
+          Create <code>routes/&lt;module&gt;Routes.ts</code>, <code>controllers/&lt;module&gt;Controller.ts</code>, and
+          <code>services/&lt;module&gt;Service.ts</code>, protect it with <code>authMiddleware</code> + a reusable
+          <code>requireRoles(['FINANCE', 'ADMIN'])</code> middleware, and mount at <code>app.use('/api/&lt;module&gt;', ...)</code>.
+        </li>
+      </ol>
+
+      <div class="callout callout-success">
+        <div class="callout-title">Recommended Refactor for Dashboard Scalability</div>
+        Right now <code>RoleRoute</code> protects Sales and Pre-Sales, while Operations and Receptionist rely on page-level auth checks. Standardizing <strong>every</strong> portal route (including future dashboards) on <code>&lt;RoleRoute allowedRoles={[...]}&gt;</code> and replacing per-role login pages with one unified login + role redirect makes onboarding new dashboards effortless.
+      </div>
+    </section>
+
+    <!-- 7. BACKEND ARCHITECTURE -->
+    <section id="backend-architecture">
+      <h2>
+        <span>7. Express 5 Backend &amp; API Layer</span>
+        <span class="badge badge-blue">Port :5001</span>
+      </h2>
+      <p>
+        The backend in <code>server/</code> uses a 3-layer architecture (<strong>Routes -&gt; Controllers -&gt; Services -&gt; Prisma</strong>).
+        Authentication issues a signed JWT stored in an <code>HttpOnly</code> cookie, read cleanly by <code>authMiddleware.ts</code> with Bearer header fallback.
+      </p>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Mount Prefix</th>
+              <th>Router File</th>
+              <th>Auth Guard</th>
+              <th>Key Endpoints &amp; Responsibilities</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>/api/auth</code></td>
+              <td><code>authRoutes.ts</code></td>
+              <td>Public</td>
+              <td><code>POST /login</code>, <code>POST /signup</code>, <code>POST /logout</code> (DB + fallback seed users).</td>
+            </tr>
+            <tr>
+              <td><code>/api/leads</code></td>
+              <td><code>leadRoutes.ts</code></td>
+              <td>Optional on POST; JWT on rest</td>
+              <td>Create visitor lead, <code>/recent</code>, <code>/stats</code>, <code>/lookup</code>, <code>/:friendlyId</code> update/revisit/waitlist/assign/feedback.</td>
+            </tr>
+            <tr>
+              <td><code>/api/cps</code></td>
+              <td><code>cpRoutes.ts</code></td>
+              <td><code>authMiddleware</code></td>
+              <td><code>POST /</code> &amp; <code>GET /</code> — Channel Partner registration &amp; search for reception tagging.</td>
+            </tr>
+            <tr>
+              <td><code>/api/admin</code></td>
+              <td><code>adminRoutes.ts</code></td>
+              <td><code>authMiddleware</code> + <code>adminOnly</code></td>
+              <td>Admin login, inspect/delete leads, purge test data.</td>
+            </tr>
+            <tr>
+              <td><code>/api/operations</code> <span class="badge badge-gray">Planned</span></td>
+              <td><code>operationsRoutes.ts</code></td>
+              <td><code>requireRoles(['OPERATIONS','ADMIN'])</code></td>
+              <td>Persist Developers, Projects, Towers, Wings, Unit Inventory, Teams, and Masters currently stored in frontend state.</td>
+            </tr>
+            <tr>
+              <td><code>/api/presales</code> <span class="badge badge-gray">Stubbed</span></td>
+              <td><code>presalesRoutes.ts</code></td>
+              <td><code>requireRoles(['PRESALES','ADMIN'])</code></td>
+              <td>Connect Call Logs, Follow-up Schedules, Site Visits, Revisits, and Excel bulk imports to PostgreSQL.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 8. DATABASE DESIGN -->
+    <section id="database-design">
+      <h2>
+        <span>8. PostgreSQL Database &amp; Future Domain Model</span>
+        <span class="badge badge-green">Prisma ORM</span>
+      </h2>
+      <p>
+        Current core entities live in <code>server/prisma/schema.prisma</code>. When activating Operations, Pre-Sales, and future portals (Finance/Legal), expand the relational model around <code>Project</code> and <code>Lead</code> as the central spine:
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4>Live Schema Models (Implemented)</h4>
+          <ul>
+            <li><strong><code>User</code>:</strong> <code>id</code>, <code>email</code> (unique), <code>password</code> (bcrypt), <code>role</code> enum, relations to created/assigned leads.</li>
+            <li><strong><code>Lead</code>:</strong> <code>friendlyId</code> (unique), <code>phone</code> (unique), 4-step intake attributes, <code>status</code> enum (<code>VISIT</code>, <code>REVISIT</code>, <code>BOOKED</code>, <code>CANCELLED</code>, <code>FOLLOW_UP</code>), <code>signature</code>, FK to <code>Project</code> &amp; <code>User</code>.</li>
+            <li><strong><code>Project</code>:</strong> <code>name</code> (unique), <code>location</code>, <code>totalUnits</code>, <code>available</code>.</li>
+            <li><strong><code>ChannelPartner</code>:</strong> <code>cpName</code>, <code>firmName</code>, <code>reraNumber</code>, <code>phone</code> (unique).</li>
+            <li><strong><code>Interaction</code> &amp; <code>Feedback</code>:</strong> Activity timeline (Visit/Call/Note) and 1–5 reception ratings tied to <code>Lead</code>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Next Schema Extensions (Multi-Dashboard Growth)</h4>
+          <ul>
+            <li><strong>Operations Inventory:</strong> <code>Developer</code> -&gt; <code>Project</code> -&gt; <code>Tower</code> -&gt; <code>Wing</code> -&gt; <code>Unit</code> (floor, carpet area, status, RERA docs).</li>
+            <li><strong>Pre-Sales Calling &amp; Visits:</strong> Dedicated <code>CallAttempt</code> &amp; <code>SiteVisitSchedule</code> tables for SLA tracking &amp; manager reports.</li>
+            <li><strong>Finance &amp; Booking Portal:</strong> <code>Booking</code>, <code>CostSheet</code>, <code>PaymentMilestone</code>, <code>DemandLetter</code>, <code>CancellationRefund</code>.</li>
+            <li><strong>Audit Trail:</strong> Immutable <code>AuditLog(actorId, entityType, entityId, diffJson, createdAt)</code> across all dashboards.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. AUTH & OFFLINE SYNC -->
+    <section id="offline-sync">
+      <h2>
+        <span>9. Authentication, RBAC &amp; Offline-First Queue</span>
+        <span class="badge badge-amber">Resilience</span>
+      </h2>
+      <div class="grid-2">
+        <div class="card">
+          <h4>Session &amp; Token Architecture</h4>
+          <ul>
+            <li><strong>Login Flow:</strong> <code>POST /api/auth/login</code> verifies bcrypt hash, signs JWT, sets <code>HttpOnly</code> cookie, and returns minimal user metadata (<code>email</code>, <code>name</code>, <code>role</code>) cached in <code>localStorage('erp_user')</code> for instant hydration.</li>
+            <li><strong>Route Guard:</strong> Client-side <code>RoleRoute</code> redirects unauthorized roles to their own <code>getRoleHomeRoute()</code>, while backend middleware enforces authorization independently on every API request.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>IndexedDB Offline Queue (<code>offlineLeadQueue.ts</code>)</h4>
+          <ul>
+            <li><strong>Kiosk Reliability:</strong> If iPad/Reception loses Wi-Fi on site, <code>NewLeadForm</code> saves the complete payload (including base64 photo/signature) to IndexedDB store <code>pendingLeads</code> inside DB <code>erp-mpp-offline</code>.</li>
+            <li><strong>Smart Sync:</strong> When <code>NetworkStatusContext</code> detects connectivity restoration, queued leads sync automatically; <code>4xx</code> duplicate-phone validation errors mark rows <code>failed</code> instead of retrying infinitely.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. HOSTINGER VPS DEPLOYMENT -->
+    <section id="hostinger-vps">
+      <h2>
+        <span>10. Hostinger VPS Production Deployment Architecture</span>
+        <span class="badge badge-green">Production Ops</span>
+      </h2>
+      <p>
+        Recommended minimum Hostinger plan for production launch with 20–100 concurrent staff:
+        <strong>Hostinger KVM 2</strong> (2 vCPU, 8 GB RAM, 100 GB NVMe SSD, Ubuntu 24.04 LTS). Upgrade to KVM 4 when adding heavy PDF/document processing or analytics workloads.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h4>Server Directory Layout</h4>
+          <ul>
+            <li><code>/var/www/erp-mpp/repo</code> — Git checkout &amp; build workspace</li>
+            <li><code>/var/www/erp-mpp/dist</code> — Compiled Vite static bundle served directly by Nginx</li>
+            <li><code>/var/www/erp-mpp/repo/server/dist</code> — Compiled TypeScript backend run by PM2</li>
+            <li><code>/var/backups/erp-mpp</code> — Automated PostgreSQL snapshots</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Firewall &amp; Host Security</h4>
+          <ul>
+            <li><code>ufw allow 22/tcp</code> (SSH key-only, disable root password SSH)</li>
+            <li><code>ufw allow 80/tcp</code> &amp; <code>443/tcp</code> (Nginx public ingress)</li>
+            <li>Keep PostgreSQL <code>5432</code> &amp; Express <code>5001</code> bound to <code>127.0.0.1</code> only</li>
+            <li>Enable <code>fail2ban</code> + unattended OS security updates</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Automated Build &amp; Deploy Steps</h4>
+          <ul>
+            <li><code>npm ci &amp;&amp; npm run build</code> -&gt; copies <code>dist/</code> to Nginx web root</li>
+            <li><code>cd server &amp;&amp; npm ci &amp;&amp; npx prisma generate</code></li>
+            <li><code>npx prisma migrate deploy &amp;&amp; tsc</code></li>
+            <li><code>pm2 reload ecosystem.config.cjs --update-env</code> (zero-downtime)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. NGINX & PM2 CONFIG -->
+    <section id="nginx-pm2">
+      <h2>
+        <span>11. Production Nginx, PM2 &amp; Environment Configs</span>
+        <span class="badge badge-blue">Ready-to-Use Templates</span>
+      </h2>
+
+      <h3>11.1 Nginx Virtual Host (<code>/etc/nginx/sites-available/erp-mpp</code>)</h3>
+      <pre><code>server {
+    listen 80;
+    server_name erp.yourdomain.com;
+    # Certbot will upgrade this block cleanly to HTTPS (443) + HTTP-&gt;HTTPS redirect
+
+    root /var/www/erp-mpp/dist;
+    index index.html;
+
+    client_max_body_size 25M; # Accommodates PDF project brochures &amp; base64 visitor photos
+
+    gzip on;
+    gzip_types text/plain text/css application/json application/javascript image/svg+xml;
+
+    # Immutable cache for fingerprinted Vite assets
+    location /assets/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # Never cache index.html so users always receive new dashboard deployments
+    location = /index.html {
+        add_header Cache-Control "no-store, no-cache, must-revalidate";
+        add_header Permissions-Policy "unload=(self)";
+    }
+
+    # Reverse proxy all backend API calls to PM2-managed Express server
+    location /api/ {
+        proxy_pass http://127.0.0.1:5001;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+    }
+
+    # SPA fallback so every role route (/presales/*, /operations/*, /sales/*) resolves cleanly
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}</code></pre>
+
+      <h3>11.2 PM2 Process Ecosystem (<code>ecosystem.config.cjs</code>)</h3>
+      <pre><code>module.exports = {
+  apps: [
+    {
+      name: "erp-mpp-api",
+      cwd: "/var/www/erp-mpp/repo/server",
+      script: "dist/index.js",
+      instances: 2,              // Match vCPU count on Hostinger KVM 2
+      exec_mode: "cluster",
+      env_production: {
+        NODE_ENV: "production",
+        PORT: 5001,
+      },
+      max_memory_restart: "512M",
+      merge_logs: true,
+      out_file: "/var/log/pm2/erp-mpp-out.log",
+      error_file: "/var/log/pm2/erp-mpp-error.log",
+    },
+  ],
+};</code></pre>
+
+      <h3>11.3 Production <code>server/.env</code> Variables</h3>
+      <pre><code>NODE_ENV=production
+PORT=5001
+DATABASE_URL="postgresql://erp_user:STRONG_PASSWORD@127.0.0.1:5432/erp_mpp_prod?schema=public"
+JWT_SECRET="replace-with-64-char-cryptographic-random-string"
+ALLOWED_ORIGIN="https://erp.yourdomain.com"</code></pre>
+    </section>
+
+    <!-- 12. GO-LIVE HARDENING -->
+    <section id="prod-hardening">
+      <h2>
+        <span>12. Critical Pre-Deployment Hardening Checklist</span>
+        <span class="badge badge-red">Action Required Before Go-Live</span>
+      </h2>
+      <p>
+        Auditing the current codebase surfaced concrete items to harden in <code>server/</code> and <code>src/</code> before opening the Hostinger VPS to real customer traffic:
+      </p>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Area</th>
+              <th>Current Codebase Behavior</th>
+              <th>Production Hardening Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>CORS Policy</strong></td>
+              <td><code>server/src/app.ts</code> sets <code>origin: true</code> (allows any Origin).</td>
+              <td>Restrict to explicit <code>process.env.ALLOWED_ORIGIN?.split(',')</code> allowlist.</td>
+            </tr>
+            <tr>
+              <td><strong>JWT &amp; Cookies</strong></td>
+              <td><code>JWT_SECRET</code> falls back to <code>'fallback_secret'</code>; Express proxy trust not set.</td>
+              <td>Fail fast if <code>JWT_SECRET</code> is missing in prod; set <code>app.set('trust proxy', 1)</code> and <code>secure: true, sameSite: 'lax'</code> cookies.</td>
+            </tr>
+            <tr>
+              <td><strong>Demo Auth &amp; Seed Route</strong></td>
+              <td><code>GET /api/seed</code> is publicly exposed; <code>authController.ts</code> includes fallback plain-text dev passwords (<code>1234</code>).</td>
+              <td>Disable fallback in-memory users when <code>NODE_ENV === 'production'</code> and guard/remove <code>/api/seed</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Upload &amp; Document Storage</strong></td>
+              <td>Photos, signatures, and Operations PDF uploads currently live as base64 / browser object URLs.</td>
+              <td>Stream files to Nginx-served <code>/var/www/erp-mpp/uploads</code> or S3-compatible storage and store only URL keys in PostgreSQL.</td>
+            </tr>
+            <tr>
+              <td><strong>Frontend Route Guards</strong></td>
+              <td>Operations and Receptionist routes lack top-level <code>&lt;RoleRoute&gt;</code> wrappers in <code>App.tsx</code>.</td>
+              <td>Wrap every portal route in <code>&lt;RoleRoute allowedRoles={[...]}&gt;</code> consistently.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 13. SCALABILITY ROADMAP -->
+    <section id="scaling-roadmap">
+      <h2>
+        <span>13. Performance &amp; Multi-Year Scaling Roadmap</span>
+        <span class="badge badge-amber">Future Growth</span>
+      </h2>
+      <div class="grid-3">
+        <div class="card">
+          <h4>Phase 1 — Immediate (Hostinger VPS)</h4>
+          <ul>
+            <li>Add <code>React.lazy()</code> per portal in <code>App.tsx</code> to split the current <code>2.27 MB</code> JS bundle into ~200–350 KB chunks per dashboard.</li>
+            <li>Enable Nginx gzip/brotli and daily cron <code>pg_dump</code> encrypted backups.</li>
+            <li>Add <code>express-rate-limit</code> on <code>/api/auth/login</code> and <code>helmet</code> headers.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Phase 2 — Multi-Dashboard Scale</h4>
+          <ul>
+            <li>Add Redis on VPS for rate limiting, KPI dashboard caching, and real-time notification pub/sub (Socket.io / SSE).</li>
+            <li>Offload bulk Excel lead imports &amp; PDF cost-sheet generation into BullMQ background worker jobs.</li>
+            <li>Replace mock data in Operations &amp; Pre-Sales with paginated server-side queries (cursor/offset).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Phase 3 — High Availability</h4>
+          <ul>
+            <li>Move PostgreSQL to managed Postgres (read replica for Reports dashboard) and documents to S3/Cloudflare R2.</li>
+            <li>Front multiple app VPS nodes behind Cloudflare + Nginx Load Balancer with zero sticky-session dependency (stateless JWT).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout-warning">
+        <div class="callout-title">Note on Future Client/Vendor Portals</div>
+        When adding external-facing dashboards (e.g., <strong>Channel Partner Portal</strong> or <strong>Customer Booking Portal</strong>),
+        consider deploying them under a dedicated subdomain (<code>partners.yourdomain.com</code>) or a separate Nginx location while reusing the same modular backend API behind scoped RBAC tokens.
+      </div>
+    </section>
+
+    <footer class="doc-footer">
+      Megaplex Prime ERP (ERP-MPP) • System Design &amp; Hostinger VPS Architecture • Maintained in <code>docs/</code>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('sidebar');
+      const toggle = document.getElementById('menu-toggle');
+      const links = Array.from(document.querySelectorAll('.nav-item a'));
+      const sections = Array.from(document.querySelectorAll('main section[id]'));
+
+      if (toggle && sidebar) {
+        toggle.addEventListener('click', function () {
+          sidebar.classList.toggle('open');
+        });
+      }
+
+      links.forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (sidebar) sidebar.classList.remove('open');
+        });
+      });
+
+      const observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.getAttribute('id');
+            links.forEach(function (link) {
+              link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+            });
+          });
+        },
+        { rootMargin: '-20% 0px -65% 0px', threshold: 0.01 }
+      );
+
+      sections.forEach(function (sec) {
+        observer.observe(sec);
+      });
+
+      // Whiteboard interactive controls (Zoom, Focus Filter, Node Inspector)
+      const stage = document.getElementById('wb-stage');
+      const zoomLabel = document.getElementById('wb-zoom-label');
+      const zoomIn = document.getElementById('wb-zoom-in');
+      const zoomOut = document.getElementById('wb-zoom-out');
+      const zoomReset = document.getElementById('wb-zoom-reset');
+      const focusBtns = Array.from(document.querySelectorAll('[data-wb-focus]'));
+      const wbNodes = Array.from(document.querySelectorAll('.wb-node'));
+      const detailTitle = document.getElementById('wb-detail-title');
+      const detailDesc = document.getElementById('wb-detail-desc');
+      let scale = 1;
+
+      function applyZoom(nextScale) {
+        scale = Math.min(1.5, Math.max(0.55, nextScale));
+        if (stage) stage.style.transform = 'scale(' + scale.toFixed(2) + ')';
+        if (zoomLabel) zoomLabel.textContent = Math.round(scale * 100) + '%';
+      }
+
+      if (zoomIn) zoomIn.addEventListener('click', function () { applyZoom(scale + 0.1); });
+      if (zoomOut) zoomOut.addEventListener('click', function () { applyZoom(scale - 0.1); });
+      if (zoomReset) zoomReset.addEventListener('click', function () { applyZoom(1); });
+
+      focusBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-wb-focus');
+          focusBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+          wbNodes.forEach(function (node) {
+            const match = target === 'all' || node.getAttribute('data-group') === target;
+            node.style.opacity = match ? '1' : '0.18';
+          });
+        });
+      });
+
+      wbNodes.forEach(function (node) {
+        node.addEventListener('click', function () {
+          if (detailTitle) detailTitle.textContent = node.getAttribute('data-title') || '';
+          if (detailDesc) detailDesc.textContent = node.getAttribute('data-desc') || '';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

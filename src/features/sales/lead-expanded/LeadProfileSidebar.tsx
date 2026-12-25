@@ -60,7 +60,7 @@ export const LeadProfileSidebar: React.FC<LeadProfileSidebarProps> = ({
       </div>
 
       {/* Quick action buttons at bottom of profile card */}
-      <div className="grid grid-cols-3 gap-2 pt-3 border-t border-purple-50">
+      <div className="grid grid-cols-3 lg:grid-cols-2 gap-2 pt-3 border-t border-purple-50">
         <button
           onClick={onOpenWhatsApp}
           className="flex flex-col items-center justify-center p-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors cursor-pointer"
@@ -68,7 +68,7 @@ export const LeadProfileSidebar: React.FC<LeadProfileSidebarProps> = ({
           <FaWhatsapp className="w-4 h-4 mb-1 text-emerald-600" />
           <span className="text-[10px] font-black">WhatsApp</span>
         </button>
-        <button className="flex flex-col items-center justify-center p-2 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 transition-colors cursor-pointer">
+        <button className="flex lg:hidden flex-col items-center justify-center p-2 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 transition-colors cursor-pointer">
           <Phone className="w-4 h-4 mb-1 text-blue-600" />
           <span className="text-[10px] font-black">Call</span>
         </button>

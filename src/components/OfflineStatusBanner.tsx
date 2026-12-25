@@ -10,6 +10,7 @@
  *  - Online + Nothing pending: Banner hidden
  */
 
+
 import React from 'react';
 import { Wifi, WifiOff, Loader2, CloudUpload } from 'lucide-react';
 import { useNetworkStatus } from '@/contexts/NetworkStatusContext';

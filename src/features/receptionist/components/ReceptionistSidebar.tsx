@@ -56,7 +56,7 @@ export const ReceptionistSidebarContent: React.FC = () => {
     return (
         <div className="flex flex-col h-full">
             <div className="space-y-1">
-                <p className="text-xs font-semibold text-gray-400 px-4 mb-2 uppercase">Main Menu</p>
+             <span className="text-[13px] font-semibold text-gray-500">Main Menu</span>
                 <SidebarItem
                     icon={<LayoutDashboard className="w-5 h-5" />}
                     label="Dashboard"

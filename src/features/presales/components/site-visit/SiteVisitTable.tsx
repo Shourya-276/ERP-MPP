@@ -10,6 +10,7 @@ interface SiteVisitTableProps {
   records: PreSalesSiteVisitRecord[];
   visibleColumns: SiteVisitColumnId[];
   onVisitAction: (action: string, record: PreSalesSiteVisitRecord) => void;
+  onRowClick?: (record: PreSalesSiteVisitRecord) => void;
 }
 
 const STATUS_BADGE_MAP: Record<SiteVisitStatusValue, string> = {
@@ -68,6 +69,7 @@ const SiteVisitTable = ({
   records,
   visibleColumns,
   onVisitAction,
+  onRowClick,
 }: SiteVisitTableProps) => {
   const orderedColumns = COLUMN_ORDER.filter((id) =>
     visibleColumns.includes(id)
@@ -81,15 +83,15 @@ const SiteVisitTable = ({
             {orderedColumns.map((colId) => (
               <th
                 key={colId}
-                className="py-2.5 px-3 text-[11px] font-bold text-[#4A1D59] whitespace-nowrap"
+                className="py-3 px-3 text-[13px] font-bold text-[#4A1D59] whitespace-nowrap"
               >
                 {COLUMN_RENDERERS[colId].header}
               </th>
             ))}
-            <th className="py-2.5 px-3 text-[11px] font-bold text-[#4A1D59] text-center whitespace-nowrap">
+            <th className="py-3 px-3 text-[13px] font-bold text-[#4A1D59] text-center whitespace-nowrap">
               Status
             </th>
-            <th className="py-2.5 px-3 text-[11px] font-bold text-[#4A1D59] text-center whitespace-nowrap">
+            <th className="py-3 px-3 text-[13px] font-bold text-[#4A1D59] text-center whitespace-nowrap">
               Action
             </th>
           </tr>
@@ -100,7 +102,7 @@ const SiteVisitTable = ({
             <tr>
               <td
                 colSpan={orderedColumns.length + 2}
-                className="py-10 text-center text-xs text-gray-400"
+                className="py-10 text-center text-sm text-gray-400"
               >
                 No site visits match the selected filters.
               </td>
@@ -109,21 +111,22 @@ const SiteVisitTable = ({
             records.map((record) => (
               <tr
                 key={record.id}
-                className="border-b border-dashed border-[#CBD5E1] hover:bg-[#FAF7FD]/60 transition-colors"
+                onClick={() => onRowClick?.(record)}
+                className="border-b border-dashed border-[#CBD5E1] hover:bg-[#FAF7FD]/60 transition-colors cursor-pointer"
               >
                 {orderedColumns.map((colId) => (
                   <td
                     key={colId}
-                    className="py-2.5 px-3 text-xs font-medium text-gray-700 whitespace-nowrap"
+                    className="py-3 px-3 text-sm font-medium text-gray-700 whitespace-nowrap"
                   >
                     {COLUMN_RENDERERS[colId].render(record)}
                   </td>
                 ))}
 
-                <td className="py-2 px-3 text-center whitespace-nowrap">
+                <td className="py-2.5 px-3 text-center whitespace-nowrap">
                   <span
                     className={cn(
-                      'inline-flex items-center justify-center min-w-[104px] px-3 py-1 rounded-md text-[11px] font-semibold',
+                      'inline-flex items-center justify-center min-w-[112px] px-3 py-1 rounded-md text-[13px] font-semibold',
                       STATUS_BADGE_MAP[record.status]
                     )}
                   >

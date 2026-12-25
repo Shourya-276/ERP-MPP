@@ -34,7 +34,7 @@ const PreSalesColumnModifierPopover = <T extends string>({
       <PopoverTrigger asChild>
         <button
           type="button"
-          className="h-9 px-3 rounded-lg border border-gray-200 bg-white hover:bg-gray-50 text-xs font-semibold text-gray-700 inline-flex items-center justify-center gap-1.5 transition-colors"
+          className="h-9 px-3 rounded-lg border border-gray-200 bg-white hover:bg-gray-50 text-sm font-semibold text-gray-700 inline-flex items-center justify-center gap-1.5 transition-colors"
         >
           <Columns3 className="w-3.5 h-3.5 text-gray-600" />
           <span>Column Modifier</span>
@@ -49,8 +49,8 @@ const PreSalesColumnModifierPopover = <T extends string>({
         className="w-56 max-h-[min(440px,65vh)] overflow-y-auto p-3.5 rounded-2xl bg-white shadow-xl border border-gray-100"
       >
         <div className="space-y-3">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-[#60337C]">
-            <Settings className="w-3.5 h-3.5" />
+          <div className="flex items-center gap-1.5 text-sm font-bold text-[#60337C]">
+            <Settings className="w-4 h-4" />
             <span>Column Modifier</span>
           </div>
 
@@ -58,14 +58,14 @@ const PreSalesColumnModifierPopover = <T extends string>({
             <button
               type="button"
               onClick={onClearAll}
-              className="h-7 rounded-md border border-gray-200 text-[11px] font-semibold text-gray-600 hover:bg-gray-50 transition-colors"
+              className="h-8 rounded-md border border-gray-200 text-[13px] font-semibold text-gray-600 hover:bg-gray-50 transition-colors"
             >
               Clear All
             </button>
             <button
               type="button"
               onClick={onSelectAll}
-              className="h-7 rounded-md bg-[#60337C] text-[11px] font-semibold text-white hover:bg-[#4E2866] transition-colors"
+              className="h-8 rounded-md bg-[#60337C] text-[13px] font-semibold text-white hover:bg-[#4E2866] transition-colors"
             >
               Select All
             </button>
@@ -94,7 +94,7 @@ const PreSalesColumnModifierPopover = <T extends string>({
                     </span>
                     <span
                       className={cn(
-                        'text-xs font-medium',
+                        'text-sm font-medium',
                         checked ? 'text-[#1E142D] font-semibold' : 'text-gray-600'
                       )}
                     >

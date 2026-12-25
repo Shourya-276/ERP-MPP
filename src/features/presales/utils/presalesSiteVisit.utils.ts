@@ -1,8 +1,33 @@
+import type { PreviewLead } from '@/features/sales/lead-preview/leadPreviewConfig';
 import type {
   PreSalesSiteVisitRecord,
   SiteVisitFilterState,
   SiteVisitTabId,
 } from '@/features/presales/types/presalesSiteVisit.types';
+
+export function toSiteVisitPreviewLead(
+  record: PreSalesSiteVisitRecord
+): PreviewLead {
+  return {
+    id: record.srNo || record.id,
+    name: record.leadName,
+    phone: record.contactNo,
+    location: record.location,
+    source: record.source,
+    subSource: record.subSource,
+    status: record.status,
+    budget: record.budget,
+    configuration: record.configuration || record.requirements,
+    assignedTo: record.assignedTo,
+    schVisit: record.schVisit,
+    salesManager: record.salesManager,
+    sourcingManager: record.sourcingManager,
+    purpose: record.purpose,
+    oc: record.oc,
+    loan: record.loan,
+    notes: record.notes,
+  };
+}
 
 const matchesTab = (
   record: PreSalesSiteVisitRecord,
