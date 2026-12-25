@@ -44,7 +44,7 @@ const DeveloperProjectsSection = ({
         className="w-full px-5 py-3.5 bg-[#FAF7FD] flex items-center justify-between text-left"
       >
         <span className="text-sm font-bold text-[#60337C]">
-          B. Developer Projects
+          C. Developer Projects
         </span>
         {isOpen ? (
           <Minus className="w-4 h-4 text-[#60337C]" />
