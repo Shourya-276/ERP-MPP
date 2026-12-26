@@ -1,16 +1,21 @@
 import type { RefObject } from 'react';
-import { Plus, Minus } from 'lucide-react';
+import { Plus, Minus, Trash2 } from 'lucide-react';
 
 export interface TextRow {
   id: string;
   value: string;
 }
 
+export interface SubOrganizationDraft {
+  id: string;
+  name: string;
+  directors: TextRow[];
+}
+
 export interface BasicDetailsFormState {
   orgName: string;
-  directorName: string;
-  subOrganizations: TextRow[];
-  directors: TextRow[];
+  developerDirectors: TextRow[];
+  subOrganizations: SubOrganizationDraft[];
   headOfficeAddress: string;
   headLocation: string;
   headSublocation: string;
@@ -35,9 +40,22 @@ interface BasicDetailsSectionProps {
     value: BasicDetailsFormState[K]
   ) => void;
   onToggleSameAsHeadOffice: (checked: boolean) => void;
-  onAddTextRow: (key: 'subOrganizations' | 'directors' | 'alternateEmails') => void;
+  onAddDeveloperDirector: () => void;
+  onUpdateDeveloperDirector: (id: string, value: string) => void;
+  onRemoveDeveloperDirector: (id: string) => void;
+  onAddSubOrganization: () => void;
+  onUpdateSubOrgName: (subOrgId: string, value: string) => void;
+  onRemoveSubOrganization: (subOrgId: string) => void;
+  onAddSubOrgDirector: (subOrgId: string) => void;
+  onUpdateSubOrgDirector: (
+    subOrgId: string,
+    directorId: string,
+    value: string
+  ) => void;
+  onRemoveSubOrgDirector: (subOrgId: string, directorId: string) => void;
+  onAddTextRow: (key: 'alternateEmails') => void;
   onUpdateTextRow: (
-    key: 'subOrganizations' | 'directors' | 'alternateEmails',
+    key: 'alternateEmails',
     id: string,
     value: string
   ) => void;
@@ -57,6 +75,15 @@ const BasicDetailsSection = ({
   form,
   onChangeField,
   onToggleSameAsHeadOffice,
+  onAddDeveloperDirector,
+  onUpdateDeveloperDirector,
+  onRemoveDeveloperDirector,
+  onAddSubOrganization,
+  onUpdateSubOrgName,
+  onRemoveSubOrganization,
+  onAddSubOrgDirector,
+  onUpdateSubOrgDirector,
+  onRemoveSubOrgDirector,
   onAddTextRow,
   onUpdateTextRow,
   errors,
@@ -102,76 +129,133 @@ const BasicDetailsSection = ({
               )}
             </div>
 
-            <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1">
+            <div className="space-y-2">
+              <label className="block text-xs font-semibold text-gray-700">
                 Developer/Director Name
               </label>
-              <input
-                ref={directorNameRef}
-                type="text"
-                placeholder="Enter developer/director name"
-                value={form.directorName}
-                onChange={(e) => onChangeField('directorName', e.target.value)}
-                className={inputClass}
-              />
+              {form.developerDirectors.map((row, index) => (
+                <div key={row.id} className="flex items-center gap-2">
+                  <input
+                    ref={index === 0 ? directorNameRef : undefined}
+                    type="text"
+                    placeholder="Enter developer/director name"
+                    value={row.value}
+                    onChange={(e) =>
+                      onUpdateDeveloperDirector(row.id, e.target.value)
+                    }
+                    className={inputClass}
+                  />
+                  {form.developerDirectors.length > 1 && (
+                    <button
+                      type="button"
+                      aria-label={`Remove developer director ${index + 1}`}
+                      onClick={() => onRemoveDeveloperDirector(row.id)}
+                      className="p-1.5 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 shrink-0"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+              ))}
               {errors.directorName && (
-                <p className="mt-1 text-[11px] text-red-600">
+                <p className="text-[11px] text-red-600">
                   {errors.directorName}
                 </p>
               )}
+              <button
+                type="button"
+                onClick={onAddDeveloperDirector}
+                className="text-xs font-semibold text-[#60337C] hover:underline"
+              >
+                + Add Developer/Director Name
+              </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <label className="block text-xs font-semibold text-gray-700">
-                Sub-Organization Name
-              </label>
-              {form.subOrganizations.map((row) => (
-                <input
-                  key={row.id}
-                  type="text"
-                  placeholder="Enter sub-organization name"
-                  value={row.value}
-                  onChange={(e) =>
-                    onUpdateTextRow('subOrganizations', row.id, e.target.value)
-                  }
-                  className={inputClass}
-                />
-              ))}
-              <button
-                type="button"
-                onClick={() => onAddTextRow('subOrganizations')}
-                className="text-xs font-semibold text-[#60337C] hover:underline"
+          <div className="space-y-3">
+            {form.subOrganizations.map((subOrg, subIndex) => (
+              <div
+                key={subOrg.id}
+                className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start"
               >
-                + Add Sub Organization
-              </button>
-            </div>
+                <div className="space-y-2">
+                  <label className="block text-xs font-semibold text-gray-700">
+                    Sub-Organization Name
+                  </label>
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="text"
+                      placeholder="Enter sub-organization name"
+                      value={subOrg.name}
+                      onChange={(e) =>
+                        onUpdateSubOrgName(subOrg.id, e.target.value)
+                      }
+                      className={inputClass}
+                    />
+                    {form.subOrganizations.length > 1 && (
+                      <button
+                        type="button"
+                        aria-label={`Remove sub-organization ${subIndex + 1}`}
+                        onClick={() => onRemoveSubOrganization(subOrg.id)}
+                        className="p-1.5 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 shrink-0"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
+                </div>
 
-            <div className="space-y-2">
-              <label className="block text-xs font-semibold text-gray-700">
-                Director/Partner Name
-              </label>
-              {form.directors.map((row) => (
-                <input
-                  key={row.id}
-                  type="text"
-                  placeholder="Enter director/partner name"
-                  value={row.value}
-                  onChange={(e) =>
-                    onUpdateTextRow('directors', row.id, e.target.value)
-                  }
-                  className={inputClass}
-                />
-              ))}
-              <button
-                type="button"
-                onClick={() => onAddTextRow('directors')}
-                className="text-xs font-semibold text-[#60337C] hover:underline"
-              >
-                + Add Director/Partner Name
-              </button>
-            </div>
+                <div className="space-y-2">
+                  <label className="block text-xs font-semibold text-gray-700">
+                    Director/Partner Name
+                  </label>
+                  {subOrg.directors.map((director, dirIndex) => (
+                    <div key={director.id} className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        placeholder="Enter director/partner name"
+                        value={director.value}
+                        onChange={(e) =>
+                          onUpdateSubOrgDirector(
+                            subOrg.id,
+                            director.id,
+                            e.target.value
+                          )
+                        }
+                        className={inputClass}
+                      />
+                      {subOrg.directors.length > 1 && (
+                        <button
+                          type="button"
+                          aria-label={`Remove director ${dirIndex + 1} for sub-organization ${subIndex + 1}`}
+                          onClick={() =>
+                            onRemoveSubOrgDirector(subOrg.id, director.id)
+                          }
+                          className="p-1.5 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 shrink-0"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={() => onAddSubOrgDirector(subOrg.id)}
+                    className="text-xs font-semibold text-[#60337C] hover:underline"
+                  >
+                    + Add Director/Partner Name
+                  </button>
+                </div>
+              </div>
+            ))}
+
+            <button
+              type="button"
+              onClick={onAddSubOrganization}
+              className="text-xs font-semibold text-[#60337C] hover:underline"
+            >
+              + Add Sub Organization
+            </button>
           </div>
 
           <div>

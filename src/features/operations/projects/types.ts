@@ -40,14 +40,51 @@ export const INITIAL_PROJECT_BASIC_INFO: ProjectBasicInfoState = {
   permissibleBuiltUpArea: '',
 };
 
+export interface ReraFileSelection {
+  fileName: string | null;
+  fileUrl: string | null;
+}
+
+export interface TownshipTowerReraEntry {
+  id: string;
+  towerName: string;
+  wings: string;
+  towerReraNumber: string;
+  reraPossessionTimeline: string;
+  certificateFile: ReraFileSelection;
+  scannerJpgFile: ReraFileSelection;
+  reraNumberText: string;
+}
+
+export function createEmptyTownshipTowerRera(id?: string): TownshipTowerReraEntry {
+  return {
+    id: id ?? `tower-rera-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    towerName: '',
+    wings: '',
+    towerReraNumber: '',
+    reraPossessionTimeline: '',
+    certificateFile: { fileName: null, fileUrl: null },
+    scannerJpgFile: { fileName: null, fileUrl: null },
+    reraNumberText: '',
+  };
+}
+
 export interface ReraDetailsState {
   reraNumber: string;
   reraPossessionTimeline: string;
   landAuthority: string;
+  certificateFile: ReraFileSelection;
+  scannerJpgFile: ReraFileSelection;
+  reraNumberText: string;
+  townshipTowers: TownshipTowerReraEntry[];
 }
 
 export const INITIAL_RERA_DETAILS: ReraDetailsState = {
   reraNumber: '',
   reraPossessionTimeline: '',
   landAuthority: '',
+  certificateFile: { fileName: null, fileUrl: null },
+  scannerJpgFile: { fileName: null, fileUrl: null },
+  reraNumberText: '',
+  townshipTowers: [createEmptyTownshipTowerRera('tower-rera-1')],
 };

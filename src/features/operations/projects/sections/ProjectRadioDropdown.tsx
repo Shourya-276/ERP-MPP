@@ -14,6 +14,7 @@ interface ProjectRadioDropdownProps<T extends string> {
   onChange: (value: T) => void;
   placeholder?: string;
   menuWidthClass?: string;
+  required?: boolean;
 }
 
 const ProjectRadioDropdown = <T extends string>({
@@ -23,11 +24,13 @@ const ProjectRadioDropdown = <T extends string>({
   onChange,
   placeholder,
   menuWidthClass = 'w-56',
+  required,
 }: ProjectRadioDropdownProps<T>) => {
   return (
     <div>
       <label className="block text-xs font-semibold text-gray-700 mb-1">
         {label}
+        {required && <span className="text-red-500 ml-0.5">*</span>}
       </label>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>

@@ -11,6 +11,7 @@ import DeveloperProjectsSection, {
 import UploadDocumentsSection, {
   type DocumentDraft,
 } from '@/features/operations/developers/UploadDocumentsSection';
+import DeveloperPocSection from '@/features/operations/developers/DeveloperPocSection';
 
 const createId = () =>
   typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
@@ -19,9 +20,14 @@ const createId = () =>
 
 const INITIAL_BASIC_FORM: BasicDetailsFormState = {
   orgName: '',
-  directorName: '',
-  subOrganizations: [{ id: 'sub-org-1', value: '' }],
-  directors: [{ id: 'director-1', value: '' }],
+  developerDirectors: [{ id: 'dev-director-1', value: '' }],
+  subOrganizations: [
+    {
+      id: 'sub-org-1',
+      name: '',
+      directors: [{ id: 'sub-org-1-dir-1', value: '' }],
+    },
+  ],
   headOfficeAddress: '',
   headLocation: '',
   headSublocation: '',
@@ -50,8 +56,12 @@ const INITIAL_PROJECTS: DeveloperProjectDraft[] = [
 ];
 
 const INITIAL_DOCUMENTS: DocumentDraft[] = [
-  { id: 'doc-logo', label: 'Company Logo', isCustom: false, fileName: null, fileUrl: null },
-  { id: 'doc-gst', label: 'GST Certificate', isCustom: false, fileName: null, fileUrl: null },
+  { id: 'doc-partnership', label: 'Partnership', documentNumber: '', isCustom: false, fileName: null, fileUrl: null },
+  { id: 'doc-llp', label: 'LLP', documentNumber: '', isCustom: false, fileName: null, fileUrl: null },
+  { id: 'doc-private-limited', label: 'Private Limited', documentNumber: '', isCustom: false, fileName: null, fileUrl: null },
+  { id: 'doc-cin', label: 'CIN', documentNumber: '', isCustom: false, fileName: null, fileUrl: null },
+  { id: 'doc-gst', label: 'GST', documentNumber: '', isCustom: false, fileName: null, fileUrl: null },
+  { id: 'doc-pan', label: 'PAN Number', documentNumber: '', isCustom: false, fileName: null, fileUrl: null },
 ];
 
 const AddDeveloperPage = () => {
@@ -60,6 +70,7 @@ const AddDeveloperPage = () => {
     basic: false,
     projects: false,
     documents: false,
+    poc: false,
   });
   const [basicForm, setBasicForm] =
     useState<BasicDetailsFormState>(INITIAL_BASIC_FORM);
@@ -89,8 +100,8 @@ const AddDeveloperPage = () => {
       }
       return next;
     });
-    if (key === 'orgName' || key === 'directorName') {
-      setErrors((prev) => ({ ...prev, [key]: undefined }));
+    if (key === 'orgName') {
+      setErrors((prev) => ({ ...prev, orgName: undefined }));
     }
   };
 
@@ -107,9 +118,120 @@ const AddDeveloperPage = () => {
     }));
   };
 
-  const handleAddTextRow = (
-    key: 'subOrganizations' | 'directors' | 'alternateEmails'
+  const handleAddDeveloperDirector = () => {
+    setBasicForm((prev) => ({
+      ...prev,
+      developerDirectors: [
+        ...prev.developerDirectors,
+        { id: createId(), value: '' },
+      ],
+    }));
+  };
+
+  const handleUpdateDeveloperDirector = (id: string, value: string) => {
+    setBasicForm((prev) => ({
+      ...prev,
+      developerDirectors: prev.developerDirectors.map((row) =>
+        row.id === id ? { ...row, value } : row
+      ),
+    }));
+    setErrors((prev) => ({ ...prev, directorName: undefined }));
+  };
+
+  const handleRemoveDeveloperDirector = (id: string) => {
+    setBasicForm((prev) => ({
+      ...prev,
+      developerDirectors:
+        prev.developerDirectors.length > 1
+          ? prev.developerDirectors.filter((row) => row.id !== id)
+          : prev.developerDirectors,
+    }));
+  };
+
+  const handleAddSubOrganization = () => {
+    setBasicForm((prev) => ({
+      ...prev,
+      subOrganizations: [
+        ...prev.subOrganizations,
+        {
+          id: createId(),
+          name: '',
+          directors: [{ id: createId(), value: '' }],
+        },
+      ],
+    }));
+  };
+
+  const handleUpdateSubOrgName = (subOrgId: string, value: string) => {
+    setBasicForm((prev) => ({
+      ...prev,
+      subOrganizations: prev.subOrganizations.map((subOrg) =>
+        subOrg.id === subOrgId ? { ...subOrg, name: value } : subOrg
+      ),
+    }));
+  };
+
+  const handleRemoveSubOrganization = (subOrgId: string) => {
+    setBasicForm((prev) => ({
+      ...prev,
+      subOrganizations:
+        prev.subOrganizations.length > 1
+          ? prev.subOrganizations.filter((subOrg) => subOrg.id !== subOrgId)
+          : prev.subOrganizations,
+    }));
+  };
+
+  const handleAddSubOrgDirector = (subOrgId: string) => {
+    setBasicForm((prev) => ({
+      ...prev,
+      subOrganizations: prev.subOrganizations.map((subOrg) =>
+        subOrg.id === subOrgId
+          ? {
+              ...subOrg,
+              directors: [...subOrg.directors, { id: createId(), value: '' }],
+            }
+          : subOrg
+      ),
+    }));
+  };
+
+  const handleUpdateSubOrgDirector = (
+    subOrgId: string,
+    directorId: string,
+    value: string
   ) => {
+    setBasicForm((prev) => ({
+      ...prev,
+      subOrganizations: prev.subOrganizations.map((subOrg) =>
+        subOrg.id === subOrgId
+          ? {
+              ...subOrg,
+              directors: subOrg.directors.map((director) =>
+                director.id === directorId ? { ...director, value } : director
+              ),
+            }
+          : subOrg
+      ),
+    }));
+  };
+
+  const handleRemoveSubOrgDirector = (subOrgId: string, directorId: string) => {
+    setBasicForm((prev) => ({
+      ...prev,
+      subOrganizations: prev.subOrganizations.map((subOrg) =>
+        subOrg.id === subOrgId && subOrg.directors.length > 1
+          ? {
+              ...subOrg,
+              directors: subOrg.directors.filter(
+                (director) => director.id !== directorId
+              ),
+            }
+          : subOrg
+      ),
+    }));
+  };
+
+  const handleAddTextRow = (key: 'alternateEmails') => {
     setBasicForm((prev) => ({
       ...prev,
       [key]: [...prev[key], { id: createId(), value: '' }],
@@ -117,7 +239,7 @@ const AddDeveloperPage = () => {
   };
 
   const handleUpdateTextRow = (
-    key: 'subOrganizations' | 'directors' | 'alternateEmails',
+    key: 'alternateEmails',
     id: string,
     value: string
   ) => {
@@ -155,8 +277,40 @@ const AddDeveloperPage = () => {
   const handleAddLegalDocument = () => {
     setDocuments((prev) => [
       ...prev,
-      { id: createId(), label: '', isCustom: true, fileName: null, fileUrl: null },
+      {
+        id: createId(),
+        label: '',
+        documentNumber: '',
+        isCustom: true,
+        fileName: null,
+        fileUrl: null,
+      },
     ]);
+  };
+
+  const handleDownloadDocument = (doc: DocumentDraft) => {
+    if (!doc.fileUrl || !doc.fileName) {
+      toast.info('No local file available to download.');
+      return;
+    }
+    const anchor = document.createElement('a');
+    anchor.href = doc.fileUrl;
+    anchor.download = doc.fileName;
+    anchor.click();
+  };
+
+  const handlePrintDocument = (doc: DocumentDraft) => {
+    if (!doc.fileUrl) {
+      toast.info('No local file available to print.');
+      return;
+    }
+    const printWindow = window.open(doc.fileUrl, '_blank', 'noopener,noreferrer');
+    if (printWindow) {
+      printWindow.addEventListener('load', () => {
+        printWindow.focus();
+        printWindow.print();
+      });
+    }
   };
 
   const handleSaveChanges = () => {
@@ -172,7 +326,7 @@ const AddDeveloperPage = () => {
     if (!basicForm.orgName.trim()) {
       nextErrors.orgName = 'Developer/Org. Name is required.';
     }
-    if (!basicForm.directorName.trim()) {
+    if (!basicForm.developerDirectors.some((d) => d.value.trim())) {
       nextErrors.directorName = 'Developer/Director Name is required.';
     }
 
@@ -217,23 +371,20 @@ const AddDeveloperPage = () => {
           form={basicForm}
           onChangeField={handleFieldChange}
           onToggleSameAsHeadOffice={handleToggleSameAsHeadOffice}
+          onAddDeveloperDirector={handleAddDeveloperDirector}
+          onUpdateDeveloperDirector={handleUpdateDeveloperDirector}
+          onRemoveDeveloperDirector={handleRemoveDeveloperDirector}
+          onAddSubOrganization={handleAddSubOrganization}
+          onUpdateSubOrgName={handleUpdateSubOrgName}
+          onRemoveSubOrganization={handleRemoveSubOrganization}
+          onAddSubOrgDirector={handleAddSubOrgDirector}
+          onUpdateSubOrgDirector={handleUpdateSubOrgDirector}
+          onRemoveSubOrgDirector={handleRemoveSubOrgDirector}
           onAddTextRow={handleAddTextRow}
           onUpdateTextRow={handleUpdateTextRow}
           errors={errors}
           orgNameRef={orgNameRef}
           directorNameRef={directorNameRef}
-          onSaveChanges={handleSaveChanges}
-          onCancel={handleCancel}
-        />
-
-        <DeveloperProjectsSection
-          isOpen={openSections.projects}
-          onToggle={() =>
-            setOpenSections((prev) => ({ ...prev, projects: !prev.projects }))
-          }
-          projects={projects}
-          onAddProject={handleAddProject}
-          onUpdateProject={handleUpdateProject}
           onSaveChanges={handleSaveChanges}
           onCancel={handleCancel}
         />
@@ -248,6 +399,11 @@ const AddDeveloperPage = () => {
           onUpdateDocumentLabel={(id, label) =>
             setDocuments((prev) =>
               prev.map((d) => (d.id === id ? { ...d, label } : d))
+            )
+          }
+          onUpdateDocumentNumber={(id, documentNumber) =>
+            setDocuments((prev) =>
+              prev.map((d) => (d.id === id ? { ...d, documentNumber } : d))
             )
           }
           onSelectFile={(id, file) =>
@@ -272,6 +428,8 @@ const AddDeveloperPage = () => {
             }
             toast.info(`Selected local file: ${doc.fileName ?? 'None'}`);
           }}
+          onDownloadFile={handleDownloadDocument}
+          onPrintFile={handlePrintDocument}
           onRemoveFile={(id) =>
             setDocuments((prev) =>
               prev.map((d) => {
@@ -294,6 +452,25 @@ const AddDeveloperPage = () => {
           }
           onSaveChanges={handleSaveChanges}
           onCancel={handleCancel}
+        />
+
+        <DeveloperProjectsSection
+          isOpen={openSections.projects}
+          onToggle={() =>
+            setOpenSections((prev) => ({ ...prev, projects: !prev.projects }))
+          }
+          projects={projects}
+          onAddProject={handleAddProject}
+          onUpdateProject={handleUpdateProject}
+          onSaveChanges={handleSaveChanges}
+          onCancel={handleCancel}
+        />
+
+        <DeveloperPocSection
+          isOpen={openSections.poc}
+          onToggle={() =>
+            setOpenSections((prev) => ({ ...prev, poc: !prev.poc }))
+          }
         />
       </div>
 

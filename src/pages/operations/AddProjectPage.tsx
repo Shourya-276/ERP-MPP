@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import OperationsLayout from '@/features/operations/components/OperationsLayout';
+import { SAMPLE_DEVELOPERS } from '@/features/operations/shared/operationsSampleData';
 import CoreConfigurationView from '@/features/operations/projects/CoreConfigurationView';
 import ProjectStepLayout from '@/features/operations/projects/ProjectStepLayout';
 import {
@@ -89,10 +90,9 @@ const AddProjectPage = () => {
   const [projectDocuments, setProjectDocuments] = useState<
     ProjectDocumentRow[]
   >(INITIAL_PROJECT_DOCUMENTS);
-  const [errors, setErrors] = useState<{
-    projectName?: string;
-    developerId?: string;
-  }>({});
+  const [errors, setErrors] = useState<
+    Partial<Record<keyof ProjectBasicInfoState, string>>
+  >({});
 
   const projectNameRef = useRef<HTMLInputElement>(null);
   const developerSelectRef = useRef<HTMLSelectElement>(null);
@@ -110,9 +110,7 @@ const AddProjectPage = () => {
     value: ProjectBasicInfoState[K]
   ) => {
     setBasicInfo((prev) => ({ ...prev, [key]: value }));
-    if (key === 'projectName') {
-      setErrors((prev) => ({ ...prev, projectName: undefined }));
-    }
+    setErrors((prev) => ({ ...prev, [key]: undefined }));
   };
 
   const handleChangeDeveloper = (developerId: string) => {
@@ -121,26 +119,56 @@ const AddProjectPage = () => {
       developerId,
       subOrganization: '',
     }));
-    setErrors((prev) => ({ ...prev, developerId: undefined }));
+    setErrors((prev) => ({
+      ...prev,
+      developerId: undefined,
+      subOrganization: undefined,
+    }));
   };
 
   const handleSubmit = () => {
-    const nextErrors: { projectName?: string; developerId?: string } = {};
-    if (!basicInfo.projectName.trim()) {
-      nextErrors.projectName = 'Project Name is required.';
-    }
+    const nextErrors: Partial<Record<keyof ProjectBasicInfoState, string>> = {};
+    const selectedDeveloper = SAMPLE_DEVELOPERS.find(
+      (d) => d.id === basicInfo.developerId
+    );
+    const hasSubOrgs = (selectedDeveloper?.subOrganizations?.length ?? 0) > 0;
+
     if (!basicInfo.developerId.trim()) {
       nextErrors.developerId = 'Please select a developer.';
     }
+    if (hasSubOrgs && !basicInfo.subOrganization.trim()) {
+      nextErrors.subOrganization = 'Please select a sub-organization.';
+    }
+    if (!basicInfo.projectName.trim()) {
+      nextErrors.projectName = 'Project Name is required.';
+    }
+    if (!basicInfo.reraRegisteredName.trim()) {
+      nextErrors.reraRegisteredName = 'Project RERA Registered Name is required.';
+    }
+    if (!basicInfo.location.trim()) {
+      nextErrors.location = 'Location is required.';
+    }
+    if (!basicInfo.sublocation.trim()) {
+      nextErrors.sublocation = 'Sublocation is required.';
+    }
+    if (!basicInfo.pincode.trim()) {
+      nextErrors.pincode = 'Pincode is required.';
+    }
+    if (!basicInfo.coordinates.trim()) {
+      nextErrors.coordinates = 'Coordinates are required.';
+    }
+    if (!basicInfo.totalLandParcel.trim()) {
+      nextErrors.totalLandParcel = 'Total Land Parcel is required.';
+    }
 
-    if (nextErrors.projectName || nextErrors.developerId) {
+    if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
       setActiveSectionIndex(0);
       requestAnimationFrame(() => {
-        if (nextErrors.projectName) {
-          projectNameRef.current?.focus();
-        } else {
+        if (nextErrors.developerId) {
           developerSelectRef.current?.focus();
+        } else if (nextErrors.projectName) {
+          projectNameRef.current?.focus();
         }
       });
       return;
@@ -187,6 +215,7 @@ const AddProjectPage = () => {
             />
           ) : activeSectionIndex === 1 ? (
             <ReraDetailsSection
+              projectType={basicInfo.projectType}
               form={reraDetails}
               onChangeField={(key, value) =>
                 setReraDetails((prev) => ({ ...prev, [key]: value }))
