@@ -8,6 +8,8 @@ import PreSalesLeadActionButtons from './PreSalesLeadActionButtons';
 interface PreSalesLeadMobileCardsProps {
   leads: PreSalesLeadRecord[];
   onLeadAction: (action: string, lead: PreSalesLeadRecord) => void;
+  onCardClick?: (lead: PreSalesLeadRecord) => void;
+  showDelete?: boolean;
 }
 
 const MOBILE_STATUS_BADGE: Record<LeadStatusValue, string> = {
@@ -29,6 +31,8 @@ const MOBILE_STATUS_LABEL: Record<LeadStatusValue, string> = {
 const PreSalesLeadMobileCards = ({
   leads,
   onLeadAction,
+  onCardClick,
+  showDelete = false,
 }: PreSalesLeadMobileCardsProps) => {
   if (leads.length === 0) {
     return (
@@ -43,7 +47,11 @@ const PreSalesLeadMobileCards = ({
       {leads.map((lead) => (
         <article
           key={lead.id}
-          className="bg-white rounded-2xl p-3.5 border border-gray-100 shadow-2xs space-y-2.5"
+          onClick={onCardClick ? () => onCardClick(lead) : undefined}
+          className={cn(
+            'bg-white rounded-2xl p-3.5 border border-gray-100 shadow-2xs space-y-2.5',
+            onCardClick && 'cursor-pointer'
+          )}
         >
           <div className="flex items-start justify-between gap-2">
             <div>
@@ -91,6 +99,7 @@ const PreSalesLeadMobileCards = ({
               lead={lead}
               onAction={onLeadAction}
               variant="mobile"
+              showDelete={showDelete}
             />
           </div>
         </article>

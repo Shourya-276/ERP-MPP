@@ -11,6 +11,7 @@ interface PreSalesLeadsTableProps {
   visibleColumns: PreSalesLeadColumnId[];
   onLeadAction: (action: string, lead: PreSalesLeadRecord) => void;
   onRowClick?: (lead: PreSalesLeadRecord) => void;
+  showDelete?: boolean;
 }
 
 const STATUS_BADGE_MAP: Record<LeadStatusValue, string> = {
@@ -65,6 +66,7 @@ const PreSalesLeadsTable = ({
   visibleColumns,
   onLeadAction,
   onRowClick,
+  showDelete = false,
 }: PreSalesLeadsTableProps) => {
   const orderedColumns = COLUMN_ORDER.filter((id) =>
     visibleColumns.includes(id)
@@ -173,6 +175,7 @@ const PreSalesLeadsTable = ({
                     lead={lead}
                     onAction={onLeadAction}
                     variant="table"
+                    showDelete={showDelete}
                   />
                 </td>
               </tr>

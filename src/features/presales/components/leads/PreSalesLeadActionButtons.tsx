@@ -4,6 +4,7 @@ import {
   History,
   MessageCircle,
   Phone,
+  Trash2,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -16,6 +17,7 @@ interface PreSalesLeadActionButtonsProps<T extends LeadActionTarget> {
   lead: T;
   onAction: (action: string, lead: T) => void;
   variant?: 'table' | 'mobile';
+  showDelete?: boolean;
 }
 
 const ACTION_CONFIG = [
@@ -24,13 +26,19 @@ const ACTION_CONFIG = [
   { key: 'History', icon: History, color: 'text-amber-500 hover:bg-amber-50' },
   { key: 'WhatsApp', icon: MessageCircle, color: 'text-green-500 hover:bg-green-50' },
   { key: 'Call', icon: Phone, color: 'text-sky-500 hover:bg-sky-50' },
+  { key: 'Delete', icon: Trash2, color: 'text-red-500 hover:bg-red-50' },
 ] as const;
 
 const PreSalesLeadActionButtons = <T extends LeadActionTarget>({
   lead,
   onAction,
   variant = 'table',
+  showDelete = false,
 }: PreSalesLeadActionButtonsProps<T>) => {
+  const actions = showDelete
+    ? ACTION_CONFIG
+    : ACTION_CONFIG.filter(({ key }) => key !== 'Delete');
+
   return (
     <div
       className={cn(
@@ -38,7 +46,7 @@ const PreSalesLeadActionButtons = <T extends LeadActionTarget>({
         variant === 'mobile' ? 'justify-around w-full' : 'justify-center gap-2'
       )}
     >
-      {ACTION_CONFIG.map(({ key, icon: Icon, color }) => (
+      {actions.map(({ key, icon: Icon, color }) => (
         <button
           key={key}
           type="button"
