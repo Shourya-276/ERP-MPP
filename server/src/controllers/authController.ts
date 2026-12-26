@@ -15,6 +15,7 @@ interface FallbackUser {
     phone?: string;
     password: string; // Plain or bcrypt hash
     role: string;
+    gender?: 'male' | 'female';
 }
 
 const DEFAULT_USERS: FallbackUser[] = [
@@ -23,44 +24,56 @@ const DEFAULT_USERS: FallbackUser[] = [
         name: 'Sara',
         password: '1234',
         role: 'RECEPTIONIST',
+        gender: 'female',
     },
     {
         email: 'sales@gmail.com',
         name: 'Priya',
         password: '1234',
         role: 'SALES_EXECUTIVE',
+        gender: 'female',
     },
     {
         email: 'recep2@gmail.com',
         name: 'Sara Ipad',
         password: '1234',
         role: 'RECEPTIONIST_2',
+        gender: 'female',
     },
     {
         email: 'test@gmail.com',
         name: 'System Admin',
         password: '1234',
         role: 'ADMIN',
+        gender: 'male',
     },
     {
         email: 'op@gmail.com',
         name: 'Operations',
         password: '1234',
         role: 'OPERATIONS',
+        gender: 'female',
     },
     {
-        email:'presales@gmail.com',
-        name:'Pre Sales',
-        password:'1234',
-        role:'PRESALES'
-
+        email: 'presales@gmail.com',
+        name: 'Pre Sales',
+        password: '1234',
+        role: 'PRESALES',
+        gender: 'female',
+    },
+    {
+        email: 'tl@gmail.com',
+        name: 'Sara',
+        password: '1234',
+        role: 'TEAM_LEADER',
+        gender: 'female',
     }
 ];
 
 // In-memory array of users signed up during runtime
 const memoryUsers: FallbackUser[] = [...DEFAULT_USERS];
 
-const VALID_ROLES = ['SALES_EXECUTIVE', 'RECEPTIONIST', 'RECEPTIONIST_2', 'ADMIN', 'OPERATIONS', 'PRESALES'];
+const VALID_ROLES = ['SALES_EXECUTIVE', 'RECEPTIONIST', 'RECEPTIONIST_2', 'ADMIN', 'OPERATIONS', 'PRESALES', 'TEAM_LEADER'];
 
 const sanitizeRole = (role?: string): Role => {
     if (role && VALID_ROLES.includes(role)) {
@@ -87,41 +100,43 @@ export const login = async (req: Request, res: Response) => {
 
     const normalizedEmail = email.toLowerCase().trim();
 
-    try {
-        // 1. Try DB lookup first
-        const user = await prisma.user.findUnique({
-            where: { email: normalizedEmail },
-        });
+    if (process.env.DATABASE_URL) {
+        try {
+            // 1. Try DB lookup first when DATABASE_URL is configured
+            const user = await prisma.user.findUnique({
+                where: { email: normalizedEmail },
+            });
 
-        if (user) {
-            const isMatch = await verifyPassword(password, user.password);
-            if (!isMatch) {
-                return res.status(401).json({ error: 'Invalid credentials' });
+            if (user) {
+                const isMatch = await verifyPassword(password, user.password);
+                if (!isMatch) {
+                    return res.status(401).json({ error: 'Invalid credentials' });
+                }
+
+                const token = jwt.sign(
+                    { userId: user.id, role: user.role, email: user.email },
+                    process.env.JWT_SECRET || 'fallback_secret',
+                    { expiresIn: '1d' }
+                );
+
+                res.cookie('token', token, {
+                    httpOnly: true,
+                    secure: false,
+                    sameSite: 'lax',
+                    maxAge: 24 * 60 * 60 * 1000
+                });
+
+                return res.json({
+                    user: {
+                        email: user.email,
+                        name: user.name,
+                        role: user.role,
+                    },
+                });
             }
-
-            const token = jwt.sign(
-                { userId: user.id, role: user.role, email: user.email },
-                process.env.JWT_SECRET || 'fallback_secret',
-                { expiresIn: '1d' }
-            );
-
-            res.cookie('token', token, {
-                httpOnly: true,
-                secure: false,
-                sameSite: 'lax',
-                maxAge: 24 * 60 * 60 * 1000
-            });
-
-            return res.json({
-                user: {
-                    email: user.email,
-                    name: user.name,
-                    role: user.role,
-                },
-            });
+        } catch (dbError) {
+            console.warn('[Auth Controller] Database unreachable, falling back to local memory store:', (dbError as Error).message);
         }
-    } catch (dbError) {
-        console.warn('[Auth Controller] Database unreachable, falling back to local memory store:', (dbError as Error).message);
     }
 
     // 2. Fallback to memoryUsers if DB didn't find or threw error
@@ -153,6 +168,7 @@ export const login = async (req: Request, res: Response) => {
             email: memUser.email,
             name: memUser.name,
             role: memUser.role,
+            gender: memUser.gender,
         },
     });
 };
@@ -182,23 +198,25 @@ export const signup = async (req: Request, res: Response) => {
     }
 
     let dbSavedUser = null;
-    try {
-        const existingUser = await prisma.user.findUnique({ where: { email: normalizedEmail } });
-        if (existingUser) {
-            return res.status(400).json({ error: 'User with this email already exists' });
-        }
+    if (process.env.DATABASE_URL) {
+        try {
+            const existingUser = await prisma.user.findUnique({ where: { email: normalizedEmail } });
+            if (existingUser) {
+                return res.status(400).json({ error: 'User with this email already exists' });
+            }
 
-        dbSavedUser = await prisma.user.create({
-            data: {
-                name: displayName,
-                email: normalizedEmail,
-                phone: mobile || null,
-                password: hashedPassword,
-                role: safeRole,
-            },
-        });
-    } catch (dbError) {
-        console.warn('[Auth Controller] Database error on signup, saving to memory fallback:', (dbError as Error).message);
+            dbSavedUser = await prisma.user.create({
+                data: {
+                    name: displayName,
+                    email: normalizedEmail,
+                    phone: mobile || null,
+                    password: hashedPassword,
+                    role: safeRole,
+                },
+            });
+        } catch (dbError) {
+            console.warn('[Auth Controller] Database error on signup, saving to memory fallback:', (dbError as Error).message);
+        }
     }
 
     // Always keep memoryUsers synchronized

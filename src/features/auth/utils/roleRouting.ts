@@ -1,4 +1,4 @@
-export type PortalBasePath = '/sales' | '/presales';
+export type PortalBasePath = '/sales' | '/presales' | '/tl/projects';
 
 export function getRoleHomeRoute(role?: string | null): string {
   switch (role) {
@@ -14,6 +14,8 @@ export function getRoleHomeRoute(role?: string | null): string {
       return '/operations/dashboard';
     case 'PRESALES':
       return '/presales/dashboard';
+    case 'TEAM_LEADER':
+      return '/tl/dashboard';
     default:
       return '/dashboard';
   }
