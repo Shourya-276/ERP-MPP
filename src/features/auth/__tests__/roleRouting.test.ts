@@ -4,6 +4,7 @@ import { getRoleHomeRoute, isRoleAllowed } from '../utils/roleRouting';
 describe('Role routing and portal access boundaries', () => {
   it('resolves home route for every ERP role', () => {
     expect(getRoleHomeRoute('PRESALES')).toBe('/presales/dashboard');
+    expect(getRoleHomeRoute('TEAM_LEADER')).toBe('/tl/dashboard');
     expect(getRoleHomeRoute('SALES_EXECUTIVE')).toBe('/dashboard');
     expect(getRoleHomeRoute('OPERATIONS')).toBe('/operations/dashboard');
     expect(getRoleHomeRoute('RECEPTIONIST')).toBe('/receptionist');

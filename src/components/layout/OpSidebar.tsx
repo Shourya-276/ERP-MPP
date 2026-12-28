@@ -13,11 +13,18 @@ import {
 import { cn } from '@/lib/utils';
 import salesTeamIllustration from '@/assets/sales-team-illustration.png';
 
+export interface OpSidebarSubItem {
+  id: string;
+  label: string;
+  path: string;
+}
+
 export interface OpSidebarNavItem {
   id: string;
   label: string;
   icon: ComponentType<{ className?: string }>;
   path?: string;
+  subItems?: OpSidebarSubItem[];
 }
 
 const MastersIcon = ({ className }: { className?: string }) => (
@@ -122,27 +129,48 @@ const OpSidebar = ({
             const Icon = item.icon;
             const active = isItemActive(item);
             return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={
-                  onSelectItem
-                    ? () => onSelectItem(item.id)
-                    : item.path
-                      ? () => navigate(item.path!)
-                      : undefined
-                }
-                className={cn(
-                  'w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors',
-                  active
-                    ? 'bg-[#EDE3F5] text-[#60337C] font-bold'
-                    : 'text-gray-600 hover:bg-gray-50 hover:text-[#60337C]',
-                  collapsed && 'justify-center px-2'
+              <div key={item.id} className="space-y-1">
+                <button
+                  type="button"
+                  onClick={
+                    onSelectItem
+                      ? () => onSelectItem(item.id)
+                      : item.path
+                        ? () => navigate(item.path!)
+                        : undefined
+                  }
+                  className={cn(
+                    'w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors',
+                    active
+                      ? 'bg-[#EDE3F5] text-[#60337C] font-bold'
+                      : 'text-gray-600 hover:bg-gray-50 hover:text-[#60337C]',
+                    collapsed && 'justify-center px-2'
+                  )}
+                >
+                  <Icon className="w-4 h-4 shrink-0" />
+                  {!collapsed && <span>{item.label}</span>}
+                </button>
+                {!collapsed && active && item.subItems && (
+                  <div className="ml-4 pl-3 border-l border-purple-100 space-y-0.5 py-1">
+                    {item.subItems.map((sub) => {
+                      const subActive = pathname === sub.path;
+                      return (
+                        <button
+                          key={sub.id}
+                          type="button"
+                          onClick={() => navigate(sub.path)}
+                          className={cn(
+                            'w-full text-left px-2 py-1.5 rounded-lg text-[11px] transition-colors',
+                            subActive ? 'font-bold text-[#1E142D]' : 'text-gray-400 hover:text-[#60337C]'
+                          )}
+                        >
+                          {subActive ? `— ${sub.label}` : sub.label}
+                        </button>
+                      );
+                    })}
+                  </div>
                 )}
-              >
-                <Icon className="w-4 h-4 shrink-0" />
-                {!collapsed && <span>{item.label}</span>}
-              </button>
+              </div>
             );
           })}
         </nav>

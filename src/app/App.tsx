@@ -46,6 +46,10 @@ import PreSalesDashboard from "@/pages/presales/Dashboard";
 import PreSalesLeadsPage from "@/pages/presales/Leads";
 import PreSalesSiteVisitPage from "@/pages/presales/SiteVisit";
 import PreSalesReportsPage from "@/pages/presales/Reports";
+import TlDashboardPage from "@/pages/tl/Dashboard";
+import TlPlaceholderPage from "@/pages/tl/PlaceholderPage";
+import TlProjectDashboardPage from "@/pages/tl/ProjectDashboard";
+import TlProjectsLeadsPage from "@/pages/tl/ProjectsLeads";
 
 const queryClient = new QueryClient();
 
@@ -102,6 +106,15 @@ const App = () => (
             <Route path="/presales/leads/:id/:section?" element={<RoleRoute allowedRoles={['PRESALES', 'ADMIN']}><LeadExpandedPage basePath="/presales" /></RoleRoute>} />
             <Route path="/presales/site-visit" element={<RoleRoute allowedRoles={['PRESALES', 'ADMIN']}><PreSalesSiteVisitPage /></RoleRoute>} />
             <Route path="/presales/reports" element={<RoleRoute allowedRoles={['PRESALES', 'ADMIN']}><PreSalesReportsPage /></RoleRoute>} />
+            <Route path="/tl" element={<RoleRoute allowedRoles={['TEAM_LEADER', 'ADMIN']}><TlDashboardPage /></RoleRoute>} />
+            <Route path="/tl/dashboard" element={<RoleRoute allowedRoles={['TEAM_LEADER', 'ADMIN']}><TlDashboardPage /></RoleRoute>} />
+            <Route path="/tl/projects" element={<RoleRoute allowedRoles={['TEAM_LEADER', 'ADMIN']}><TlProjectDashboardPage /></RoleRoute>} />
+            <Route path="/tl/projects/leads" element={<RoleRoute allowedRoles={['TEAM_LEADER', 'ADMIN']}><TlProjectsLeadsPage /></RoleRoute>} />
+            <Route path="/tl/projects/leads/edit/:id?" element={<RoleRoute allowedRoles={['TEAM_LEADER', 'ADMIN']}><EditLeadPage basePath="/tl/projects" /></RoleRoute>} />
+            <Route path="/tl/projects/leads/:id/:section?" element={<RoleRoute allowedRoles={['TEAM_LEADER', 'ADMIN']}><LeadExpandedPage basePath="/tl/projects" /></RoleRoute>} />
+            <Route path="/tl/projects/:subpage" element={<RoleRoute allowedRoles={['TEAM_LEADER', 'ADMIN']}><TlPlaceholderPage activeNav="projects" title="Project Module" description="Selected Team Leader project module view will appear here." /></RoleRoute>} />
+            <Route path="/tl/team" element={<RoleRoute allowedRoles={['TEAM_LEADER', 'ADMIN']}><TlPlaceholderPage activeNav="team" title="Team Management" description="Team Leader executive roster and assignments will appear here." /></RoleRoute>} />
+            <Route path="/tl/rights" element={<RoleRoute allowedRoles={['TEAM_LEADER', 'ADMIN']}><TlPlaceholderPage activeNav="rights" title="Rights & Permissions" description="Team Leader executive access controls will appear here." /></RoleRoute>} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

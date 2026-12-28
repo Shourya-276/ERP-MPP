@@ -10,6 +10,7 @@ interface User {
   email: string;
   name: string;
   role: string;
+  gender?: 'male' | 'female';
 }
 
 interface AuthContextType {

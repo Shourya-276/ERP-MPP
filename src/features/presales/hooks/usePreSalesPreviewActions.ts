@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
+import type { PortalBasePath } from '@/features/auth/utils/roleRouting';
 import type { PreviewLead } from '@/features/sales/lead-preview/leadPreviewConfig';
 
 export interface PreviewActionMeta {
@@ -14,6 +15,7 @@ interface UsePreSalesPreviewActionsOptions<T> {
   toPreview: (record: T) => PreviewLead;
   getMeta: (record: T) => PreviewActionMeta;
   restoreFromLocationState?: boolean;
+  basePath?: PortalBasePath;
 }
 
 export function usePreSalesPreviewActions<T>({
@@ -21,6 +23,7 @@ export function usePreSalesPreviewActions<T>({
   toPreview,
   getMeta,
   restoreFromLocationState = false,
+  basePath = '/presales',
 }: UsePreSalesPreviewActionsOptions<T>) {
   const navigate = useNavigate();
   const location = useLocation();
@@ -62,7 +65,7 @@ export function usePreSalesPreviewActions<T>({
   const handleAction = (action: string, record: T) => {
     const meta = getMetaRef.current(record);
     if (action === 'Edit') {
-      navigate(`/presales/leads/edit/${meta.editId}`);
+      navigate(`${basePath}/leads/edit/${meta.editId}`);
       return;
     }
     setSelectedLead(toPreviewRef.current(record));
