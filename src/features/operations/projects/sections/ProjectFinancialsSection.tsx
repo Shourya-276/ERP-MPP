@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
+import { toast } from 'sonner';
 import type {
   PaymentMilestone,
   ProjectAveragesState,
@@ -30,16 +31,50 @@ const ProjectFinancialsSection = ({
   ) => {
     onChangeState({
       ...state,
-      schemes: state.schemes.map((scheme) =>
-        scheme.id === schemeId
-          ? {
+      schemes: state.schemes.map((scheme) => {
+        if (scheme.id !== schemeId) return scheme;
+
+        if (key === 'percentage') {
+          const parsed = Number(value);
+          if (value !== '' && Number.isNaN(parsed)) return scheme;
+
+          const otherTotal = scheme.milestones.reduce(
+            (sum, m) =>
+              m.id === milestoneId ? sum : sum + (Number(m.percentage) || 0),
+            0
+          );
+          const maxAllowed = Math.max(
+            0,
+            Math.round((100 - otherTotal) * 100) / 100
+          );
+
+          let nextValue = value;
+          if (value !== '') {
+            if (parsed < 0) {
+              nextValue = '0';
+            } else if (parsed > maxAllowed) {
+              nextValue = maxAllowed.toFixed(2);
+              toast.warning(
+                `Total percentage cannot exceed 100%. Max allowed for this milestone is ${maxAllowed.toFixed(2)}%.`
+              );
+            }
+          }
+
+          return {
             ...scheme,
             milestones: scheme.milestones.map((m) =>
-              m.id === milestoneId ? { ...m, [key]: value } : m
+              m.id === milestoneId ? { ...m, percentage: nextValue } : m
             ),
-          }
-          : scheme
-      ),
+          };
+        }
+
+        return {
+          ...scheme,
+          milestones: scheme.milestones.map((m) =>
+            m.id === milestoneId ? { ...m, [key]: value } : m
+          ),
+        };
+      }),
     });
   };
 

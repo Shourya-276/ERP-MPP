@@ -27,6 +27,9 @@ export interface DocumentDraft {
   isCustom: boolean;
   fileName: string | null;
   fileUrl?: string | null;
+  /** When set, renders a dropdown under the Document Name label to select the specific subtype. */
+  options?: string[];
+  selectedOption?: string;
 }
 
 interface UploadDocumentsSectionProps {
@@ -35,6 +38,7 @@ interface UploadDocumentsSectionProps {
   documents: DocumentDraft[];
   onAddLegalDocument: () => void;
   onUpdateDocumentLabel: (id: string, label: string) => void;
+  onUpdateDocumentOption: (id: string, selectedOption: string) => void;
   onUpdateDocumentNumber: (id: string, documentNumber: string) => void;
   onSelectFile: (id: string, file: File | null) => void;
   onViewFile: (doc: DocumentDraft) => void;
@@ -58,6 +62,7 @@ const UploadDocumentsSection = ({
   documents,
   onAddLegalDocument,
   onUpdateDocumentLabel,
+  onUpdateDocumentOption,
   onUpdateDocumentNumber,
   onSelectFile,
   onViewFile,
@@ -111,7 +116,10 @@ const UploadDocumentsSection = ({
               <tbody className="divide-y divide-gray-100">
                 {documents.map((doc) => {
                   const hasFile = Boolean(doc.fileName);
-                  const displayName = doc.label || 'document';
+                  const displayName =
+                    doc.options && doc.selectedOption
+                      ? doc.selectedOption
+                      : doc.label || 'document';
                   const canDelete = hasFile || (doc.isCustom && Boolean(onRemoveRow));
 
                   return (
@@ -127,6 +135,26 @@ const UploadDocumentsSection = ({
                             }
                             className={inputClass}
                           />
+                        ) : doc.options ? (
+                          <div className="space-y-1.5">
+                            <span className="block text-xs font-medium text-gray-800">
+                              {doc.label}
+                            </span>
+                            <select
+                              aria-label={doc.label}
+                              value={doc.selectedOption ?? doc.options[0] ?? ''}
+                              onChange={(e) =>
+                                onUpdateDocumentOption(doc.id, e.target.value)
+                              }
+                              className={inputClass}
+                            >
+                              {doc.options.map((option) => (
+                                <option key={option} value={option}>
+                                  {option}
+                                </option>
+                              ))}
+                            </select>
+                          </div>
                         ) : (
                           <span className="text-xs font-medium text-gray-800">
                             {doc.label}

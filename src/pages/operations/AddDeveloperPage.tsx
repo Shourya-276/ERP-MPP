@@ -11,7 +11,9 @@ import DeveloperProjectsSection, {
 import UploadDocumentsSection, {
   type DocumentDraft,
 } from '@/features/operations/developers/UploadDocumentsSection';
-import DeveloperPocSection from '@/features/operations/developers/DeveloperPocSection';
+import DeveloperPocSection, {
+  type DeveloperPocEntry,
+} from '@/features/operations/developers/DeveloperPocSection';
 
 const createId = () =>
   typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
@@ -56,12 +58,30 @@ const INITIAL_PROJECTS: DeveloperProjectDraft[] = [
 ];
 
 const INITIAL_DOCUMENTS: DocumentDraft[] = [
-  { id: 'doc-partnership', label: 'Partnership', documentNumber: '', isCustom: false, fileName: null, fileUrl: null },
-  { id: 'doc-llp', label: 'LLP', documentNumber: '', isCustom: false, fileName: null, fileUrl: null },
-  { id: 'doc-private-limited', label: 'Private Limited', documentNumber: '', isCustom: false, fileName: null, fileUrl: null },
+  {
+    id: 'doc-company-type',
+    label: 'Type of Company',
+    options: ['Partnership', 'LLP', 'Private Limited'],
+    selectedOption: 'Partnership',
+    documentNumber: '',
+    isCustom: false,
+    fileName: null,
+    fileUrl: null,
+  },
   { id: 'doc-cin', label: 'CIN', documentNumber: '', isCustom: false, fileName: null, fileUrl: null },
   { id: 'doc-gst', label: 'GST', documentNumber: '', isCustom: false, fileName: null, fileUrl: null },
   { id: 'doc-pan', label: 'PAN Number', documentNumber: '', isCustom: false, fileName: null, fileUrl: null },
+];
+
+const INITIAL_POC_ENTRIES: DeveloperPocEntry[] = [
+  {
+    id: 'poc-1',
+    department: '',
+    customDepartment: '',
+    executiveName: '',
+    contactNumber: '',
+    emailId: '',
+  },
 ];
 
 const AddDeveloperPage = () => {
@@ -78,6 +98,8 @@ const AddDeveloperPage = () => {
     useState<DeveloperProjectDraft[]>(INITIAL_PROJECTS);
   const [documents, setDocuments] =
     useState<DocumentDraft[]>(INITIAL_DOCUMENTS);
+  const [pocEntries, setPocEntries] =
+    useState<DeveloperPocEntry[]>(INITIAL_POC_ENTRIES);
   const [errors, setErrors] = useState<{
     orgName?: string;
     directorName?: string;
@@ -401,6 +423,11 @@ const AddDeveloperPage = () => {
               prev.map((d) => (d.id === id ? { ...d, label } : d))
             )
           }
+          onUpdateDocumentOption={(id, selectedOption) =>
+            setDocuments((prev) =>
+              prev.map((d) => (d.id === id ? { ...d, selectedOption } : d))
+            )
+          }
           onUpdateDocumentNumber={(id, documentNumber) =>
             setDocuments((prev) =>
               prev.map((d) => (d.id === id ? { ...d, documentNumber } : d))
@@ -470,6 +497,32 @@ const AddDeveloperPage = () => {
           isOpen={openSections.poc}
           onToggle={() =>
             setOpenSections((prev) => ({ ...prev, poc: !prev.poc }))
+          }
+          entries={pocEntries}
+          onAddEntry={() =>
+            setPocEntries((prev) => [
+              ...prev,
+              {
+                id: createId(),
+                department: '',
+                customDepartment: '',
+                executiveName: '',
+                contactNumber: '',
+                emailId: '',
+              },
+            ])
+          }
+          onUpdateEntry={(id, key, value) =>
+            setPocEntries((prev) =>
+              prev.map((entry) =>
+                entry.id === id ? { ...entry, [key]: value } : entry
+              )
+            )
+          }
+          onRemoveEntry={(id) =>
+            setPocEntries((prev) =>
+              prev.length > 1 ? prev.filter((entry) => entry.id !== id) : prev
+            )
           }
         />
       </div>

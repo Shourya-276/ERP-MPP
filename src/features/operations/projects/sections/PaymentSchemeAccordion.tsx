@@ -26,6 +26,10 @@ const PaymentSchemeAccordion = ({
     (sum, m) => sum + (Number(m.percentage) || 0),
     0
   );
+  const remainingPercentage = Math.max(
+    0,
+    Math.round((100 - totalPercentage) * 100) / 100
+  );
 
   return (
     <div className="border border-gray-200 rounded-xl overflow-hidden bg-white">
@@ -79,6 +83,16 @@ const PaymentSchemeAccordion = ({
                       <div className="inline-flex items-center gap-1">
                         <input
                           type="number"
+                          min={0}
+                          max={Math.max(
+                            0,
+                            Math.round(
+                              (100 -
+                                (totalPercentage -
+                                  (Number(m.percentage) || 0))) *
+                                100
+                            ) / 100
+                          )}
                           step="0.5"
                           value={m.percentage}
                           onChange={(e) =>
@@ -142,8 +156,23 @@ const PaymentSchemeAccordion = ({
             )}
 
             <div className="flex items-center gap-3 text-xs font-bold text-gray-800">
+              {scheme.isClp && remainingPercentage > 0 && (
+                <span className="text-[11px] font-medium text-amber-600">
+                  Remaining: {remainingPercentage.toFixed(2)}%
+                </span>
+              )}
               <span>Total</span>
-              <span>{totalPercentage.toFixed(2)}%</span>
+              <span
+                className={
+                  totalPercentage > 100
+                    ? 'text-red-600'
+                    : Math.abs(totalPercentage - 100) < 0.01
+                      ? 'text-emerald-600'
+                      : 'text-gray-800'
+                }
+              >
+                {totalPercentage.toFixed(2)}%
+              </span>
             </div>
           </div>
         </div>
