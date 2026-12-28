@@ -15,6 +15,7 @@ import PreSalesColumnModifierPopover from '@/features/presales/components/leads/
 import SiteVisitFilterPopover from './SiteVisitFilterPopover';
 
 interface SiteVisitToolbarProps {
+  title?: string;
   activeTab: SiteVisitTabId;
   onSelectTab: (tab: SiteVisitTabId) => void;
   searchQuery: string;
@@ -30,6 +31,7 @@ interface SiteVisitToolbarProps {
 }
 
 const SiteVisitToolbar = ({
+  title = 'Site Visit',
   activeTab,
   onSelectTab,
   searchQuery,
@@ -48,7 +50,7 @@ const SiteVisitToolbar = ({
       <div className="hidden md:block relative pt-4 px-5">
         <div className="flex items-center justify-between gap-4">
           <h2 className="text-lg font-bold text-[#1E142D] shrink-0">
-            Site Visit
+            {title}
           </h2>
 
           <PreSalesTableSearch

@@ -1,5 +1,6 @@
 export type LeadSourceContext =
   | 'leads'
+  | 'tl-leads'
   | 'sitevisit'
   | 'revisit'
   | 'booking'
@@ -23,6 +24,7 @@ export const SECTION_ORDER = [
 /** How many sections (from the start of SECTION_ORDER) are visible for each context */
 export const CONTEXT_DEPTH: Record<LeadSourceContext, number> = {
   leads: 1,        // enquiry only
+  'tl-leads': 7,   // TL project leads show full pipeline accordions
   sitevisit: 2,    // enquiry + visit
   revisit: 3,      // enquiry + visit + revisit
   booking: 4,      // ... + booking
@@ -35,7 +37,9 @@ export const CONTEXT_DEPTH: Record<LeadSourceContext, number> = {
 
 export const getDefaultOpenSection = (context: LeadSourceContext): string => {
   switch (context) {
-    case 'leads': return 'enquiry';
+    case 'leads':
+    case 'tl-leads':
+      return 'enquiry';
     case 'sitevisit': return 'visit';
     case 'revisit': return 'revisit';
     case 'booking':

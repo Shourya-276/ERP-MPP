@@ -18,6 +18,7 @@ export type ExpandedSectionKey = (typeof SECTION_ORDER_EXPANDED)[number];
 
 export const EXPANDED_CONTEXT_DEPTH: Record<LeadSourceContext, number> = {
   leads: 1,
+  'tl-leads': 7,
   sitevisit: 2,
   revisit: 3,
   booking: 4,

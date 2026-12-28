@@ -163,8 +163,10 @@ const TlProjectsLeadsPage = () => {
         lead={state.selectedLead}
         defaultTab={state.previewTab}
         openChatView={state.openChatView}
-        sourceContext="leads"
+        sourceContext="tl-leads"
         basePath="/tl/projects"
+        enableReassign
+        onDeleteLead={state.deletePreviewLead}
       />
     </TlLayout>
   );

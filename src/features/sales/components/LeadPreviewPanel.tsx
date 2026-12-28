@@ -7,10 +7,13 @@ import {
 import {
   ArrowLeft,
   Edit2,
+  FileText,
+  History,
   Phone,
   Check,
   Maximize2,
   Mic,
+  Trash2,
 } from 'lucide-react';
 import { FaWhatsapp } from "react-icons/fa";
 import BookingForm from './BookingForm';
@@ -44,9 +47,11 @@ interface LeadPreviewPanelProps {
   openChatView?: boolean;
   sourceContext?: LeadSourceContext;
   basePath?: PortalBasePath;
+  enableReassign?: boolean;
+  onDeleteLead?: (lead: PreviewLead) => void;
 }
 
-const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, lead, defaultTab, openChatView = false, sourceContext = 'leads', basePath = '/sales' }) => {
+const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, lead, defaultTab, openChatView = false, sourceContext = 'leads', basePath = '/sales', enableReassign = false, onDeleteLead }) => {
   const navigate = useNavigate();
   const [activeMiniTab, setActiveMiniTab] = useState('Overview');
   const [historyFilter, setHistoryFilter] = useState('All');
@@ -191,12 +196,15 @@ const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, le
             <h2 className="text-xl font-black text-[#60337C] tracking-tight">{isChatView ? "WhatsApp" : "Lead Preview"}</h2>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1">
             {[
-              { icon: Edit2, color: 'text-blue-500 hover:bg-blue-50', title: 'Edit Lead', onClick: () => navigate(`${basePath}/leads/edit/${leadRawId}`) },
+              { icon: Edit2, color: 'text-emerald-500 hover:bg-emerald-50', title: 'Edit Lead', onClick: () => navigate(`${basePath}/leads/edit/${leadRawId}`) },
+              { icon: FileText, color: 'text-lime-600 hover:bg-lime-50', title: 'Notes', onClick: () => { setIsChatView(false); setActiveMiniTab('Notes'); } },
+              { icon: History, color: 'text-amber-500 hover:bg-amber-50', title: 'History', onClick: () => { setIsChatView(false); setActiveMiniTab('History'); } },
               { icon: FaWhatsapp, color: 'text-emerald-600 hover:bg-emerald-50', title: 'WhatsApp', onClick: () => setIsChatView(true) },
               { icon: Phone, color: 'text-blue-600 hover:bg-blue-50', title: 'Call', onClick: () => { } },
               { icon: Maximize2, color: 'text-purple-600 hover:bg-purple-50', title: 'Expand Full Page', onClick: () => navigate(`${basePath}/leads/${leadRawId}/overview`, { state: { sourceContext } }) },
+              ...(onDeleteLead ? [{ icon: Trash2, color: 'text-red-500 hover:bg-red-50', title: 'Delete Lead', onClick: () => onDeleteLead(lead) }] : []),
             ].map((action, i) => (
               <button
                 key={i}
@@ -253,6 +261,8 @@ const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, le
                     onNavigateToSection={(sectionPath) =>
                       navigate(`${basePath}/leads/${leadRawId}/${sectionPath}`, { state: { sourceContext } })
                     }
+                    enableReassign={enableReassign}
+                    onDeleteLead={onDeleteLead ? () => onDeleteLead(lead) : undefined}
                   />
                 ) : activeMiniTab === 'Status' ? (
                   <LeadPreviewStatusTab
@@ -272,6 +282,7 @@ const LeadPreviewPanel: React.FC<LeadPreviewPanelProps> = ({ isOpen, onClose, le
                     onDiscountedRateChange={setDiscountedRate}
                     isDiscountedDatePickerOpen={isDiscountedDatePickerOpen}
                     onDiscountedDatePickerOpenChange={setIsDiscountedDatePickerOpen}
+                    showDiscountedRate={basePath === '/sales'}
                   />
                 ) : activeMiniTab === 'History' ? (
                   <LeadPreviewHistoryTab

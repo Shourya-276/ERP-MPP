@@ -33,7 +33,7 @@ interface TlLayoutProps {
 }
 
 const TL_PROJECT_SUBITEMS = [
-  { id: 'project-dashboard', label: 'Project Dashboard', path: '/tl/projects' },
+  { id: 'project-dashboard', label: 'Project Dashboard', path: '/tl/projects', matchExactOnly: true },
   { id: 'leads', label: 'Leads', path: '/tl/projects/leads' },
   { id: 'site-visit', label: 'Site Visit', path: '/tl/projects/site-visit' },
   { id: 'revisit', label: 'Revisit', path: '/tl/projects/revisit' },

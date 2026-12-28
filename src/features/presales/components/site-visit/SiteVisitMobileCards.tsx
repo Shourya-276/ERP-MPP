@@ -9,6 +9,7 @@ interface SiteVisitMobileCardsProps {
   records: PreSalesSiteVisitRecord[];
   onVisitAction: (action: string, record: PreSalesSiteVisitRecord) => void;
   onCardClick?: (record: PreSalesSiteVisitRecord) => void;
+  showDelete?: boolean;
 }
 
 const MOBILE_STATUS_BADGE: Record<SiteVisitStatusValue, string> = {
@@ -33,6 +34,7 @@ const SiteVisitMobileCards = ({
   records,
   onVisitAction,
   onCardClick,
+  showDelete = false,
 }: SiteVisitMobileCardsProps) => {
   if (records.length === 0) {
     return (
@@ -96,6 +98,7 @@ const SiteVisitMobileCards = ({
               lead={record}
               onAction={onVisitAction}
               variant="mobile"
+              showDelete={showDelete}
             />
           </div>
         </article>
