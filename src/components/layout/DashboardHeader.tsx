@@ -61,7 +61,7 @@ const DashboardHeader: React.FC<DashboardHeaderProps> = ({ onNotificationClick }
                 {isSalesRoute ? (
                   <SalesSidebar isMobileDrawer onClose={() => setIsSheetOpen(false)} />
                 ) : (
-                  <ReceptionistSidebarContent />
+                  <ReceptionistSidebarContent isDrawer onClose={() => setIsSheetOpen(false)} />
                 )}
               </div>
             </SheetContent>

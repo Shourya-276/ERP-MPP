@@ -11,6 +11,7 @@ interface SiteVisitTableProps {
   visibleColumns: SiteVisitColumnId[];
   onVisitAction: (action: string, record: PreSalesSiteVisitRecord) => void;
   onRowClick?: (record: PreSalesSiteVisitRecord) => void;
+  showDelete?: boolean;
 }
 
 const STATUS_BADGE_MAP: Record<SiteVisitStatusValue, string> = {
@@ -70,6 +71,7 @@ const SiteVisitTable = ({
   visibleColumns,
   onVisitAction,
   onRowClick,
+  showDelete = false,
 }: SiteVisitTableProps) => {
   const orderedColumns = COLUMN_ORDER.filter((id) =>
     visibleColumns.includes(id)
@@ -139,6 +141,7 @@ const SiteVisitTable = ({
                     lead={record}
                     onAction={onVisitAction}
                     variant="table"
+                    showDelete={showDelete}
                   />
                 </td>
               </tr>

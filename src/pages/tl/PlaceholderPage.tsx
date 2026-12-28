@@ -25,6 +25,7 @@ const TlPlaceholderPage = ({
         <h1 className="text-xl font-bold text-[#1E142D]">{title}</h1>
         <p className="text-sm text-gray-500">{description}</p>
       </div>
+
     </TlLayout>
   );
 };

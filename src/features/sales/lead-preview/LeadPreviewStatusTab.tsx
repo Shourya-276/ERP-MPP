@@ -24,6 +24,7 @@ interface LeadPreviewStatusTabProps {
   onDiscountedRateChange: (rate: string) => void;
   isDiscountedDatePickerOpen: boolean;
   onDiscountedDatePickerOpenChange: (open: boolean) => void;
+  showDiscountedRate?: boolean;
 }
 
 /** Status mini-tab content inside LeadPreviewPanel. */
@@ -44,6 +45,7 @@ export const LeadPreviewStatusTab: React.FC<LeadPreviewStatusTabProps> = ({
   onDiscountedRateChange,
   isDiscountedDatePickerOpen,
   onDiscountedDatePickerOpenChange,
+  showDiscountedRate = true,
 }) => (
   <div className="space-y-8 animate-in slide-in-from-right-4 duration-300">
     {!selectedStatus ? (
@@ -63,7 +65,7 @@ export const LeadPreviewStatusTab: React.FC<LeadPreviewStatusTabProps> = ({
         </div>
 
         <div className="flex flex-wrap gap-2.5">
-          {Object.keys(subStatuses).concat(['Discounted Rate', 'Book']).map(action => (
+          {['Callback', 'Schedule Meeting', 'Schedule Site Visit', 'Book', ...(showDiscountedRate ? ['Discounted Rate'] : []), 'Not Interested', 'Drop', 'Expression Of Interest'].map(action => (
             <button
               key={action}
               onClick={() => onSelectStatus(action)}

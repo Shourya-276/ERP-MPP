@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
+import type { PreviewLead } from '@/features/sales/lead-preview/leadPreviewConfig';
 import {
   COLUMN_MODIFIER_OPTIONS,
   DEFAULT_VISIBLE_LEAD_COLUMNS,
@@ -106,6 +107,21 @@ export function useTlLeads() {
     toast.success(`Approved cancellation for ${lead.leadName} (${lead.srNo}).`);
   };
 
+  const deletePreviewLead = (previewLead: PreviewLead) => {
+    const match = leads.find(
+      (item) =>
+        item.srNo === previewLead.id ||
+        item.id === previewLead.id ||
+        item.leadName === previewLead.name
+    );
+    if (match) {
+      handleLeadAction('Delete', match);
+    } else {
+      toast.success(`Moved ${previewLead.name || 'lead'} to Deleted Leads.`);
+    }
+    preview.closePreview();
+  };
+
   const toggleColumn = (colId: PreSalesLeadColumnId) => {
     setVisibleColumns((prev) =>
       prev.includes(colId) ? prev.filter((id) => id !== colId) : [...prev, colId]
@@ -153,5 +169,6 @@ export function useTlLeads() {
     closePreview: preview.closePreview,
     openLeadOverview: preview.openOverview,
     handleLeadAction,
+    deletePreviewLead,
   };
 }

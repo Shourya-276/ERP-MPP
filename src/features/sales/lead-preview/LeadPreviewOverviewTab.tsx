@@ -1,9 +1,9 @@
 import React from 'react';
 import { User, MessageCircle, Tag } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils';
 import { LeadPreviewAccordionCards } from './LeadPreviewAccordionCards';
+import { LeadPreviewAssignCard } from './LeadPreviewAssignCard';
 
 interface LeadPreviewOverviewTabProps {
   visibleSections: Set<string>;
@@ -11,6 +11,8 @@ interface LeadPreviewOverviewTabProps {
   onToggleSection: (key: string) => void;
   onChangeStatusClick: () => void;
   onNavigateToSection: (sectionPath: string) => void;
+  enableReassign?: boolean;
+  onDeleteLead?: () => void;
 }
 
 /** Overview mini-tab content inside LeadPreviewPanel. */
@@ -20,6 +22,8 @@ export const LeadPreviewOverviewTab: React.FC<LeadPreviewOverviewTabProps> = ({
   onToggleSection,
   onChangeStatusClick,
   onNavigateToSection,
+  enableReassign = false,
+  onDeleteLead,
 }) => (
   <div className="space-y-5">
     {/* Lead Status */}
@@ -50,7 +54,7 @@ export const LeadPreviewOverviewTab: React.FC<LeadPreviewOverviewTabProps> = ({
     <div className="space-y-2.5">
       <p className="text-sm font-black text-[#60337C] tracking-tight">Tags</p>
       <div className="flex flex-wrap gap-2">
-        {['Hot', 'Warm', 'Cold', 'Lost', 'Ready To Visit'].map(tag => (
+        {['Hot', 'Warm', 'Cold', 'Lost', 'Ready To Revisit'].map(tag => (
           <button
             key={tag}
             className={cn(
@@ -67,20 +71,7 @@ export const LeadPreviewOverviewTab: React.FC<LeadPreviewOverviewTabProps> = ({
       </div>
     </div>
 
-    {/* Assigned To */}
-    <div className="space-y-2.5">
-      <p className="text-sm font-black text-[#60337C] tracking-tight">Assigned To</p>
-      <div className="bg-[#FBF5FF] rounded-2xl p-3.5 flex items-center gap-3.5 border border-purple-100/70">
-        <Avatar className="w-11 h-11 border-2 border-white shadow-xs">
-          <AvatarImage src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sanjana" />
-          <AvatarFallback className="bg-purple-100 text-purple-900 font-bold text-xs">SM</AvatarFallback>
-        </Avatar>
-        <div>
-          <p className="text-sm font-black text-[#60337C]">Sanjana Maurya</p>
-          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Sales Executive</p>
-        </div>
-      </div>
-    </div>
+    <LeadPreviewAssignCard enableReassign={enableReassign} />
 
     <LeadPreviewAccordionCards
       visibleSections={visibleSections}
@@ -88,5 +79,15 @@ export const LeadPreviewOverviewTab: React.FC<LeadPreviewOverviewTabProps> = ({
       onToggleSection={onToggleSection}
       onNavigateToSection={onNavigateToSection}
     />
+
+    {onDeleteLead && (
+      <button
+        type="button"
+        onClick={onDeleteLead}
+        className="w-full h-12 rounded-xl bg-[#FCA5A5]/45 hover:bg-[#FCA5A5]/65 border border-[#FCA5A5] text-[#DC2626] font-bold text-sm transition-colors"
+      >
+        Delete Lead
+      </button>
+    )}
   </div>
 );
