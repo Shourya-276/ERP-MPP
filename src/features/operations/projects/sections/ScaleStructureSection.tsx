@@ -3,8 +3,11 @@ import { ChevronDown, ChevronUp, Pencil, Plus, Trash2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { ProjectTypeOption } from '@/features/operations/projects/types';
 import {
+  createEmptySeriesRow,
   createEmptyWing,
+  flattenAllWingSeries,
   type ScaleStructureState,
+  type SeriesRow,
   type WingConfig,
 } from '@/features/operations/projects/scaleStructureTypes';
 import TowerModal from './TowerModal';
@@ -93,6 +96,44 @@ const ScaleStructureSection = ({
           }
           : t
       ),
+    });
+  };
+
+  const updateWingSeries = (
+    wingId: string,
+    updater: (series: SeriesRow[]) => SeriesRow[]
+  ) => {
+    const targetTowerId =
+      projectType === 'Township' ? activeTower?.id : state.towers[0]?.id;
+    if (!targetTowerId) return;
+
+    const nextTowers = state.towers.map((t) =>
+      t.id === targetTowerId
+        ? {
+          ...t,
+          wings: t.wings.map((w) =>
+            w.id === wingId ? { ...w, series: updater(w.series) } : w
+          ),
+        }
+        : t
+    );
+
+    onChangeState({
+      ...state,
+      towers: nextTowers,
+      series: flattenAllWingSeries(nextTowers, state.standaloneWing, false),
+    });
+  };
+
+  const updateStandaloneSeries = (updater: (series: SeriesRow[]) => SeriesRow[]) => {
+    const nextStandalone: WingConfig = {
+      ...state.standaloneWing,
+      series: updater(state.standaloneWing.series),
+    };
+    onChangeState({
+      ...state,
+      standaloneWing: nextStandalone,
+      series: flattenAllWingSeries(state.towers, nextStandalone, true),
     });
   };
 
@@ -220,7 +261,7 @@ const ScaleStructureSection = ({
         )}
 
         {projectType === 'Standalone' ? (
-          <div className="space-y-2">
+          <div className="space-y-2 border border-gray-200 rounded-xl p-4 bg-white">
             <p className="text-xs font-bold text-gray-900">
               Standalone Building
             </p>
@@ -232,6 +273,26 @@ const ScaleStructureSection = ({
                   ...state,
                   standaloneWing: { ...state.standaloneWing, [key]: value },
                 })
+              }
+            />
+            <SeriesPlanTable
+              title="Series Plan"
+              maxFloors={Number(state.standaloneWing.floors) || 0}
+              series={state.standaloneWing.series}
+              onAddSeries={() => {
+                const newRow = createEmptySeriesRow();
+                updateStandaloneSeries((prev) => [...prev, newRow]);
+                return newRow.id;
+              }}
+              onUpdateSeries={(id, patch) =>
+                updateStandaloneSeries((prev) =>
+                  prev.map((row) => (row.id === id ? { ...row, ...patch } : row))
+                )
+              }
+              onRemoveSeries={(id) =>
+                updateStandaloneSeries((prev) =>
+                  prev.filter((row) => row.id !== id)
+                )
               }
             />
           </div>
@@ -276,13 +337,37 @@ const ScaleStructureSection = ({
                       </div>
                     </div>
                     {isOpen && (
-                      <WingFormFields
-                        wing={wing}
-                        nameLabel="Name of Wing"
-                        onChange={(key, value) =>
-                          handleUpdateWing(wing.id, key, value)
-                        }
-                      />
+                      <div className="p-4 space-y-4">
+                        <WingFormFields
+                          wing={wing}
+                          nameLabel="Name of Wing"
+                          onChange={(key, value) =>
+                            handleUpdateWing(wing.id, key, value)
+                          }
+                        />
+                        <SeriesPlanTable
+                          title="Series Plan"
+                          maxFloors={Number(wing.floors) || 0}
+                          series={wing.series}
+                          onAddSeries={() => {
+                            const newRow = createEmptySeriesRow();
+                            updateWingSeries(wing.id, (prev) => [...prev, newRow]);
+                            return newRow.id;
+                          }}
+                          onUpdateSeries={(id, patch) =>
+                            updateWingSeries(wing.id, (prev) =>
+                              prev.map((row) =>
+                                row.id === id ? { ...row, ...patch } : row
+                              )
+                            )
+                          }
+                          onRemoveSeries={(id) =>
+                            updateWingSeries(wing.id, (prev) =>
+                              prev.filter((row) => row.id !== id)
+                            )
+                          }
+                        />
+                      </div>
                     )}
                   </div>
                 );
@@ -291,60 +376,6 @@ const ScaleStructureSection = ({
           </div>
         )}
       </div>
-
-      <SeriesPlanTable
-        title={
-          projectType === 'Township'
-            ? 'B) Tower Series Plan'
-            : 'B) Complex Series Plan'
-        }
-        series={state.series}
-        buildingOptions={Array.from(
-          new Set([
-            ...(projectType === 'Township' && state.towers.length >= 2
-              ? [`${state.towers[0].name} and ${state.towers[1].name.replace(/^Tower\s+/i, '')}`]
-              : []),
-            ...state.towers.flatMap((tower) =>
-              tower.wings.length > 0
-                ? tower.wings.map(
-                  (w, wIdx) => `${tower.name} - ${w.name?.trim() || `Wing ${wIdx + 1}`}`
-                )
-                : [tower.name]
-            ),
-          ])
-        )}
-        onAddSeries={() => {
-          const id = `series-${Date.now()}`;
-          onChangeState({
-            ...state,
-            series: [
-              ...state.series,
-              {
-                id,
-                buildingName: '',
-                configuration: '',
-                carpetArea: '',
-                apartments: '0',
-              },
-            ],
-          });
-          return id;
-        }}
-        onUpdateSeries={(id, key, value) =>
-          onChangeState({
-            ...state,
-            series: state.series.map((row) =>
-              row.id === id ? { ...row, [key]: value } : row
-            ),
-          })
-        }
-        onRemoveSeries={(id) =>
-          onChangeState({
-            ...state,
-            series: state.series.filter((row) => row.id !== id),
-          })
-        }
-      />
 
       <TowerModal
         open={towerModalOpen}

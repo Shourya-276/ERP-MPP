@@ -71,6 +71,7 @@ const INITIAL_DOCUMENTS: DocumentDraft[] = [
   { id: 'doc-cin', label: 'CIN', documentNumber: '', isCustom: false, fileName: null, fileUrl: null },
   { id: 'doc-gst', label: 'GST', documentNumber: '', isCustom: false, fileName: null, fileUrl: null },
   { id: 'doc-pan', label: 'PAN Number', documentNumber: '', isCustom: false, fileName: null, fileUrl: null },
+  { id: 'doc-developer-logo', label: 'Developer Logo', documentNumber: '', isCustom: false, fileName: null, fileUrl: null },
 ];
 
 const INITIAL_POC_ENTRIES: DeveloperPocEntry[] = [

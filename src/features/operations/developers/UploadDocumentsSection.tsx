@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {
+  Check,
   CheckCircle2,
   Download,
   Eye,
@@ -9,6 +10,7 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
+import { toast } from 'sonner';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -75,6 +77,36 @@ const UploadDocumentsSection = ({
     doc: DocumentDraft;
     deleteRow: boolean;
   } | null>(null);
+  const [customOptionsByDocId, setCustomOptionsByDocId] = useState<
+    Record<string, string[]>
+  >({});
+  const [customDraftByDocId, setCustomDraftByDocId] = useState<
+    Record<string, string>
+  >({});
+
+  const handleSaveCustomOption = (doc: DocumentDraft) => {
+    const trimmed = (customDraftByDocId[doc.id] ?? '').trim();
+    if (!trimmed) return;
+
+    const baseOptions = doc.options ?? [];
+    const customOptions = customOptionsByDocId[doc.id] ?? [];
+    const allOptions = [...baseOptions, ...customOptions];
+    const existing = allOptions.find(
+      (opt) => opt.toLowerCase() === trimmed.toLowerCase()
+    );
+    const resolved = existing ?? trimmed;
+
+    if (!existing) {
+      setCustomOptionsByDocId((prev) => ({
+        ...prev,
+        [doc.id]: [...(prev[doc.id] ?? []), trimmed],
+      }));
+    }
+
+    onUpdateDocumentOption(doc.id, resolved);
+    setCustomDraftByDocId((prev) => ({ ...prev, [doc.id]: '' }));
+    toast.info(`Preview only — "${resolved}" saved locally.`);
+  };
 
   const handleConfirmDelete = () => {
     if (!pendingDelete) return;
@@ -143,17 +175,63 @@ const UploadDocumentsSection = ({
                             <select
                               aria-label={doc.label}
                               value={doc.selectedOption ?? doc.options[0] ?? ''}
-                              onChange={(e) =>
-                                onUpdateDocumentOption(doc.id, e.target.value)
-                              }
+                              onChange={(e) => {
+                                const nextVal = e.target.value;
+                                onUpdateDocumentOption(doc.id, nextVal);
+                                if (nextVal !== 'Other') {
+                                  setCustomDraftByDocId((prev) => ({
+                                    ...prev,
+                                    [doc.id]: '',
+                                  }));
+                                }
+                              }}
                               className={inputClass}
                             >
-                              {doc.options.map((option) => (
+                              {[
+                                ...doc.options,
+                                ...(customOptionsByDocId[doc.id] ?? []),
+                              ].map((option) => (
                                 <option key={option} value={option}>
                                   {option}
                                 </option>
                               ))}
+                              <option value="Other">Other</option>
                             </select>
+
+                            {doc.selectedOption === 'Other' && (
+                              <div className="flex items-center gap-1.5">
+                                <input
+                                  type="text"
+                                  aria-label={`Custom ${doc.label}`}
+                                  placeholder="Enter manually"
+                                  value={customDraftByDocId[doc.id] ?? ''}
+                                  onChange={(e) =>
+                                    setCustomDraftByDocId((prev) => ({
+                                      ...prev,
+                                      [doc.id]: e.target.value,
+                                    }))
+                                  }
+                                  onKeyDown={(e) => {
+                                    if (e.key === 'Enter') {
+                                      e.preventDefault();
+                                      handleSaveCustomOption(doc);
+                                    }
+                                  }}
+                                  className={inputClass}
+                                />
+                                <button
+                                  type="button"
+                                  disabled={
+                                    !(customDraftByDocId[doc.id] ?? '').trim()
+                                  }
+                                  onClick={() => handleSaveCustomOption(doc)}
+                                  className="inline-flex items-center gap-1 h-9 px-2.5 rounded-lg bg-[#60337C] text-white text-xs font-semibold hover:bg-[#4A1D59] disabled:opacity-40 shrink-0 transition-colors"
+                                >
+                                  <Check className="w-3.5 h-3.5" />
+                                  <span>Save</span>
+                                </button>
+                              </div>
+                            )}
                           </div>
                         ) : (
                           <span className="text-xs font-medium text-gray-800">

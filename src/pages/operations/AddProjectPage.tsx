@@ -214,18 +214,18 @@ const AddProjectPage = () => {
               developerSelectRef={developerSelectRef}
             />
           ) : activeSectionIndex === 1 ? (
+            <ScaleStructureSection
+              projectType={basicInfo.projectType}
+              state={scaleStructure}
+              onChangeState={setScaleStructure}
+            />
+          ) : activeSectionIndex === 2 ? (
             <ReraDetailsSection
               projectType={basicInfo.projectType}
               form={reraDetails}
               onChangeField={(key, value) =>
                 setReraDetails((prev) => ({ ...prev, [key]: value }))
               }
-            />
-          ) : activeSectionIndex === 2 ? (
-            <ScaleStructureSection
-              projectType={basicInfo.projectType}
-              state={scaleStructure}
-              onChangeState={setScaleStructure}
             />
           ) : activeSectionIndex === 3 ? (
             <ParkingAmenitiesSection
