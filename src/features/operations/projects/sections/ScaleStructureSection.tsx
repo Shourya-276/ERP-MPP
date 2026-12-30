@@ -25,10 +25,7 @@ const ScaleStructureSection = ({
   state,
   onChangeState,
 }: ScaleStructureSectionProps) => {
-  const [openWingIds, setOpenWingIds] = useState<string[]>(() => {
-    const firstTower = state.towers[0];
-    return firstTower?.wings[1] ? [firstTower.wings[1].id] : [];
-  });
+  const [openWingIds, setOpenWingIds] = useState<string[]>([]);
   const [towerModalOpen, setTowerModalOpen] = useState(false);
   const [towerModalMode, setTowerModalMode] = useState<'add' | 'edit'>('add');
 
