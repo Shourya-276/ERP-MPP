@@ -99,6 +99,7 @@
   background: linear-gradient(135deg, #351C43 0%, #462956 50%, #351C43 100%);
 }
 
+ 
 /* Mobile Scrolling & Utilities */
 @layer utilities {
   .no-scrollbar::-webkit-scrollbar {
