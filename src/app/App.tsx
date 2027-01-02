@@ -56,6 +56,7 @@ import TlProjectsInventoryPage from "@/pages/tl/ProjectsInventory";
 import TlProjectsMarketValuePage from "@/pages/tl/ProjectsMarketValue";
 import TlProjectsSalesReportPage from "@/pages/tl/ProjectsSalesReport";
 import TlProjectsPaymentPage from "@/pages/tl/ProjectsPayment";
+import TlProjectsCancellationPage from "@/pages/tl/ProjectsCancellation";
 
 const queryClient = new QueryClient();
 
@@ -122,6 +123,7 @@ const App = () => (
             <Route path="/tl/projects/market-value" element={<RoleRoute allowedRoles={['TEAM_LEADER', 'ADMIN']}><TlProjectsMarketValuePage /></RoleRoute>} />
             <Route path="/tl/projects/sales-report" element={<RoleRoute allowedRoles={['TEAM_LEADER', 'ADMIN']}><TlProjectsSalesReportPage /></RoleRoute>} />
             <Route path="/tl/projects/payment" element={<RoleRoute allowedRoles={['TEAM_LEADER', 'ADMIN']}><TlProjectsPaymentPage /></RoleRoute>} />
+            <Route path="/tl/projects/cancellation" element={<RoleRoute allowedRoles={['TEAM_LEADER', 'ADMIN']}><TlProjectsCancellationPage /></RoleRoute>} />
             <Route path="/tl/projects/leads/edit/:id?" element={<RoleRoute allowedRoles={['TEAM_LEADER', 'ADMIN']}><EditLeadPage basePath="/tl/projects" /></RoleRoute>} />
             <Route path="/tl/projects/leads/:id/:section?" element={<RoleRoute allowedRoles={['TEAM_LEADER', 'ADMIN']}><LeadExpandedPage basePath="/tl/projects" /></RoleRoute>} />
             <Route path="/tl/projects/:subpage" element={<RoleRoute allowedRoles={['TEAM_LEADER', 'ADMIN']}><TlPlaceholderPage activeNav="projects" title="Project Module" description="Selected Team Leader project module view will appear here." /></RoleRoute>} />

@@ -1,6 +1,8 @@
 import { X } from 'lucide-react';
 import LeadPreviewPanel from '@/features/sales/components/LeadPreviewPanel';
 import TlLayout from '@/features/tl/components/TlLayout';
+import TlCommentsModal from '@/features/tl/components/inventory/TlCommentsModal';
+import TlPaymentReceiptsModal from '@/features/tl/components/inventory/TlPaymentReceiptsModal';
 import TlPaymentMobileCards from '@/features/tl/components/payment/TlPaymentMobileCards';
 import TlPaymentStatsAndBanner from '@/features/tl/components/payment/TlPaymentStatsAndBanner';
 import TlPaymentTable from '@/features/tl/components/payment/TlPaymentTable';
@@ -32,14 +34,14 @@ const TlProjectsPaymentPage = () => {
 
         {state.activeFilterChips.length > 0 && (
           <div className="flex flex-wrap items-center gap-2">
-            {state.activeFilterChips.map((chip) => (
+            {state.activeFilterChips.map(({ key, value }) => (
               <button
-                key={`${chip.key}-${chip.label}`}
+                key={`${key}-${value}`}
                 type="button"
-                onClick={() => state.clearChip(chip.key)}
+                onClick={() => state.toggleFilterOption(key, value)}
                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EFE6FA] text-[#4A1D59] text-xs font-semibold hover:bg-[#E2D4F5]"
               >
-                <span>{chip.label}</span>
+                <span>{value}</span>
                 <X className="w-3 h-3" />
               </button>
             ))}
@@ -61,8 +63,10 @@ const TlProjectsPaymentPage = () => {
             onClearColumns={state.clearColumns}
             onSelectAllColumns={state.selectAllColumns}
             filters={state.filters}
-            onSelectFilter={state.setFilterValue}
+            onToggleFilterOption={state.toggleFilterOption}
             onResetFilters={state.resetFilters}
+            selectedDay={state.selectedDay}
+            onSelectDay={state.setSelectedDay}
             onDownloadExcel={state.downloadExcel}
           />
 
@@ -71,17 +75,32 @@ const TlProjectsPaymentPage = () => {
             isReviewMode={state.isReviewMode}
             visibleColumns={state.visibleColumns}
             onRowClick={state.openOverview}
-            onAction={state.openPaymentDetail}
+            onAction={state.handleRowAction}
           />
 
           <TlPaymentMobileCards
             records={state.filteredRecords}
             isReviewMode={state.isReviewMode}
             onCardClick={state.openOverview}
-            onAction={state.openPaymentDetail}
+            onAction={state.handleRowAction}
           />
         </section>
       </div>
+
+      <TlCommentsModal
+        isOpen={Boolean(state.commentsUnit)}
+        onClose={state.closeComments}
+        unit={state.commentsUnit}
+        comments={state.comments}
+        onAddComment={state.addComment}
+        onDeleteComment={state.deleteComment}
+      />
+
+      <TlPaymentReceiptsModal
+        isOpen={Boolean(state.historyUnit)}
+        onClose={state.closeHistory}
+        unit={state.historyUnit}
+      />
 
       <LeadPreviewPanel
         isOpen={state.isPreviewOpen}

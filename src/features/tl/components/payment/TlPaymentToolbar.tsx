@@ -1,11 +1,13 @@
 import { Download, Search } from 'lucide-react';
 import PreSalesColumnModifierPopover from '@/features/presales/components/leads/PreSalesColumnModifierPopover';
 import PreSalesTableSearch from '@/features/presales/components/PreSalesTableSearch';
-import { cn } from '@/lib/utils';
+import type {
+  SiteVisitFilterKey,
+  SiteVisitFilterState,
+} from '@/features/presales/types/presalesSiteVisit.types';
 import {
   PAYMENT_COLUMN_OPTIONS,
   type PaymentColumnId,
-  type PaymentFilterState,
 } from '../../constants/tlPayment.constants';
 import TlPaymentFilterPopover from './TlPaymentFilterPopover';
 
@@ -17,9 +19,11 @@ interface TlPaymentToolbarProps {
   onToggleColumn: (col: PaymentColumnId) => void;
   onClearColumns: () => void;
   onSelectAllColumns: () => void;
-  filters: PaymentFilterState;
-  onSelectFilter: (key: keyof PaymentFilterState, val: string | number) => void;
+  filters: SiteVisitFilterState;
+  onToggleFilterOption: (key: SiteVisitFilterKey, option: string) => void;
   onResetFilters: () => void;
+  selectedDay: number;
+  onSelectDay: (day: number) => void;
   onDownloadExcel: () => void;
 }
 
@@ -28,12 +32,7 @@ const TlPaymentToolbar = (props: TlPaymentToolbarProps) => {
     <div className="space-y-3">
       <div className="hidden md:block pt-4 px-5 space-y-3">
         <div className="flex items-center justify-between gap-4">
-          <h2
-            className={cn(
-              'text-lg font-bold shrink-0',
-              props.isReviewMode ? 'text-[#E83D0C]' : 'text-[#1E142D]'
-            )}
-          >
+          <h2 className="text-lg font-bold text-[#1E142D] shrink-0">
             {props.isReviewMode ? 'Pending Payments' : 'Payment Report'}
           </h2>
           <PreSalesTableSearch value={props.searchQuery} onChange={props.onSearchChange} />
@@ -49,8 +48,10 @@ const TlPaymentToolbar = (props: TlPaymentToolbarProps) => {
           />
           <TlPaymentFilterPopover
             filters={props.filters}
-            onSelectFilter={props.onSelectFilter}
+            onToggleFilterOption={props.onToggleFilterOption}
             onResetFilters={props.onResetFilters}
+            selectedDay={props.selectedDay}
+            onSelectDay={props.onSelectDay}
           />
           <button
             type="button"
@@ -84,8 +85,10 @@ const TlPaymentToolbar = (props: TlPaymentToolbarProps) => {
           />
           <TlPaymentFilterPopover
             filters={props.filters}
-            onSelectFilter={props.onSelectFilter}
+            onToggleFilterOption={props.onToggleFilterOption}
             onResetFilters={props.onResetFilters}
+            selectedDay={props.selectedDay}
+            onSelectDay={props.onSelectDay}
           />
         </div>
         <button

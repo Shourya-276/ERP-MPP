@@ -1,41 +1,50 @@
 import { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
+import { EMPTY_SITE_VISIT_FILTERS } from '@/features/presales/constants/presalesSiteVisit.constants';
 import { usePreSalesPreviewActions } from '@/features/presales/hooks/usePreSalesPreviewActions';
+import type {
+  SiteVisitFilterKey,
+  SiteVisitFilterState,
+} from '@/features/presales/types/presalesSiteVisit.types';
 import { downloadCsvFile } from '@/features/presales/utils/presales.utils';
 import type { PreviewLead } from '@/features/sales/lead-preview/leadPreviewConfig';
+import { INITIAL_CUSTOMER_COMMENTS } from '../constants/tlInventory.constants';
 import {
-  EMPTY_PAYMENT_FILTERS,
   INITIAL_TL_PAYMENTS,
   PAYMENT_COLUMN_OPTIONS,
   filterTlPayments,
   type PaymentColumnId,
-  type PaymentFilterState,
   type TlPaymentRecord,
 } from '../constants/tlPayment.constants';
+import type { CustomerCommentRow, InventoryUnitCell } from '../types/tlInventory.types';
 
 const toPaymentPreviewLead = (record: TlPaymentRecord): PreviewLead => ({
   id: record.id.replace('PAY-', '#'),
   name: `${record.customerName} (${record.unitNo})`,
-  phone: record.contactNo,
+  phone: record.mobileNo,
   location: record.location,
   source: record.source,
-  subSource: record.projectName,
-  status: record.receivedPct === '100%' ? 'Collected' : 'Pending',
-  budget: `₹${record.decidedAmount}`,
+  status: record.status,
+  budget: `₹${record.avgValue}`,
   configuration: '2 BHK',
   salesManager: record.smName,
   notes: record.remarks,
 });
 
-const getPaymentMeta = (record: TlPaymentRecord) => ({
-  editId: record.id.replace('PAY-', ''),
-  displayName: `${record.customerName} (${record.unitNo})`,
-  phone: record.contactNo,
+const toModalUnit = (record: TlPaymentRecord): InventoryUnitCell => ({
+  id: record.id,
+  wing: 'Wing A',
+  floor: 21,
+  unitNo: record.unitNo,
+  bhk: '2 Bhk',
+  areaSqFt: 619,
+  status: 'Sold',
+  ownerName: record.customerName,
+  mobile: record.mobileNo,
 });
 
 export function useTlPayment() {
-  const navigate = useNavigate();
+  const [payments, setPayments] = useState<TlPaymentRecord[]>(INITIAL_TL_PAYMENTS);
   const [isReviewMode, setIsReviewMode] = useState(false);
   const [headerSearch, setHeaderSearch] = useState('');
   const [tableSearch, setTableSearch] = useState('');
@@ -43,47 +52,70 @@ export function useTlPayment() {
     'srNo',
     'customerName',
     'flatNo',
+    'bookingDate',
+    'bank',
   ]);
-  const [filters, setFilters] = useState<PaymentFilterState>(EMPTY_PAYMENT_FILTERS);
+  const [filters, setFilters] = useState<SiteVisitFilterState>(EMPTY_SITE_VISIT_FILTERS);
+  const [selectedDay, setSelectedDay] = useState<number>(9);
+  const [commentsUnit, setCommentsUnit] = useState<InventoryUnitCell | null>(null);
+  const [historyUnit, setHistoryUnit] = useState<InventoryUnitCell | null>(null);
+  const [comments, setComments] = useState<CustomerCommentRow[]>(INITIAL_CUSTOMER_COMMENTS);
 
   const filteredRecords = useMemo(
-    () => filterTlPayments(INITIAL_TL_PAYMENTS, isReviewMode, tableSearch || headerSearch, filters),
-    [isReviewMode, tableSearch, headerSearch, filters]
+    () => filterTlPayments(payments, isReviewMode, tableSearch || headerSearch, filters),
+    [payments, isReviewMode, tableSearch, headerSearch, filters]
   );
 
-  const activeFilterChips = useMemo(() => {
-    const chips: Array<{ key: keyof PaymentFilterState; label: string }> = [];
-    if (filters.location) chips.push({ key: 'location', label: filters.location });
-    if (filters.age) chips.push({ key: 'age', label: filters.age });
-    if (filters.source) chips.push({ key: 'source', label: filters.source });
-    if (filters.budget) chips.push({ key: 'budget', label: filters.budget });
-    if (filters.dateRange) {
-      chips.push({
-        key: 'dateRange',
-        label:
-          filters.dateRange === 'Custom Range'
-            ? `${filters.customFrom} Sep - ${filters.customTo} Sep 2025`
-            : filters.dateRange,
-      });
-    }
-    if (filters.projectName && filters.projectName !== 'All Projects') {
-      chips.push({ key: 'projectName', label: filters.projectName });
-    }
-    return chips;
-  }, [filters]);
+  const activeFilterChips = useMemo(
+    () =>
+      (Object.entries(filters) as Array<[SiteVisitFilterKey, string[]]>).flatMap(
+        ([key, values]) => values.map((value) => ({ key, value }))
+      ),
+    [filters]
+  );
 
   const preview = usePreSalesPreviewActions({
-    records: INITIAL_TL_PAYMENTS,
+    records: payments,
     toPreview: toPaymentPreviewLead,
-    getMeta: getPaymentMeta,
+    getMeta: (r) => ({ editId: r.id, displayName: r.customerName, phone: r.mobileNo }),
     basePath: '/tl/projects',
   });
 
-  const openPaymentDetail = (record: TlPaymentRecord, mode: 'view' | 'update') => {
-    const rawId = record.id.replace('PAY-', '');
-    navigate(`/tl/projects/leads/${rawId}/payment`, {
-      state: { sourceContext: 'payment', mode },
-    });
+  const handleRowAction = (
+    action: 'comments' | 'history' | 'whatsapp' | 'delete',
+    record: TlPaymentRecord
+  ) => {
+    if (action === 'comments') {
+      setCommentsUnit(toModalUnit(record));
+      return;
+    }
+    if (action === 'history') {
+      setHistoryUnit(toModalUnit(record));
+      return;
+    }
+    if (action === 'whatsapp') {
+      preview.handleAction('WhatsApp', record);
+      return;
+    }
+    setPayments((prev) => prev.filter((item) => item.id !== record.id));
+    toast.success(`Removed payment record for ${record.customerName} (${record.unitNo}).`);
+  };
+
+  const addComment = (comment: string, setReminder: boolean, date: string, time: string) => {
+    if (!comment.trim()) return;
+    setComments((prev) => [
+      ...prev,
+      {
+        id: `CM-${Date.now()}`,
+        comment: comment.trim(),
+        status: 'Client',
+        addedBy: 'Sara TL',
+        addedDate: '02-01-2027 11:00',
+        reminder: setReminder ? `${date} ${time}` : 'No',
+        editable: true,
+      },
+    ]);
+    toast.success('Comment added.');
   };
 
   const toggleColumn = (colId: PaymentColumnId) => {
@@ -92,29 +124,22 @@ export function useTlPayment() {
     );
   };
 
-  const setFilterValue = (
-    key: keyof PaymentFilterState,
-    val: string | number
-  ) => {
-    setFilters((prev) => ({
-      ...prev,
-      [key]: prev[key] === val && key !== 'projectName' && key !== 'customFrom' && key !== 'customTo' ? '' : val,
-    }));
-  };
-
-  const clearChip = (key: keyof PaymentFilterState) => {
-    setFilters((prev) => ({
-      ...prev,
-      [key]: key === 'projectName' ? 'All Projects' : '',
-    }));
+  const toggleFilterOption = (key: SiteVisitFilterKey, option: string) => {
+    setFilters((prev) => {
+      const current = prev[key];
+      const next = current.includes(option)
+        ? current.filter((item) => item !== option)
+        : [...current, option];
+      return { ...prev, [key]: next };
+    });
   };
 
   const downloadExcel = () => {
     const csv = [
-      'Sr No,Customer Name,Unit No,Remarks,Loan Provider,Own Contribution,Bank Loan,Receivable,Received',
+      'Sr No,Customer Name,Unit No,Loan Flag,Mobile No,PSF,Avg Value,Total Receipts,Rcvd %,Rcvd Amt,Rcvbl %,Rcvbl Amt,Car Parking,Booking Date,Bank,Status,Ledger',
       ...filteredRecords.map(
         (r) =>
-          `${r.srNo},"${r.customerName}",${r.unitNo},"${r.remarks}",${r.loanProvider},"${r.ownContribution}","${r.bankLoan}",${r.receivablePct},${r.receivedPct}`
+          `${r.srNo},"${r.customerName}",${r.unitNo},${r.loanFlag},${r.maskedMobile},"${r.psf}","${r.avgValue}","${r.totalReceipts}",${r.rcvdPct},"${r.rcvdAmount}",${r.rcvblPct},"${r.rcvblAmount}",${r.carParking},${r.bookingDate},${r.bank},${r.status},${r.ledger}`
       ),
     ].join('\n');
     downloadCsvFile(csv, isReviewMode ? 'tl-pending-payments.csv' : 'tl-payment-report.csv');
@@ -124,7 +149,7 @@ export function useTlPayment() {
   return {
     isReviewMode,
     toggleReviewMode: () => setIsReviewMode((prev) => !prev),
-    pendingCount: INITIAL_TL_PAYMENTS.filter((p) => p.isPendingHold).length,
+    pendingCount: payments.filter((p) => p.isPendingHold).length,
     headerSearch,
     setHeaderSearch,
     tableSearch,
@@ -135,9 +160,10 @@ export function useTlPayment() {
     selectAllColumns: () => setVisibleColumns(PAYMENT_COLUMN_OPTIONS.map((c) => c.id)),
     filters,
     activeFilterChips,
-    setFilterValue,
-    clearChip,
-    resetFilters: () => setFilters(EMPTY_PAYMENT_FILTERS),
+    toggleFilterOption,
+    resetFilters: () => setFilters(EMPTY_SITE_VISIT_FILTERS),
+    selectedDay,
+    setSelectedDay,
     filteredRecords,
     selectedLead: preview.selectedLead,
     isPreviewOpen: preview.isPreviewOpen,
@@ -145,7 +171,14 @@ export function useTlPayment() {
     openChatView: preview.openChatView,
     closePreview: preview.closePreview,
     openOverview: preview.openOverview,
-    openPaymentDetail,
+    handleRowAction,
+    commentsUnit,
+    closeComments: () => setCommentsUnit(null),
+    comments,
+    addComment,
+    deleteComment: (id: string) => setComments((prev) => prev.filter((c) => c.id !== id)),
+    historyUnit,
+    closeHistory: () => setHistoryUnit(null),
     downloadExcel,
   };
 }
